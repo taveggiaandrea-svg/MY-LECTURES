@@ -2,7 +2,7 @@
 <section class="hero"><div class="col">
   <p class="chap">Lezione 20 · D. Tonini, slide della lezione 22 «Deep Learning for NLP: from word embeddings to Large Language Models»</p>
   <h1>Come fa una rete a capire una frase?</h1>
-  <p class="desc">Dati in sequenza, parole trasformate in vettori che ne catturano il significato, reti ricorrenti con memoria, LSTM e infine i Transformer con l'attenzione, la base dei grandi modelli linguistici.</p>
+  <p class="desc">Dati in sequenza, parole trasformate in vettori che ne catturano il significato, reti ricorrenti con memoria, reti a memoria lunga e infine i Transformer con l'attenzione, la base dei grandi modelli linguistici.</p>
 </div></section>
 
 <section><div class="col">
@@ -24,7 +24,8 @@
     <tr><td>Lo smartphone si è spento all'improvviso: la batteria era scarica.</td><td>dispositivo di alimentazione</td><td>battery</td></tr>
     <tr><td>La nuotatrice Federica Pellegrini ha vinto la sua batteria dei 200 stile libero.</td><td>turno di una gara</td><td>heat</td></tr>
   </tbody></table></div>
-  <p>L'elaborazione del linguaggio naturale (NLP, Natural Language Processing) esiste dagli anni Cinquanta: prima con regole scritte a mano, poi con metodi statistici e machine learning, oggi con il deep learning («NLP neurale»), che ha superato nettamente gli approcci precedenti. Le tappe principali secondo le slide: nel 2003 il primo modello linguistico con una rete feedforward; nel 2013 Word2Vec per creare vettori di parole; nel 2014 le reti ricorrenti LSTM per tradurre una sequenza in un'altra; nel 2015 il meccanismo di attenzione; nel 2017 i Transformer, oggi lo standard; dal 2018 i modelli preaddestrati riutilizzabili; nel 2023-2024 l'integrazione con immagini, video e suono. Funziona benissimo quando ci sono molti dati etichettati; con pochi o nessuno, ancora male.</p>
+  <p>L'elaborazione del linguaggio naturale (NLP, Natural Language Processing) esiste dagli anni Cinquanta: prima con regole scritte a mano, poi con metodi statistici e machine learning, oggi con il deep learning («NLP neurale»), che ha superato nettamente gli approcci precedenti. Le tappe principali secondo le slide: nel 2003 il primo modello linguistico con una rete feedforward; nel 2013 Word2Vec per creare vettori di parole; nel 2008 il primo uso delle reti convoluzionali sul testo; nel 2014 le reti ricorrenti a memoria lunga (LSTM, che vedrai più avanti) per tradurre una sequenza in un'altra; nel 2015 il meccanismo di attenzione; nel 2017 i Transformer, oggi lo standard; dal 2018 i modelli preaddestrati riutilizzabili; nel 2023-2024 l'integrazione con immagini, video e suono. Funziona benissimo quando ci sono molti dati etichettati; con pochi o nessuno, ancora male.</p>
+  <p>Per un'azienda il testo è un'occasione enorme, perché i dati non strutturati crescono più di tutti gli altri, e un rischio se non lo governa. Le slide elencano gli usi: ascolto dei social e sentiment, estrazione dei temi di cui parlano i clienti, chatbot per clienti e dipendenti con conoscenza aziendale, comunicazione personalizzata, creazione e adattamento di contenuti (anche tradotti per i mercati locali), report e analisi dei dati automatizzati, analisi di mercato, ricerca e sviluppo. Molti di questi usano l'AI generativa.</p>
   <p>Un sistema di NLP fa una di tre cose: assegna una classe a una frase (il sentiment), produce una sequenza di etichette (le entità), oppure genera un'altra frase (risposte, traduzioni, riassunti). In ogni caso deve risolvere due problemi: codificare la frase in numeri adatti alla rete, e generare in uscita una sequenza di parole o etichette.</p>
 </div></section>
 
@@ -62,7 +63,7 @@
   </figure>
   <p>Le due varianti si comportano in modo diverso. <strong>CBOW</strong> (Continuous Bag of Words) prevede la parola centrale dal contesto: si addestra più in fretta e impara meglio le relazioni sintattiche (il vettore di «dog» vicino a quello di «dogs»). <strong>Skip-gram</strong> prevede il contesto dalla parola centrale: funziona bene anche con corpus piccoli, impara meglio le relazioni semantiche («dog» vicino a «cat») e rappresenta meglio le parole rare. L'addestramento è <strong>auto-supervisionato</strong>: è supervisionato perché la rete prevede qualcosa, ma nessuno deve etichettare nulla, perché le risposte sono già nel testo.</p>
   <div class="ex" data-ex="20c"></div>
-  <p>Word2Vec però ha un limite: ogni parola ha un solo vettore, lo stesso in ogni frase (embedding <strong>statico</strong>). «Batteria» finisce in una media dei suoi cinque significati che non ne rappresenta bene nessuno. Servono embedding <strong>contestuali</strong>, calcolati dalla frase intera: con le reti ricorrenti (LSTM bidirezionali, ELMo) oppure con i Transformer (BERT, GPT-2, XLNet).</p>
+  <p>Word2Vec però ha un limite: ogni parola ha un solo vettore, lo stesso in ogni frase (embedding <strong>statico</strong>). «Batteria» finisce in una media dei suoi cinque significati che non ne rappresenta bene nessuno. Servono embedding <strong>contestuali</strong>, calcolati dalla frase intera: con le reti ricorrenti (per esempio LSTM che leggono la frase nei due sensi, o il modello ELMo) oppure con i Transformer (modelli come BERT, GPT-2 e XLNet), che vedrai fra poco.</p>
   <div class="quiz inq" data-quiz="20b"></div>
 </div></section>
 
@@ -90,7 +91,7 @@
     <div class="w" id="b20lstm"></div>
     <figcaption>Una cella di memoria semplificata, \(c_t=f\cdot c_{t-1}+i\cdot x_t\), che legge una sequenza con un'informazione importante solo al primo passo. Con il cancello di oblio vicino a 1 l'informazione sopravvive fino alla fine; vicino a 0 si perde subito, come in una RNN semplice. Illustrazione del meccanismo, non le equazioni complete della LSTM.</figcaption>
   </figure>
-  <p>Una LSTM si usa per tutti i compiti delle RNN. Per il sentiment si mette uno <strong>strato di embedding</strong> davanti: testo, embedding, strato LSTM, strato denso, softmax. Così la rete impara insieme embedding e classificatore, ma l'addestramento dura di più perché i parametri sono molti di più; e con pochi dati, embedding preaddestrati su un corpus grande e poi congelati funzionano meglio. Dopo il 2017, le slide mostrano l'ascesa e il declino delle LSTM: i Transformer le hanno quasi sostituite.</p>
+  <p>Una LSTM si usa per tutti i compiti delle RNN. Per il sentiment si mette uno <strong>strato di embedding</strong> davanti: testo, embedding, strato LSTM, strato denso, softmax. Così la rete impara insieme embedding e classificatore, ma l'addestramento dura di più perché i parametri sono molti di più; e con pochi dati, embedding preaddestrati su un corpus grande e poi congelati funzionano meglio. Le slide mostrano l'ascesa e il declino delle LSTM: dopo il 2017 i Transformer le hanno quasi sostituite.</p>
 </div></section>
 
 <section><div class="col">
@@ -104,17 +105,17 @@
   <p>I Transformer leggono la frase tutta insieme invece che parola per parola: risolvono le dipendenze a distanza e si parallelizzano molto meglio delle RNN, quindi si addestrano più in fretta su hardware moderno. La posizione delle parole si conserva con la <strong>codifica posizionale</strong>. Pro: altissima qualità e parallelismo. Contro: costi di calcolo e tempi di addestramento.</p>
   <div class="scroll"><table><thead><tr><th>Tipo</th><th>Esempio</th><th>Che cosa fa</th></tr></thead><tbody>
     <tr><td>solo encoder</td><td>BERT</td><td>capisce e rappresenta il testo: classificazione, embedding</td></tr>
-    <tr><td>solo decoder</td><td>GPT</td><td>genera testo prevedendo la parola successiva dal contesto precedente</td></tr>
-    <tr><td>encoder-decoder</td><td>T5, il Transformer originale</td><td>trasforma una sequenza in un'altra: traduzione, riassunto</td></tr>
+    <tr><td>solo decoder</td><td>GPT (Generative Pre-trained Transformer)</td><td>genera testo prevedendo la parola successiva dal contesto precedente</td></tr>
+    <tr><td>encoder-decoder</td><td>T5 (Google), il Transformer originale</td><td>trasforma una sequenza in un'altra: traduzione, riassunto</td></tr>
   </tbody></table></div>
 </div></section>
 
 <section><div class="col">
   <h2>Modelli preaddestrati e grandi modelli linguistici</h2>
   <p>I <strong>modelli preaddestrati</strong> sono reti, quasi sempre Transformer, addestrate su corpus enormi: imparano rappresentazioni generali del linguaggio che si riusano per compiti specifici senza ripartire da zero. Google BERT (Bidirectional Encoder Representations from Transformers) è uno dei più noti. Per adattarli a un compito ci sono due strategie: usare le rappresentazioni come feature per un altro modello (approccio <em>feature-based</em>) oppure continuare l'addestramento sui propri dati (<em>fine-tuning</em>).</p>
-  <p>Il numero di parametri è cresciuto di ordini di grandezza, fino ai grandi modelli linguistici (LLM): GPT, LLaMA, Claude, Falcon, Gemini e molti altri; per GPT-4 il numero di parametri non è stato reso pubblico. Le slide li classificano su due assi: generalisti o specializzati (come BloombergGPT, per la finanza), e per accesso.</p>
+  <p>Il numero di parametri è cresciuto di ordini di grandezza, fino ai grandi modelli linguistici (LLM, Large Language Models): GPT, LLaMA, Claude, Falcon, Gemini e molti altri. Le slide citano circa 180 miliardi di parametri per Falcon, 137 per LaMDA, da 8 a 70 per LLaMA 3; per GPT-4 il numero non è stato reso pubblico. Le slide li classificano su due assi: generalisti o specializzati (come BloombergGPT, per la finanza), e per accesso.</p>
   <div class="scroll"><table><thead><tr><th>Accesso</th><th>Che cosa è pubblico</th><th>Esempi</th></tr></thead><tbody>
-    <tr><td>chiuso</td><td>niente: si usa solo tramite API o piattaforme controllate, licenza proprietaria</td><td>GPT-4, Claude, Gemini</td></tr>
+    <tr><td>chiuso</td><td>niente: si usa solo tramite API (interfacce di programmazione a pagamento) o piattaforme controllate, licenza proprietaria</td><td>GPT-4, Claude, Gemini</td></tr>
     <tr><td>pesi aperti</td><td>i pesi, con licenze più restrittive; codice in parte chiuso; uso e fine-tuning con limiti</td><td>LLaMA, Falcon, Gemma</td></tr>
     <tr><td>open source</td><td>codice e pesi, licenze aperte: modifica, fine-tuning e uso in locale</td><td>Pythia, Mistral, OpenLLaMA</td></tr>
   </tbody></table></div>
@@ -145,7 +146,7 @@
 
 <section><div class="col">
   <p>Se di questa lezione dovesse restarti una sola cosa: <strong>le parole diventano vettori densi in cui la vicinanza è somiglianza di significato; le RNN li leggono in fila con una memoria corta, i Transformer li guardano tutti insieme con l'attenzione</strong>.</p>
-  <p>Qui finiscono le slide della parte di D. Tonini disponibili nella cartella del corso. La pagina successiva riassume le sue lezioni in una cassetta degli attrezzi.</p>
+  <p>La pagina successiva riassume le lezioni di D. Tonini in una cassetta degli attrezzi.</p>
   <nav class="navend" aria-label="Altre lezioni"></nav>
 </div></section>
 </article>

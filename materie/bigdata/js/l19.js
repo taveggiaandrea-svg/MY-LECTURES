@@ -1,6 +1,6 @@
 /* Lezione 19: reti convoluzionali (D. Tonini). Colori: input W GRN, filtro F BLUE, padding P PUR, passo S ORG; mappe: positivo YEL, negativo BLUE */
 Object.assign(MAC,{'\\Wd':col(GRN,'W'),'\\Fk':col(BLUE,'F'),'\\Pd':col(PUR,'P'),'\\Sd':col(ORG,'S')});
-const KER19={'rivelatore di bordi':[[-1,-1,-1],[-1,8,-1],[-1,-1,-1]],'bordi verticali':[[-1,0,1],[-2,0,2],[-1,0,1]],'bordi orizzontali':[[-1,-2,-1],[0,0,0],[1,2,1]],'sfocatura':[[1,1,1],[1,1,1],[1,1,1]].map(r=>r.map(v=>v/9)),'identità':[[0,0,0],[0,1,0],[0,0,0]]};
+const KER19={'rivelatore di bordi':[[-1,-1,-1],[-1,8,-1],[-1,-1,-1]],'nitidezza':[[0,-1,0],[-1,5,-1],[0,-1,0]],'bordi verticali':[[-1,0,1],[-2,0,2],[-1,0,1]],'bordi orizzontali':[[-1,-2,-1],[0,0,0],[1,2,1]],'sfocatura':[[1,1,1],[1,1,1],[1,1,1]].map(r=>r.map(v=>v/9)),'identità':[[0,0,0],[0,1,0],[0,0,0]]};
 INIT[19]=function(){
   /* convoluzione animata e disegnabile */
   (function(){
@@ -23,7 +23,7 @@ INIT[19]=function(){
       if(pos>=0){const i=Math.floor(pos/M),j=pos%M;s+=rect(x0+j*cs-1,y0+i*cs-1,3*cs+1,3*cs+1,'none',ORG,' stroke-width="3"')+rect(x2+j*cs3-1,y0+i*cs3-1,cs3,cs3,'none',ORG,' stroke-width="3"');
         const terms=[];for(let a=0;a<3;a++)for(let b=0;b<3;b++)if(K[a][b]&&img[i+a][j+b])terms.push(Math.abs(K[a][b]-Math.round(K[a][b]))>1e-6?'1/9':String(K[a][b]));
         o.innerHTML='Posizione riga '+(i+1)+', colonna '+(j+1)+': somma dei pesi sopra i pixel accesi = '+(terms.length?terms.join(' + ').replace(/\+ -/g,'− '):'0')+' = <b>'+fi(F[i][j],2)+'</b>'}
-      else o.innerHTML='Kernel «'+kn+'»: '+({'rivelatore di bordi':'zero dove l\'immagine è uniforme, positivo sul bordo interno del disegno, negativo appena fuori.','bordi verticali':'si accende dove il disegno cambia da sinistra a destra.','bordi orizzontali':'si accende dove il disegno cambia dall\'alto in basso.','sfocatura':'ogni cella è la media dei nove pixel: il disegno si ammorbidisce.','identità':'copia il pixel centrale: la mappa è l\'immagine senza il bordo.'})[kn];
+      else o.innerHTML='Kernel «'+kn+'»: '+({'rivelatore di bordi':'zero dove l\'immagine è uniforme, positivo sul bordo interno del disegno, negativo appena fuori.','bordi verticali':'si accende dove il disegno cambia da sinistra a destra.','bordi orizzontali':'si accende dove il disegno cambia dall\'alto in basso.','sfocatura':'ogni cella è la media dei nove pixel: il disegno si ammorbidisce.','nitidezza':'rinforza il pixel centrale rispetto ai vicini: i bordi diventano più netti.','identità':'copia il pixel centrale: la mappa è l\'immagine senza il bordo.'})[kn];
       S.set(s);S.svg.querySelectorAll('.px').forEach(r=>r.addEventListener('click',()=>{const i=+r.dataset.i,j=+r.dataset.j;img[i][j]=1-img[i][j];draw()}))}
     const pl=player(h,20,t=>{pos=t>=20||t<=0?-1:Math.min(M*M-1,Math.floor(t/20*M*M));draw()});
     h.append(group('kernel',kb),o);draw();
@@ -103,7 +103,7 @@ QZ['19']=()=>[
   {q:'Chi sceglie i numeri dentro i kernel di una CNN?',o:['Il progettista, come SIFT e HoG','La rete, con la retropropagazione durante l\'addestramento','Sono fissi: rivelatori di bordi standard','Si estraggono a caso e non cambiano'],a:1,
    e:'I kernel sono pesi: partono casuali e la discesa del gradiente li modifica per ridurre l\'errore di classificazione.',h:'Rileggi la frase in grassetto sulla convoluzione.'},
   {q:'Un input 16×16 passa per un max pooling 2×2 con passo 2. Quanto è grande l\'output, e che quota di attivazioni si perde?',o:['8×8; il 75%','14×14; il 25%','8×8; il 50%','16×16; nessuna'],a:0,e:'Ogni quadratino di 4 valori diventa 1: si dimezzano larghezza e altezza e si tiene un valore su quattro.',h:'(16 − 2)/2 + 1.'},
-  {q:'Punteggi 2, 2 e 2 per tre classi. Che probabilità dà la softmax?',o:['2/6 per ciascuna, cioè un terzo','Un terzo ciascuna: contano solo le differenze fra i punteggi, e qui sono nulle','100% alla prima classe','Non si può calcolare con punteggi uguali'],a:1,
+  {q:'Punteggi 2, 2 e 2 per tre classi. Che probabilità dà la softmax?',o:['2/3 ciascuna','Un terzo ciascuna: contano solo le differenze fra i punteggi, e qui sono nulle','100% alla prima classe','Non si può calcolare con punteggi uguali'],a:1,
    e:'e² / (3e²) = 1/3. Alzare o abbassare tutti i punteggi della stessa quantità non cambia le probabilità.',h:'Calcola e^s / Σ e^s.'},
   {q:'Nel 2015 il vincitore di ImageNet ha superato l\'errore umano. Quale?',o:['AlexNet, 15,3%','ResNet, 3,6% contro il 5,1% umano','VGG, 7,3%','LeNet-5'],a:1,e:'ResNet, con 152 strati, ha portato l\'errore top-5 al 3,6%, sotto il 5,1% stimato per una persona.',h:'Guarda la linea tratteggiata del grafico.'},
   {q:'Perché un Vision Transformer coglie più facilmente relazioni fra zone lontane dell\'immagine?',o:['Perché usa filtri più grandi','Perché la self-attention confronta ogni pezzo dell\'immagine con tutti gli altri','Perché lavora in bianco e nero','Perché non ha parametri'],a:1,
