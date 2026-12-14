@@ -1,0 +1,140 @@
+<article class="lesson" data-n="19" data-docente="D. Tonini" id="lezione-19" data-title="Come fa una rete a riconoscere un'immagine?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lezione 19 · D. Tonini, slide della lezione 18 «Deep Learning for Computer Vision» e caso d'uso sulle immagini del supermercato</p>
+  <h1>Come fa una rete a riconoscere un'immagine?</h1>
+  <p class="desc">Perché un MLP classico fatica con le immagini, come le reti convoluzionali imparano da sole i filtri giusti, che cosa fanno convoluzione, pooling e softmax, e dove stanno oggi i Vision Transformer.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Nella lezione 16 eri tu a decidere quali numeri estrarre da un'immagine: soglia, segmenti, tessitura. Nella lezione 18 hai visto una rete che impara i pesi da sola. Questa lezione mette insieme le due cose: una rete che impara da sola anche quali numeri estrarre.</p>
+  <h2>Che cosa è cambiato negli ultimi dieci anni</h2>
+  <p>Le reti neurali esistono dagli anni Cinquanta, ma solo nell'ultimo decennio sono diventate lo strumento dominante. Le slide indicano tre ragioni: reti più profonde, molti più dati e addestramento molto più veloce grazie alle schede grafiche (GPU) e ai processori dedicati (TPU); in più, funzioni d'errore, architetture e metodi di ottimizzazione migliori. Le famiglie che hanno avuto più successo sono le reti convoluzionali (CNN) per le immagini, le reti ricorrenti (RNN, LSTM, GRU) e i Transformer per le sequenze. I campi di ricerca più caldi: visione artificiale, linguaggio naturale, automazione e robotica, come le auto a guida autonoma.</p>
+  <p>La <strong>visione artificiale</strong> (computer vision) insegna ai computer a vedere: misurare proprietà del mondo dalle immagini, riconoscere oggetti, persone, scene e azioni, cercare e organizzare dati visivi. L'approccio classico, quello della lezione 16, sceglie a mano le feature (con algoritmi come SIFT, SURF e HoG, che descrivono bordi e punti notevoli) e poi addestra un classificatore: un lavoro lungo e legato al dominio. Il <strong>deep learning</strong> costruisce le feature da solo, a partire dai dati di addestramento, unendo estrazione e classificazione in un'unica rete; all'esperto resta da definire la topologia della rete e addestrarla.</p>
+  <p>Le applicazioni più comuni sono la classificazione (che cosa c'è nell'immagine), il rilevamento degli oggetti (che cosa e dove), la segmentazione (a quale oggetto appartiene ogni pixel), la descrizione a parole (captioning) e la generazione di immagini nuove.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Per un computer, un'immagine è un cubo di numeri</h2>
+  <p>Prendi la foto di un gatto larga 248 pixel e alta 400, a colori. Per il computer sono tre tabelle sovrapposte, una per canale di colore (rosso, verde, blu: RGB), con un intero da 0 (nero) a 255 (pieno) in ogni cella: \(248\cdot 400\cdot 3=297.600\) numeri. Il compito è trasformare questo quarto di milione di numeri in una sola parola: «gatto».</p>
+  <p>Per una persona è banale; per un algoritmo no, perché lo stesso gatto produce numeri completamente diversi se cambia il punto di vista, la distanza, la luce, la posa, se è in parte coperto o se si confonde con lo sfondo, e perché esistono gatti molto diversi fra loro (le slide mostrano questi casi in una figura tratta dal corso di Andrej Karpathy a Stanford).</p>
+  <h3>Perché un MLP classico non va bene</h3>
+  <p>Il candidato più ovvio sarebbe l'MLP della lezione 18: un neurone di input per ogni numero dell'immagine, strati nascosti completamente connessi, sigmoide. Va storto in tre modi. I parametri esplodono: già un'immagine 16×16 in bianco e nero con 100 neuroni nascosti e 26 output (le lettere) chiede \((256\cdot 100+100)+(100\cdot 26+26)=28.326\) pesi. La rete non ha alcuna resistenza agli spostamenti: la stessa lettera spostata di due pixel accende input completamente diversi. E la forma dei dati si perde, perché l'immagine viene srotolata in una fila e due pixel vicini non sono più vicini.</p>
+  <div class="ex" data-ex="19a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Tre idee: guardare vicino, riusare, rimpicciolire</h2>
+  <p>Le <strong>reti neurali convoluzionali</strong> (CNN, Convolutional Neural Networks) estendono l'MLP con tre idee, ispirate alle cellule della corteccia visiva che reagiscono solo a una piccola zona del campo visivo e a certe orientazioni. Primo, i <strong>campi recettivi locali</strong>: ogni neurone guarda solo una piccola regione dell'immagine. Secondo, i <strong>pesi condivisi</strong>: lo stesso filtro cerca lo stesso motivo in ogni punto dell'immagine, quindi un bordo è riconosciuto ovunque si trovi. Terzo, il <strong>sottocampionamento</strong>: la rappresentazione si rimpicciolisce strato dopo strato, tenendo le caratteristiche importanti.</p>
+  <p>Una CNN ha due parti. La parte di <strong>apprendimento delle feature</strong> estrae da sola le proprietà utili direttamente dai pixel; la parte di <strong>classificazione</strong> è un MLP classico che trasforma quelle feature in probabilità per classe. Con le immagini 32×32×3 della raccolta CIFAR-10, la sequenza tipica è questa:</p>
+  <div class="scroll"><table><thead><tr><th>Strato</th><th>Che cosa fa</th><th>Volume in uscita</th><th>Parametri da imparare</th></tr></thead><tbody>
+    <tr><td>INPUT</td><td>tiene i pixel grezzi</td><td>32×32×3</td><td>no</td></tr>
+    <tr><td>CONV</td><td>12 filtri scorrono sull'immagine, prodotto scalare con zone locali</td><td>32×32×12</td><td>sì</td></tr>
+    <tr><td>ReLU</td><td>\(\max(0,x)\) elemento per elemento</td><td>32×32×12</td><td>no</td></tr>
+    <tr><td>POOL</td><td>rimpicciolisce larghezza e altezza</td><td>16×16×12</td><td>no</td></tr>
+    <tr><td>FC</td><td>completamente connesso, punteggi delle 10 classi</td><td>1×1×10</td><td>sì</td></tr>
+  </tbody></table></div>
+  <p>CONV, ReLU e POOL di solito si ripetono molte volte prima della parte completamente connessa.</p>
+  <div class="quiz inq" data-quiz="19a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Che cos'è una convoluzione</h2>
+  <p>Molti motivi utili sono molto più piccoli dell'immagine (un bordo, un angolo, una macchia), e lo stesso motivo compare in posti diversi. Invece di un neurone per ogni pixel, conviene addestrare tanti piccoli rivelatori e farli scorrere su tutta l'immagine. Il rivelatore è il <strong>kernel</strong> (o filtro): una piccola matrice di pesi, per esempio 3×3. In ogni posizione si moltiplicano i pesi per i pixel sotto di loro, si somma, e il risultato va in una nuova tabella, la <strong>mappa delle feature</strong> (feature map o activation map).</p>
+  <figure>
+    <div class="w" id="b19conv"></div>
+    <figcaption>Una convoluzione con un kernel 3×3, passo 1 e nessun bordo aggiunto: da un'immagine 10×10 esce una mappa 8×8. Scegli il kernel, avvia l'animazione per vedere il riquadro scorrere e il calcolo di ogni cella, oppure tocca i pixel dell'immagine per disegnare. Nella mappa, il giallo indica valori positivi e il blu negativi. Il rivelatore di bordi delle slide si accende solo dove il disegno cambia.</figcaption>
+  </figure>
+  <p><strong>In una CNN i numeri dei kernel non li sceglie nessuno: sono i pesi della rete</strong>, imparati con la retropropagazione come in un MLP, in modo da ridurre l'errore di classificazione. Ogni filtro impara a riconoscere una caratteristica (un bordo, una curva, un colore); mettendo insieme molti filtri, strato dopo strato, la rete «capisce che cosa sta guardando». Con un'immagine a colori ogni filtro ha tre strati di pesi, uno per canale, che possono essere diversi.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Quanto è grande la mappa: profondità, passo, bordi</h2>
+  <p>Oltre alla dimensione del filtro \(\Fk\), uno strato convoluzionale ha altri tre iperparametri. La <strong>profondità</strong> è il numero di filtri usati insieme, ognuno alla ricerca di qualcosa di diverso: è la terza dimensione del volume in uscita. Il <strong>passo</strong> (stride) \(\Sd\) è di quanti pixel si sposta il filtro a ogni mossa: un passo più grande dà una mappa più piccola. Il <strong>bordo di zeri</strong> (zero padding) \(\Pd\) aggiunge zeri attorno all'immagine, di solito per mantenere la stessa larghezza e altezza fra input e output. Con un input largo \(\Wd\):</p>
+  <div class="eq">\[\text{larghezza in uscita}=\frac{\Wd-\Fk+2\Pd}{\Sd}+1\]</div>
+  <p>Il passo va scelto in modo che il risultato sia un intero. Ogni filtro ha \(\Fk\cdot\Fk\cdot C\) pesi più un bias, dove \(C\) è il numero di canali in ingresso.</p>
+  <figure>
+    <div class="w" id="b19size"></div>
+    <figcaption>Il calcolatore dello strato convoluzionale, che parte dal secondo esempio delle slide: immagine 5×5 con 3 canali, 2 filtri 3×3, passo 2, bordo 1, quindi uscita 3×3×2. Cambia i valori: se la formula non dà un intero, il filtro non si incastra e il riquadro lo segnala in rosso.</figcaption>
+  </figure>
+  <div class="ex" data-ex="19b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Pooling, ReLU e softmax</h2>
+  <p>Lo strato di <strong>pooling</strong> rende la rappresentazione più piccola e maneggevole: riduce larghezza e altezza, quindi parametri e calcoli, e aiuta contro l'overfitting. Lavora su ogni fetta di profondità separatamente, quindi il numero di filtri non cambia. La forma più comune è il max pooling 2×2 con passo 2: di ogni quadratino di quattro numeri tiene il più grande, e scarta il 75% delle attivazioni.</p>
+  <figure>
+    <div class="w" id="b19pool"></div>
+    <figcaption>Max pooling 2×2 con passo 2 sull'esempio classico di Karpathy: ogni colore è un quadratino di quattro celle, e nella mappa piccola finisce il suo massimo. Passa alla media per confronto.</figcaption>
+  </figure>
+  <p>Alla fine, gli strati <strong>completamente connessi</strong> trattano ogni valore delle mappe come un neurone di un MLP e combinano le feature locali in una decisione. L'ultimo strato ha un neurone per classe, e la funzione <strong>softmax</strong> trasforma i loro punteggi in probabilità che sommano a 1: \(e^{s_k}/\sum_j e^{s_j}\).</p>
+  <figure>
+    <div class="w" id="b19soft"></div>
+    <figcaption>La softmax sull'esempio delle slide con quattro etichette: gatto, cane, cappello, tazza. Muovi i punteggi: la probabilità più alta va alla classe con il punteggio più alto, ma conta la distanza fra i punteggi, non il loro valore assoluto (alzandoli tutti di 1 non cambia nulla).</figcaption>
+  </figure>
+  <p>In sintesi: una CNN trasforma l'immagine strato dopo strato, dai pixel alle probabilità delle classi. Gli strati CONV e FC hanno parametri (pesi e bias) e si addestrano con la discesa del gradiente e la retropropagazione; ReLU e POOL applicano una funzione fissa.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Dalle cifre degli assegni a ImageNet</h2>
+  <p><strong>LeNet-5</strong> (Yann LeCun e colleghi, 1998) è la prima vera rete convoluzionale, a 7 strati: riconosceva le cifre scritte a mano e varie banche la usarono per leggere gli assegni digitalizzati in immagini 32×32 in scala di grigi. <strong>AlexNet</strong> (Krizhevsky e colleghi, 2012) vinse la gara ImageNet, una competizione annuale di riconoscimento su oltre mille categorie, con un errore top-5 del 15,3%, più di 10,8 punti sotto il secondo classificato. Poi le reti si sono fatte sempre più profonde, fino alle 152 di ResNet.</p>
+  <figure>
+    <div class="w" id="b19inet"></div>
+    <figcaption>Errore top-5 dei vincitori della gara ImageNet (quota di immagini in cui la classe giusta non è fra le cinque più probabili), dal grafico delle slide (fonte: Lex Fridman). In grigio la visione artificiale classica, in viola il deep learning; la linea tratteggiata è l'errore umano, 5,1%, superato nel 2015. Il grafico arrotonda AlexNet al 16%; il testo delle slide dà 15,3% e 15,4%.</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="col">
+  <h2>Un'alternativa recente: i Vision Transformer</h2>
+  <p>I Transformer sono nati per il linguaggio (lezione 20) e sono arrivati alle immagini con i <strong>Vision Transformer</strong> (ViT). Invece di far scorrere filtri locali, il ViT taglia l'immagine in quadratini che non si sovrappongono, li srotola in vettori e li tratta come le parole di una frase, aggiungendo la posizione di ogni pezzo. Un meccanismo di attenzione (self-attention) confronta ogni pezzo con tutti gli altri, quindi coglie relazioni fra zone lontane dell'immagine, che una CNN vede solo con moduli speciali.</p>
+  <div class="scroll"><table><thead><tr><th>Aspetto</th><th>CNN</th><th>ViT</th></tr></thead><tbody>
+    <tr><td>Dati necessari</td><td>buone prestazioni anche con pochi dati o rumorosi</td><td>serve un grande preaddestramento</td></tr>
+    <tr><td>Interpretabilità</td><td>i filtri corrispondono a bordi, tessiture, gerarchie</td><td>mappe di attenzione globali, meno leggibili localmente</td></tr>
+    <tr><td>Crescita</td><td>oltre una certa profondità rende sempre meno</td><td>migliora con continuità con più dati e parametri</td></tr>
+    <tr><td>Contesto globale</td><td>soprattutto motivi locali</td><td>relazioni a distanza per costruzione</td></tr>
+    <tr><td>Usi tipici</td><td>dati limitati o strutturati, come le immagini mediche</td><td>grandi dataset e sistemi multimodali</td></tr>
+    <tr><td>Stato dell'arte (2025)</td><td>ancora molto efficienti (EfficientNetV2, ConvNeXt), spesso in architetture ibride</td><td>dominanti nel grande preaddestramento, spesso combinati con le CNN</td></tr>
+  </tbody></table></div>
+  <p>CNN e ViT non servono solo a classificare. Le slide elencano modelli pubblicati su Hugging Face per altri compiti: DETR (Facebook, 2020, 41,3 milioni di parametri) per il rilevamento, SegFormer-B0 (NVIDIA, 2021, 3,8 milioni) per la segmentazione, BLIP (Salesforce, 2022, 361 milioni) per descrivere immagini a parole, Stable Diffusion XL (Stability AI, 2023, 2,6 miliardi) per generarle e FLUX.1 Kontext (Black Forest Labs, 2025, 12 miliardi) per modificarle.</p>
+  <div class="quiz inq" data-quiz="19b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Il caso: riconoscere i prodotti sugli scaffali</h2>
+  <p>Per un supermercato, come sono disposti i prodotti sugli scaffali conta per le vendite e per le scorte. Il <em>realogramma</em> fotografa com'è lo scaffale, il <em>planogramma</em> descrive come dovrebbe essere; produrre i realogrammi a mano richiedeva molto lavoro. Con il riconoscimento delle immagini bastano le foto dei prodotti e degli scaffali: una CNN riconosce i prodotti e quanto sono visibili.</p>
+  <p>I dati vengono dal Freiburg Groceries Dataset: 5.000 foto a colori 256×256 di 25 categorie alimentari. L'esercitazione ne usa circa 1.000 di 10 categorie, ridimensionate a 100×100 per ridurre i parametri. Il workflow KNIME «Retail Images CNN» importa le immagini, ricava l'etichetta dal nome della cartella, divide in training e test, ridimensiona, normalizza e mescola le righe. La rete è una variante della ConvNet di LeCun resa più complessa per le immagini a colori: circa 4,5 milioni di pesi, ReLU dopo ogni strato convoluzionale, tasso di apprendimento 0,01.</p>
+  <p>Le regole a occhio di Karpathy per gli iperparametri: filtri piccoli (3×3, al massimo 5×5) con passo 1, filtri grandi come 7×7 solo nel primo strato; pooling 2×2 con passo 2. La memoria però cresce in fretta nei primi strati, e spesso si accetta un compromesso proprio lì: per esempio un primo strato 7×7 con passo 2, o gli 11×11 con passo 4 di AlexNet.</p>
+  <figure>
+    <div class="w" id="b19retail"></div>
+    <figcaption>La sensibilità per categoria della rete preaddestrata per 50 epoche, sui 346 prodotti di test, dalle tabelle KNIME delle slide. L'accuratezza complessiva è 67,1% (κ di Cohen 0,633). Con 5 o 10 epoche di addestramento in aula l'accuratezza è più bassa. Le slide mostrano anche un errore tipico: spezie scambiate per marmellata.</figcaption>
+  </figure>
+  <div class="ex" data-ex="19c"></div>
+</div></section>
+
+<section class="recap"><div class="col">
+  <h2>La lezione 19 in sintesi</h2>
+  <figure><div class="w" data-mappa="19"></div><figcaption>La lezione in una mappa.</figcaption></figure>
+  <div class="scroll"><table><thead><tr><th>Concetto</th><th>Idea</th><th>Formula o numero</th></tr></thead><tbody>
+    <tr><td>Immagine</td><td>un cubo di numeri da 0 a 255</td><td>248 × 400 × 3 = 297.600</td></tr>
+    <tr><td>Limiti dell'MLP</td><td>troppi pesi, niente invarianza, forma persa</td><td>28.326 pesi per 16×16</td></tr>
+    <tr><td>Idee delle CNN</td><td>campi locali, pesi condivisi, sottocampionamento</td><td>feature imparate, poi MLP</td></tr>
+    <tr><td>Convoluzione</td><td>un kernel scorre e fa prodotti scalari</td><td>i kernel sono pesi</td></tr>
+    <tr><td>Dimensioni</td><td>profondità, passo, bordo</td><td>\((\Wd-\Fk+2\Pd)/\Sd+1\)</td></tr>
+    <tr><td>Pooling</td><td>rimpicciolisce, scarta il 75%</td><td>max 2×2, passo 2</td></tr>
+    <tr><td>Softmax</td><td>punteggi in probabilità</td><td>\(e^{s_k}/\sum e^{s_j}\)</td></tr>
+    <tr><td>Storia</td><td>LeNet-5, AlexNet, ResNet</td><td>top-5 da 28% a 2,25%; umani 5,1%</td></tr>
+    <tr><td>ViT</td><td>pezzi d'immagine come parole, attenzione globale</td><td>serve tanto preaddestramento</td></tr>
+    <tr><td>Caso retail</td><td>10 categorie, 100×100, 4,5 milioni di pesi</td><td>accuratezza 67%</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="19"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>una CNN fa scorrere piccoli filtri di pesi sull'immagine, li impara da sola con la retropropagazione e rimpicciolisce le mappe strato dopo strato, fino a un MLP finale che dà le probabilità delle classi</strong>.</p>
+  <p>La prossima lezione passa dalle immagini alle parole: dati in sequenza, dove l'ordine conta, e le reti che hanno portato ai grandi modelli linguistici.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>

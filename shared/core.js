@@ -107,11 +107,11 @@ function quiz(root,qs){
     const verify=save=>{if(sel===null){fb.innerHTML=UI.pickFirst;return}
       press(bsq[sel],false);bsq[sel].classList.add(sel===q.a?'right':'wrong');box.classList.add('done');
       const ex='<div class="expl"><b>'+UI.expl+'.</b> '+q.e+'</div>';
-      if(sel===q.a)fb.innerHTML='<b>'+UI.right+'</b>'+ex;
+      if(sel===q.a){fb.innerHTML='<b>'+UI.right+'</b>'+ex;if(save&&typeof coriandoli==='function')coriandoli(box)}
       else{fb.innerHTML='<b>'+UI.wrong+'</b> '+q.h+' ';const rv=el('button','rev',UI.reveal);rv.type='button';
         rv.onclick=()=>{bsq[q.a].classList.add('right');fb.innerHTML='<b>'+UI.wrong+'</b> '+q.h+ex;renderMath(fb)};fb.append(rv)}
       if(typeof renderMath==='function')renderMath(fb);
-      if(save)try{localStorage.setItem(key,String(sel))}catch(e){}};
+      if(save){try{localStorage.setItem(key,String(sel))}catch(e){}if(sel!==q.a){box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake')}if(typeof progresso==='function')progresso()}};
     chk.onclick=()=>verify(true);
     box.append(opts,chk,fb);root.append(box);
     let v=null;try{v=localStorage.getItem(key)}catch(e){}

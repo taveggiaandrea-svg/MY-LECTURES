@@ -1,0 +1,87 @@
+<article class="lesson" data-n="120" data-label="Riepilogo 17-20" data-docente="D. Tonini" id="lezione-120" data-title="Che cosa serve sapere della terza parte del corso?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Riepilogo · lezioni 17-20 di D. Tonini</p>
+  <h1>Che cosa serve sapere della terza parte del corso?</h1>
+  <p class="desc">La regressione logistica e le reti neurali come cassetta degli attrezzi: quale modello per quali dati, le formule da ricordare, gli iperparametri da scegliere, esercizi di calcolo e un quiz finale misto.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Questa pagina non aggiunge argomenti: rimette in ordine quelli della terza parte. Il numero fra parentesi rimanda alla lezione in cui ogni cosa è spiegata.</p>
+  <h2>Il percorso in una mappa</h2>
+  <figure>
+    <div class="w" data-mappa="120"></div>
+    <figcaption>Dal neurone singolo ai grandi modelli linguistici: ogni ramo è un passo, con le lezioni che lo trattano.</figcaption>
+  </figure>
+  <p class="stmt"><strong>Il filo:</strong> la regressione logistica è un neurone con la sigmoide; tanti neuroni in strati imparano forme non lineari con la discesa del gradiente; per le immagini i pesi si condividono in filtri che scorrono; per il testo le parole diventano vettori e una memoria (RNN, LSTM) o l'attenzione (Transformer) ne legge l'ordine.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Quale modello per quali dati</h2>
+  <div class="scroll"><table><thead><tr><th>Situazione</th><th>Strumento</th><th>Perché</th><th>Lezione</th></tr></thead><tbody>
+    <tr><td>target sì/no, serve spiegare l'effetto di ogni variabile</td><td>regressione logistica</td><td>coefficienti e odds ratio leggibili, p-value</td><td>17</td></tr>
+    <tr><td>tante colonne, rischio di overfitting</td><td>logistica regolarizzata</td><td>L1 seleziona le variabili, L2 restringe</td><td>17</td></tr>
+    <tr><td>classi separabili da una retta</td><td>percettrone</td><td>converge in poche epoche</td><td>18</td></tr>
+    <tr><td>dati tabellari con relazioni non lineari</td><td>MLP</td><td>strati nascosti, regioni arbitrarie</td><td>18</td></tr>
+    <tr><td>immagini, pochi dati</td><td>CNN</td><td>filtri locali e condivisi, pochi parametri</td><td>19</td></tr>
+    <tr><td>immagini, enorme preaddestramento</td><td>Vision Transformer</td><td>attenzione globale, scala con i dati</td><td>19</td></tr>
+    <tr><td>testo: somiglianza fra parole</td><td>word embedding (Word2Vec)</td><td>vettori densi, coseno</td><td>20</td></tr>
+    <tr><td>sequenze brevi, ordine importante</td><td>RNN, LSTM</td><td>memoria; LSTM per dipendenze lunghe</td><td>20</td></tr>
+    <tr><td>testo con contesto lungo, generazione</td><td>Transformer, LLM preaddestrati</td><td>attenzione, parallelismo, fine-tuning</td><td>20</td></tr>
+  </tbody></table></div>
+  <figure>
+    <div class="w" data-mappa="120a"></div>
+    <figcaption>Regressione logistica e reti neurali: i concetti che tornano in tutte e quattro le lezioni.</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="col">
+  <h2>Formule da tenere a portata di mano</h2>
+  <div class="scroll"><table><thead><tr><th>Che cosa</th><th>Formula</th><th>Esempio del corso</th><th>Lezione</th></tr></thead><tbody>
+    <tr><td>sigmoide</td><td>\(\pi=1/(1+e^{-z})\)</td><td>uomo attivo, 40 anni: 74,6%</td><td>17</td></tr>
+    <tr><td>odds e logit</td><td>\(O=\pi/(1-\pi)\), \(\ln O=\beta_0+\beta_1x_1+\dots\)</td><td>\(\pi=0{,}75\) → \(O=3\)</td><td>17</td></tr>
+    <tr><td>odds ratio</td><td>\(e^{\beta_k}\)</td><td>ACTIVITY: \(e^{0{,}935}=2{,}55\)</td><td>17</td></tr>
+    <tr><td>AIC</td><td>\(-2\ln L(M)+2(k+1)\)</td><td>1215,9</td><td>17</td></tr>
+    <tr><td>neurone</td><td>\(f(\sum w_jx_j+b)\)</td><td>ReLU: \(\max(0,net)\)</td><td>18</td></tr>
+    <tr><td>regola del percettrone</td><td>\(\Delta w_j=\alpha x_j(y-\hat y)\)</td><td>\(0{,}2\cdot0{,}4\cdot(-1)=-0{,}08\)</td><td>18</td></tr>
+    <tr><td>discesa del gradiente</td><td>\(\Delta w=-\alpha\,\partial E/\partial w\)</td><td>α troppo grande: rimbalzi</td><td>18</td></tr>
+    <tr><td>uscita di uno strato CONV</td><td>\((W-F+2P)/S+1\)</td><td>5×5, F 3, P 1, S 2 → 3</td><td>19</td></tr>
+    <tr><td>parametri di uno strato CONV</td><td>\((F\cdot F\cdot C+1)\cdot K\)</td><td>12 filtri 5×5×3: 912</td><td>19</td></tr>
+    <tr><td>softmax</td><td>\(e^{s_k}/\sum_j e^{s_j}\)</td><td>punteggi uguali → probabilità uguali</td><td>19</td></tr>
+    <tr><td>similarità del coseno</td><td>\(\mathbf a\cdot\mathbf b/(\lVert\mathbf a\rVert\lVert\mathbf b\rVert)\)</td><td>simplifies-supports 0,996</td><td>20</td></tr>
+    <tr><td>RNN</td><td>\(h_t=f(w_hh_{t-1}+w_xx_t+b_h)\)</td><td>stessi pesi a ogni passo</td><td>20</td></tr>
+  </tbody></table></div>
+  <div class="ex" data-ex="120a"></div>
+  <div class="ex" data-ex="120b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Scelte da fare quando si addestra una rete</h2>
+  <div class="scroll"><table><thead><tr><th>Scelta</th><th>Regola pratica</th><th>Lezione</th></tr></thead><tbody>
+    <tr><td>soglia di classificazione</td><td>0,5 di partenza; con classi rare la quota a priori, o la soglia dei costi</td><td>17</td></tr>
+    <tr><td>tasso di apprendimento</td><td>0,1-0,2 nel percettrone; troppo grande rimbalza, troppo piccolo è lento</td><td>18</td></tr>
+    <tr><td>neuroni nascosti</td><td>fra input e output, (input + output) · 2/3, mai oltre il doppio degli input; poi confrontare sul test</td><td>18</td></tr>
+    <tr><td>preparazione</td><td>normalizzare sempre i predittori; con classi rare SMOTE solo sul training</td><td>18</td></tr>
+    <tr><td>minimi locali</td><td>ripartire da pesi casuali diversi</td><td>18</td></tr>
+    <tr><td>filtri convoluzionali</td><td>3×3 o 5×5 con passo 1; 7×7 o più solo nel primo strato</td><td>19</td></tr>
+    <tr><td>pooling</td><td>max 2×2 con passo 2</td><td>19</td></tr>
+    <tr><td>embedding</td><td>preaddestrati e congelati con pochi dati; addestrati con la rete se i dati sono tanti</td><td>20</td></tr>
+    <tr><td>modello linguistico</td><td>aperto per controllo e fine-tuning, chiuso per semplicità</td><td>20</td></tr>
+  </tbody></table></div>
+  <figure>
+    <div class="w" data-mappa="120b"></div>
+    <figcaption>Immagini e testo: come le reti profonde trasformano dati non tabellari in numeri.</figcaption>
+  </figure>
+  <div class="ex" data-ex="120c"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="120"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa parte dovesse restarti una sola cosa: <strong>ogni rete è fatta di somme pesate e pieghe non lineari; cambia solo il modo in cui i pesi guardano i dati, tutti insieme (MLP), a pezzi che scorrono (CNN) o in fila con memoria e attenzione (RNN, Transformer)</strong>.</p>
+  <p>Nella cartella del corso ci sono le slide delle lezioni 17, 18 e 22 di Tonini, più i casi d'uso: se arriveranno le altre, si aggiungeranno qui.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>

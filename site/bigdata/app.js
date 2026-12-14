@@ -108,11 +108,11 @@ function quiz(root,qs){
     const verify=save=>{if(sel===null){fb.innerHTML=UI.pickFirst;return}
       press(bsq[sel],false);bsq[sel].classList.add(sel===q.a?'right':'wrong');box.classList.add('done');
       const ex='<div class="expl"><b>'+UI.expl+'.</b> '+q.e+'</div>';
-      if(sel===q.a)fb.innerHTML='<b>'+UI.right+'</b>'+ex;
+      if(sel===q.a){fb.innerHTML='<b>'+UI.right+'</b>'+ex;if(save&&typeof coriandoli==='function')coriandoli(box)}
       else{fb.innerHTML='<b>'+UI.wrong+'</b> '+q.h+' ';const rv=el('button','rev',UI.reveal);rv.type='button';
         rv.onclick=()=>{bsq[q.a].classList.add('right');fb.innerHTML='<b>'+UI.wrong+'</b> '+q.h+ex;renderMath(fb)};fb.append(rv)}
       if(typeof renderMath==='function')renderMath(fb);
-      if(save)try{localStorage.setItem(key,String(sel))}catch(e){}};
+      if(save){try{localStorage.setItem(key,String(sel))}catch(e){}if(sel!==q.a){box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake')}if(typeof progresso==='function')progresso()}};
     chk.onclick=()=>verify(true);
     box.append(opts,chk,fb);root.append(box);
     let v=null;try{v=localStorage.getItem(key)}catch(e){}
@@ -324,7 +324,176 @@ const wideFigs=n=>$('#lezione-'+n).querySelectorAll('figure .w > div').forEach(d
   THUMB[16]=sv('<circle cx="54" cy="36" r="26" fill="none" stroke="#bbb" stroke-width="5"/><circle cx="54" cy="36" r="11" fill="none" stroke="#bbb" stroke-width="4"/><circle cx="74" cy="24" r="3" fill="'+RED+'"/><circle cx="40" cy="54" r="2.4" fill="'+RED+'"/>');
   THUMB[108]=sv('<circle cx="54" cy="36" r="10" fill="none" stroke="#ddd" stroke-width="2"/>'+[0,1,2,3,4,5].map(i=>{const a=i*Math.PI/3,x=54+30*Math.cos(a),y=36+24*Math.sin(a);return '<line x1="'+(54+10*Math.cos(a))+'" y1="'+(36+10*Math.sin(a))+'" x2="'+x+'" y2="'+y+'" stroke="#666"/><rect x="'+(x-7)+'" y="'+(y-4)+'" width="14" height="8" rx="2" fill="'+[BLUE,YEL,PINK,ORG,GRN,TEAL][i]+'"/>'}).join(''));
   THUMB[116]=sv('<circle cx="54" cy="36" r="10" fill="none" stroke="#ddd" stroke-width="2"/>'+[0,1,2,3,4,5,6].map(i=>{const a=i*2*Math.PI/7,x=54+30*Math.cos(a),y=36+24*Math.sin(a);return '<line x1="'+(54+10*Math.cos(a))+'" y1="'+(36+10*Math.sin(a))+'" x2="'+x+'" y2="'+y+'" stroke="#666"/><rect x="'+(x-7)+'" y="'+(y-4)+'" width="14" height="8" rx="2" fill="'+[BLUE,YEL,PUR,GRN,PINK,ORG,TEAL][i]+'"/>'}).join(''));
+  /* parte di D. Tonini */
+  THUMB[17]=sv('<path d="M8 62 C40 62 44 12 100 10" fill="none" stroke="'+TEAL+'" stroke-width="3"/>'+[[14,62],[26,62],[38,62],[56,62],[48,10],[70,10],[84,10],[96,10]].map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="3.5" fill="'+(y<30?PINK:'#9a9a9a')+'"/>').join(''));
+  THUMB[18]=sv([[20,22],[20,50]].map(a=>[[54,14],[54,36],[54,58]].map(b=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+TEAL+'" stroke-width="1.5"/>').join('')).join('')+[[54,14],[54,36],[54,58]].map(b=>'<line x1="'+b[0]+'" y1="'+b[1]+'" x2="90" y2="36" stroke="'+TEAL+'" stroke-width="1.5"/>').join('')+[[20,22],[20,50],[54,14],[54,36],[54,58],[90,36]].map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="6" fill="#141414" stroke="'+(i<2?'#ddd':i<5?BLUE:PINK)+'" stroke-width="2"/>').join(''));
+  THUMB[19]=sv([0,1,2,3,4].map(i=>[0,1,2,3,4].map(j=>'<rect x="'+(8+j*9)+'" y="'+(14+i*9)+'" width="8" height="8" fill="'+((i===1||i===2)&&j<3?'#e8e8e8':'#222')+'"/>').join('')).join('')+'<rect x="7" y="13" width="28" height="28" fill="none" stroke="'+ORG+'" stroke-width="2"/><path d="M58 36h12" stroke="#777" stroke-width="2"/>'+[0,1,2].map(i=>[0,1,2].map(j=>'<rect x="'+(76+j*9)+'" y="'+(22+i*9)+'" width="8" height="8" fill="'+(i===1&&j<2?YEL:'#1a2a33')+'"/>').join('')).join(''));
+  THUMB[20]=sv(['the','bank','river'].map((w,i)=>'<rect x="'+(6+i*34)+'" y="46" width="30" height="16" rx="3" fill="'+(i===1?YEL:'#1a1a1a')+'" stroke="#555"/>').join('')+'<path d="M55 46Q72 10 89 46" fill="none" stroke="'+TEAL+'" stroke-width="4"/><path d="M55 46Q38 26 21 46" fill="none" stroke="'+TEAL+'" stroke-width="1.2"/>');
+  THUMB[120]=sv('<circle cx="54" cy="36" r="10" fill="none" stroke="#ddd" stroke-width="2"/>'+[0,1,2,3,4].map(i=>{const a=i*2*Math.PI/5-Math.PI/2,x=54+30*Math.cos(a),y=36+24*Math.sin(a);return '<line x1="54" y1="36" x2="'+x+'" y2="'+y+'" stroke="#555"/><circle cx="'+x+'" cy="'+y+'" r="6" fill="'+[TEAL,ORG,PINK,BLUE,GRN][i]+'"/>'}).join(''));
 })();
+
+/* Componenti interattivi della materia usati da più lezioni */
+/* un SVG che si ridisegna: liveSvg(host,W,H,'38rem','etichetta').set(inner) */
+const liveSvg=(host,W,H,maxw,label)=>{const d=svgBox(host,W,H,'',label||'',maxw),s=d.querySelector('svg');return {d,svg:s,set:i=>{s.innerHTML=i}}};
+/* numeri casuali normali ripetibili (Box-Muller sul generatore lcg) */
+const gaussR=seed=>{const R=lcg(seed);return ()=>{let u=0;while(!u)u=R();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*R())}};
+const sigm=z=>1/(1+Math.exp(-z));
+/* tracciato di una funzione: d di un path SVG */
+const fpath=(f,a,b,X,Y,n)=>{let d='';n=n||160;for(let i=0;i<=n;i++){const x=a+(b-a)*i/n,y=f(x);if(!isFinite(y))continue;d+=(d?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1)}return d};
+/* laboratorio della soglia: punteggi di due classi, soglia trascinabile, matrice di confusione e curva ROC dal vivo.
+   o: {pos,neg} (punteggi veri) oppure {mp,mn,sd,np,nn,seed} per generarli; lp, ln: nomi delle classi; t: soglia iniziale */
+function rocLab(host,o){
+  o=Object.assign({mp:1,mn:-1,sd:1,np:150,nn:350,seed:7,t:.5,lp:'Sì',ln:'No'},o);
+  const g=gaussR(o.seed);
+  const P=o.pos||Array.from({length:o.np},()=>sigm(o.mp+o.sd*g())),N=o.neg||Array.from({length:o.nn},()=>sigm(o.mn+o.sd*g()));
+  let auc=0;P.forEach(p=>N.forEach(n=>{auc+=p>n?1:p===n?.5:0}));auc/=P.length*N.length;
+  const at=t=>{const tp=P.filter(s=>s>=t).length,fp=N.filter(s=>s>=t).length;return {tp,fn:P.length-tp,fp,tn:N.length-fp}};
+  const cur=[];for(let i=200;i>=0;i--){const m=at(i/200);cur.push([m.fp/N.length,m.tp/P.length])}
+  provaTu(host,'sposta la soglia');
+  host.append(legend([['#9a9a9a','veri «'+o.ln+'»','box'],[PINK,'veri «'+o.lp+'»','box'],[ORG,'soglia'],[TEAL,'curva ROC']]));
+  const A=liveSvg(host,700,270,'44rem','Distribuzione dei punteggi e curva ROC');
+  const B=liveSvg(host,420,190,'25rem','Matrice di confusione alla soglia scelta');
+  const ou=out();host.append(slider('soglia',0.02,0.98,0.01,o.t,v=>draw(v)),ou);
+  const bins=25,hp=Array(bins).fill(0),hn=Array(bins).fill(0);
+  P.forEach(s=>hp[Math.min(bins-1,Math.floor(s*bins))]++);N.forEach(s=>hn[Math.min(bins-1,Math.floor(s*bins))]++);
+  const mx=Math.max(...hp,...hn);
+  function draw(t){
+    const m=at(t),L=40,R=380,T=14,Bt=226,X=v=>L+v*(R-L),Y=c=>Bt-c/mx*(Bt-T-8);let s='';
+    for(let i=0;i<bins;i++){const x=X(i/bins),w=(R-L)/bins;
+      s+=rect(x+1,Y(hn[i]),w-2,Bt-Y(hn[i]),i/bins+.5/bins>=t?'rgba(154,154,154,.95)':'rgba(154,154,154,.35)');
+      s+=rect(x+1,Y(hp[i]),w-2,Bt-Y(hp[i]),i/bins+.5/bins>=t?'rgba(220,117,205,.85)':'rgba(220,117,205,.3)')}
+    s+=line(L,Bt,R,Bt,'#777',1.2);[0,.25,.5,.75,1].forEach(v=>s+=tx(X(v),Bt+18,fi(v,2),{s:12,f:GRAY}));
+    s+=line(X(t),T,X(t),Bt,ORG,2.5)+lbl(X(t),T+10,'soglia '+fi(t,2),ORG,{s:12.5,a:t>.75?'end':t<.25?'start':'middle'});
+    s+=tx((L+R)/2,Bt+38,'probabilità prevista dal modello',{s:12.5,f:GRAY})+lbl(X(t)+(t>.6?-8:8),T+34,'previsti «'+o.lp+'» →',ORG,{s:12,a:t>.6?'end':'start'});
+    const l2=450,S=200,T2=14,XR=v=>l2+v*S,YR=v=>T2+S-v*S;
+    [0,.5,1].forEach(v=>{s+=line(XR(v),T2,XR(v),T2+S,'#1d1d1d',1)+line(l2,YR(v),l2+S,YR(v),'#1d1d1d',1)+tx(XR(v),T2+S+16,fi(v,1),{s:11.5,f:GRAY})+tx(l2-6,YR(v)+4,fi(v,1),{s:11.5,f:GRAY,a:'end'})});
+    s+=line(XR(0),YR(0),XR(1),YR(1),'#666',1.2,' stroke-dasharray="5 4"');
+    s+='<path d="'+cur.map((p,i)=>(i?'L':'M')+XR(p[0]).toFixed(1)+' '+YR(p[1]).toFixed(1)).join('')+'" fill="none" stroke="'+TEAL+'" stroke-width="2.6"/>';
+    const fx=m.fp/N.length,ty=m.tp/P.length;s+='<circle cx="'+XR(fx)+'" cy="'+YR(ty)+'" r="6.5" fill="'+ORG+'" stroke="#000" stroke-width="2"/>';
+    s+=tx(l2+S/2,T2+S+34,'1 − specificità (falsi positivi)',{s:12,f:GRAY})+tx(l2-34,T2+S/2,'sensibilità',{s:12,f:GRAY,x:' transform="rotate(-90 '+(l2-34)+' '+(T2+S/2)+')"'});
+    s+=lbl(XR(.62),YR(.18),'AUC = '+fi(auc,3),TEAL,{s:13.5,w:600});
+    A.set(s);B.set(cm12(170,44,m,[o.lp,o.ln],{w:110,h:58,fs:17}));
+    const n=P.length+N.length,acc=(m.tp+m.tn)/n,sens=m.tp/P.length,spec=m.tn/N.length,prec=m.tp+m.fp?m.tp/(m.tp+m.fp):NaN;
+    ou.innerHTML='Soglia <b>'+fi(t,2)+'</b>: accuratezza <b>'+fi(acc*100,1)+'%</b> · sensibilità <b>'+fi(sens*100,1)+'%</b> · specificità <b>'+fi(spec*100,1)+'%</b> · precisione '+(isNaN(prec)?'non definita':'<b>'+fi(prec*100,1)+'%</b>')}
+  draw(o.t);
+}
+
+/* ===== Parti giocose comuni: coriandoli, esercizi «Calcola tu», palestre SQL, avanzamento =====
+   EX['12a']=()=>({q:'testo', f:[{l:'Accuratezza (in %)', a:81.7, t:0.15}], h:'suggerimento', s:'soluzione'})  → <div class="ex" data-ex="12a"></div>
+   SQLDB['nome']='CREATE TABLE ...; INSERT ...;'
+   SQLX['3s']=()=>({db:'nome', start:'SELECT ...', t:[{q:'compito', sol:'SELECT ...', ord:false, chk:'SELECT ... (dopo un UPDATE)'}]}) → <div class="w sqlx" data-sql="3s"></div> */
+const EX={},SQLX={},SQLDB={};
+Object.assign(UI,{exTag:'Calcola tu',exCheck:'Verifica',exEmpty:'Scrivi un numero in ogni casella.',exRight:'Giusto!',exWrong:'Non ancora.',exSol:'Soluzione',
+  sqlRun:'Esegui',sqlTask:'Compito',sqlSol:'Mostra la soluzione',sqlLoad:'Carico SQLite nel browser…',sqlFail:'Non riesco a caricare SQLite in questa pagina.',
+  sqlOk:'Risultato corretto!',sqlNo:'Il risultato non coincide con quello atteso',sqlRows:'righe',sqlTables:'Tabelle (tocca per vederne il contenuto)',
+  sqlEmpty:'La query non restituisce righe.',sqlDone:'La query è stata eseguita.',sqlHint:'Ctrl+Invio per eseguire',sqlReset:'Ricomincia',
+  progQuiz:'quiz risolti',progEx:'esercizi',progAll:'Lezione completata!'});
+/* --- coriandoli: una piccola festa quando la risposta è giusta --- */
+function coriandoli(node){
+  try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}
+  const r=node.getBoundingClientRect(),cv=el('canvas','confetti'),W=innerWidth,H=innerHeight;
+  cv.width=W;cv.height=H;document.body.append(cv);const c=cv.getContext('2d');
+  const C=['#58C4DD','#FFFF00','#DC75CD','#83C167','#FF862F','#5CD0B3','#CAA3E8','#FC6255'];
+  const x0=r.left+Math.min(r.width,260)/2,y0=r.top+18;
+  const P=Array.from({length:46},()=>({x:x0,y:y0,vx:(Math.random()-.5)*9,vy:-Math.random()*8-3,s:4+Math.random()*5,a:Math.random()*6,va:(Math.random()-.5)*.4,c:C[Math.floor(Math.random()*C.length)],sh:Math.random()<.4}));
+  let t0=null;
+  (function fr(ts){if(t0===null)t0=ts;const k=(ts-t0)/1000;c.clearRect(0,0,W,H);
+    P.forEach(p=>{p.vy+=.32;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;c.save();c.globalAlpha=Math.max(0,1-k/1.3);c.translate(p.x,p.y);c.rotate(p.a);c.fillStyle=p.c;
+      if(p.sh){c.beginPath();c.arc(0,0,p.s/2,0,7);c.fill()}else c.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);c.restore()});
+    if(k<1.3)requestAnimationFrame(fr);else cv.remove()})(performance.now());
+}
+const parseNum=v=>{v=String(v).trim().replace(/\s|%|€/g,'').replace('−','-');if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(v))v=v.replace(/\./g,'');v=v.replace(',','.');return v===''||isNaN(+v)?null:+v};
+const exKey=(id,s)=>{let h=5381;for(const c of s.q+'|'+s.f.map(f=>f.l+f.a).join('|'))h=(h*33^c.charCodeAt(0))>>>0;
+  return 'ex|'+(location.pathname.split('/').filter(Boolean)[0]||'')+'|'+id+'|'+h.toString(36)};
+/* esercizio numerico: una o più caselle, tolleranza, suggerimento, soluzione */
+function esercizio(root,s){
+  root.classList.add('exbox');const id=root.dataset.ex,key=exKey(id,s);
+  root.append(el('div','extag','<span>✎</span> '+UI.exTag));
+  root.append(el('p','exq',s.q));
+  const grid=el('div','exf'),ins=s.f.map(f=>{const l=el('label','exin'),sp=el('span','',f.l),i=el('input'),m=el('b','exm');i.type='text';i.inputMode='decimal';i.autocomplete='off';
+    i.addEventListener('keydown',e=>{if(e.key==='Enter')go(true)});l.append(sp,i,m);grid.append(l);return {i,m,f}});
+  const row=el('div','ctl'),chk=btn(UI.exCheck);chk.classList.add('solid');row.append(chk);
+  const fb=el('div','fb');fb.setAttribute('aria-live','polite');root.append(grid,row,fb);
+  const sol=()=>'<div class="expl"><b>'+UI.exSol+'.</b> '+s.s+'</div>';
+  function go(user){
+    const v=ins.map(o=>parseNum(o.i.value));if(v.some(x=>x===null)){if(user)fb.innerHTML=UI.exEmpty;return}
+    let ok=true;ins.forEach((o,k)=>{const good=Math.abs(v[k]-o.f.a)<=(o.f.t===undefined?Math.max(1e-9,Math.abs(o.f.a)*.005):o.f.t);ok=ok&&good;
+      o.m.textContent=good?'✓':'✗';o.m.className='exm '+(good?'ok':'no');o.i.classList.toggle('no',!good)});
+    if(ok){root.classList.add('done');fb.innerHTML='<b>'+UI.exRight+'</b>'+sol();if(user){coriandoli(root);try{localStorage.setItem(key,JSON.stringify(ins.map(o=>o.i.value)))}catch(e){}progresso()}}
+    else{fb.innerHTML='<b>'+UI.exWrong+'</b> '+s.h+' ';const rv=el('button','rev',UI.reveal);rv.type='button';rv.onclick=()=>{fb.innerHTML='<b>'+UI.exWrong+'</b> '+s.h+sol();renderMath(fb)};fb.append(rv)}
+    renderMath(fb)}
+  chk.onclick=()=>go(true);
+  let saved=null;try{saved=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}
+  if(saved&&saved.length===ins.length){ins.forEach((o,k)=>o.i.value=saved[k]);go(false)}
+  renderMath(root);
+}
+/* --- palestra SQL con sql.js (SQLite compilato in WebAssembly), caricato solo alla prima apertura --- */
+let SQLP=null;
+function sqlEngine(){
+  if(SQLP)return SQLP;
+  const link=[...document.querySelectorAll('link[rel=stylesheet]')].find(l=>/assets\/style\.css/.test(l.getAttribute('href')||''));
+  const base=(link?link.getAttribute('href').replace(/style\.css.*$/,''):'../assets/')+'sqljs/';
+  SQLP=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=base+'sql-wasm.js';
+    sc.onload=()=>{try{window.initSqlJs({locateFile:f=>base+f}).then(res,rej)}catch(e){rej(e)}};sc.onerror=rej;document.head.append(sc)});
+  SQLP.catch(()=>{SQLP=null});return SQLP;
+}
+const sqlNorm=(r,ord)=>{if(!r)return '[]';const rows=r.values.map(v=>JSON.stringify(v.map(x=>typeof x==='number'?Math.round(x*1e4)/1e4:x)));if(!ord)rows.sort();return rows.join('\n')};
+function sqlTable(r,max){
+  if(!r)return el('p','sqlmsg',UI.sqlDone);
+  if(!r.values.length)return el('p','sqlmsg',UI.sqlEmpty);
+  const w=el('div','scroll'),t=el('table','tight sqlt');
+  t.innerHTML='<thead><tr>'+r.columns.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+
+    r.values.slice(0,max||60).map(v=>'<tr>'+v.map(x=>'<td'+(typeof x==='number'?' class="n"':'')+'>'+(x===null?'<i>NULL</i>':String(x).replace(/</g,'&lt;'))+'</td>').join('')+'</tr>').join('')+'</tbody>';
+  w.append(t);return w;
+}
+function sqlbox(root,spec){
+  const S=spec,setup=SQLDB[S.db]||'';let cur=0;
+  const head=el('div','sqlhead'),tabs=el('div','sqltabs'),ed=el('textarea','sqled'),run=btn(UI.sqlRun),res=el('div','sqlres'),msg=el('div','fb');
+  run.classList.add('solid');ed.spellcheck=false;ed.rows=4;ed.value=S.start||'';ed.setAttribute('aria-label','Query SQL');
+  const tsk=el('div','sqltask'),pick=el('div','ctl sqlpick'),solb=btn(UI.sqlSol);solb.classList.add('ghost');
+  const done=new Set();const dkey='sql|'+(location.pathname.split('/').filter(Boolean)[0]||'')+'|'+root.dataset.sql;
+  try{(JSON.parse(localStorage.getItem(dkey)||'[]')).forEach(k=>done.add(k))}catch(e){}
+  const tb=S.t.map((t,k)=>{const b=btn(UI.sqlTask+' '+(k+1));b.onclick=()=>show(k);pick.append(b);return b});
+  function mark(){tb.forEach((b,k)=>{press(b,k===cur);b.classList.toggle('okb',done.has(k))})}
+  function show(k){cur=k;tsk.innerHTML='<b>'+UI.sqlTask+' '+(k+1)+'.</b> '+S.t[k].q;msg.innerHTML='';mark()}
+  const bar=el('div','ctl');bar.append(run,solb,el('span','sqlkbd',UI.sqlHint));
+  root.append(el('div','pick',UI.sqlTables),tabs,pick,tsk,ed,bar,msg,res);
+  res.append(el('p','sqlmsg',UI.sqlLoad));
+  let SQL=null;
+  const exec=(q,chk)=>{const db=new SQL.Database();try{db.run(setup);const r=db.exec(q);let last=r.length?r[r.length-1]:null;if(chk)last=(db.exec(chk)[0])||null;return {r:last}}catch(e){return {err:e.message}}finally{db.close()}};
+  function go(){if(!SQL)return;const t=S.t[cur],u=exec(ed.value,t.chk),want=exec(t.sol,t.chk);res.innerHTML='';
+    if(u.err){msg.innerHTML='<b class="bad">Errore:</b> '+u.err.replace(/</g,'&lt;');return}
+    res.append(sqlTable(t.chk?u.r:u.r));
+    const ok=!want.err&&sqlNorm(u.r,t.ord)===sqlNorm(want.r,t.ord)&&(!u.r||!want.r||u.r.columns.length===want.r.columns.length);
+    if(ok){msg.innerHTML='<b class="good">'+UI.sqlOk+'</b> '+(t.e||'');if(!done.has(cur)){done.add(cur);try{localStorage.setItem(dkey,JSON.stringify([...done]))}catch(e){}coriandoli(root);progresso()}mark()}
+    else msg.innerHTML='<b>'+UI.sqlNo+'</b> ('+(want.r?want.r.values.length:0)+' '+UI.sqlRows+' attese, '+(u.r?u.r.values.length:0)+' ottenute'+(u.r&&want.r&&u.r.columns.length!==want.r.columns.length?'; colonne attese '+want.r.columns.length:'')+'). '+(t.h||'')}
+  run.onclick=go;ed.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();go()}});
+  solb.onclick=()=>{ed.value=S.t[cur].sol;go()};
+  show(0);
+  sqlEngine().then(s=>{SQL=s;res.innerHTML='';
+    const db=new SQL.Database();db.run(setup);
+    const names=db.exec("SELECT name FROM sqlite_master WHERE type='table' ORDER BY rowid")[0];
+    (names?names.values:[]).forEach(([n])=>{const r=db.exec('SELECT * FROM '+n)[0];const b=btn(n+' <small>('+(r?r.columns.join(', '):'')+')</small>',true);b.classList.add('tabb');
+      b.onclick=()=>{const was=b.getAttribute('aria-pressed')==='true';tabs.querySelectorAll('.btn').forEach(x=>press(x,false));res.innerHTML='';if(!was){press(b,true);res.append(sqlTable(r))}};tabs.append(b)});
+    db.close()}).catch(()=>{res.innerHTML='';res.append(el('p','sqlmsg',UI.sqlFail))});
+}
+/* --- avanzamento: quanti quiz ed esercizi risolti, nell'apertura di ogni lezione e nel menu --- */
+function progresso(){
+  document.querySelectorAll('article.lesson').forEach(art=>{
+    let tot=0,ok=0;
+    art.querySelectorAll('[data-quiz]').forEach(r=>{const f=QZ[r.dataset.quiz];if(!f)return;let qs;try{qs=f()}catch(e){return}
+      qs.forEach((q,i)=>{tot++;let v=null;try{v=localStorage.getItem(quizKey(r,i,q))}catch(e){}if(v!==null&&+v===q.a)ok++})});
+    art.querySelectorAll('[data-ex]').forEach(r=>{const f=EX[r.dataset.ex];if(!f)return;let s;try{s=f()}catch(e){return}tot++;try{if(localStorage.getItem(exKey(r.dataset.ex,s)))ok++}catch(e){}});
+    const hero=art.querySelector('.hero .col');if(!hero||!tot)return;
+    let p=hero.querySelector('.lprog');if(!p){p=el('div','lprog');hero.append(p)}
+    const pc=Math.round(ok/tot*100);
+    p.innerHTML='<span class="lpbar"><i style="width:'+pc+'%"></i></span><span>'+(ok===tot?'★ '+UI.progAll:ok+' / '+tot+' '+UI.progQuiz)+'</span>';
+    p.classList.toggle('full',ok===tot);
+    const a=document.querySelector('.top nav a[data-go="'+art.dataset.n+'"]');if(a)a.classList.toggle('star',ok===tot);
+  });
+}
+/* etichetta «Prova tu» sopra una figura interattiva */
+const provaTu=(host,t)=>{const d=el('div','labtag','Prova tu'+(t?' · '+t:''));host.append(d);return d};
 
 /* Lezione 1: l'evoluzione dell'analisi dei dati */
 const ERP1=[[1,'ROSSI MARCO','Milano',0],[2,'DOE JOHN','London',1],[3,'SMITH MARK','Liverpool',2],[4,'JANE MARY','London',3],[5,'BIANCHI MARIO','Roma',4]];
@@ -2722,6 +2891,648 @@ QZ['116']=()=>[
    e:'Bag of words per i testi, feature di primo ordine, forma e tessitura per le immagini: poi è una tabella come le altre, con divisione, random forest, Scorer e soglia.',h:'Che cosa diventa un testo o un\'immagine prima del modello?'}
 ];
 
+/* Lezione 17: regressione logistica (D. Tonini). Colori: probabilità TEAL, odds YEL, coefficienti ORG, risposta 1 PINK, risposta 0 grigio */
+Object.assign(MAC,{'\\pp':col(TEAL,'\\pi'),'\\OO':col(YEL,'O'),'\\bz':col(ORG,'\\beta_0'),'\\bo':col(ORG,'\\beta_1')});
+const Y1C=PINK,Y0C='#9a9a9a',LOG17=[-0.8005,0.9865,0.935,-0.0011];
+const p17=(g,a,age)=>sigm(LOG17[0]+LOG17[1]*g+LOG17[2]*a+LOG17[3]*age);
+/* assi semplici per i grafici della lezione */
+function ax17(L,R,T,B,xt,yt,X,Y,xl,yl){let s='';
+  yt.forEach(v=>s+=line(L,Y(v),R,Y(v),'#1d1d1d',1)+tx(L-8,Y(v)+4,fi(v,2),{s:12,f:GRAY,a:'end'}));
+  xt.forEach(v=>s+=tx(X(v),B+18,fi(v,1),{s:12,f:GRAY}));
+  s+=line(L,B,R,B,'#777',1.2)+line(L,T,L,B,'#777',1.2);
+  if(xl)s+=tx((L+R)/2,B+38,xl,{s:12.5,f:GRAY});if(yl)s+=tx(L-44,(T+B)/2,yl,{s:12.5,f:GRAY,x:' transform="rotate(-90 '+(L-44)+' '+(T+B)/2+')"'});return s}
+INIT[17]=function(){
+  /* retta contro sigmoide */
+  (function(){
+    const R=lcg(1717),D=[];for(let i=0;i<40;i++){const x=R()*10;D.push([x,R()<sigm(1.3*(x-5))?1:0])}
+    const n=D.length,mx=D.reduce((a,d)=>a+d[0],0)/n,my=D.reduce((a,d)=>a+d[1],0)/n;
+    const b1=D.reduce((a,d)=>a+(d[0]-mx)*(d[1]-my),0)/D.reduce((a,d)=>a+(d[0]-mx)**2,0),b0=my-b1*mx;
+    let c0=0,c1=0;for(let it=0;it<60;it++){let g0=0,g1=0,h00=0,h01=0,h11=0;D.forEach(([x,y])=>{const p=sigm(c0+c1*x),w=p*(1-p);g0+=y-p;g1+=(y-p)*x;h00+=w;h01+=w*x;h11+=w*x*x});
+      const det=h00*h11-h01*h01;c0+=(h11*g0-h01*g1)/det;c1+=(-h01*g0+h00*g1)/det}
+    const duo=el('div','duo');$('#b17lin').append(duo);
+    const pan=(f,col,name)=>{const L=58,Rr=320,T=14,B=190,Xs=x=>L+(x+1)/12*(Rr-L),Y=v=>B-(v+.4)/1.8*(B-T);let s='';
+      [-.4,0,.5,1,1.4].forEach(v=>s+=line(L,Y(v),Rr,Y(v),v===0||v===1?'#3a3a3a':'#1d1d1d',v===0||v===1?1.4:1)+tx(L-8,Y(v)+4,fi(v,1),{s:12,f:GRAY,a:'end'}));
+      s+=rect(L,Y(1),Rr-L,Y(0)-Y(1),'rgba(92,208,179,.06)');
+      [0,5,10].forEach(v=>s+=tx(Xs(v),B+18,String(v),{s:12,f:GRAY}));
+      D.forEach(([x,y])=>s+='<circle cx="'+Xs(x).toFixed(1)+'" cy="'+Y(y).toFixed(1)+'" r="4" fill="'+(y?Y1C:Y0C)+'" opacity=".85"/>');
+      let d='',bad='';for(let i=0;i<=120;i++){const x=-1+12*i/120,v=f(x),pt=Xs(x).toFixed(1)+' '+Y(clamp(v,-.4,1.4)).toFixed(1);d+=(d?'L':'M')+pt}
+      s+='<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="3"/>';
+      if(name==='lin'){[[-1,0,f(-1)],[11,1,f(11)]].forEach(([x,lim,v])=>{s+=line(Xs(x),Y(lim),Xs(x),Y(clamp(v,-.4,1.4)),RED,4)});
+        s+=lbl(Xs(-0.6),Y(-.27),'sotto 0',RED,{s:12.5,a:'start'})+lbl(Xs(9.4),Y(1.3),'sopra 1',RED,{s:12.5,a:'end'})}
+      s+=line(L,B,Rr,B,'#777',1.2)+tx((L+Rr)/2,B+36,'punteggio del cliente',{s:12.5,f:GRAY});return s};
+    cell(duo,'Regressione lineare',pan(x=>b0+b1*x,BLUE,'lin'),340,236,'Retta dei minimi quadrati su dati 0 e 1','Previsioni <b>fuori</b> da [0, 1].');
+    cell(duo,'Regressione logistica',pan(x=>sigm(c0+c1*x),TEAL,'log'),340,236,'Curva logistica sugli stessi dati','Previsioni sempre <b>dentro</b> [0, 1].');
+  })();
+  /* sigmoide con due slider */
+  (function(){
+    const h=$('#b17sig');provaTu(h,'muovi i coefficienti');const S=liveSvg(h,620,250,'38rem','Curva logistica');const o=out();
+    let b0=-5,b1=1;const s0=slider('β₀',-8,8,.1,b0,v=>{b0=v;draw()}),s1=slider('β₁',-3,3,.05,b1,v=>{b1=v;draw()});h.append(s0,s1,o);
+    function draw(){const L=60,R=590,T=14,B=206,X=x=>L+x/10*(R-L),Y=v=>B-v*(B-T);
+      let s=ax17(L,R,T,B,[0,2,4,6,8,10],[0,.5,1],X,Y,'x (predittore)','probabilità');
+      s+='<path d="'+fpath(x=>sigm(b0+b1*x),0,10,X,Y)+'" fill="none" stroke="'+TEAL+'" stroke-width="3.2"/>';
+      const xm=Math.abs(b1)>1e-6?-b0/b1:null;if(xm!==null&&xm>=0&&xm<=10)s+='<circle cx="'+X(xm)+'" cy="'+Y(.5)+'" r="6" fill="'+ORG+'" stroke="#000" stroke-width="2"/>'+lbl(X(xm),Y(.5)-12,'x = '+fi(xm,2),ORG,{s:12.5});
+      S.set(s);
+      o.innerHTML=Math.abs(b1)<1e-6?'Con β₁ = 0 la curva è piatta: \\(\\pp\\) vale '+fi(sigm(b0),3)+' per ogni x.':
+        (b1>0?'β₁ positivo: la probabilità <b>cresce</b> con x.':'β₁ negativo: la probabilità <b>scende</b> con x.')+' Più |β₁| è grande, più la salita è ripida. '+(xm!==null&&xm>=0&&xm<=10?'Metà strada a x = '+fi(xm,2)+'.':'Il punto a metà strada è fuori dal grafico.');renderMath(o)}
+    draw();
+  })();
+  /* tre scale: probabilità, odds, log-odds */
+  (function(){
+    const h=$('#b17odds');provaTu(h,'scegli una probabilità');const S=liveSvg(h,640,240,'40rem','Probabilità, odds e log-odds');const o=out();
+    h.append(slider('probabilità π',.01,.99,.01,.75,v=>draw(v)),o);
+    function draw(p){const L=150,R=600,od=p/(1-p),lo=Math.log(od);let s='';
+      const row=(y,name,col,a,b,ticks,v,shown,lab)=>{const X=x=>L+(clamp(x,a,b)-a)/(b-a)*(R-L);
+        s+=tx(L-16,y+5,name,{s:14,f:col,a:'end',w:600})+line(L,y,R,y,'#555',2);ticks.forEach(t=>s+=line(X(t),y-5,X(t),y+5,'#777',1.2)+tx(X(t),y+22,fi(t,2),{s:12,f:GRAY}));
+        if(v>b)s+='<path d="M'+(R+4)+' '+(y-7)+'L'+(R+16)+' '+y+'L'+(R+4)+' '+(y+7)+'z" fill="'+col+'"/>';
+        s+='<circle cx="'+X(v)+'" cy="'+y+'" r="8" fill="'+col+'" stroke="#000" stroke-width="2"/>'+lbl(X(v),y-16,lab,col,{s:13.5,w:600})};
+      row(42,'probabilità',TEAL,0,1,[0,.25,.5,.75,1],p,p,fi(p,2));
+      row(118,'odds',YEL,0,10,[0,1,2,4,6,8,10],od,od,fi(od,2)+(od>10?' (fuori scala)':''));
+      row(194,'log-odds',ORG,-5,5,[-4,-2,0,2,4],lo,lo,fi(lo,2));
+      S.set(s);
+      o.innerHTML='\\(\\pp='+tn(p)+'\\) → \\(\\OO='+tn(p)+'/'+tn(1-p)+'='+tn(od)+'\\) → \\(\\ln\\OO='+tn(lo)+'\\). '+(p>.5?'Più di 1 a 1: l\'evento è più probabile del contrario.':p<.5?'Meno di 1 a 1: l\'evento è meno probabile del contrario.':'Esattamente 1 a 1.');renderMath(o)}
+    draw(.75);
+  })();
+  /* coefficienti della campagna: quattro curve e calcolo passo per passo */
+  (function(){
+    const h=$('#b17coef');provaTu(h,'scegli un cliente');let g=1,a=1,age=40;
+    const C=[[0,0,'#9a9a9a','donna, inattiva'],[0,1,BLUE,'donna, attiva'],[1,0,PUR,'uomo, inattivo'],[1,1,PINK,'uomo, attivo']];
+    h.append(legend(C.map(c=>[c[2],c[3]])));
+    const S=liveSvg(h,640,280,'40rem','Probabilità prevista per età');
+    const bg=[btn('Donna'),btn('Uomo')],ba=[btn('Inattivo'),btn('Attivo')];
+    bg.forEach((b,i)=>b.onclick=()=>{g=i;draw()});ba.forEach((b,i)=>b.onclick=()=>{a=i;draw()});
+    const o=out();h.append(group('GENDER',bg),group('ACTIVITY',ba),slider('età (AGE)',18,90,1,age,v=>{age=v;draw()}),o);
+    function draw(){bg.forEach((b,i)=>press(b,i===g));ba.forEach((b,i)=>press(b,i===a));
+      const L=70,R=600,T=14,B=226,X=x=>L+(x-10)/85*(R-L),Y=v=>B-v*(B-T);
+      let s=ax17(L,R,T,B,[20,40,60,80],[0,.2,.4,.6,.8,1],X,Y,'età (AGE)','Pr(Y = 1)');
+      C.forEach(([cg,ca,c])=>{const on=cg===g&&ca===a;s+='<path d="'+fpath(x=>p17(cg,ca,x),10,95,X,Y,40)+'" fill="none" stroke="'+c+'" stroke-width="'+(on?4:1.8)+'" opacity="'+(on?1:.55)+'"/>'});
+      const p=p17(g,a,age),c=C[g*2+a][2];s+=line(X(age),B,X(age),Y(p),c,1.2,' stroke-dasharray="4 4"')+'<circle cx="'+X(age)+'" cy="'+Y(p)+'" r="7" fill="'+c+'" stroke="#000" stroke-width="2"/>'+lbl(X(age),Y(p)-14,fi(p*100,1)+'%',c,{s:13.5,w:600});
+      S.set(s);const lo=LOG17[0]+LOG17[1]*g+LOG17[2]*a+LOG17[3]*age;
+      o.innerHTML='logit = −0,8005 + 0,9865·'+g+' + 0,9350·'+a+' − 0,0011·'+age+' = <b>'+fi(lo,4)+'</b> → odds = e<sup>'+fi(lo,3)+'</sup> = <b>'+fi(Math.exp(lo),3)+'</b> → π = '+fi(Math.exp(lo),3)+' / (1 + '+fi(Math.exp(lo),3)+') = <b>'+fi(p*100,1)+'%</b>'}
+    draw();
+  })();
+  /* massima verosimiglianza */
+  (function(){
+    const h=$('#b17mle');provaTu(h,'cerca la cima');const xs=[-5.5,-4.5,-3.5,-2.5,-1.5,-.5,.5,1.5,2.5,3.5,4.5,5.5],ys=[0,0,0,1,0,0,1,0,1,1,1,1];
+    const LL=b=>xs.reduce((s,x,i)=>{const p=sigm(b*x);return s+(ys[i]?Math.log(p):Math.log(1-p))},0);
+    let best=0,bv=-1e9;for(let b=0;b<=3;b+=.001){const v=LL(b);if(v>bv){bv=v;best=b}}
+    h.append(legend([[Y1C,'risposta 1','dot'],[Y0C,'risposta 0','dot'],[TEAL,'curva del modello'],[GRN,'probabilità assegnata a ciò che è successo','box']]));
+    const S=liveSvg(h,700,250,'44rem','Verosimiglianza');const o=out();let b1=.15;
+    const sl=slider('β₁',0,3,.01,b1,v=>{b1=v;draw()});
+    const path=[0];{let b=0;for(let k=0;k<40;k++){const g=xs.reduce((s,x,i)=>s+(ys[i]-sigm(b*x))*x,0);b+=.025*g;path.push(b)}}
+    const pl=player(h,12,t=>{if(t<=0)return;const k=t/12*(path.length-1),i=Math.floor(k),u=k-i;b1=path[Math.min(i,path.length-1)]+(path[Math.min(i+1,path.length-1)]-path[Math.min(i,path.length-1)])*u;sl.set(b1);draw()});
+    h.append(sl,o);
+    function draw(){let s='';const L=40,R=330,T=14,B=196,X=x=>L+(x+6)/12*(R-L),Y=v=>B-v*(B-T);
+      s+=line(L,B,R,B,'#777',1.2)+line(L,Y(1),R,Y(1),'#2a2a2a',1)+tx(L-6,Y(1)+4,'1',{s:12,f:GRAY,a:'end'})+tx(L-6,B+4,'0',{s:12,f:GRAY,a:'end'});
+      xs.forEach((x,i)=>{const p=sigm(b1*x),q=ys[i]?p:1-p;s+=rect(X(x)-5,B-q*(B-T),10,q*(B-T),'rgba(131,193,103,.35)')});
+      s+='<path d="'+fpath(x=>sigm(b1*x),-6,6,X,Y)+'" fill="none" stroke="'+TEAL+'" stroke-width="2.6"/>';
+      xs.forEach((x,i)=>s+='<circle cx="'+X(x)+'" cy="'+Y(ys[i])+'" r="5.5" fill="'+(ys[i]?Y1C:Y0C)+'" stroke="#000" stroke-width="1.5"/>');
+      s+=tx((L+R)/2,B+34,'x del cliente',{s:12.5,f:GRAY});
+      const l2=410,r2=680,X2=b=>l2+b/3*(r2-l2),lo=Math.floor(LL(3))-.5,hi=Math.ceil(bv)+.3,Y2=v=>B-(clamp(v,lo,hi)-lo)/(hi-lo)*(B-T);
+      [-6,-9,-12,-15,-18].filter(v=>v>lo&&v<hi).forEach(v=>s+=line(l2,Y2(v),r2,Y2(v),'#1d1d1d',1)+tx(l2-6,Y2(v)+4,String(v).replace('-','−'),{s:11.5,f:GRAY,a:'end'}));
+      [0,1,2,3].forEach(v=>s+=tx(X2(v),B+18,String(v),{s:12,f:GRAY}));
+      s+='<path d="'+fpath(LL,0,3,X2,Y2,150)+'" fill="none" stroke="'+YEL+'" stroke-width="2.6"/>'+line(l2,B,r2,B,'#777',1.2);
+      s+=line(X2(best),T,X2(best),B,'#555',1,' stroke-dasharray="4 4"')+'<circle cx="'+X2(b1)+'" cy="'+Y2(LL(b1))+'" r="7" fill="'+ORG+'" stroke="#000" stroke-width="2"/>';
+      s+=tx((l2+r2)/2,B+34,'β₁',{s:13,f:GRAY})+lbl(X2(best),T+12,'massimo',GRAY,{s:12});
+      S.set(s);o.innerHTML='β₁ = <b>'+fi(b1,2)+'</b>: ln L = <b>'+fi(LL(b1),3)+'</b>'+(Math.abs(b1-best)<.02?' · sei sulla cima (stima di massima verosimiglianza β₁ ≈ '+fi(best,2)+').':' · la cima è a β₁ ≈ '+fi(best,2)+'.')}
+    draw();
+  })();
+  /* regolarizzazione L1 e L2 */
+  (function(){
+    const h=$('#b17reg');provaTu(h,'aumenta λ');const B0=[2.2,-1.6,1.1,.6,-.35,.15],C=[BLUE,PINK,GRN,YEL,PUR,ORG];
+    h.append(legend(B0.map((b,i)=>[C[i],'β'+(i+1)])));
+    const duo=el('div','duo');h.append(duo);const mk=t=>{const d=el('div');d.append(el('h4','',t));duo.append(d);return liveSvg(d,340,230,'100%',t)};
+    const A=mk('L1 (Lasso, «Laplace»)'),Bq=mk('L2 (Ridge, «Gauss»)');const o=out();h.append(slider('λ',0,2.5,.01,.5,v=>draw(v)),o);
+    const f1=(b,l)=>Math.sign(b)*Math.max(Math.abs(b)-l,0),f2=(b,l)=>b/(1+l);
+    function pan(f,l){const L=46,R=325,T=12,Bt=196,X=x=>L+x/2.5*(R-L),Y=v=>Bt-(v+1.8)/4.2*(Bt-T);let s='';
+      [-1.5,0,1.5].forEach(v=>s+=line(L,Y(v),R,Y(v),v?'#1d1d1d':'#444',1)+tx(L-6,Y(v)+4,fi(v,1),{s:11.5,f:GRAY,a:'end'}));
+      [0,1,2].forEach(v=>s+=tx(X(v),Bt+17,String(v),{s:11.5,f:GRAY}));
+      B0.forEach((b,i)=>{s+='<path d="'+fpath(x=>f(b,x),0,2.5,X,Y,80)+'" fill="none" stroke="'+C[i]+'" stroke-width="2.2"/>'+'<circle cx="'+X(l)+'" cy="'+Y(f(b,l))+'" r="5" fill="'+C[i]+'" stroke="#000" stroke-width="1.5"/>'});
+      s+=line(X(l),T,X(l),Bt,ORG,1.5,' stroke-dasharray="4 4"')+tx((L+R)/2,Bt+33,'λ',{s:13,f:GRAY});return s}
+    function draw(l){A.set(pan(f1,l));Bq.set(pan(f2,l));const z=B0.filter(b=>f1(b,l)===0).length;
+      o.innerHTML='λ = <b>'+fi(l,2)+'</b>: con L1 <b>'+z+'</b> coefficienti su 6 sono esattamente zero (variabili escluse); con L2 nessuno, ma il più grande è sceso da 2,2 a <b>'+fi(f2(2.2,l),2)+'</b>.'}
+    draw(.5);
+  })();
+  rocLab($('#b17roc'),{mp:.7,mn:-1.5,sd:1.15,np:120,nn:280,seed:1717,t:.5,lp:'Sì',ln:'No'});
+};
+EX['17a']=()=>({q:'Un cliente ha probabilità \\(\\pp=0{,}8\\) di rispondere. Quanto valgono i suoi odds e i suoi log-odds (logaritmo naturale)?',
+  f:[{l:'odds',a:4,t:.01},{l:'log-odds',a:Math.log(4),t:.01}],h:'Odds = π / (1 − π); poi il logaritmo naturale.',s:'\\(\\OO=0{,}8/0{,}2=4\\); \\(\\ln 4\\approx 1{,}386\\).'});
+EX['17b']=()=>({q:'Con i coefficienti della tabella, qual è la probabilità prevista per un <b>uomo attivo di 40 anni</b>? Calcola prima il logit, poi la probabilità.',
+  f:[{l:'logit',a:1.077,t:.002},{l:'probabilità (in %)',a:74.59,t:.15}],h:'Logit = −0,8005 + 0,9865 + 0,9350 − 0,0011 · 40. Poi π = 1 / (1 + e<sup>−logit</sup>).',
+  s:'Logit = −0,8005 + 0,9865 + 0,9350 − 0,044 = 1,077; odds = e<sup>1,077</sup> = 2,936; π = 2,936 / 3,936 = 0,746, cioè circa il 74,6%.'});
+EX['17c']=()=>({q:'Il modello della campagna ha 3 variabili indipendenti e log-verosimiglianza \\(\\ln L(M)=-603{,}9625\\). Quanto vale il suo AIC?',
+  f:[{l:'AIC',a:1215.925,t:.01}],h:'AIC = −2 ln L(M) + 2(k + 1), con k = 3.',s:'AIC = −2 · (−603,9625) + 2 · 4 = 1207,925 + 8 = 1215,925.'});
+EX['17d']=()=>({q:'Dal mock d\'esame: una random forest prevede DEFAULT (1 = insolvente) su 300 clienti di test. Veri positivi 75, falsi negativi 25, veri negativi 170. Calcola accuratezza e sensibilità (recall) per DEFAULT = 1.',
+  f:[{l:'accuratezza (in %)',a:81.667,t:.1},{l:'sensibilità (in %)',a:75,t:.1}],h:'I falsi positivi sono quelli che mancano per arrivare a 300. Accuratezza = (TP + TN) / n; sensibilità = TP / (TP + FN).',
+  s:'FP = 300 − 75 − 25 − 170 = 30. Accuratezza = (75 + 170) / 300 = 81,7%; sensibilità = 75 / 100 = 75%: il modello trova tre insolventi su quattro.'});
+QZ['17a']=()=>[{q:'Una regressione lineare sulla variabile RESPONSE prevede 1,3 per un cliente con punteggio molto alto. Qual è il problema principale?',
+  o:['Nessuno: 1,3 vuol dire «molto probabile»','La previsione è fuori dall\'intervallo [0, 1], quindi non è una probabilità','Il cliente è un valore anomalo da eliminare','Bisogna arrotondare a 1 e il modello è corretto'],a:1,
+  e:'Una retta non ha limiti; la sigmoide invece resta sempre fra 0 e 1. Gli altri due problemi della retta sono la varianza non costante e gli errori non normali.',h:'Che valori può avere una probabilità?'}];
+QZ['17b']=()=>[{q:'L\'odds ratio di GENDER è \\(e^{0{,}9865}\\approx 2{,}68\\). Che cosa significa?',
+  o:['La probabilità che un uomo risponda è 2,68 volte quella di una donna','A parità delle altre variabili, gli odds di risposta di un uomo sono 2,68 volte quelli di una donna','Il 68% degli uomini risponde','Gli uomini sono 2,68 volte più numerosi delle donne nel campione'],a:1,
+  e:'L\'odds ratio moltiplica gli odds, non la probabilità. Con probabilità basse le due cose quasi coincidono, con probabilità alte no: per un cliente attivo di 40 anni, π passa da 0,52 (donna) a 0,75 (uomo), molto meno di 2,68 volte.',h:'Odds e probabilità non sono la stessa grandezza.'}];
+QZ['17']=()=>[
+  {q:'Il coefficiente di AGE è −0,0011 con p-value 0,83. Che cosa se ne conclude?',o:['Ogni anno in più dimezza la probabilità di risposta','L\'età non ha un effetto distinguibile da zero: le curve per età sono quasi piatte','L\'età è la variabile più importante perché è continua','Il modello è sbagliato e va rifatto senza costante'],a:1,
+   e:'Un p-value grande vuol dire che il coefficiente non è significativamente diverso da zero; infatti le probabilità previste cambiano di circa un punto fra 20 e 60 anni.',h:'Guarda il p-value e il grafico delle quattro curve.'},
+  {q:'Se \\(\\pp=0{,}2\\), quanto valgono gli odds?',o:['0,2','0,25','4','0,8'],a:1,e:'\\(\\OO=0{,}2/0{,}8=0{,}25\\): una possibilità a favore contro quattro.',h:'Odds = π / (1 − π).'},
+  {q:'Quale regolarizzazione porta alcuni coefficienti esattamente a zero, facendo selezione delle variabili?',o:['L2 (Ridge), «Gauss» in KNIME','L1 (Lasso), «Laplace» in KNIME','Entrambe allo stesso modo','Nessuna delle due: la selezione si fa solo a mano'],a:1,
+   e:'La penalità sui valori assoluti (L1) spinge a zero i coefficienti poco utili; quella sui quadrati (L2) li accorcia tutti senza spegnerli.',h:'Pensa al laboratorio con λ.'},
+  {q:'Il modello A (3 variabili) ha AIC 1215,9; il modello B (5 variabili) ha AIC 1214,2. Quale preferisci secondo l\'AIC?',o:['A, perché ha meno variabili','B, perché ha l\'AIC più basso','A, perché ha l\'AIC più alto','Nessuno: l\'AIC non confronta modelli con variabili diverse'],a:1,
+   e:'L\'AIC penalizza già la complessità con il termine 2(k + 1): a parità di questo, vince il valore più basso.',h:'Si preferisce l\'AIC più basso.'},
+  {q:'Perché i coefficienti della regressione logistica si stimano con metodi iterativi come Newton-Raphson?',o:['Perché i dati sono troppi per una formula','Perché le condizioni di massimo della log-verosimiglianza non sono lineari e non hanno una soluzione in forma chiusa','Perché KNIME non sa usare i minimi quadrati','Perché la sigmoide non è derivabile'],a:1,
+   e:'Non esiste una formula esplicita come quella dei minimi quadrati: si parte da una stima e la si migliora finché la log-verosimiglianza smette di crescere (9 iterazioni nel caso della campagna).',h:'Che cosa manca rispetto alla regressione lineare?'},
+  {q:'Un modello ha AUC 0,5. Che cosa vuol dire?',o:['Classifica bene metà dei clienti, quindi è discreto','Non distingue le due classi meglio di una scelta a caso','Ha la soglia sbagliata: basta spostarla a 0,5','È perfetto sulla classe 1 e sbaglia sempre sulla classe 0'],a:1,
+   e:'La curva ROC coincide con la diagonale: l\'AUC non dipende dalla soglia, quindi spostarla non aiuta.',h:'Che cosa riassume l\'AUC?'},
+  {q:'Le classi sono molto sbilanciate (il 4% risponde). Quale soglia suggeriscono le slide per passare dalla probabilità alla classe?',o:['Sempre 0,5','La probabilità a priori, cioè circa 0,04','0,96, il complemento della quota di risposte','La soglia che massimizza l\'AIC'],a:1,
+   e:'Con il 4% di risposte quasi nessun cliente supera 0,5; usare la quota di 1 come soglia rende la classificazione più sensata.',h:'Le slide parlano della probabilità «a priori» della classe 1.'}
+];
+MAPPA[17]={c:'Come si prevede un sì o un no con una formula?',r:[
+  {t:'Il problema',c:BLUE,v:['Risposta binaria 0/1','Si modella Pr(Y = 1 | X)','La retta esce da [0, 1]']},
+  {t:'Il modello',c:TEAL,v:['Sigmoide: sempre fra 0 e 1','Lineare sui log-odds','Odds = π / (1 − π)']},
+  {t:'Leggere',c:YEL,v:['β: variazione dei log-odds','e^β: odds ratio','ACTIVITY: odds × 2,55']},
+  {t:'Stimare',c:ORG,v:['Massima verosimiglianza','Newton-Raphson (IRLS), SGD','Nessuna formula chiusa']},
+  {t:'Non esagerare',c:PINK,v:['L1 Lasso: azzera, seleziona','L2 Ridge: restringe tutto','AIC, rapporto di verosimiglianza, pseudo-R²']},
+  {t:'Valutare',c:GRN,v:['Soglia: 0,5 o quota a priori','Matrice di confusione','ROC e AUC']}]};
+
+/* Lezione 18: percettrone e MLP (D. Tonini). Colori: pesi TEAL (negativi RED), input netto BLUE, soglia ORG, tasso di apprendimento PUR, classe 1 PINK, classe 0 grigio */
+Object.assign(MAC,{'\\ww':col(TEAL,'w'),'\\nt':col(BLUE,'\\mathit{net}'),'\\tht':col(ORG,'\\theta'),'\\al':col(PUR,'\\alpha')});
+const ACT18={gradino:z=>z>0?1:0,sigmoide:sigm,tanh:Math.tanh,ReLU:z=>Math.max(0,z)};
+/* simulazione del percettrone: restituisce le presentazioni con pesi prima e dopo */
+function perc18(D,w,th,a,maxEp){const out=[];w=w.slice();
+  for(let ep=1;ep<=maxEp;ep++){let err=0;D.forEach((d,i)=>{const net=w[0]*d[0]+w[1]*d[1],yh=net>th?1:0,e=d[2]-yh,w0=w.slice();
+      if(e){err++;w=[w[0]+a*d[0]*e,w[1]+a*d[1]*e]}out.push({ep,i,net,yh,y:d[2],e,w0,w1:w.slice()})});if(!err)break}return out}
+INIT[18]=function(){
+  /* rete 2-3-1 */
+  (function(){
+    const I=[[90,90],[90,190]],H=[[300,50],[300,140],[300,230]],O=[[510,140]],W1=[[.9,-.6],[.3,1.2],[-1.1,.5]],W2=[1.3,-.8,.7];let s='';
+    s+=rect(60,22,480,238,'none',ORG,' stroke-dasharray="7 5" stroke-width="1.5" rx="16"')+lbl(300,282,'architettura (strati e neuroni): la sceglie chi progetta la rete',ORG,{s:13});
+    H.forEach((h,j)=>I.forEach((i,k)=>{const w=W1[j][k];s+=line(i[0]+20,i[1],h[0]-20,h[1],w>0?TEAL:RED,1+Math.abs(w)*3,' opacity=".85"')}));
+    H.forEach((h,j)=>{const w=W2[j];s+=line(h[0]+20,h[1],O[0][0]-20,O[0][1],w>0?TEAL:RED,1+Math.abs(w)*3,' opacity=".85"')});
+    s+=lbl(195,60,'w = 0,9',TEAL,{s:12.5})+lbl(445,82,'w = 1,3',TEAL,{s:12.5})+lbl(410,206,'w = −0,8',RED,{s:12.5});
+    I.forEach((p,k)=>s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="20" fill="#141414" stroke="#ddd" stroke-width="2"/>'+tx(p[0],p[1]+5,'x'+(k+1),{s:14,f:'#fff',i:1}));
+    H.forEach((p,k)=>s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="20" fill="#141414" stroke="'+BLUE+'" stroke-width="2"/>'+tx(p[0],p[1]+5,'h'+(k+1),{s:14,f:'#fff',i:1}));
+    s+='<circle cx="510" cy="140" r="20" fill="#141414" stroke="'+PINK+'" stroke-width="2"/>'+tx(510,145,'ŷ',{s:15,f:'#fff',i:1});
+    [[90,'input'],[300,'nascosto'],[510,'output']].forEach(([x,t])=>s+=tx(x,16,t,{s:13,f:GRAY}));
+    s+=lbl(600,140,'pesi:',TEAL,{s:13,a:'start'})+lbl(600,158,'li impara',TEAL,{s:13,a:'start'})+lbl(600,176,'la rete',TEAL,{s:13,a:'start'});
+    svgBox($('#b18net'),690,296,s,'Rete feedforward 2-3-1','42rem');
+  })();
+  /* neurone interattivo */
+  (function(){
+    const h=$('#b18neuron');provaTu(h,'accendi il neurone');const S=liveSvg(h,720,250,'44rem','Neurone artificiale');
+    let x1=1,x2=.5,w1=.8,w2=-.4,b=.1,act='sigmoide';
+    const bs=Object.keys(ACT18).map(k=>{const q=btn(k);q.onclick=()=>{act=k;draw()};return q});const o=out();
+    h.append(group('funzione di attivazione',bs),slider('x₁',-2,2,.1,x1,v=>{x1=v;draw()}),slider('x₂',-2,2,.1,x2,v=>{x2=v;draw()}),slider('w₁',-2,2,.1,w1,v=>{w1=v;draw()}),slider('w₂',-2,2,.1,w2,v=>{w2=v;draw()}),slider('b',-2,2,.1,b,v=>{b=v;draw()}),o);
+    function draw(){bs.forEach(q=>press(q,q.textContent===act));const net=w1*x1+w2*x2+b,f=ACT18[act],y=f(net);let s='';
+      const ed=(x,y0,w,lab)=>line(x+22,y0,208,118,w>=0?TEAL:RED,1+Math.abs(w)*2.2)+lbl((x+230)/2,(y0+118)/2-8,lab,w>=0?TEAL:RED,{s:12.5});
+      s+=ed(40,50,w1,'w₁ = '+fi(w1,1))+ed(40,190,w2,'w₂ = '+fi(w2,1))+line(208,118,208,118,'#000');
+      s+='<circle cx="40" cy="50" r="22" fill="#141414" stroke="#ddd" stroke-width="2"/>'+tx(40,55,fi(x1,1),{s:13,f:'#fff'})+tx(40,22,'x₁',{s:13,f:GRAY});
+      s+='<circle cx="40" cy="190" r="22" fill="#141414" stroke="#ddd" stroke-width="2"/>'+tx(40,195,fi(x2,1),{s:13,f:'#fff'})+tx(40,230,'x₂',{s:13,f:GRAY});
+      s+='<circle cx="230" cy="118" r="34" fill="#141414" stroke="'+BLUE+'" stroke-width="2.5"/>'+tx(230,112,'Σ + b',{s:13,f:GRAY})+tx(230,132,fi(net,2),{s:15,f:BLUE,w:600});
+      s+=line(264,118,312,118,'#ddd',2)+'<rect x="312" y="96" width="48" height="44" rx="8" fill="#141414" stroke="'+PUR+'" stroke-width="2"/>'+tx(336,123,'f',{s:16,f:PUR,i:1});
+      s+=line(360,118,392,118,'#ddd',2)+'<circle cx="410" cy="118" r="18" fill="'+PINK+'" opacity="'+(.25+.75*clamp(Math.abs(y),0,1))+'"/>'+tx(410,123,fi(y,2),{s:13,f:'#fff',w:600});
+      const L=470,R=700,T=20,B=210,X=v=>L+(v+4)/8*(R-L),lo=act==='tanh'?-1:0,hi=act==='ReLU'?4:1,Y=v=>B-(v-lo)/(hi-lo)*(B-T);
+      s+=line(L,Y(0),R,Y(0),'#444',1)+line(X(0),T,X(0),B,'#444',1)+tx(R,Y(0)+16,'net',{s:12,f:GRAY,a:'end'})+tx(X(0)+6,T+8,fi(hi,0),{s:11.5,f:GRAY,a:'start'});
+      if(act==='gradino')s+='<path d="M'+L+' '+Y(0)+'L'+X(0)+' '+Y(0)+'M'+X(0)+' '+Y(1)+'L'+R+' '+Y(1)+'" stroke="'+PUR+'" stroke-width="3" fill="none"/>';
+      else s+='<path d="'+fpath(f,-4,4,X,Y)+'" fill="none" stroke="'+PUR+'" stroke-width="3"/>';
+      const nx=clamp(net,-4,4);s+=line(X(nx),Y(0),X(nx),Y(clamp(y,lo,hi)),BLUE,1.2,' stroke-dasharray="4 3"')+'<circle cx="'+X(nx)+'" cy="'+Y(clamp(y,lo,hi))+'" r="6" fill="'+PINK+'" stroke="#000" stroke-width="2"/>';
+      S.set(s);o.innerHTML='net = '+fi(w1,1)+'·'+fi(x1,1)+' + '+fi(w2,1)+'·'+fi(x2,1)+' + '+fi(b,1)+' = <b>'+fi(net,2)+'</b> → '+act+' → output <b>'+fi(y,3)+'</b>'+(act==='ReLU'&&net<0?' (ReLU azzera i valori negativi)':act==='gradino'?' (il percettrone risponde solo 0 o 1)':'')}
+    draw();
+  })();
+  /* esempio 1 delle slide: tabella animata */
+  (function(){
+    const D=[[.8,.3,1],[.4,.1,0]],P=perc18(D,[.6,.2],.1,.2,10),h=$('#b18perc1');
+    const S=liveSvg(h,700,34+P.length*24,'44rem','Addestramento del percettrone, esempio 1');const o=out();
+    const C=[['epoca',60],['x₁',56],['x₂',56],['y',44],['w₁',62],['w₂',62],['net',70],['θ',50],['ŷ',44],['errore',70],['',126]];
+    function draw(k){let s='',x=0;C.forEach(([t,w])=>{s+=tx(x+w/2,20,t,{s:13,f:GRAY,i:t.length<3});x+=w});
+      P.forEach((r,i)=>{const y=30+i*24,on=i===k,past=i<k;if(on)s+=rect(2,y,696,22,'rgba(88,196,221,.16)');
+        const v=[r.ep,fi(D[r.i][0],1),fi(D[r.i][1],1),r.y,fi(r.w0[0],2),fi(r.w0[1],2),fi(r.net,3),'0,1',r.yh,r.e,r.e?'Δw = '+fi(r.w1[0]-r.w0[0],2)+'; '+fi(r.w1[1]-r.w0[1],2):''];
+        let xx=0;v.forEach((t,j)=>{const w=C[j][1],c=j===9&&r.e?RED:j===6?BLUE:j>=4&&j<=5?TEAL:j===10?RED:'#ddd';s+=tx(xx+w/2,y+16,String(t).replace('-','−'),{s:13,f:i>k?'#3a3a3a':c,w:on?600:400});xx+=w});
+        if(i%2===1&&i<P.length-1)s+=line(4,y+23,696,y+23,'#2a2a2a',1)});
+      S.set(s);const r=P[k];o.innerHTML='Epoca <b>'+r.ep+'</b>, osservazione '+(r.i+1)+': net = '+fi(r.net,3)+(r.net>.1?' &gt; ':' ≤ ')+'0,1 → ŷ = '+r.yh+', vero y = '+r.y+'. '+
+        (r.e?'<span style="color:var(--red)">Errore</span>: w₁ → '+fi(r.w1[0],2)+', w₂ → '+fi(r.w1[1],2)+'.':(k===P.length-1?'<b style="color:var(--green)">Epoca senza errori: convergenza.</b>':'Giusto: i pesi non cambiano.'))}
+    player(h,15,t=>draw(Math.min(P.length-1,Math.floor(t/15*P.length))));h.append(o);draw(0);
+  })();
+  /* esempio 2: la retta che si sposta */
+  (function(){
+    const D=[[.6,.9,1],[.2,.6,0],[.6,.1,0],[.9,.5,1],[.3,.2,0]],th=.15,P=perc18(D,[-.3,.5],th,.2,20),h=$('#b18perc2');
+    h.append(legend([[PINK,'classe 1','dot'],['#9a9a9a','classe 0','dot'],[ORG,'retta w₁x₁ + w₂x₂ = θ']]));
+    const S=liveSvg(h,430,400,'28rem','Percettrone, esempio 2');const o=out();
+    const L=50,R=400,T=14,B=364,X=v=>L+v*(R-L),Y=v=>B-v*(B-T);
+    function seg(w){const pts=[];const f=(a,b)=>pts.push([a,b]);
+      if(Math.abs(w[1])>1e-9){[0,1].forEach(x=>{const y=(th-w[0]*x)/w[1];if(y>=0&&y<=1)f(x,y)})}
+      if(Math.abs(w[0])>1e-9){[0,1].forEach(y=>{const x=(th-w[1]*y)/w[0];if(x>=0&&x<=1)f(x,y)})}return pts.slice(0,2)}
+    function region(w){
+      const poly=[];const C=[[0,0],[1,0],[1,1],[0,1]];for(let i=0;i<4;i++){const a=C[i],b=C[(i+1)%4],fa=w[0]*a[0]+w[1]*a[1]-th,fb=w[0]*b[0]+w[1]*b[1]-th;
+        if(fa>0)poly.push(a);if((fa>0)!==(fb>0)){const t=fa/(fa-fb);poly.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}}
+      return poly.length?'<path d="'+poly.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('')+'Z" fill="rgba(220,117,205,.14)"/>':''}
+    function draw(t){const k=Math.min(P.length-1,Math.floor(t)),u=clamp((t-k-.45)/.45,0,1),r=P[k],w=[r.w0[0]+(r.w1[0]-r.w0[0])*ease(u),r.w0[1]+(r.w1[1]-r.w0[1])*ease(u)];let s='';
+      [0,.2,.4,.6,.8,1].forEach(v=>s+=line(X(v),T,X(v),B,'#1a1a1a',1)+line(L,Y(v),R,Y(v),'#1a1a1a',1)+tx(X(v),B+18,fi(v,1),{s:12,f:GRAY})+tx(L-8,Y(v)+4,fi(v,1),{s:12,f:GRAY,a:'end'}));
+      s+=region(w);const sg=seg(w);if(sg.length===2)s+=line(X(sg[0][0]),Y(sg[0][1]),X(sg[1][0]),Y(sg[1][1]),ORG,3);
+      D.forEach((d,i)=>{s+='<circle cx="'+X(d[0])+'" cy="'+Y(d[1])+'" r="10" fill="'+(d[2]?PINK:'#9a9a9a')+'" stroke="#000" stroke-width="2"/>'+tx(X(d[0]),Y(d[1])+4.5,String(i+1),{s:12,f:'#000',w:600});
+        if(i===r.i)s+='<circle cx="'+X(d[0])+'" cy="'+Y(d[1])+'" r="17" fill="none" stroke="'+(r.e?RED:GRN)+'" stroke-width="2.5"/>'});
+      s+=line(L,B,R,B,'#777',1.2)+line(L,T,L,B,'#777',1.2)+tx((L+R)/2,B+36,'x₁',{s:13,f:GRAY,i:1})+tx(16,(T+B)/2,'x₂',{s:13,f:GRAY,i:1});
+      S.set(s);o.innerHTML='Epoca <b>'+r.ep+'</b>, punto '+(r.i+1)+': net = '+fi(r.net,3)+' → ŷ = '+r.yh+', y = '+r.y+'. '+(r.e?'<span style="color:var(--red)">Sbagliato</span>: w = ('+fi(r.w1[0],2)+'; '+fi(r.w1[1],2)+'), la retta si sposta.':(k===P.length-1?'<b style="color:var(--green)">Un\'epoca intera senza errori: la retta separa le classi.</b>':'Giusto: la retta resta ferma.'))}
+    player(h,P.length,t=>draw(Math.min(t,P.length-.001)));h.append(o);draw(0);
+  })();
+  /* AND e XOR con retta trascinabile */
+  (function(){
+    const duo=el('div','duo');$('#b18xor').append(duo);
+    const mk=(title,D,init)=>{const d=el('div');d.append(el('h4','',title));duo.append(d);const S=liveSvg(d,320,300,'100%',title);const note=el('div','cellnote');d.append(note);
+      let H=init.map(p=>p.slice());const L=40,R=300,T=14,B=264,X=v=>L+(v+.25)/1.5*(R-L),Y=v=>B-(v+.25)/1.5*(B-T),iX=px=>(px-L)/(R-L)*1.5-.25,iY=py=>(B-py)/(B-T)*1.5-.25;
+      function draw(){const [a,b]=H,dx=b[0]-a[0],dy=b[1]-a[1],side=p=>(p[0]-a[0])*dy-(p[1]-a[1])*dx;let s='';
+        const c1=D.filter(d=>d[2]).map(side),pos=c1.length&&c1.reduce((x,y)=>x+y,0)>=0;
+        const err=D.filter(d=>(side(d)>=0)===pos?!d[2]:d[2]).length,best=Math.min(err,D.filter(d=>(side(d)>=0)!==pos?!d[2]:d[2]).length);
+        const ext=t=>[a[0]+dx*t,a[1]+dy*t];const p1=ext(-10),p2=ext(10);
+        s+='<clipPath id="cl'+title.length+'"><rect x="'+L+'" y="'+T+'" width="'+(R-L)+'" height="'+(B-T)+'"/></clipPath>';
+        s+=rect(L,T,R-L,B-T,'#070707','#333');s+='<g clip-path="url(#cl'+title.length+')">'+line(X(p1[0]),Y(p1[1]),X(p2[0]),Y(p2[1]),ORG,3)+'</g>';
+        D.forEach(d=>{const ok=((side(d)>=0)===pos)===!!d[2];s+='<circle cx="'+X(d[0])+'" cy="'+Y(d[1])+'" r="12" fill="'+(d[2]?PINK:'#9a9a9a')+'" stroke="'+(ok?'#000':RED)+'" stroke-width="'+(ok?2:4)+'"/>'+tx(X(d[0]),Y(d[1])-18,'('+d[0]+','+d[1]+')',{s:11.5,f:GRAY})});
+        H.forEach((p,i)=>s+='<circle class="hd" data-i="'+i+'" cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="9" fill="'+ORG+'" stroke="#fff" stroke-width="2" style="cursor:grab"/>');
+        s+=tx((L+R)/2,B+28,'x₁',{s:13,f:GRAY,i:1});
+        S.set(s);note.innerHTML=Math.min(err,best)===0?'<span class="ok">Separati.</span> Zero errori.':'<span class="bad">'+Math.min(err,best)+' '+(Math.min(err,best)===1?'punto':'punti')+' dalla parte sbagliata.</span>'}
+      let cur=-1;S.svg.style.touchAction='none';
+      S.svg.addEventListener('pointerdown',e=>{const [px,py]=svgPoint(S.svg,e,320,300);let bd=1e9;H.forEach((p,i)=>{const d=Math.hypot(X(p[0])-px,Y(p[1])-py);if(d<bd){bd=d;cur=i}});if(bd>40)cur=-1;else{try{S.svg.setPointerCapture(e.pointerId)}catch(_){}}});
+      S.svg.addEventListener('pointermove',e=>{if(cur<0)return;const [px,py]=svgPoint(S.svg,e,320,300);H[cur]=[clamp(iX(px),-.2,1.2),clamp(iY(py),-.2,1.2)];draw()});
+      ['pointerup','pointercancel'].forEach(t=>S.svg.addEventListener(t,()=>{cur=-1}));draw()};
+    mk('AND',[[0,0,0],[1,0,0],[0,1,0],[1,1,1]],[[.5,1.2],[1.2,.5]]);
+    mk('XOR',[[0,0,0],[1,0,1],[0,1,1],[1,1,0]],[[-.1,.9],[.9,-.1]]);
+  })();
+  /* regioni di decisione */
+  (function(){
+    const t=el('div','trio');$('#b18reg').append(t);const fr=s=>rect(10,10,180,150,'#070707','#333')+s;
+    const A=(x,y)=>tx(x,y,'A',{s:16,f:PINK,w:600}),Bb=(x,y)=>tx(x,y,'B',{s:16,f:'#9a9a9a',w:600});
+    cell(t,'Nessuno strato nascosto',fr('<path d="M10 160L190 30L190 160Z" fill="rgba(220,117,205,.18)"/>'+line(10,160,190,30,ORG,2.5)+A(140,130)+Bb(60,60)),200,170,'Semipiano','Un <b>semipiano</b>.');
+    cell(t,'Uno strato nascosto',fr('<path d="M60 40L160 70L120 145Z" fill="rgba(220,117,205,.22)" stroke="'+ORG+'" stroke-width="2.5"/>'+A(115,92)+Bb(40,135)+Bb(170,30)),200,170,'Regione convessa','Regioni <b>convesse</b>.');
+    cell(t,'Due strati nascosti',fr('<path d="M30 50C50 20 90 30 85 60S40 100 30 50Z" fill="rgba(220,117,205,.22)" stroke="'+ORG+'" stroke-width="2.5"/><path d="M110 90C150 60 190 100 170 130S120 150 110 120C100 105 130 110 110 90Z" fill="rgba(220,117,205,.22)" stroke="'+ORG+'" stroke-width="2.5"/>'+A(58,60)+A(145,118)+Bb(150,40)+Bb(50,140)),200,170,'Regioni arbitrarie','Forme <b>arbitrarie</b>, anche staccate.');
+  })();
+  /* mini playground */
+  (function(){
+    const h=$('#b18play');provaTu(h,'addestra la rete');
+    const mkData=k=>{const R=lcg(99+k*7),g=gaussR(5+k),D=[];
+      if(k===0)[[-1,-1,0],[1,1,0],[-1,1,1],[1,-1,1]].forEach(c=>{for(let i=0;i<22;i++)D.push([c[0]*.55+g()*.17,c[1]*.55+g()*.17,c[2]])});
+      else if(k===1)for(let i=0;i<110;i++){const r=i%2?R()*.42:.62+R()*.3,a=R()*6.283;D.push([r*Math.cos(a),r*Math.sin(a),i%2])}
+      else for(let i=0;i<90;i++){const c=i%2;D.push([(c?.45:-.45)+g()*.25,(c?.35:-.35)+g()*.25,c])}return D};
+    let ds=0,H=3,lr=.5,D=mkData(0),net,ep=0;
+    const init=()=>{const R=gaussR(2024+H*13+ds);net={W1:Array.from({length:H},()=>[R()*1.2,R()*1.2]),b1:Array.from({length:H},()=>R()*.3),W2:Array.from({length:H},()=>R()*1.2),b2:0};ep=0};
+    const fwd=(x,y)=>{const a=net.W1.map((w,j)=>Math.tanh(w[0]*x+w[1]*y+net.b1[j]));return [a,sigm(a.reduce((s,v,j)=>s+v*net.W2[j],net.b2))]};
+    const step=()=>{const g1=net.W1.map(()=>[0,0]),gb1=Array(H).fill(0),g2=Array(H).fill(0);let gb2=0;
+      D.forEach(([x,y,t])=>{const [a,o]=fwd(x,y),d=o-t;gb2+=d;a.forEach((v,j)=>{g2[j]+=d*v;const dh=d*net.W2[j]*(1-v*v);g1[j][0]+=dh*x;g1[j][1]+=dh*y;gb1[j]+=dh})});
+      const n=D.length;net.b2-=lr*gb2/n;for(let j=0;j<H;j++){net.W2[j]-=lr*g2[j]/n;net.W1[j][0]-=lr*g1[j][0]/n;net.W1[j][1]-=lr*g1[j][1]/n;net.b1[j]-=lr*gb1[j]/n}ep++};
+    const loss=()=>{let l=0,c=0;D.forEach(([x,y,t])=>{const o=fwd(x,y)[1];l-=t?Math.log(o+1e-9):Math.log(1-o+1e-9);c+=(o>.5)===!!t?1:0});return [l/D.length,c/D.length]};
+    const cv=el('canvas');cv.width=240;cv.height=240;cv.style.cssText='width:100%;max-width:20rem;aspect-ratio:1;border-radius:10px;image-rendering:auto';h.append(cv);const ctx=cv.getContext('2d');
+    function paint(){const im=ctx.createImageData(60,60);for(let i=0;i<60;i++)for(let j=0;j<60;j++){const o=fwd(-1.25+j/59*2.5,1.25-i/59*2.5)[1],k=(i*60+j)*4;
+        im.data[k]=Math.round(40+o*180);im.data[k+1]=Math.round(110-o*60);im.data[k+2]=Math.round(170+o*20);im.data[k+3]=255}
+      const tmp=document.createElement('canvas');tmp.width=60;tmp.height=60;tmp.getContext('2d').putImageData(im,0,0);ctx.imageSmoothingEnabled=true;ctx.drawImage(tmp,0,0,240,240);
+      D.forEach(([x,y,t])=>{ctx.beginPath();ctx.arc((x+1.25)/2.5*240,(1.25-y)/2.5*240,4.2,0,7);ctx.fillStyle=t?'#DC75CD':'#58C4DD';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='#fff';ctx.stroke()})}
+    const o=out();
+    function upd(){paint();const [l,a]=loss();o.innerHTML='Epoca <b>'+ep+'</b> · errore (entropia incrociata) <b>'+fi(l,3)+'</b> · accuratezza <b>'+fi(a*100,0)+'%</b>'+(a>.97?' · <span style="color:var(--green)">risolto!</span>':'')}
+    const TOT=900,DUR=20;init();
+    const pl=player(h,DUR,t=>{const target=Math.round(t/DUR*TOT);if(target<ep)init();while(ep<target)step();upd()});
+    const dsb=['XOR','cerchio','due nuvole'].map((n,k)=>{const b=btn(n);b.onclick=()=>{ds=k;D=mkData(k);reset()};return b});
+    function reset(){dsb.forEach((b,k)=>press(b,k===ds));init();pl.seek(0)}
+    h.append(group('dati',dsb),slider('neuroni nascosti',1,8,1,H,v=>{H=v;reset()}),slider('tasso di apprendimento α',.05,2,.05,lr,v=>{lr=v;reset()}),o);
+    reset();
+  })();
+  /* discesa del gradiente */
+  (function(){
+    const h=$('#b18gd');provaTu(h,'fai scendere la pallina');const E=w=>.1*w**4-w*w-.4*w+3,dE=w=>.4*w**3-2*w-.4;
+    const S=liveSvg(h,640,260,'40rem','Discesa del gradiente');const o=out();let w0=-.4,a=.08,path=[];const N=30;
+    const comp=()=>{path=[w0];let w=w0;for(let i=0;i<N;i++){w=w-a*dE(w);if(!isFinite(w)||Math.abs(w)>50){path.push(NaN);break}path.push(w)}};
+    function draw(t){const k=Math.min(path.length-1,Math.floor(t/12*(path.length-1)+1e-9)),L=50,R=620,T=14,B=220,X=v=>L+(v+3.5)/7*(R-L),Y=v=>B-(v+.5)/6.5*(B-T);let s='';
+      s+='<path d="'+fpath(E,-3.5,3.5,X,v=>Y(clamp(v,-.5,6)))+'" fill="none" stroke="'+YEL+'" stroke-width="3"/>'+line(L,B,R,B,'#777',1.2);
+      [-3,-2,-1,0,1,2,3].forEach(v=>s+=tx(X(v),B+18,String(v).replace('-','−'),{s:12,f:GRAY}));s+=tx((L+R)/2,B+36,'peso w',{s:12.5,f:GRAY})+tx(L-30,(T+B)/2,'errore E(w)',{s:12.5,f:GRAY,x:' transform="rotate(-90 '+(L-30)+' '+(T+B)/2+')"'});
+      for(let i=1;i<=k;i++){const p=path[i-1],q=path[i];if(isNaN(q))break;s+=line(X(clamp(p,-3.5,3.5)),Y(clamp(E(p),-.5,6)),X(clamp(q,-3.5,3.5)),Y(clamp(E(q),-.5,6)),PUR,1.5,' opacity=".7"')}
+      const w=path[k];if(isNaN(w)){s+=lbl((L+R)/2,60,'i pesi esplodono: α troppo grande',RED,{s:15,w:600})}
+      else{const ww=clamp(w,-3.5,3.5);s+='<circle cx="'+X(ww)+'" cy="'+Y(clamp(E(w),-.5,6))+'" r="9" fill="'+PINK+'" stroke="#000" stroke-width="2"/>'}
+      S.set(s);const fin=path[path.length-1];o.innerHTML=isNaN(w)?'Con α = '+fi(a,2)+' i passi crescono a ogni rimbalzo: la discesa diverge.':'Passo <b>'+k+'</b> di '+(path.length-1)+': w = '+fi(w,3)+', E = '+fi(E(w),3)+(k===path.length-1?(Math.abs(fin+2)<.4&&w0<0?' · fermo nella valle di sinistra: un <b>minimo locale</b>.':Math.abs(dE(fin))<.05?' · fermo nella valle più profonda.':' · non si è ancora fermato.'):'')}
+    const pl=player(h,12,draw);
+    h.append(slider('punto di partenza',-3.2,3.2,.1,w0,v=>{w0=v;comp();pl.seek(0)}),slider('tasso di apprendimento α',.02,.6,.01,a,v=>{a=v;comp();pl.seek(0)}),o);comp();draw(0);
+  })();
+};
+EX['18a']=()=>({q:'Nel primo esempio, epoca 1, la seconda osservazione è \\(x_1=0{,}4\\), \\(x_2=0{,}1\\), \\(y=0\\), con pesi 0,6 e 0,2, soglia 0,1 e \\(\\al=0{,}2\\). Il percettrone risponde 1. Di quanto cambiano i due pesi?',
+  f:[{l:'Δw₁',a:-.08,t:.001},{l:'Δw₂',a:-.02,t:.001}],h:'Δw = α · x · (y − ŷ), con y − ŷ = 0 − 1.',s:'Δw₁ = 0,2 · 0,4 · (−1) = −0,08; Δw₂ = 0,2 · 0,1 · (−1) = −0,02. I nuovi pesi sono 0,52 e 0,18.'});
+EX['18b']=()=>({q:'Un MLP ha 10 input, uno strato nascosto da 20 neuroni e 1 neurone di output, con un bias per ogni neurone. Quanti pesi (bias compresi) deve imparare?',
+  f:[{l:'pesi',a:241,t:0}],h:'Ogni neurone nascosto ha 10 pesi più un bias; il neurone di output ha 20 pesi più un bias.',s:'Strato nascosto: 20 · (10 + 1) = 220. Output: 20 + 1 = 21. Totale 241.'});
+EX['18c']=()=>({q:'Il dataset delle frodi ha 30 predittori e un output. Con la regola \\((\\text{input}+\\text{output})\\cdot 2/3\\), quanti neuroni nascosti (arrotonda all\'intero più vicino)? E qual è il massimo secondo la regola «mai più del doppio degli input»?',
+  f:[{l:'regola dei 2/3',a:21,t:0},{l:'massimo',a:60,t:0}],h:'(30 + 1) · 2/3, poi 2 · 30.',s:'(30 + 1) · 2/3 = 20,7, cioè circa 21 neuroni; il massimo è 2 · 30 = 60. Sono solo punti di partenza: si confrontano le architetture sul test, come fa il ciclo del workflow.'});
+QZ['18a']=()=>[{q:'Perché i neuroni usano una funzione di attivazione non lineare?',o:['Per rendere il calcolo più veloce','Perché una catena di somme pesate resta una somma pesata: senza la piega non lineare, più strati valgono quanto uno','Per avere output sempre positivi','Perché i pesi devono stare fra 0 e 1'],a:1,
+  e:'La composizione di funzioni lineari è lineare. L\'attivazione non lineare permette alla rete di imparare forme e relazioni non lineari.',h:'Che cosa succede componendo due funzioni lineari?'}];
+QZ['18b']=()=>[{q:'Perché un percettrone non può imparare lo XOR?',o:['Perché ha troppo pochi dati','Perché il tasso di apprendimento è troppo piccolo','Perché traccia una sola retta, e nessuna retta separa le due classi dello XOR','Perché lo XOR ha output continui'],a:2,
+  e:'I punti (1,0) e (0,1) da una parte, (0,0) e (1,1) dall\'altra: stanno su diagonali incrociate, non linearmente separabili. Serve almeno uno strato nascosto.',h:'Prova a separarli con la retta della figura.'}];
+QZ['18']=()=>[
+  {q:'Durante l\'addestramento, che cosa impara una rete neurale?',o:['Il numero di strati','Il numero di neuroni per strato','I pesi delle connessioni (e i bias)','La funzione di attivazione'],a:2,e:'L\'architettura la sceglie il progettista; l\'addestramento cambia solo i pesi.',h:'Rileggi la frase in grassetto della seconda sezione.'},
+  {q:'Quando si ferma l\'addestramento del percettrone con la sua regola?',o:['Dopo una sola epoca','Quando un\'intera epoca passa senza errori (oppure al numero massimo di epoche)','Quando i pesi diventano zero','Quando la soglia arriva a 0,5'],a:1,
+   e:'Se nessuna osservazione è sbagliata tutti i Δw sono zero: il percettrone è arrivato a convergenza. Nel primo esempio succede alla sesta epoca.',h:'Pensa all\'ultima riga della tabella animata.'},
+  {q:'Con \\(\\al=0{,}1\\), un input \\(x_j=0{,}5\\), valore vero 1 e risposta 0, quanto vale \\(\\Delta \\ww_j\\)?',o:['−0,05','0,05','0,5','0'],a:1,e:'0,1 · 0,5 · (1 − 0) = 0,05: il peso sale, così la prossima volta l\'input netto è più alto.',h:'Δw = α · x · (y − ŷ).'},
+  {q:'Che cos\'è il bias di un neurone?',o:['Un errore sistematico dei dati','La soglia portata dall\'altra parte, \\(b=-\\tht\\), trattata come il peso di un input sempre uguale a 1','Il numero di neuroni nascosti','Il tasso di apprendimento'],a:1,
+   e:'Così la soglia si impara come gli altri pesi; è come l\'intercetta di una regressione.',h:'Guarda la sezione sul bias.'},
+  {q:'Perché nell\'MLP la sigmoide ha preso il posto del gradino?',o:['Perché è più veloce da calcolare','Perché la discesa del gradiente ha bisogno di un\'attivazione continua e derivabile','Perché il gradino non funziona con più di due input','Perché la sigmoide non ha bisogno di pesi'],a:1,
+   e:'La regola aggiorna i pesi con le derivate parziali dell\'errore: il gradino ha derivata zero quasi ovunque.',h:'Che cosa serve per calcolare ∂E/∂w?'},
+  {q:'La discesa del gradiente si ferma in un minimo locale. Che rimedio suggeriscono le slide?',o:['Aumentare il tasso di apprendimento a 1','Ripetere l\'addestramento partendo da pesi casuali diversi e tenere il risultato migliore','Togliere gli strati nascosti','Usare l\'attivazione a gradino'],a:1,
+   e:'Le ripartenze casuali (random restart) esplorano valli diverse della superficie d\'errore.',h:'Prova il laboratorio con partenze diverse.'},
+  {q:'Nel workflow delle frodi, perché si usa SMOTE prima di addestrare l\'MLP?',o:['Per normalizzare i predittori','Perché le frodi sono rarissime: SMOTE crea esempi sintetici della classe rara fino a un rapporto 20/80','Per scegliere il numero di neuroni','Per togliere i valori mancanti'],a:1,
+   e:'Con classi molto sbilanciate la rete impara a dire sempre «legittima»; riequilibrare il training la costringe a guardare le frodi.',h:'Ricorda il modello pigro della lezione 12.'}
+];
+MAPPA[18]={c:'Come impara una rete di neuroni artificiali?',r:[
+  {t:'La rete',c:BLUE,v:['Neuroni, strati, connessioni','Impara solo i pesi','Feedforward o ricorrente']},
+  {t:'Il neurone',c:TEAL,v:['net = Σ w·x + b','Attivazione non lineare','Gradino, sigmoide, tanh, ReLU']},
+  {t:'Percettrone',c:ORG,v:['Un neurone a gradino','Δw = α·x·(y − ŷ)','Epoche fino a zero errori']},
+  {t:'Limite',c:RED,v:['Solo classi separabili da una retta','XOR impossibile']},
+  {t:'MLP',c:PINK,v:['Strati nascosti','Regioni convesse, poi arbitrarie','Classificazione o regressione']},
+  {t:'Addestrare',c:PUR,v:['Discesa del gradiente','Retropropagazione: avanti e indietro','Minimi locali: ripartenze']},
+  {t:'Caso frodi',c:GRN,v:['SMOTE 20/80, normalizzazione','9 architetture a confronto','Accuratezza, sensibilità, AUC']}]};
+
+/* Lezione 19: reti convoluzionali (D. Tonini). Colori: input W GRN, filtro F BLUE, padding P PUR, passo S ORG; mappe: positivo YEL, negativo BLUE */
+Object.assign(MAC,{'\\Wd':col(GRN,'W'),'\\Fk':col(BLUE,'F'),'\\Pd':col(PUR,'P'),'\\Sd':col(ORG,'S')});
+const KER19={'rivelatore di bordi':[[-1,-1,-1],[-1,8,-1],[-1,-1,-1]],'bordi verticali':[[-1,0,1],[-2,0,2],[-1,0,1]],'bordi orizzontali':[[-1,-2,-1],[0,0,0],[1,2,1]],'sfocatura':[[1,1,1],[1,1,1],[1,1,1]].map(r=>r.map(v=>v/9)),'identità':[[0,0,0],[0,1,0],[0,0,0]]};
+INIT[19]=function(){
+  /* convoluzione animata e disegnabile */
+  (function(){
+    const h=$('#b19conv');provaTu(h,'disegna e fai scorrere il filtro');const N=10,M=N-2;
+    const img=Array.from({length:N},(_,i)=>Array.from({length:N},(_,j)=>((i>=2&&i<=7&&(j===2||j===3))||(i>=6&&i<=7&&j>=2&&j<=7))?1:0));
+    let kn='rivelatore di bordi',pos=-1;
+    const S=liveSvg(h,700,300,'44rem','Convoluzione');const o=out();
+    const kb=Object.keys(KER19).map(k=>{const b=btn(k);b.onclick=()=>{kn=k;draw()};return b});
+    const conv=()=>{const K=KER19[kn],F=[];for(let i=0;i<M;i++){F.push([]);for(let j=0;j<M;j++){let s=0;for(let a=0;a<3;a++)for(let b=0;b<3;b++)s+=K[a][b]*img[i+a][j+b];F[i].push(s)}}return F};
+    const cs=24,x0=14,y0=30,x1=300,x2=440,cs2=30;
+    function draw(){kb.forEach(b=>press(b,b.textContent===kn));const K=KER19[kn],F=conv(),mx=Math.max(1,...F.flat().map(Math.abs));let s='';
+      s+=tx(x0+N*cs/2,18,'immagine 10×10 (tocca per disegnare)',{s:12.5,f:GRAY});
+      for(let i=0;i<N;i++)for(let j=0;j<N;j++)s+='<rect class="px" data-i="'+i+'" data-j="'+j+'" x="'+(x0+j*cs)+'" y="'+(y0+i*cs)+'" width="'+(cs-1)+'" height="'+(cs-1)+'" fill="'+(img[i][j]?'#e8e8e8':'#1c1c1c')+'" style="cursor:pointer"/>';
+      const shown=pos<0?M*M:pos+1;
+      s+=tx(x1+1.5*cs2-6,18,'kernel 3×3',{s:12.5,f:GRAY});
+      for(let a=0;a<3;a++)for(let b=0;b<3;b++){const v=K[a][b];s+=rect(x1+b*cs2,y0+a*cs2,cs2-2,cs2-2,'#101820',BLUE)+tx(x1+b*cs2+cs2/2-1,y0+a*cs2+cs2/2+4,Math.abs(v-Math.round(v))>1e-6?'1/9':String(v).replace('-','−'),{s:11.5,f:BLUE})}
+      const cs3=28;s+=tx(x2+M*cs3/2,18,'mappa delle feature 8×8',{s:12.5,f:GRAY});
+      for(let i=0;i<M;i++)for(let j=0;j<M;j++){const k=i*M+j,v=F[i][j],u=Math.abs(v)/mx;const c=k<shown?(v>0?'rgba(255,255,0,'+(.1+.9*u)+')':v<0?'rgba(88,196,221,'+(.1+.9*u)+')':'#151515'):'#0d0d0d';
+        s+=rect(x2+j*cs3,y0+i*cs3,cs3-2,cs3-2,c);if(k<shown&&M*cs3<260)s+=''}
+      if(pos>=0){const i=Math.floor(pos/M),j=pos%M;s+=rect(x0+j*cs-1,y0+i*cs-1,3*cs+1,3*cs+1,'none',ORG,' stroke-width="3"')+rect(x2+j*cs3-1,y0+i*cs3-1,cs3,cs3,'none',ORG,' stroke-width="3"');
+        const terms=[];for(let a=0;a<3;a++)for(let b=0;b<3;b++)if(K[a][b]&&img[i+a][j+b])terms.push(Math.abs(K[a][b]-Math.round(K[a][b]))>1e-6?'1/9':String(K[a][b]));
+        o.innerHTML='Posizione riga '+(i+1)+', colonna '+(j+1)+': somma dei pesi sopra i pixel accesi = '+(terms.length?terms.join(' + ').replace(/\+ -/g,'− '):'0')+' = <b>'+fi(F[i][j],2)+'</b>'}
+      else o.innerHTML='Kernel «'+kn+'»: '+({'rivelatore di bordi':'zero dove l\'immagine è uniforme, positivo sul bordo interno del disegno, negativo appena fuori.','bordi verticali':'si accende dove il disegno cambia da sinistra a destra.','bordi orizzontali':'si accende dove il disegno cambia dall\'alto in basso.','sfocatura':'ogni cella è la media dei nove pixel: il disegno si ammorbidisce.','identità':'copia il pixel centrale: la mappa è l\'immagine senza il bordo.'})[kn];
+      S.set(s);S.svg.querySelectorAll('.px').forEach(r=>r.addEventListener('click',()=>{const i=+r.dataset.i,j=+r.dataset.j;img[i][j]=1-img[i][j];draw()}))}
+    const pl=player(h,20,t=>{pos=t>=20||t<=0?-1:Math.min(M*M-1,Math.floor(t/20*M*M));draw()});
+    h.append(group('kernel',kb),o);draw();
+  })();
+  /* calcolatore dello strato */
+  (function(){
+    const h=$('#b19size');provaTu(h,'progetta uno strato');let W=5,F=3,P=1,Sd=2,K=2;const S=liveSvg(h,640,230,'40rem','Dimensioni dello strato');const o=out();
+    h.append(slider('larghezza input W',5,64,1,W,v=>{W=v;draw()}),slider('filtro F',1,11,1,F,v=>{F=v;draw()}),slider('bordo P',0,3,1,P,v=>{P=v;draw()}),slider('passo S',1,4,1,Sd,v=>{Sd=v;draw()}),slider('numero di filtri',1,64,1,K,v=>{K=v;draw()}),o);
+    function draw(){const r=(W-F+2*P)/Sd+1,ok=Number.isInteger(r)&&r>=1,sc=150/Math.max(W+2*P,1);let s='';
+      const Wp=(W+2*P)*sc;s+=rect(20,40,Wp,Wp,'rgba(131,193,103,.12)',PUR,' stroke-dasharray="4 3"')+rect(20+P*sc,40+P*sc,W*sc,W*sc,'rgba(131,193,103,.3)',GRN)+rect(20,40,F*sc,F*sc,'rgba(88,196,221,.45)',BLUE,' stroke-width="2"');
+      if(Sd*sc>3)s+=rect(20+Sd*sc,40,F*sc,F*sc,'none',BLUE,' stroke-dasharray="3 3"');
+      s+=tx(20+Wp/2,28,'input '+W+'×'+W+'×3'+(P?' + bordo '+P:''),{s:12.5,f:GRN});
+      s+='<path d="M'+(40+Wp)+' 115L'+(240)+' 115" stroke="#777" stroke-width="2" marker-end="url(#ar19)"/>'+'<defs>'+arrowDef('ar19','#777')+'</defs>';
+      if(ok){const os=Math.min(150,r*sc*1);for(let d=Math.min(K,6)-1;d>=0;d--)s+=rect(270+d*8,40+d*8,os,os,d?'rgba(255,255,0,.12)':'rgba(255,255,0,.3)',YEL);
+        s+=tx(270+os/2+20,30,'uscita '+r+'×'+r+'×'+K,{s:13,f:YEL,w:600})}
+      else s+=lbl(390,115,'non si incastra: '+fi(r,2)+' non è un intero',RED,{s:14,w:600});
+      S.set(s);const par=(F*F*3+1)*K;
+      o.innerHTML='(\\('+W+'-'+F+'+2\\cdot'+P+'\\))/'+Sd+' + 1 = <b>'+(ok?r:fi(r,2))+'</b>'+(ok?' → uscita <b>'+r+'×'+r+'×'+K+'</b>; parametri dello strato (F·F·3 + 1)·K = <b>'+fi(par,0)+'</b>':'')+'.';renderMath(o)}
+    draw();
+  })();
+  /* pooling */
+  (function(){
+    const h=$('#b19pool'),G=[[1,1,2,4],[5,6,7,8],[3,2,1,0],[1,2,3,4]],C=['rgba(252,98,85,.35)','rgba(131,193,103,.35)','rgba(255,255,0,.28)','rgba(88,196,221,.35)'];let mode='max';
+    const S=liveSvg(h,520,200,'32rem','Pooling 2×2');const bs=['max','media'].map(m=>{const b=btn(m);b.onclick=()=>{mode=m;draw()};return b});h.append(group('tipo di pooling',bs));
+    function draw(){bs.forEach(b=>press(b,b.textContent===mode));let s='';const c=40;
+      for(let i=0;i<4;i++)for(let j=0;j<4;j++){const q=Math.floor(i/2)*2+Math.floor(j/2);s+=rect(30+j*c,20+i*c,c-2,c-2,C[q])+tx(30+j*c+c/2-1,20+i*c+c/2+5,String(G[i][j]),{s:15,f:'#fff'})}
+      s+='<defs>'+arrowDef('ar19p','#777')+'</defs><path d="M215 100L285 100" stroke="#777" stroke-width="2" marker-end="url(#ar19p)"/>'+tx(250,88,mode==='max'?'max':'media',{s:12.5,f:GRAY});
+      for(let a=0;a<2;a++)for(let b=0;b<2;b++){const v=[G[2*a][2*b],G[2*a][2*b+1],G[2*a+1][2*b],G[2*a+1][2*b+1]],r=mode==='max'?Math.max(...v):v.reduce((x,y)=>x+y,0)/4;
+        s+=rect(310+b*60,40+a*60,58,58,C[a*2+b])+tx(310+b*60+29,40+a*60+35,fi(r,2),{s:18,f:'#fff',w:600})}
+      s+=tx(110,190,'4×4: 16 valori',{s:12.5,f:GRAY})+tx(370,190,'2×2: 4 valori',{s:12.5,f:GRAY});S.set(s)}
+    draw();
+  })();
+  /* softmax */
+  (function(){
+    const h=$('#b19soft');provaTu(h,'muovi i punteggi');const N=['gatto','cane','cappello','tazza'],Cc=[PINK,BLUE,GRN,YEL];let sc=[3.2,1.1,-1.2,.4];
+    const S=liveSvg(h,600,200,'38rem','Softmax');const o=out();
+    N.forEach((n,i)=>h.append(slider('punteggio '+n,-4,6,.1,sc[i],v=>{sc[i]=v;draw()})));h.append(o);
+    function draw(){const e=sc.map(Math.exp),z=e.reduce((a,b)=>a+b,0),p=e.map(v=>v/z);let s='';
+      N.forEach((n,i)=>{const y=20+i*44;s+=tx(100,y+20,n,{s:14,f:'#ddd',a:'end'})+rect(115,y,400,28,'#141414')+rect(115,y,400*p[i],28,Cc[i])+tx(525,y+20,fi(p[i]*100,1)+'%',{s:14,f:Cc[i],a:'start',w:600})});
+      S.set(s);const k=p.indexOf(Math.max(...p));o.innerHTML='Somma delle probabilità: <b>100%</b>. Classe prevista: <b>'+N[k]+'</b> con il '+fi(p[k]*100,1)+'%.'}
+    draw();
+  })();
+  /* ImageNet */
+  (function(){
+    const D=[['2010',28,0,''],['2011',26,0,''],['2012',16,1,'AlexNet'],['2013',12,1,'ZF'],['2014',7.3,1,'VGG'],['2014',6.7,1,'GoogLeNet'],['2015',3.6,1,'ResNet'],['2016',3,1,'ensemble'],['2017',2.25,1,'SENet']];
+    let s='';const L=50,B=250,T=16,Y=v=>B-v/30*(B-T),w=62;
+    [0,10,20,30].forEach(v=>s+=line(L,Y(v),L+D.length*w+10,Y(v),'#1d1d1d',1)+tx(L-8,Y(v)+4,v+'%',{s:12,f:GRAY,a:'end'}));
+    D.forEach(([y,v,dl,n],i)=>{const x=L+10+i*w;s+=rect(x,Y(v),w-14,B-Y(v),dl?PUR:'#8a8a8a')+lbl(x+(w-14)/2,Y(v)-6,fi(v,v%1?2:0).replace(',00','')+'%','#fff',{s:12.5})+tx(x+(w-14)/2,B+16,y,{s:12,f:GRAY})+tx(x+(w-14)/2,B+31,n,{s:11.5,f:dl?PUR:GRAY})});
+    s+=line(L,Y(5.1),L+D.length*w+10,Y(5.1),'#fff',1.5,' stroke-dasharray="6 4"')+lbl(L+D.length*w+18,Y(5.1)+4,'errore umano 5,1%','#fff',{s:12.5,a:'start'});
+    s+=line(L,B,L+D.length*w+10,B,'#777',1.2);
+    svgBox($('#b19inet'),D.length*w+200,290,s,'Errore top-5 ImageNet','44rem');
+  })();
+  /* caso retail: sensibilità per categoria */
+  (function(){
+    const D=[['olio',.786],['acqua',.733],['marmellata',.724],['latte',.71],['cioccolato',.7],['spezie',.676],['salsa di pomodoro',.622],['caramelle',.609],['patatine',.583],['pesce',.562]];
+    let s='';const L=150,R=560,X=v=>L+v*(R-L);
+    [0,.25,.5,.75,1].forEach(v=>s+=line(X(v),8,X(v),D.length*28+10,'#1d1d1d',1)+tx(X(v),D.length*28+28,fi(v*100,0)+'%',{s:12,f:GRAY}));
+    D.forEach(([n,v],i)=>{const y=12+i*28;s+=tx(L-10,y+15,n,{s:13,f:'#ddd',a:'end'})+rect(L,y,X(v)-L,18,v>=.671?GRN:ORG)+lbl(X(v)+6,y+14,fi(v*100,1)+'%','#ddd',{s:12.5,a:'start'})});
+    s+=line(X(.671),4,X(.671),D.length*28+12,'#fff',1.5,' stroke-dasharray="5 4"')+lbl(X(.671),D.length*28+44,'accuratezza complessiva 67,1%','#fff',{s:12.5});
+    svgBox($('#b19retail'),620,D.length*28+56,s,'Sensibilità per categoria','40rem');
+  })();
+};
+EX['19a']=()=>({q:'Un MLP riceve le immagini CIFAR-10 (32×32×3) srotolate in un vettore, ha uno strato nascosto da 100 neuroni e 10 output, con un bias per neurone. Quanti pesi deve imparare?',
+  f:[{l:'pesi',a:308310,t:0}],h:'Input: 32 · 32 · 3 = 3.072 numeri. Poi come l\'esempio delle slide: (input · 100 + 100) + (100 · 10 + 10).',s:'(3.072 · 100 + 100) + (100 · 10 + 10) = 307.300 + 1.010 = 308.310 pesi, con un solo strato nascosto piccolo.'});
+EX['19b']=()=>({q:'Uno strato convoluzionale riceve un\'immagine 32×32×3 e usa 12 filtri 5×5 con passo 1 e nessun bordo. Quanto è larga la mappa in uscita, e quanti parametri ha lo strato (bias compresi)?',
+  f:[{l:'larghezza in uscita',a:28,t:0},{l:'parametri',a:912,t:0}],h:'(W − F + 2P)/S + 1; ogni filtro ha 5 · 5 · 3 pesi più un bias.',s:'(32 − 5 + 0)/1 + 1 = 28, quindi 28×28×12. Parametri: (5 · 5 · 3 + 1) · 12 = 76 · 12 = 912, molto meno dei 308.310 dell\'MLP: è l\'effetto dei pesi condivisi.'});
+EX['19c']=()=>({q:'Nella tabella della CNN del supermercato, per la categoria CANDY (caramelle) ci sono 28 veri positivi, 10 falsi positivi e 18 falsi negativi. Calcola sensibilità e precisione.',
+  f:[{l:'sensibilità (in %)',a:60.87,t:.15},{l:'precisione (in %)',a:73.68,t:.15}],h:'Sensibilità = TP / (TP + FN); precisione = TP / (TP + FP).',s:'Sensibilità = 28 / 46 = 60,9%: sei caramelle su dieci vengono riconosciute. Precisione = 28 / 38 = 73,7%: quando la rete dice «caramelle» ha ragione tre volte su quattro.'});
+QZ['19a']=()=>[{q:'In quali strati di una CNN ci sono parametri da imparare?',o:['In tutti gli strati','Solo negli strati CONV e FC','Solo negli strati POOL','Solo nello strato di input'],a:1,
+  e:'I filtri dei CONV e le connessioni degli FC sono pesi; ReLU e pooling applicano una funzione fissa, senza pesi.',h:'Guarda l\'ultima colonna della tabella.'}];
+QZ['19b']=()=>[{q:'Hai poche centinaia di immagini mediche etichettate e nessun modello preaddestrato. Secondo la tabella delle slide, che cosa conviene?',o:['Un Vision Transformer, perché è lo stato dell\'arte','Una CNN, perché funziona bene anche con pochi dati','Nessuna rete: servono milioni di immagini','Un MLP completamente connesso'],a:1,
+  e:'I ViT danno il meglio solo con un grande preaddestramento; le CNN restano efficaci con dati limitati e strutturati, come le immagini mediche.',h:'Riga «Dati necessari» della tabella.'}];
+QZ['19']=()=>[
+  {q:'Quanti numeri descrivono una foto a colori 100×100, come quelle del caso del supermercato?',o:['10.000','30.000','100.000','300'],a:1,e:'100 · 100 pixel per 3 canali RGB = 30.000 numeri da 0 a 255.',h:'Larghezza · altezza · canali.'},
+  {q:'Che cosa vuol dire «pesi condivisi» in una CNN?',o:['Che tutti i pesi hanno lo stesso valore','Che lo stesso filtro scorre su tutta l\'immagine, quindi un motivo si riconosce ovunque si trovi','Che i pesi si copiano da una rete già addestrata','Che due strati usano gli stessi neuroni'],a:1,
+   e:'È questo che riduce drasticamente i parametri (912 invece di centinaia di migliaia) e dà resistenza agli spostamenti.',h:'Pensa al kernel che scorre nel laboratorio.'},
+  {q:'Chi sceglie i numeri dentro i kernel di una CNN?',o:['Il progettista, come SIFT e HoG','La rete, con la retropropagazione durante l\'addestramento','Sono fissi: rivelatori di bordi standard','Si estraggono a caso e non cambiano'],a:1,
+   e:'I kernel sono pesi: partono casuali e la discesa del gradiente li modifica per ridurre l\'errore di classificazione.',h:'Rileggi la frase in grassetto sulla convoluzione.'},
+  {q:'Un input 16×16 passa per un max pooling 2×2 con passo 2. Quanto è grande l\'output, e che quota di attivazioni si perde?',o:['8×8; il 75%','14×14; il 25%','8×8; il 50%','16×16; nessuna'],a:0,e:'Ogni quadratino di 4 valori diventa 1: si dimezzano larghezza e altezza e si tiene un valore su quattro.',h:'(16 − 2)/2 + 1.'},
+  {q:'Punteggi 2, 2 e 2 per tre classi. Che probabilità dà la softmax?',o:['2/6 per ciascuna, cioè un terzo','Un terzo ciascuna: contano solo le differenze fra i punteggi, e qui sono nulle','100% alla prima classe','Non si può calcolare con punteggi uguali'],a:1,
+   e:'e² / (3e²) = 1/3. Alzare o abbassare tutti i punteggi della stessa quantità non cambia le probabilità.',h:'Calcola e^s / Σ e^s.'},
+  {q:'Nel 2015 il vincitore di ImageNet ha superato l\'errore umano. Quale?',o:['AlexNet, 15,3%','ResNet, 3,6% contro il 5,1% umano','VGG, 7,3%','LeNet-5'],a:1,e:'ResNet, con 152 strati, ha portato l\'errore top-5 al 3,6%, sotto il 5,1% stimato per una persona.',h:'Guarda la linea tratteggiata del grafico.'},
+  {q:'Perché un Vision Transformer coglie più facilmente relazioni fra zone lontane dell\'immagine?',o:['Perché usa filtri più grandi','Perché la self-attention confronta ogni pezzo dell\'immagine con tutti gli altri','Perché lavora in bianco e nero','Perché non ha parametri'],a:1,
+   e:'Le CNN guardano zone locali e allargano il campo solo strato dopo strato; nel ViT ogni pezzo vede subito tutti gli altri.',h:'Che cosa fa la self-attention?'}
+];
+MAPPA[19]={c:'Come fa una rete a riconoscere un\'immagine?',r:[
+  {t:'Immagine',c:GRN,v:['Cubo di numeri 0-255','Variazioni: luce, posa, sfondo','Feature imparate, non scelte']},
+  {t:'Limiti MLP',c:RED,v:['Troppi pesi','Niente invarianza','Forma persa']},
+  {t:'Idee CNN',c:BLUE,v:['Campi recettivi locali','Pesi condivisi','Sottocampionamento']},
+  {t:'Strati',c:YEL,v:['CONV: kernel che scorre','ReLU e POOL: funzioni fisse','FC + softmax: probabilità']},
+  {t:'Dimensioni',c:ORG,v:['(W − F + 2P)/S + 1','Profondità = numero di filtri','Parametri (F·F·C + 1)·K']},
+  {t:'Storia e oltre',c:PUR,v:['LeNet-5, AlexNet, ResNet','Umani 5,1% superati nel 2015','ViT: pezzi come parole']},
+  {t:'Caso retail',c:PINK,v:['10 categorie, 100×100','4,5 milioni di pesi','Accuratezza 67%']}]};
+
+/* Lezione 20: deep learning per il testo (D. Tonini). Colori: stato nascosto PINK, parola centrale YEL, contesto BLUE, attenzione TEAL */
+Object.assign(MAC,{'\\hh':col(PINK,'h')});
+const EMB20=[['deep',.80,.16],['learning',.38,.42],['simplifies',.21,.82],['the',.15,.20],['process',.90,.75],['artificial',.51,.11],['intelligence',.40,.50],['supports',.15,.92],['decisions',.85,.85]];
+const cos20=(a,b)=>(a[0]*b[0]+a[1]*b[1])/Math.hypot(a[0],a[1])/Math.hypot(b[0],b[1]);
+INIT[20]=function(){
+  /* one-hot e bag of words con frase modificabile */
+  (function(){
+    const h=$('#b20bow');provaTu(h,'scrivi una frase');const inp=el('input','bowin');inp.type='text';inp.value='deep learning simplifies the process of classification of the documents';
+    inp.style.cssText='width:100%;font:400 1rem var(--sans);padding:.55rem .7rem;border-radius:10px;border:1.5px solid #333;background:#0b0b0b;color:#eee';h.append(inp);
+    const box=el('div','wscroll');h.append(box);const o=out();h.append(o);
+    function draw(){const W=inp.value.toLowerCase().replace(/[^a-zà-ù0-9' ]/gi,' ').split(/\s+/).filter(Boolean).slice(0,16),V=[...new Set(W)];
+      const cw=Math.max(44,Math.min(90,560/Math.max(V.length,1))),lw=120,rh=22,top=96,Wd=lw+V.length*cw+10,Hd=top+W.length*rh+44;let s='';
+      V.forEach((v,j)=>{const x=lw+j*cw+cw/2;s+='<text x="'+x+'" y="'+(top-10)+'" font-size="12.5" text-anchor="start" transform="rotate(-40 '+x+' '+(top-10)+')" style="fill:'+BLUE+'">'+v+'</text>'});
+      W.forEach((w,i)=>{const y=top+i*rh;s+=tx(lw-10,y+15,w,{s:12.5,f:'#ddd',a:'end'});V.forEach((v,j)=>{const on=v===w;s+=rect(lw+j*cw+2,y+2,cw-4,rh-4,on?'rgba(255,255,0,.5)':'#121212')+tx(lw+j*cw+cw/2,y+15,on?'1':'0',{s:12,f:on?'#000':'#444',w:on?600:400})})});
+      const yb=top+W.length*rh+8;s+=tx(lw-10,yb+19,'bag of words',{s:12.5,f:PINK,a:'end',w:600});
+      V.forEach((v,j)=>{const c=W.filter(w=>w===v).length;s+=rect(lw+j*cw+2,yb,cw-4,28,'rgba(220,117,205,'+(.25+.25*c)+')')+tx(lw+j*cw+cw/2,yb+19,String(c),{s:14,f:'#fff',w:600})});
+      box.innerHTML='<svg viewBox="0 0 '+Wd+' '+Hd+'" style="width:100%;min-width:'+Math.min(Wd,520)+'px" role="img" aria-label="Codifica one-hot">'+s+'</svg>';
+      const n=W.length*V.length,ones=W.length;o.innerHTML=W.length+' parole, vocabolario di <b>'+V.length+'</b>: la matrice ha '+n+' celle e solo '+ones+' sono 1 (<b>'+fi(100*(1-ones/Math.max(n,1)),0)+'%</b> di zeri).'}
+    inp.addEventListener('input',draw);draw();
+  })();
+  /* embedding 2D e similarità del coseno */
+  (function(){
+    const h=$('#b20emb');provaTu(h,'tocca una parola');let sel=7;const S=liveSvg(h,560,420,'36rem','Embedding a due dimensioni');const o=out();h.append(o);
+    const L=60,R=530,T=20,B=370,X=v=>L+v*(R-L),Y=v=>B-v*(B-T);
+    function draw(){let s='';[0,.2,.4,.6,.8,1].forEach(v=>s+=line(X(v),T,X(v),B,'#1a1a1a',1)+line(L,Y(v),R,Y(v),'#1a1a1a',1)+tx(X(v),B+18,fi(v,1),{s:12,f:GRAY})+tx(L-8,Y(v)+4,fi(v,1),{s:12,f:GRAY,a:'end'}));
+      s+=line(L,B,R,B,'#777',1.2)+line(L,T,L,B,'#777',1.2)+tx((L+R)/2,B+38,'e₁',{s:13,f:GRAY})+tx(20,(T+B)/2,'e₂',{s:13,f:GRAY});
+      const a=EMB20[sel];const sims=EMB20.map(w=>cos20([a[1],a[2]],[w[1],w[2]]));
+      EMB20.forEach((w,i)=>{if(i===sel)return;const c=sims[i];s+=line(X(a[1]),Y(a[2]),X(w[1]),Y(w[2]),TEAL,Math.max(.3,(c-.3)*7),' opacity="'+clamp(c-.2,.08,1)+'"')});
+      s+=line(X(0),Y(0),X(a[1]*1.15),Y(a[2]*1.15),YEL,1.2,' stroke-dasharray="4 4"');
+      EMB20.forEach((w,i)=>{const on=i===sel;s+='<g class="wd" data-i="'+i+'" style="cursor:pointer"><circle cx="'+X(w[1])+'" cy="'+Y(w[2])+'" r="'+(on?9:7)+'" fill="'+(on?YEL:i<5?BLUE:PINK)+'" stroke="#000" stroke-width="2"/>'+lbl(X(w[1])+11,Y(w[2])-9,w[0],on?YEL:'#ddd',{s:13.5,a:'start',w:on?600:400})+'</g>'});
+      S.set(s);S.svg.querySelectorAll('.wd').forEach(g=>g.addEventListener('click',()=>{sel=+g.dataset.i;draw()}));
+      const rk=EMB20.map((w,i)=>[w[0],sims[i],i]).filter(r=>r[2]!==sel).sort((p,q)=>q[1]-p[1]);
+      o.innerHTML='Più simili a «<b>'+a[0]+'</b>»: '+rk.slice(0,3).map(r=>r[0]+' '+fi(r[1],3)).join(' · ')+'. Meno simile: '+rk[rk.length-1][0]+' '+fi(rk[rk.length-1][1],3)+'.'}
+    draw();
+  })();
+  /* finestra di Word2Vec */
+  (function(){
+    const h=$('#b20win');provaTu(h,'fai scorrere la finestra');const Wd='at the beginning of the lecture all the students opened their books'.split(' ');let win=2,mode='skip-gram';
+    const S=liveSvg(h,700,230,'44rem','Finestra di contesto di Word2Vec');const o=out();
+    const bm=['skip-gram','CBOW'].map(m=>{const b=btn(m);b.onclick=()=>{mode=m;pl.seek(0)};return b});
+    let pos=0;const pl=player(h,Wd.length*1.2,t=>{pos=Math.min(Wd.length-1,Math.floor(t/1.2));draw()});
+    h.append(group('variante',bm),slider('ampiezza della finestra',1,3,1,win,v=>{win=v;pl.seek(0)}),o);
+    function draw(){bm.forEach(b=>press(b,b.textContent===mode));let s='',x=10;const xs=[];
+      let yy=14;Wd.forEach((w,i)=>{const wd=w.length*8.2+16;if(x+wd>690){x=10;yy+=40}xs.push([x,wd]);const c=i===pos?YEL:Math.abs(i-pos)<=win?BLUE:'#333';
+        s+=rect(x,yy,wd,32,i===pos?'rgba(255,255,0,.85)':Math.abs(i-pos)<=win?'rgba(88,196,221,.35)':'#141414',c)+tx(x+wd/2,yy+21,w,{s:13,f:i===pos?'#000':'#eee',w:i===pos?600:400});x+=wd+6});
+      const ctx=Wd.map((w,i)=>i).filter(i=>i!==pos&&Math.abs(i-pos)<=win);
+      if(mode==='skip-gram'){ctx.forEach((i,k)=>{const y=124+(k%3)*22,xq=k<3?200:460;s+=tx(xq,y,'('+Wd[pos]+'  →  '+Wd[i]+')',{s:13.5,f:'#ddd'})})}
+      else s+=tx(330,136,'('+ctx.map(i=>Wd[i]).join(', ')+')  →  '+Wd[pos],{s:13.5,f:'#ddd'});
+      s+=tx(10,108,'esempi da questa posizione:',{s:12,f:GRAY,a:'start'});
+      let tot=0;Wd.forEach((w,i)=>{tot+=Wd.filter((v,j)=>j!==i&&Math.abs(j-i)<=win).length});
+      S.set(s);o.innerHTML=mode==='skip-gram'?'Con finestra '+win+' questa frase di '+Wd.length+' parole produce <b>'+tot+'</b> coppie (centro, contesto).':'Con CBOW ogni posizione dà <b>un</b> esempio: '+Wd.length+' in tutto, ciascuno con fino a '+2*win+' parole di contesto.'}
+    draw();
+  })();
+  /* RNN che legge una recensione */
+  (function(){
+    const h=$('#b20rnn');provaTu(h,'leggi parola per parola');const Wd=[['cameriere',0],['molto',0],['scortese',-1.4],['ma',0],['cibo',0],['ottimo',1.6],['e',0],['prezzi',0],['onesti',1]];let wh=.8,pos=-1;
+    const S=liveSvg(h,700,250,'44rem','Rete ricorrente');const o=out();
+    const pl=player(h,Wd.length*1.4,t=>{pos=t<=0?-1:Math.min(Wd.length-1,Math.floor(t/1.4));draw()});h.append(slider('peso della memoria w_h',0,1.2,.05,wh,v=>{wh=v;draw()}),o);
+    function draw(){const hs=[];let hv=0;Wd.forEach(w=>{hv=Math.tanh(wh*hv+1.1*w[1]);hs.push(hv)});let s='';const dx=74;
+      Wd.forEach((w,i)=>{const x=40+i*dx,on=i<=pos,c=w[1]>0?GRN:w[1]<0?RED:'#888';
+        s+=tx(x,226,w[0],{s:12.5,f:on?'#eee':'#555'})+line(x,208,x,150,on?c:'#333',on?2+Math.abs(w[1]):1.2);
+        const v=hs[i];s+='<circle cx="'+x+'" cy="128" r="22" fill="'+(on?(v>=0?'rgba(131,193,103,'+(.15+.85*Math.abs(v))+')':'rgba(252,98,85,'+(.15+.85*Math.abs(v))+')'):'#111')+'" stroke="'+(i===pos?YEL:'#555')+'" stroke-width="'+(i===pos?3:1.5)+'"/>';
+        if(on)s+=tx(x,133,fi(v,2),{s:12,f:'#fff',w:600});if(i<Wd.length-1)s+=line(x+22,128,x+dx-22,128,i<pos?PINK:'#333',2)});
+      s+=tx(10,96,'stato nascosto h',{s:12.5,f:PINK,a:'start'});
+      const fin=pos===Wd.length-1,ys=sigm(3*hs[Wd.length-1]);
+      if(fin){const x=40+(Wd.length-1)*dx;s+=line(x,106,x,62,PINK,2)+'<rect x="'+(x-58)+'" y="22" width="116" height="38" rx="8" fill="#141414" stroke="'+PINK+'"/>'+tx(x,46,'positivo '+fi(ys*100,0)+'%',{s:13,f:'#fff',w:600})}
+      S.set(s);o.innerHTML=pos<0?'Premi play: la rete legge una parola per passo.':'Passo '+(pos+1)+': h = tanh('+fi(wh,2)+' · '+fi(pos?hs[pos-1]:0,2)+' + 1,1 · '+fi(Wd[pos][1],1)+') = <b>'+fi(hs[pos],2)+'</b>'+(fin?' → probabilità di recensione positiva <b>'+fi(ys*100,0)+'%</b>. '+(wh<.3?'Con poca memoria «scortese» è dimenticato.':'«scortese» pesa ancora, attenuato.'):'')}
+    draw();
+  })();
+  /* gradiente che svanisce o esplode */
+  (function(){
+    const h=$('#b20vg');provaTu(h,'cambia |w_h|');let w=.8;const S=liveSvg(h,640,220,'40rem','Gradiente che svanisce');const o=out();h.append(slider('|w_h|',.5,1.5,.01,w,v=>{w=v;draw()}),o);
+    function draw(){let s='';const L=50,B=180,T=16,N=20,bw=26,lo=-6,hi=6,Y=v=>B-(v-lo)/(hi-lo)*(B-T);
+      [-6,-3,0,3,6].forEach(v=>s+=line(L,Y(v),L+N*(bw+3),Y(v),v?'#1d1d1d':'#555',1)+tx(L-8,Y(v)+4,'10'+(v?'<tspan dy="-6" font-size="10">'+String(v).replace('-','−')+'</tspan>':'⁰'),{s:12,f:GRAY,a:'end'}));
+      for(let k=1;k<=N;k++){const v=Math.pow(w,k),lv=clamp(Math.log10(v),lo,hi),x=L+(k-1)*(bw+3);s+=rect(x,Math.min(Y(lv),Y(0)),bw,Math.abs(Y(lv)-Y(0)),w<1?BLUE:w>1?RED:GRN)}
+      s+=tx(L+N*(bw+3)/2,B+30,'passi all\'indietro k (da 1 a 20), scala logaritmica',{s:12.5,f:GRAY});S.set(s);
+      o.innerHTML='Dopo 20 passi il contributo è |w_h|²⁰ = <b>'+(Math.pow(w,20)<1e-3||Math.pow(w,20)>1e4?Math.pow(w,20).toExponential(1).replace('.',',').replace('e','·10^'):fi(Math.pow(w,20),3))+'</b>: '+(w<.97?'<span style="color:var(--blue)">svanisce</span>, la rete non impara dalle parole lontane.':w>1.03?'<span style="color:var(--red)">esplode</span>, l\'addestramento diventa instabile.':'resta stabile solo in un intervallo strettissimo.')}
+    draw();
+  })();
+  /* cella LSTM semplificata */
+  (function(){
+    const h=$('#b20lstm');provaTu(h,'regola il cancello di oblio');let f=.95,ig=.5;const S=liveSvg(h,640,220,'40rem','Memoria della cella');const o=out();
+    h.append(slider('cancello di oblio f',0,1,.01,f,v=>{f=v;draw()}),slider('cancello di input i',0,1,.01,ig,v=>{ig=v;draw()}),o);
+    const X=[2,0,0,0,0,0,0,0,0,0,0,0];
+    function draw(){let c=0,hr=0;const cs=[],rs=[];X.forEach(x=>{c=f*c+ig*x;cs.push(c);hr=Math.tanh(.4*hr+x);rs.push(hr)});let s='';const L=50,B=180,T=20,w=46,Y=v=>B-v/2*(B-T);
+      [0,1,2].forEach(v=>s+=line(L,Y(v),L+X.length*w,Y(v),'#1d1d1d',1)+tx(L-8,Y(v)+4,String(v),{s:12,f:GRAY,a:'end'}));
+      X.forEach((x,i)=>{const xx=L+i*w;s+=rect(xx+6,Y(cs[i]),16,B-Y(cs[i]),TEAL)+rect(xx+24,Y(rs[i]),16,B-Y(rs[i]),'#777')+tx(xx+23,B+18,x?'INFO':'·',{s:11.5,f:x?YEL:GRAY})});
+      s+=rect(L+X.length*w-190,T-6,12,12,TEAL)+tx(L+X.length*w-172,T+4,'memoria della cella c',{s:12,f:'#ddd',a:'start'})+rect(L+X.length*w-190,T+12,12,12,'#777')+tx(L+X.length*w-172,T+22,'RNN semplice',{s:12,f:'#ddd',a:'start'});
+      S.set(s);o.innerHTML='Al 12º passo la cella conserva <b>'+fi(cs[cs.length-1]/Math.max(cs[0],1e-9)*100,0)+'%</b> dell\'informazione iniziale (f¹¹ = '+fi(Math.pow(f,11),3)+'); la RNN semplice il <b>'+fi(Math.abs(rs[rs.length-1])/Math.abs(rs[0])*100,1)+'%</b>.'}
+    draw();
+  })();
+  /* attenzione */
+  (function(){
+    const h=$('#b20att');provaTu(h,'tocca una parola');const Wd='I arrived at the bank after crossing the river'.split(' ');let sel=4;
+    const A={4:[.03,.06,.04,.04,.25,.04,.12,.04,.38],8:[.02,.04,.03,.06,.3,.03,.24,.1,.18],1:[.3,.22,.12,.04,.14,.05,.05,.03,.05],6:[.04,.08,.03,.04,.12,.09,.2,.07,.33]};
+    const att=i=>{if(A[i])return A[i];const r=Wd.map((w,j)=>j===i?3:1/(1+Math.abs(j-i)));const z=r.reduce((a,b)=>a+b,0);return r.map(v=>v/z)};
+    const S=liveSvg(h,700,232,'44rem','Attenzione');const o=out();h.append(o);
+    function draw(){let s='',x=10;const xs=[];Wd.forEach(w=>{const wd=w.length*9+22;xs.push(x+wd/2);x+=wd+8});const a=att(sel);
+      Wd.forEach((w,i)=>{const cx=xs[i],v=a[i];s+='<path d="M'+xs[sel]+' 92 Q'+(xs[sel]+cx)/2+' '+(56-50*v)+' '+cx+' 92" fill="none" stroke="'+TEAL+'" stroke-width="'+(1+v*14)+'" opacity="'+(.15+v*2)+'"/>';
+        s+=rect(cx-20,206-v*200,40,v*200,TEAL)+tx(cx,222,fi(v*100,0)+'%',{s:12,f:GRAY})});
+      Wd.forEach((w,i)=>{const wd=w.length*9+22;s+='<g class="wa" data-i="'+i+'" style="cursor:pointer">'+rect(xs[i]-wd/2,94,wd,30,i===sel?'rgba(255,255,0,.85)':'#151515',i===sel?YEL:'#444',' rx="6"')+tx(xs[i],114,w,{s:14,f:i===sel?'#000':'#eee',w:i===sel?600:400})+'</g>'});
+      S.set(s);S.svg.querySelectorAll('.wa').forEach(g=>g.addEventListener('click',()=>{sel=+g.dataset.i;draw()}));
+      const k=a.map((v,j)=>[v,j]).filter(p=>p[1]!==sel).sort((p,q)=>q[0]-p[0])[0];o.innerHTML='«<b>'+Wd[sel]+'</b>» guarda soprattutto «'+Wd[k[1]]+'» ('+fi(k[0]*100,0)+'%).'+(sel===4?' È «river» a dire che «bank» è la riva, non la banca.':'')}
+    draw();
+  })();
+};
+EX['20a']=()=>({q:'Nella frase delle slide «deep learning simplifies the process of classification of the documents», quante parole ci sono e quante parole diverse (dimensione del vocabolario)?',
+  f:[{l:'parole',a:10,t:0},{l:'vocabolario',a:8,t:0}],h:'«the» e «of» compaiono due volte ciascuna.',s:'10 parole, 8 diverse: la matrice one-hot è 10 × 8, con 10 uni e 70 zeri; nella bag of words «the» e «of» valgono 2.'});
+EX['20b']=()=>({q:'Con i vettori a due dimensioni delle slide, simplifies = (0,21; 0,82), supports = (0,15; 0,92), deep = (0,80; 0,16). Calcola la similarità del coseno fra simplifies e supports, e fra deep e supports.',
+  f:[{l:'simplifies-supports',a:.996,t:.003},{l:'deep-supports',a:.351,t:.003}],h:'Prodotto scalare diviso per il prodotto delle lunghezze; ‖v‖ = √(v₁² + v₂²).',
+  s:'simplifies·supports = 0,0315 + 0,7544 = 0,7859; lunghezze 0,8465 e 0,9322; coseno 0,996. deep·supports = 0,12 + 0,1472 = 0,2672; lunghezze 0,8158 e 0,9322; coseno 0,351. Verbi di significato vicino, vettori quasi paralleli.'});
+EX['20c']=()=>({q:'Una frase di 6 parole, skip-gram con finestra 2 (due parole per lato). Quante coppie (centro, contesto) produce?',
+  f:[{l:'coppie',a:18,t:0}],h:'Le parole agli estremi hanno meno vicini: conta posizione per posizione.',s:'Vicini per posizione: 2, 3, 4, 4, 3, 2, in tutto 18 coppie.'});
+QZ['20a']=()=>[{q:'«La terapia ha fermato l\'aggravarsi della malattia» e «la gravità della malattia ha fermato la terapia» usano quasi le stesse parole. Quale requisito mostrano?',
+  o:['La lunghezza variabile delle sequenze','L\'importanza dell\'ordine delle parole','La polisemia','Il bisogno di dati etichettati'],a:1,e:'Con le stesse parole in ordine diverso il significato si rovescia: una bag of words non vedrebbe differenza.',h:'Che cosa cambia fra le due frasi?'}];
+QZ['20b']=()=>[{q:'Perché Word2Vec rappresenta male la parola «batteria»?',o:['Perché è una parola rara','Perché dà un solo vettore per parola, uguale in ogni frase: una media dei cinque significati','Perché non sa leggere l\'italiano','Perché usa la codifica one-hot'],a:1,
+  e:'Gli embedding statici non dipendono dal contesto; quelli contestuali (LSTM, ELMo, BERT) calcolano un vettore diverso per ogni frase.',h:'Statico o contestuale?'}];
+QZ['20']=()=>[
+  {q:'Un modello legge un elettrocardiogramma e risponde «aritmia». Che tipo di compito è?',o:['Uno a molti','Molti a uno','Molti a molti sincrono','Molti a molti asincrono'],a:1,e:'Una sequenza in ingresso, un\'etichetta sola in uscita.',h:'Conta input e output.'},
+  {q:'Quali sono i due difetti principali della codifica one-hot?',o:['È lenta e imprecisa','È sparsa e enorme, e non dice nulla delle relazioni fra parole','Funziona solo in inglese','Non conta le ripetizioni'],a:1,e:'Ogni colonna è indipendente: «film» e «story» sono distanti quanto «film» e «bugs».',h:'Guarda la percentuale di zeri nel laboratorio.'},
+  {q:'Che cosa dice l\'ipotesi distribuzionale?',o:['Le parole frequenti sono le più importanti','Il significato di una parola si ricava dalle parole che le compaiono spesso vicino','Le parole si distribuiscono a caso nei testi','Ogni parola ha un solo significato'],a:1,e:'«Conoscerai una parola dalla compagnia che frequenta» (Firth, 1957): è la base di Word2Vec.',h:'Pensa a birra e vino.'},
+  {q:'Quale variante di Word2Vec prevede le parole di contesto a partire dalla parola centrale?',o:['CBOW','Skip-gram','BERT','LSTM'],a:1,e:'Skip-gram: centro → contesto; CBOW: contesto → centro.',h:'Guarda le coppie nel laboratorio.'},
+  {q:'Perché una RNN semplice fatica a ricordare parole lontane?',o:['Perché ha troppi pesi','Perché lo stato nascosto è riscritto a ogni passo e il gradiente, moltiplicato sempre per lo stesso peso, svanisce o esplode','Perché non usa la tangente iperbolica','Perché legge le frasi al contrario'],a:1,
+   e:'Le LSTM aggiungono una memoria separata regolata da cancelli proprio per questo.',h:'Ricorda il grafico con |w_h|.'},
+  {q:'Nella frase «I arrived at the bank after crossing the river», come fa un Transformer a capire che «bank» è la riva?',o:['Guarda solo la parola precedente','Assegna punteggi di attenzione a tutte le parole, e «river» ottiene il più alto','Cerca la parola in un dizionario','Usa la frequenza della parola nel corpus'],a:1,
+   e:'I punteggi pesano una media delle rappresentazioni delle altre parole: il contesto entra nel nuovo vettore di «bank».',h:'Pensa al laboratorio dell\'attenzione.'},
+  {q:'Un\'azienda vuole adattare un LLM ai propri dati e tenerlo sui propri server, accettando costi di gestione. Quale tipo di modello è più adatto?',o:['Chiuso, via API','Aperto (pesi aperti o open source)','Nessuno: gli LLM non si adattano','Solo BERT'],a:1,
+   e:'I modelli aperti permettono fine-tuning e uso locale; il prezzo è la gestione. Quelli chiusi sono semplici ma offrono poco controllo.',h:'Rileggi la tabella sull\'accesso.'}
+];
+MAPPA[20]={c:'Come fa una rete a capire una frase?',r:[
+  {t:'Sequenze',c:BLUE,v:['Contesto, ordine, lunghezza','Uno a molti, molti a uno, molti a molti','Polisemia: «batteria»']},
+  {t:'Rappresentare',c:YEL,v:['One-hot: sparsa','Embedding: densi, vicini se simili','Similarità del coseno']},
+  {t:'Word2Vec',c:GRN,v:['Ipotesi distribuzionale','CBOW e skip-gram','Auto-supervisionato, statico']},
+  {t:'RNN e LSTM',c:PINK,v:['Stato nascosto, pesi condivisi','Gradiente che svanisce','LSTM: cancelli e memoria lunga']},
+  {t:'Transformer',c:TEAL,v:['Attenzione: bank guarda river','Tutto in parallelo','Encoder, decoder, entrambi']},
+  {t:'LLM',c:ORG,v:['Preaddestrati, fine-tuning','Chiusi, pesi aperti, open source','Flessibilità contro facilità']}]};
+
+/* Riepilogo della parte di D. Tonini (lezioni 17-20) */
+MAPPA['120']={c:'Dal neurone ai modelli linguistici',r:[
+  {t:'Logistica (17)',c:TEAL,v:['Sigmoide e log-odds','Odds ratio e^β','Massima verosimiglianza, AIC']},
+  {t:'Neurone e percettrone (18)',c:ORG,v:['Somma pesata + attivazione','Δw = α·x·(y − ŷ)','Solo classi separabili']},
+  {t:'MLP (18)',c:PINK,v:['Strati nascosti','Retropropagazione e gradiente','Caso frodi: SMOTE, 9 architetture']},
+  {t:'Immagini (19)',c:BLUE,v:['CNN: filtri condivisi','CONV, ReLU, POOL, FC, softmax','ViT; caso retail 67%']},
+  {t:'Testo (20)',c:GRN,v:['Embedding e Word2Vec','RNN, LSTM','Transformer e LLM']}]};
+MAPPA['120a']={c:'Concetti comuni',r:[
+  {t:'Pesi',c:TEAL,v:['Li impara la rete','L\'architettura la sceglie chi progetta']},
+  {t:'Attivazioni',c:PUR,v:['Sigmoide, tanh, ReLU','Servono per la non linearità']},
+  {t:'Addestrare',c:ORG,v:['Errore da minimizzare','Discesa del gradiente, epoche','Minimi locali']},
+  {t:'Valutare',c:GRN,v:['Matrice di confusione, soglia','Sensibilità, precisione','ROC e AUC']},
+  {t:'Rischi',c:RED,v:['Overfitting: regolarizzare, testare','Scatola nera','Costo di calcolo']}]};
+MAPPA['120b']={c:'Dati non tabellari',r:[
+  {t:'Immagine',c:BLUE,v:['Cubo di numeri 0-255','Kernel che scorre: feature map','(W − F + 2P)/S + 1']},
+  {t:'Classificare',c:PINK,v:['Pooling rimpicciolisce','FC + softmax','Top-5 sotto gli umani dal 2015']},
+  {t:'Parole',c:YEL,v:['One-hot sparsa','Embedding densi, coseno','CBOW e skip-gram']},
+  {t:'Sequenze',c:GRN,v:['RNN: stato nascosto','LSTM: cancelli','Transformer: attenzione']}]};
+EX['120a']=()=>({q:'Nella campagna della lezione 17, una <b>donna inattiva di 50 anni</b>: qual è il logit e la probabilità prevista di risposta?',
+  f:[{l:'logit',a:-.8555,t:.002},{l:'probabilità (in %)',a:29.82,t:.15}],h:'Logit = −0,8005 − 0,0011 · 50 (GENDER e ACTIVITY valgono 0).',s:'Logit = −0,8005 − 0,055 = −0,8555; π = 1 / (1 + e<sup>0,8555</sup>) = 0,298, circa il 29,8%.'});
+EX['120b']=()=>({q:'Uno strato convoluzionale riceve 64×64×3, usa 16 filtri 3×3, passo 1 e bordo 1. Quanto è larga l\'uscita e quanti parametri ha lo strato?',
+  f:[{l:'larghezza in uscita',a:64,t:0},{l:'parametri',a:448,t:0}],h:'(W − F + 2P)/S + 1; parametri (F · F · C + 1) · K.',s:'(64 − 3 + 2)/1 + 1 = 64: il bordo 1 conserva la dimensione. Parametri (3 · 3 · 3 + 1) · 16 = 28 · 16 = 448.'});
+EX['120c']=()=>({q:'Un percettrone con pesi 0,5 e −0,3, soglia 0,1 e \\(\\alpha=0{,}1\\) riceve \\(x=(1;\\ 0{,}5)\\) con valore vero 0. Quanto vale l\'input netto, e quanto diventa il primo peso dopo l\'aggiornamento?',
+  f:[{l:'net',a:.35,t:.001},{l:'nuovo w₁',a:.4,t:.001}],h:'net = 0,5 · 1 − 0,3 · 0,5. Se supera la soglia il percettrone risponde 1, e sbaglia.',s:'net = 0,5 − 0,15 = 0,35 > 0,1, quindi ŷ = 1 ma y = 0: Δw₁ = 0,1 · 1 · (0 − 1) = −0,1, nuovo w₁ = 0,4 (e w₂ diventa −0,35).'});
+QZ['120']=()=>[
+  {q:'Il coefficiente di una variabile in una regressione logistica è 0,7. Di quanto si moltiplicano gli odds per un aumento di 1 della variabile?',o:['0,7','circa 2,01','circa 1,7','circa 0,5'],a:1,e:'e^0,7 ≈ 2,01: gli odds raddoppiano circa, a parità delle altre variabili.',h:'L\'odds ratio è e^β.'},
+  {q:'Quale di questi modelli non può risolvere lo XOR?',o:['Un MLP con 4 neuroni nascosti','Un percettrone','Una rete con due strati nascosti','Una CNN'],a:1,e:'Il percettrone traccia una sola retta; lo XOR non è linearmente separabile.',h:'Lezione 18.'},
+  {q:'Che cosa è una «epoca» di addestramento?',o:['Un aggiornamento di un singolo peso','Un passaggio completo su tutte le osservazioni del training','Il tempo per calcolare l\'AUC','Il numero di strati della rete'],a:1,e:'Il percettrone del primo esempio converge alla sesta epoca.',h:'Lezione 18.'},
+  {q:'Rispetto a un MLP, perché una CNN ha molti meno parametri su un\'immagine?',o:['Perché usa immagini più piccole','Perché i filtri sono piccoli e condivisi in tutte le posizioni','Perché non ha bias','Perché usa la sigmoide'],a:1,e:'912 parametri per 12 filtri 5×5×3, contro 308.310 di un MLP con 100 neuroni nascosti sulle stesse immagini.',h:'Lezione 19.'},
+  {q:'Quale strato di una CNN non ha pesi da imparare?',o:['CONV','FC','POOL','Lo strato finale con softmax'],a:2,e:'Il pooling applica una funzione fissa (il massimo o la media); anche ReLU non ha pesi.',h:'Guarda la tabella degli strati della lezione 19.'},
+  {q:'In Word2Vec, dove stanno gli embedding alla fine dell\'addestramento?',o:['Nell\'output della rete','Nei pesi fra lo strato di input e lo strato nascosto','In un dizionario scritto a mano','Nella matrice one-hot'],a:1,e:'La rete serve solo a imparare quei pesi: ogni riga è il vettore di una parola.',h:'Lezione 20.'},
+  {q:'Perché le LSTM ricordano più a lungo delle RNN semplici?',o:['Perché hanno più strati','Perché hanno una memoria separata della cella regolata da cancelli','Perché leggono la frase tutta insieme','Perché usano la ReLU'],a:1,e:'Il cancello di oblio vicino a 1 lascia passare l\'informazione quasi intatta per molti passi.',h:'Lezione 20.'},
+  {q:'Un modello ha AUC 0,87. Che cosa significa, secondo l\'interpretazione standard del mock d\'esame?',o:['Accuratezza dell\'87%','In circa l\'87% delle coppie (un positivo e un negativo a caso) il positivo riceve il punteggio più alto','Sensibilità dell\'87% alla soglia 0,5','L\'87% delle variabili è importante'],a:1,
+   e:'L\'AUC misura la capacità di ordinare, indipendente dalla soglia: 0,5 è il caso, 1 è perfetto.',h:'Lezioni 12 e 17.'}
+];
+
 /* ---------- Riquadri: ogni figura in un fotogramma nero ---------- */
 document.querySelectorAll('figure').forEach(f=>{
   const kids=[...f.children].filter(c=>c.tagName!=='FIGCAPTION'&&!c.classList.contains('scroll'));
@@ -2792,6 +3603,9 @@ function show(n,scroll){
     try{if(INIT[n])INIT[n]()}catch(e){console.error(e)}
     art.querySelectorAll('[data-quiz]').forEach(q=>{const f=QZ[q.dataset.quiz];if(f)quiz(q,f())});
     art.querySelectorAll('[data-mappa]').forEach(q=>{const m=MAPPA[q.dataset.mappa];if(m)try{mappa(q,m)}catch(e){console.error(e)}});
+    art.querySelectorAll('[data-ex]').forEach(q=>{const f=EX[q.dataset.ex];if(f)try{esercizio(q,f())}catch(e){console.error(e)}});
+    art.querySelectorAll('[data-sql]').forEach(q=>{const f=SQLX[q.dataset.sql];if(f)try{sqlbox(q,f())}catch(e){console.error(e)}});
+    art.querySelectorAll('.quiz,.exbox').forEach(q=>renderMath(q));
   }
   if(scroll)window.scrollTo(0,0);
   if(typeof paintBar==='function')paintBar();
@@ -2948,6 +3762,10 @@ var paintProgress=(function(){
         const L='ABCDEFGH',st=v===null?'not answered yet':('answered '+L[+v]+(+v===x.a?' (correct)':' (wrong)'));
         out.push((fin?'FINAL QUIZ, '+UI.qnum+' '+(i+1):'IN-TEXT QUIZ '+(++inq)+(h?' (section «'+plain(h.innerHTML)+'»)':''))+': '+plain(x.q)+'\n'+
           x.o.map((o,j)=>L[j]+') '+plain(o)).join('\n')+'\nCorrect: '+L[x.a]+'. Explanation: '+plain(x.e)+' Hint: '+plain(x.h||'')+'\nStudent: '+st)})});
+    art.querySelectorAll('[data-ex]').forEach(r=>{const f=EX[r.dataset.ex];if(!f)return;let x;try{x=f()}catch(_){return}
+      out.push('EXERCISE ('+UI.exTag+'): '+plain(x.q)+'\nFields and correct values: '+x.f.map(z=>plain(z.l)+' = '+z.a).join('; ')+'\nHint: '+plain(x.h)+'\nSolution: '+plain(x.s))});
+    art.querySelectorAll('[data-sql]').forEach(r=>{const f=SQLX[r.dataset.sql];if(!f)return;let x;try{x=f()}catch(_){return}
+      out.push('SQL GYM (tables: '+(SQLDB[x.db]||'').replace(/\s+/g,' ').slice(0,1500)+')\n'+x.t.map((t,i)=>UI.sqlTask+' '+(i+1)+': '+plain(t.q)+'\nSolution: '+t.sol).join('\n'))});
     return out.length?'QUIZZES OF THE OPEN LESSON (the student sees final-quiz questions numbered as below). If the student asks about a quiz they have not answered yet, guide them with hints and reasoning first and give the answer only if they explicitly ask for it; if they already answered, explain why the correct option is right and why theirs is wrong.\n'+out.join('\n\n'):''}
   function context(q,cur){index();
     const art=byN(cur),parts=['COURSE: '+document.title+'\nLESSONS:\n'+MAP,'OPEN LESSON '+cur+':\n'+clean(art).slice(0,40000)],qt=quizText(art);if(qt)parts.push(qt.slice(0,20000));
@@ -3045,6 +3863,8 @@ var paintProgress=(function(){
     if(t==='FIGURE'){const m=c.querySelector('[data-mappa]'),cap=c.querySelector('figcaption');if(m)o+=mapMd(m.dataset.mappa)+'\n';
       if(cap)o+='> '+(m?'':UI.dlFig+': ')+inl(cap).trim()+'\n\n';return}
     if(cl.contains('quiz')){o+=quizMd(c)+'\n';return}
+    if(c.dataset&&c.dataset.ex){const f=EX[c.dataset.ex];if(f){const x=f();o+='**'+UI.exTag+'.** '+plain(x.q)+'\n\n'+x.f.map(z=>'- '+plain(z.l)+': '+String(z.a).replace('.',',')).join('\n')+'\n\n'+UI.exSol+': '+plain(x.s)+'\n\n'}return}
+    if(c.dataset&&c.dataset.sql){const f=SQLX[c.dataset.sql];if(f){const x=f();o+='**Palestra SQL.**\n\n```sql\n'+(SQLDB[x.db]||'').trim()+'\n```\n\n'+x.t.map((t,i)=>UI.sqlTask+' '+(i+1)+'. '+plain(t.q)+'\n\n```sql\n'+t.sol+'\n```\n').join('\n')+'\n'}return}
     if(cl.contains('eq')){o+=inl(c).trim()+'\n\n';return}
     if(t==='DETAILS'){const s=c.querySelector('summary');o+=(s?'**'+inl(s).trim()+'**\n\n':'')+block(c);return}
     if(t==='SUMMARY')return;
@@ -3065,6 +3885,7 @@ var paintProgress=(function(){
     a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown;charset=utf-8'}));a.download=mid+'-'+lang+'.md';document.body.append(a);a.click();
     setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)});
 })();
+try{progresso()}catch(e){console.error(e)}
 
 /* griglia animata nella barra: una griglia che subisce lentamente trasformazioni lineari */
 (function(){const top=document.querySelector('.top');if(!top)return;const cv=document.createElement('canvas');if(!cv.getContext)return;cv.className='tg';cv.setAttribute('aria-hidden','true');top.insertBefore(cv,top.firstChild);const c=cv.getContext('2d');

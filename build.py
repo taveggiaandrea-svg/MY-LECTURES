@@ -114,6 +114,7 @@ def build_page(mid, meta, src, out, up, cur, langs):
         p = pick('js', f)
         if os.path.exists(p):
             js.append(rf(p))
+    js.append(rd('shared', 'gioco.js'))
     js += [rf(os.path.join(src, 'js', 'l%d.js' % n)) for n in nums if os.path.exists(os.path.join(src, 'js', 'l%d.js' % n))]
     js.append(rd('shared', 'boot.js'))
     js.append(rd('shared', 'topgrid.js'))
@@ -202,6 +203,11 @@ def build_questions():
 def main():
     katex_assets()
     write(os.path.join(SITE, 'assets', 'style.css'), rd('shared', 'style.css'))
+    # sql.js (SQLite in WebAssembly) per le palestre SQL: caricato solo quando serve
+    import shutil
+    os.makedirs(os.path.join(SITE, 'assets', 'sqljs'), exist_ok=True)
+    for f in ('sql-wasm.js', 'sql-wasm.wasm', 'LICENSE'):
+        shutil.copyfile(os.path.join(HERE, 'shared', 'vendor', 'sqljs', f), os.path.join(SITE, 'assets', 'sqljs', f))
     write(os.path.join(SITE, 'robots.txt'), 'User-agent: *\nDisallow: /\n')
     mids = sorted(d for d in os.listdir(os.path.join(HERE, 'materie')) if os.path.exists(os.path.join(HERE, 'materie', d, 'materia.json')))
     subjects = []

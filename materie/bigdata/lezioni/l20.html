@@ -1,0 +1,151 @@
+<article class="lesson" data-n="20" data-docente="D. Tonini" id="lezione-20" data-title="Come fa una rete a capire una frase?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lezione 20 · D. Tonini, slide della lezione 22 «Deep Learning for NLP: from word embeddings to Large Language Models»</p>
+  <h1>Come fa una rete a capire una frase?</h1>
+  <p class="desc">Dati in sequenza, parole trasformate in vettori che ne catturano il significato, reti ricorrenti con memoria, LSTM e infine i Transformer con l'attenzione, la base dei grandi modelli linguistici.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Nella lezione 15 le parole diventavano colonne di una tabella (bag of words) e l'ordine si perdeva. Nella lezione 19 una rete imparava da sola le feature delle immagini. Qui si fa lo stesso con il testo, e l'ordine delle parole torna a contare.</p>
+  <h2>Quando l'ordine fa il significato</h2>
+  <p>I <strong>dati sequenziali</strong> sono elementi ordinati nel tempo o nello spazio, in cui l'ordine è essenziale per capire il significato. Ogni elemento può dipendere da quelli prima, quindi il modello deve tenere conto del contesto. I più comuni sono le serie storiche (dati finanziari, sensori) e il testo; ma anche audio, video e sequenze di DNA. Con le serie storiche si fanno previsioni e si cercano anomalie; con il testo si traduce, si classifica il sentiment e si riconoscono le entità (Named Entity Recognition): nella frase «Giulia era furiosa per aver speso 100 euro a Milano per un pranzo pessimo», Giulia è una persona, 100 euro un valore monetario, Milano un luogo.</p>
+  <p>Le applicazioni si distinguono per il rapporto fra input e output. Nei compiti <strong>uno a molti</strong> un input singolo produce una sequenza: descrivere a parole la foto di un'auto danneggiata, generare musica da una parola. Nei compiti <strong>molti a uno</strong> una sequenza produce un output singolo: classificare un elettrocardiogramma («aritmia»), il sentiment di un commento, l'azione di un video. Nei compiti <strong>molti a molti</strong> sia input sia output sono sequenze, anche di lunghezza diversa: un chatbot, la traduzione, il riconoscimento vocale.</p>
+  <p>Una rete che lavora sul testo deve rispettare tre requisiti. Deve usare il <strong>contesto</strong>: «positivo» è una lode in «piatti gustosi, esperienza positiva» e una brutta notizia in «non vengo a cena, sono positivo al Covid». Deve usare l'<strong>ordine</strong>: «la terapia ha fermato l'aggravarsi della malattia» e «la gravità della malattia ha fermato la terapia» hanno le stesse parole e significati opposti. E deve accettare sequenze di <strong>lunghezza variabile</strong>: un cliente che aggiunge «sono all'estero per lavoro» alla stessa domanda sulla carta di pagamento cambia la risposta giusta.</p>
+  <div class="quiz inq" data-quiz="20a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Perché il linguaggio è difficile per una macchina</h2>
+  <p>Riconoscere un'immagine è difficile; capire il linguaggio lo è ancora di più, perché è pieno di sfumature, sottintesi, modi di dire e gergo. Basta la <strong>polisemia</strong>, una parola con più significati. Le slide la mostrano con la parola italiana «batteria» in un compito di traduzione:</p>
+  <div class="scroll"><table><thead><tr><th>Frase</th><th>Significato</th><th>In inglese</th></tr></thead><tbody>
+    <tr><td>Al liceo suonavo la batteria in un gruppo rock.</td><td>strumento musicale</td><td>drums</td></tr>
+    <tr><td>La nazione invierà una batteria di difesa aerea a corto raggio.</td><td>schieramento militare</td><td>battery</td></tr>
+    <tr><td>Nella nuova casa avremo bisogno di una nuova batteria di pentole.</td><td>gruppo di oggetti simili</td><td>set</td></tr>
+    <tr><td>Lo smartphone si è spento all'improvviso: la batteria era scarica.</td><td>dispositivo di alimentazione</td><td>battery</td></tr>
+    <tr><td>La nuotatrice Federica Pellegrini ha vinto la sua batteria dei 200 stile libero.</td><td>turno di una gara</td><td>heat</td></tr>
+  </tbody></table></div>
+  <p>L'elaborazione del linguaggio naturale (NLP, Natural Language Processing) esiste dagli anni Cinquanta: prima con regole scritte a mano, poi con metodi statistici e machine learning, oggi con il deep learning («NLP neurale»), che ha superato nettamente gli approcci precedenti. Le tappe principali secondo le slide: nel 2003 il primo modello linguistico con una rete feedforward; nel 2013 Word2Vec per creare vettori di parole; nel 2014 le reti ricorrenti LSTM per tradurre una sequenza in un'altra; nel 2015 il meccanismo di attenzione; nel 2017 i Transformer, oggi lo standard; dal 2018 i modelli preaddestrati riutilizzabili; nel 2023-2024 l'integrazione con immagini, video e suono. Funziona benissimo quando ci sono molti dati etichettati; con pochi o nessuno, ancora male.</p>
+  <p>Un sistema di NLP fa una di tre cose: assegna una classe a una frase (il sentiment), produce una sequenza di etichette (le entità), oppure genera un'altra frase (risposte, traduzioni, riassunti). In ogni caso deve risolvere due problemi: codificare la frase in numeri adatti alla rete, e generare in uscita una sequenza di parole o etichette.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Dalle parole ai numeri: one-hot e bag of words</h2>
+  <p>Come si rappresenta il significato di una parola in un computer? Una vecchia soluzione erano i thesaurus come WordNet, elenchi di sinonimi e di relazioni «è un». Utili, ma perdono le sfumature, includono sinonimi offensivi senza segnalarne la connotazione, ignorano i significati nuovi, sono soggettivi, costano lavoro umano e non permettono di calcolare quanto due parole si somigliano.</p>
+  <p>Il modo più semplice di trasformare parole in numeri è la codifica <strong>one-hot</strong>: un vettore con tanti posti quante sono le parole del vocabolario, tutti a 0 tranne un 1 nel posto della parola. Sommando i vettori di una frase si ottiene la <strong>bag of words</strong> della lezione 15: quante volte compare ogni parola.</p>
+  <figure>
+    <div class="w" id="b20bow"></div>
+    <figcaption>La frase delle slide codificata one-hot: una riga per parola della frase, una colonna per parola del vocabolario. La riga sotto è la bag of words. Scrivi un'altra frase per vedere crescere la matrice: quasi tutto è zero, e due colonne non dicono nulla di quanto due parole si somiglino.</figcaption>
+  </figure>
+  <p>Questa codifica è limitata, perché ogni colonna è indipendente dalle altre e non c'è alcuna relazione fra parole, ed è inefficiente, perché la matrice è enorme (larga quanto il vocabolario) e quasi tutta piena di zeri.</p>
+  <div class="ex" data-ex="20a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Una parola si conosce dalla compagnia che frequenta</h2>
+  <p>L'alternativa sono gli <strong>word embedding</strong>: vettori densi (senza zeri), molto più corti del vocabolario, in cui parole con significato simile hanno vettori vicini. L'idea di partenza è l'<strong>ipotesi distribuzionale</strong>: il significato di una parola è dato dalle parole che le compaiono spesso vicino. Il linguista John Rupert Firth la riassunse nel 1957 così: «conoscerai una parola dalla compagnia che frequenta». Le parole intorno a «birra» e quelle intorno a «vino» si somigliano, quindi i loro vettori si somiglieranno.</p>
+  <p>Nell'esempio delle slide, le parole FILM, STORY e CHARACTERS hanno vettori a 9 dimensioni quasi proporzionali, mentre BUGS è lontana. La vicinanza si misura con la <strong>similarità del coseno</strong>: il coseno dell'angolo fra due vettori, 1 se puntano nella stessa direzione, 0 se sono perpendicolari.</p>
+  <div class="eq">\[\cos(\mathbf a,\mathbf b)=\frac{\mathbf a\cdot\mathbf b}{\lVert\mathbf a\rVert\,\lVert\mathbf b\rVert}\]</div>
+  <figure>
+    <div class="w" id="b20emb"></div>
+    <figcaption>L'esempio a due dimensioni delle slide: nove parole di due frasi («deep learning simplifies the process» e «artificial intelligence supports the decisions») con le coordinate e₁ ed e₂. Tocca una parola: le linee la collegano alle altre, più spesse quanto più alta è la similarità del coseno. Le coppie di significato vicino (simplifies e supports, process e decisions) puntano nella stessa direzione. Le slide danno a «the» valori leggermente diversi nelle due frasi; qui si usano quelli della prima.</figcaption>
+  </figure>
+  <div class="ex" data-ex="20b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Come si imparano i vettori: Word2Vec</h2>
+  <p>I numeri degli embedding non si scrivono a mano: sono pesi di una rete neurale. Ci sono tre strade: una rete costruita apposta per ottenere gli embedding, uno o più strati di embedding dentro una rete addestrata per un altro scopo, oppure embedding già preaddestrati. Più dimensioni catturano relazioni più fini, ma chiedono più dati.</p>
+  <p><strong>Word2Vec</strong> (Tomas Mikolov e colleghi, Google, 2013) segue la prima strada. Prende un grande corpus di testo e lo scorre posizione per posizione: in ogni posizione c'è una parola centrale e, entro una finestra di ampiezza fissa, le parole di contesto. La rete, con un solo strato nascosto e senza funzione di attivazione, riceve e restituisce parole codificate one-hot, e impara a prevedere le une dalle altre. Gli embedding sono i pesi addestrati fra l'input e lo strato nascosto.</p>
+  <figure>
+    <div class="w" id="b20win"></div>
+    <figcaption>La finestra che scorre sulla frase delle slide. Avvia: la parola centrale è in giallo, il contesto in azzurro, e sotto compaiono gli esempi di addestramento. Con skip-gram ogni coppia (centro → una parola di contesto) è un esempio; con CBOW il contesto intero prevede il centro. Cambia l'ampiezza della finestra e guarda quanti esempi nascono.</figcaption>
+  </figure>
+  <p>Le due varianti si comportano in modo diverso. <strong>CBOW</strong> (Continuous Bag of Words) prevede la parola centrale dal contesto: si addestra più in fretta e impara meglio le relazioni sintattiche (il vettore di «dog» vicino a quello di «dogs»). <strong>Skip-gram</strong> prevede il contesto dalla parola centrale: funziona bene anche con corpus piccoli, impara meglio le relazioni semantiche («dog» vicino a «cat») e rappresenta meglio le parole rare. L'addestramento è <strong>auto-supervisionato</strong>: è supervisionato perché la rete prevede qualcosa, ma nessuno deve etichettare nulla, perché le risposte sono già nel testo.</p>
+  <div class="ex" data-ex="20c"></div>
+  <p>Word2Vec però ha un limite: ogni parola ha un solo vettore, lo stesso in ogni frase (embedding <strong>statico</strong>). «Batteria» finisce in una media dei suoi cinque significati che non ne rappresenta bene nessuno. Servono embedding <strong>contestuali</strong>, calcolati dalla frase intera: con le reti ricorrenti (LSTM bidirezionali, ELMo) oppure con i Transformer (BERT, GPT-2, XLNet).</p>
+  <div class="quiz inq" data-quiz="20b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Una rete con la memoria: le RNN</h2>
+  <p>Una rete feedforward potrebbe prevedere la parola successiva di «all'inizio della lezione, tutti gli studenti aprirono i loro...» guardando una finestra fissa delle ultime quattro parole. Ma la finestra fissa non gestisce lunghezze diverse ed è quasi sempre troppo corta, e la rete non condivide i parametri: la stessa parola in due posizioni viene moltiplicata per pesi completamente diversi.</p>
+  <p>Le <strong>reti neurali ricorrenti</strong> (RNN, Recurrent Neural Networks) hanno un anello di ritorno: leggono le parole una alla volta e si portano dietro uno <strong>stato nascosto</strong> \(\hh_t\), la memoria di ciò che hanno letto. Invece di tanti strati diversi, c'è un solo strato ripetuto a ogni passo con gli stessi pesi:</p>
+  <div class="eq">\[\hh_t=f\big(w_h\cdot \hh_{t-1}+w_x\cdot x_t+b_h\big)\qquad\qquad y_t=g\big(w_y\cdot \hh_t+b_y\big)\]</div>
+  <p>La funzione \(f\) è di solito la tangente iperbolica. Lo stesso schema, «srotolato» nel tempo, si adatta ai quattro tipi di compito: uno a molti (descrizione di un prodotto da una foto, referto da una radiografia), molti a uno (sentiment di una recensione, guasto di una macchina dai sensori), molti a molti sincrono (un'etichetta per ogni parola, come le categorie grammaticali o le entità) e asincrono (traduzione, chatbot, previsione dei prossimi mesi).</p>
+  <figure>
+    <div class="w" id="b20rnn"></div>
+    <figcaption>Una RNN molti a uno che legge una recensione parola per parola. Ogni parola porta un segnale (verde positivo, rosso negativo, per semplicità un solo numero); il cerchio è lo stato nascosto, che mescola la memoria con la parola nuova. Avvia, poi cambia il peso della memoria \(w_h\): con un peso piccolo conta quasi solo l'ultima parola, con un peso grande anche quelle lontane. Valori illustrativi, non un modello addestrato.</figcaption>
+  </figure>
+  <p>Rispetto alla rete feedforward, la RNN accetta input di qualunque lunghezza senza crescere di dimensione, usa la storia passata e condivide i pesi nel tempo. I difetti: il calcolo è lento perché sequenziale, non vede l'input futuro, e fatica a ricordare informazioni lontane a causa del problema del <strong>gradiente che svanisce o esplode</strong>: tornando indietro di \(k\) passi, l'effetto di una parola viene moltiplicato \(k\) volte per lo stesso peso.</p>
+  <figure>
+    <div class="w" id="b20vg"></div>
+    <figcaption>Quanto pesa, all'ultimo passo, una parola letta \(k\) passi prima, se a ogni passo il segnale si moltiplica per \(|w_h|\) (una semplificazione del gradiente). Sotto 1 il contributo svanisce in fretta; sopra 1 esplode.</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="col">
+  <h2>Ricordare più a lungo: le LSTM</h2>
+  <p>La memoria di una RNN semplice è corta perché lo stato nascosto viene riscritto a ogni passo. Le <strong>LSTM</strong> (Long Short-Term Memory) aggiungono una memoria separata a lungo termine, lo stato della cella \(c_t\), e tre <strong>cancelli</strong> (gate) che regolano il flusso. Il cancello di oblio (forget gate) decide quanta memoria a lungo termine tenere. Il cancello di input decide quale informazione nuova, combinazione della memoria breve e dell'input corrente, aggiungere. Il cancello di output usa input, memoria breve e memoria lunga aggiornata per produrre la nuova memoria breve e l'output.</p>
+  <figure>
+    <div class="w" id="b20lstm"></div>
+    <figcaption>Una cella di memoria semplificata, \(c_t=f\cdot c_{t-1}+i\cdot x_t\), che legge una sequenza con un'informazione importante solo al primo passo. Con il cancello di oblio vicino a 1 l'informazione sopravvive fino alla fine; vicino a 0 si perde subito, come in una RNN semplice. Illustrazione del meccanismo, non le equazioni complete della LSTM.</figcaption>
+  </figure>
+  <p>Una LSTM si usa per tutti i compiti delle RNN. Per il sentiment si mette uno <strong>strato di embedding</strong> davanti: testo, embedding, strato LSTM, strato denso, softmax. Così la rete impara insieme embedding e classificatore, ma l'addestramento dura di più perché i parametri sono molti di più; e con pochi dati, embedding preaddestrati su un corpus grande e poi congelati funzionano meglio. Dopo il 2017, le slide mostrano l'ascesa e il declino delle LSTM: i Transformer le hanno quasi sostituite.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>L'attenzione è tutto ciò che serve</h2>
+  <p>I <strong>Transformer</strong> sono stati introdotti nel 2017 da Ashish Vaswani e colleghi (Google) nell'articolo «Attention Is All You Need». In grande sono fatti di due blocchi: un <strong>encoder</strong> che elabora la sequenza in ingresso e un <strong>decoder</strong> che produce quella in uscita. Il cuore è il meccanismo di <strong>attenzione</strong>, che permette al modello di capire quanto ogni parola conta per ogni altra.</p>
+  <p>Prendi «I arrived at the bank after crossing the river». «Bank» è la riva o la banca? Per calcolare la nuova rappresentazione di «bank», il Transformer la confronta con tutte le altre parole e assegna a ciascuna un <strong>punteggio di attenzione</strong>; «river» toglie l'ambiguità e ottiene il punteggio più alto. I punteggi fanno da pesi in una media delle rappresentazioni di tutte le parole, che passa poi in una rete completamente connessa.</p>
+  <figure>
+    <div class="w" id="b20att"></div>
+    <figcaption>L'esempio delle slide. Tocca una parola: le barre e le linee mostrano quanta attenzione dedica alle altre (i pesi sommano a 1). I valori sono illustrativi, scelti per mostrare il meccanismo, non calcolati da un modello vero.</figcaption>
+  </figure>
+  <p>I Transformer leggono la frase tutta insieme invece che parola per parola: risolvono le dipendenze a distanza e si parallelizzano molto meglio delle RNN, quindi si addestrano più in fretta su hardware moderno. La posizione delle parole si conserva con la <strong>codifica posizionale</strong>. Pro: altissima qualità e parallelismo. Contro: costi di calcolo e tempi di addestramento.</p>
+  <div class="scroll"><table><thead><tr><th>Tipo</th><th>Esempio</th><th>Che cosa fa</th></tr></thead><tbody>
+    <tr><td>solo encoder</td><td>BERT</td><td>capisce e rappresenta il testo: classificazione, embedding</td></tr>
+    <tr><td>solo decoder</td><td>GPT</td><td>genera testo prevedendo la parola successiva dal contesto precedente</td></tr>
+    <tr><td>encoder-decoder</td><td>T5, il Transformer originale</td><td>trasforma una sequenza in un'altra: traduzione, riassunto</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Modelli preaddestrati e grandi modelli linguistici</h2>
+  <p>I <strong>modelli preaddestrati</strong> sono reti, quasi sempre Transformer, addestrate su corpus enormi: imparano rappresentazioni generali del linguaggio che si riusano per compiti specifici senza ripartire da zero. Google BERT (Bidirectional Encoder Representations from Transformers) è uno dei più noti. Per adattarli a un compito ci sono due strategie: usare le rappresentazioni come feature per un altro modello (approccio <em>feature-based</em>) oppure continuare l'addestramento sui propri dati (<em>fine-tuning</em>).</p>
+  <p>Il numero di parametri è cresciuto di ordini di grandezza, fino ai grandi modelli linguistici (LLM): GPT, LLaMA, Claude, Falcon, Gemini e molti altri; per GPT-4 il numero di parametri non è stato reso pubblico. Le slide li classificano su due assi: generalisti o specializzati (come BloombergGPT, per la finanza), e per accesso.</p>
+  <div class="scroll"><table><thead><tr><th>Accesso</th><th>Che cosa è pubblico</th><th>Esempi</th></tr></thead><tbody>
+    <tr><td>chiuso</td><td>niente: si usa solo tramite API o piattaforme controllate, licenza proprietaria</td><td>GPT-4, Claude, Gemini</td></tr>
+    <tr><td>pesi aperti</td><td>i pesi, con licenze più restrittive; codice in parte chiuso; uso e fine-tuning con limiti</td><td>LLaMA, Falcon, Gemma</td></tr>
+    <tr><td>open source</td><td>codice e pesi, licenze aperte: modifica, fine-tuning e uso in locale</td><td>Pythia, Mistral, OpenLLaMA</td></tr>
+  </tbody></table></div>
+  <p>Per un'azienda la prima scelta è fra modelli aperti e chiusi. Un modello aperto dà flessibilità, perché si può adattare ai bisogni dell'azienda, ma costa in gestione, manutenzione e fine-tuning. Un modello chiuso è semplice da gestire, ma si ha poco o nessun controllo sui suoi elementi essenziali: la domanda da farsi è se il modello sia un asset strategico per l'azienda.</p>
+</div></section>
+
+<section class="recap"><div class="col">
+  <h2>La lezione 20 in sintesi</h2>
+  <figure><div class="w" data-mappa="20"></div><figcaption>La lezione in una mappa.</figcaption></figure>
+  <div class="scroll"><table><thead><tr><th>Concetto</th><th>Idea</th><th>Esempio o formula</th></tr></thead><tbody>
+    <tr><td>Dati sequenziali</td><td>contano contesto, ordine, lunghezza</td><td>uno a molti, molti a uno, molti a molti</td></tr>
+    <tr><td>One-hot e bag of words</td><td>sparsi, nessuna relazione fra parole</td><td>«the»: 2, «of»: 2</td></tr>
+    <tr><td>Word embedding</td><td>vettori densi, significati vicini</td><td>similarità del coseno</td></tr>
+    <tr><td>Word2Vec</td><td>auto-supervisionato, finestra di contesto</td><td>CBOW (centro) e skip-gram (contesto)</td></tr>
+    <tr><td>Statico o contestuale</td><td>un vettore per parola o uno per frase</td><td>«batteria»</td></tr>
+    <tr><td>RNN</td><td>stato nascosto, stessi pesi a ogni passo</td><td>\(\hh_t=f(w_h \hh_{t-1}+w_x x_t+b_h)\)</td></tr>
+    <tr><td>LSTM</td><td>memoria lunga con tre cancelli</td><td>oblio, input, output</td></tr>
+    <tr><td>Transformer</td><td>attenzione, tutto in parallelo</td><td>«bank» guarda «river»</td></tr>
+    <tr><td>Tipi</td><td>encoder, decoder, encoder-decoder</td><td>BERT, GPT, T5</td></tr>
+    <tr><td>LLM</td><td>chiusi, pesi aperti, open source</td><td>flessibilità contro facilità</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="20"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>le parole diventano vettori densi in cui la vicinanza è somiglianza di significato; le RNN li leggono in fila con una memoria corta, i Transformer li guardano tutti insieme con l'attenzione</strong>.</p>
+  <p>Qui finiscono le slide della parte di D. Tonini disponibili nella cartella del corso. La pagina successiva riassume le sue lezioni in una cassetta degli attrezzi.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>

@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&display=swap">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/style.css">
-<script>try{var p=localStorage.getItem('lingua-bigdata'),m={it:'./',en:'en/'},L={it:[1,2,3,4,5,6,7,8,108,9,10,11,12,13,14,15,16,116],en:[1,2,3,4,5,6,7,8,9]},h=location.hash.match(/lezione-(\d+)/);if(!document.prerendering&&p&&p!=='it'&&m[p]&&!(h&&L[p].indexOf(+h[1])<0))location.replace(m[p]+location.hash)}catch(e){}</script>
+<script>try{var p=localStorage.getItem('lingua-bigdata'),m={it:'./',en:'en/'},L={it:[1,2,3,4,5,6,7,8,108,9,10,11,12,13,14,15,16,116,17,18,19,20,120],en:[1,2,3,4,5,6,7,8,9]},h=location.hash.match(/lezione-(\d+)/);if(!document.prerendering&&p&&p!=='it'&&m[p]&&!(h&&L[p].indexOf(+h[1])<0))location.replace(m[p]+location.hash)}catch(e){}</script>
 <script type="speculationrules">{"prerender":[{"where":{"selector_matches":".lang a:not([aria-current])"},"eagerness":"eager"}]}</script>
 <script>document.documentElement.classList.add('lp')</script>
 <script>try{if(localStorage.getItem('tema')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
@@ -39,8 +39,13 @@
     <a href="#lezione-15" data-go="15">15 · Testi</a>
     <a href="#lezione-16" data-go="16">16 · Immagini</a>
     <a href="#lezione-116" data-go="116">Riepilogo 9-16</a>
+    <a href="#lezione-17" data-go="17">17 · Logistica</a>
+    <a href="#lezione-18" data-go="18">18 · Percettrone e MLP</a>
+    <a href="#lezione-19" data-go="19">19 · Immagini e CNN</a>
+    <a href="#lezione-20" data-go="20">20 · Testo e Transformer</a>
+    <a href="#lezione-120" data-go="120">Riepilogo 17-20</a>
   </nav>
-  <div class="lang" role="group" aria-label="Lingua / Language"><a href="./" data-lang="it" data-mid="bigdata" data-nums="1,2,3,4,5,6,7,8,108,9,10,11,12,13,14,15,16,116" aria-current="true">IT</a><a href="en/" data-lang="en" data-mid="bigdata" data-nums="1,2,3,4,5,6,7,8,9">EN</a></div>
+  <div class="lang" role="group" aria-label="Lingua / Language"><a href="./" data-lang="it" data-mid="bigdata" data-nums="1,2,3,4,5,6,7,8,108,9,10,11,12,13,14,15,16,116,17,18,19,20,120" aria-current="true">IT</a><a href="en/" data-lang="en" data-mid="bigdata" data-nums="1,2,3,4,5,6,7,8,9">EN</a></div>
   <button class="tog" id="tog" type="button"></button>
   </div>
 </header>
@@ -3232,6 +3237,674 @@ spark.sql("SELECT product, SUM(quantity) FROM sales GROUP BY product").show()</p
 
 <section><div class="col">
   <p>Se della seconda parte dovesse restarti una sola cosa: <strong>un modello vale quanto i suoi dati e quanto è onesta la sua valutazione</strong>; si prepara con la conoscenza del dominio, si giudica solo su dati mai visti, e si consegna come una decisione pesata sui costi veri.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>
+<!-- ===================== LEZIONE 17 ===================== -->
+<article class="lesson" data-n="17" data-docente="D. Tonini" id="lezione-17" data-title="Come si prevede un sì o un no con una formula?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lezione 17 · D. Tonini, slide «Logistic Regression»</p>
+  <h1>Come si prevede un sì o un no con una formula?</h1>
+  <p class="desc">La regressione logistica: perché la retta non va bene quando la risposta è 0 o 1, come si leggono odds e coefficienti, come si stimano con la massima verosimiglianza e come si valuta il modello.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Con questa lezione comincia la parte di Daniele Tonini, dedicata alle reti neurali. Si parte da un modello più semplice, che ne è il mattone: la <strong>regressione logistica</strong>. Nelle lezioni 12 e 13 hai visto modelli che prevedono una classe (alberi, foreste); qui la previsione esce da una formula, e ogni coefficiente si può leggere.</p>
+  <h2>Chi risponderà alla lettera della banca?</h2>
+  <p>Una banca spedisce a un campione di clienti una lettera che promuove un nuovo prodotto finanziario. Chi è interessato rimanda il tagliando allegato per avere più informazioni. Sei appena stato assunto e devi capire quali caratteristiche dei clienti rendono più probabile una risposta positiva.</p>
+  <p>La variabile da spiegare è RESPONSE: 1 se il cliente ha chiesto informazioni, 0 altrimenti. I predittori sono GENDER (1 uomo, 0 donna), ACTIVITY (1 cliente finanziariamente attivo, 0 inattivo) e AGE, l'età in anni. Una variabile che vale solo 0 o 1 si chiama <strong>binaria</strong>; in statistica la si descrive con una variabile di Bernoulli, che vale 1 con probabilità \(\pp\) e 0 con probabilità \(1-\pp\).</p>
+  <p>Lo scopo non è prevedere direttamente 0 o 1, ma la probabilità che l'evento accada dati i predittori, scritta \(\Pr(Y=1\mid X)\). Problemi dello stesso tipo sono ovunque: chi comprerà un prodotto, chi non restituirà un prestito, chi abbandonerà il servizio, a quale segmento appartiene un cliente.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Perché la retta non basta</h2>
+  <p>Il candidato più naturale sarebbe la regressione lineare che già conosci: \(y=\bz+\bo x\). Con una risposta binaria però va storto qualcosa in tre punti. La retta non ha limiti, quindi per valori estremi di \(x\) prevede «probabilità» negative o maggiori di 1. L'ipotesi di varianza costante degli errori (omoschedasticità) non regge, perché la varianza di una Bernoulli è \(\pp(1-\pp)\) e cambia con \(\pp\). E i test sui coefficienti presuppongono errori normali, mentre qui \(y\) può valere solo 0 o 1.</p>
+  <figure>
+    <div class="w" id="b17lin"></div>
+    <figcaption>Gli stessi dati in due riquadri: in ascissa un punteggio del cliente, in ordinata la risposta (0 o 1, punti grigi). Nel primo riquadro la retta dei minimi quadrati scende sotto 0 e sale sopra 1 (tratti rossi); nel secondo la curva logistica resta sempre fra 0 e 1. I dati sono simulati, solo per mostrare la forma delle due curve.</figcaption>
+  </figure>
+  <p>La soluzione è usare una funzione dei predittori che, per costruzione, resti fra 0 e 1. Fra tutte quelle possibili, la più usata è la <strong>funzione logistica</strong> (o sigmoide):</p>
+  <div class="eq">\[\pp=\Pr(Y=1)=\frac{e^{\bz+\bo x_1+\dots+\beta_p x_p}}{1+e^{\bz+\bo x_1+\dots+\beta_p x_p}}=\frac{1}{1+e^{-(\bz+\bo x_1+\dots+\beta_p x_p)}}\]</div>
+  <p>Dentro l'esponente c'è la stessa combinazione lineare della regressione; la sigmoide la schiaccia fra 0 e 1. Con un solo predittore, \(\bz\) sposta la curva a destra o a sinistra e \(\bo\) ne decide la pendenza e il verso.</p>
+  <figure>
+    <div class="w" id="b17sig"></div>
+    <figcaption>La curva logistica con un predittore. Muovi \(\bz\) e \(\bo\): la curva trasla, si irrigidisce o si rovescia, ma non esce mai dalla fascia fra 0 e 1. Il punto arancione segna dove \(\pp=0{,}5\), cioè dove \(\bz+\bo x=0\).</figcaption>
+  </figure>
+  <div class="quiz inq" data-quiz="17a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Dalle probabilità agli odds</h2>
+  <p>La sigmoide risolve il problema dei limiti, ma rende i coefficienti meno intuitivi: di quanto cresce \(\pp\) se \(x\) aumenta di 1? Dipende da dove ti trovi sulla curva. Per leggere i coefficienti serve un'altra scala, quella degli <strong>odds</strong>: il rapporto fra la probabilità che l'evento accada e la probabilità che non accada.</p>
+  <div class="eq">\[\OO=\frac{\pp}{1-\pp}\qquad\qquad\pp=\frac{\OO}{1+\OO}\]</div>
+  <p>Una probabilità di 0,75 dà odds pari a 3: tre possibilità a favore contro una. Una probabilità di 0,5 dà odds 1. Gli odds vanno da 0 a infinito; il loro logaritmo, il <strong>log-odds</strong> o <strong>logit</strong>, va da meno infinito a più infinito, come una retta. Ed è proprio questa la forma equivalente del modello:</p>
+  <div class="eq">\[\ln\frac{\pp}{1-\pp}=\bz+\bo x_1+\beta_2x_2+\dots+\beta_px_p\]</div>
+  <p><strong>La regressione logistica è una regressione lineare sui log-odds.</strong> Quindi il coefficiente \(\beta_k\) è la variazione dei log-odds quando \(x_k\) aumenta di 1, a parità di tutte le altre variabili.</p>
+  <figure>
+    <div class="w" id="b17odds"></div>
+    <figcaption>Le tre scale della stessa grandezza. Muovi la probabilità e guarda dove cadono odds e log-odds: vicino a 0,5 le tre scale si muovono quasi insieme, agli estremi gli odds esplodono e i log-odds corrono verso ±∞.</figcaption>
+  </figure>
+  <div class="ex" data-ex="17a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Leggere i coefficienti della campagna</h2>
+  <p>Il modello stimato con il nodo Logistic Regression Learner di KNIME sui dati della campagna dà questi coefficienti:</p>
+  <div class="scroll"><table><thead><tr><th>Variabile</th><th class="n">Coefficiente</th><th class="n">Errore standard</th><th class="n">z</th><th class="n">p-value</th><th class="n">Odds ratio</th></tr></thead><tbody>
+    <tr><td>GENDER</td><td class="n">0,9865</td><td class="n">0,1571</td><td class="n">6,281</td><td class="n">3,4·10⁻¹⁰</td><td class="n">2,68</td></tr>
+    <tr><td>ACTIVITY</td><td class="n">0,9350</td><td class="n">0,1847</td><td class="n">5,063</td><td class="n">4,1·10⁻⁷</td><td class="n">2,55</td></tr>
+    <tr><td>AGE</td><td class="n">−0,0011</td><td class="n">0,0051</td><td class="n">−0,216</td><td class="n">0,829</td><td class="n">0,999</td></tr>
+    <tr><td>Costante</td><td class="n">−0,8005</td><td class="n">0,2952</td><td class="n">−2,712</td><td class="n">0,0067</td><td class="n"></td></tr>
+  </tbody></table></div>
+  <div class="eq">\[\ln\frac{\hat\pp}{1-\hat\pp}=-0{,}8005+0{,}9865\,\text{GENDER}+0{,}9350\,\text{ACTIVITY}-0{,}0011\,\text{AGE}\]</div>
+  <p>A parità delle altre variabili, i log-odds di una risposta positiva sono più alti di 0,9865 per un uomo rispetto a una donna, più alti di 0,9350 per un cliente attivo rispetto a uno inattivo, e più bassi di 0,0011 per ogni anno di età. Un coefficiente positivo vuol dire che la probabilità cresce con il predittore. Il p-value di AGE però è 0,83: l'età non ha un effetto distinguibile da zero.</p>
+  <figure>
+    <div class="w" id="b17coef"></div>
+    <figcaption>Le probabilità previste in funzione dell'età per le quattro combinazioni di GENDER e ACTIVITY, calcolate con i coefficienti della tabella (è il grafico delle slide). Scegli un cliente e un'età: la riga sotto rifà il calcolo passo per passo. Le curve sono quasi piatte perché il coefficiente di AGE è quasi zero.</figcaption>
+  </figure>
+  <p>C'è una seconda lettura, spesso più comoda. L'<strong>odds ratio</strong> è il rapporto fra gli odds calcolati a due valori del predittore, \(x=1\) e \(x=0\). Vale più di 1 se il predittore fa crescere la probabilità, meno di 1 se la fa scendere, esattamente 1 se non la cambia. E si ottiene senza fatica: <strong>l'odds ratio per un aumento di 1 in \(x_k\) è \(e^{\beta_k}\)</strong>, a parità delle altre variabili.</p>
+  <p>Per ACTIVITY, \(e^{0{,}935}=2{,}547\): gli odds di un cliente attivo sono 2,55 volte quelli di un cliente inattivo. Per una variabile qualitativa codificata 0 e 1, «aumentare di 1» significa passare dalla categoria di riferimento (0) all'altra (1).</p>
+  <details class="reveal"><summary>Perché \(e^{\beta_k}\) è l'odds ratio</summary><div class="in">
+    <p>Dalla forma logit, \(\OO(x)=e^{\bz+\dots+\beta_k x_k+\dots}\). Se \(x_k\) passa da \(c\) a \(c+1\) e tutto il resto resta fermo, il rapporto fra i due odds è \(e^{\beta_k(c+1)}/e^{\beta_k c}=e^{\beta_k}\): non dipende né da \(c\) né dalle altre variabili. È questo che rende l'odds ratio una misura costante dell'effetto, mentre l'effetto sulla probabilità cambia lungo la curva.</p>
+  </div></details>
+  <div class="ex" data-ex="17b"></div>
+  <div class="quiz inq" data-quiz="17b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Come si trovano i coefficienti?</h2>
+  <p>Come nella regressione lineare, la forma del modello è nota ma i \(\beta\) vanno stimati dai dati. I minimi quadrati qui non sono il metodo migliore; si usa la <strong>massima verosimiglianza</strong> (MLE, Maximum Likelihood Estimation): si scelgono i coefficienti che rendono i dati osservati i più probabili possibile.</p>
+  <p>Per un cliente con risposta 1 il modello assegna probabilità \(\pp_i\); per un cliente con risposta 0 assegna \(1-\pp_i\). In una riga, \(\Pr(y_i)=\pp_i^{y_i}(1-\pp_i)^{1-y_i}\). Se le osservazioni sono indipendenti, la probabilità di tutto il campione è il prodotto, la <strong>verosimiglianza</strong> \(L\). Si lavora con il suo logaritmo, che trasforma il prodotto in una somma e rende più facile l'ottimizzazione:</p>
+  <div class="eq">\[\ln L=\sum_i\Big[y_i\ln\pp_i+(1-y_i)\ln(1-\pp_i)\Big]\]</div>
+  <figure>
+    <div class="w" id="b17mle"></div>
+    <figcaption>Dodici clienti simulati (punti: risposta 1 in rosa, 0 in grigio). Nel primo riquadro, la barra verticale di ogni punto è la probabilità che il modello assegna a ciò che è successo davvero. Nel secondo riquadro, la log-verosimiglianza in funzione della pendenza \(\bo\) (con \(\bz\) fissato). Muovi \(\bo\), oppure avvia la salita del gradiente: il punto si arrampica fino alla cima, dove le barre sono complessivamente più alte.</figcaption>
+  </figure>
+  <p>La condizione che definisce il massimo non è lineare nei parametri e non ha una soluzione in forma chiusa: si trova con metodi iterativi. Lo standard è l'algoritmo di Newton-Raphson, che in KNIME corrisponde all'opzione Iteratively Reweighted Least Squares; in alternativa la discesa stocastica del gradiente (Stochastic Gradient Descent) e le sue varianti, che ritroverai nelle reti neurali. Sul campione della campagna KNIME ha impiegato 9 iterazioni, arrivando a \(\ln L=-603{,}9625\).</p>
+  <p>Con campioni abbastanza grandi, gli stimatori di massima verosimiglianza sono approssimativamente non distorti, efficienti (errori standard bassi quanto quelli di qualunque altro metodo) e normali: per questo si possono usare la normale e il chi quadrato per intervalli di confidenza e p-value.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Coefficienti troppo grandi: la regolarizzazione</h2>
+  <p>Anche la regressione logistica può adattarsi troppo ai dati di addestramento (overfitting, lezione 12), soprattutto con moltissime colonne e pochi valori diversi da zero. Il sintomo sono coefficienti grandi: con pesi grandi, un piccolo cambiamento in una variabile fa saltare la previsione.</p>
+  <p>La cura è la <strong>regolarizzazione</strong>: invece di massimizzare \(\ln L\) si massimizza una versione penalizzata, \(\ln L-\lambda R(\beta)\), dove \(\lambda\) è il fattore di penalità e \(R\) misura quanto sono grandi i coefficienti. Ci sono due scelte principali.</p>
+  <div class="scroll"><table><thead><tr><th>Metodo</th><th>Penalità \(R(\beta)\)</th><th>Effetto</th><th>In KNIME</th></tr></thead><tbody>
+    <tr><td>L1, Lasso</td><td>\(\sum|\beta_i|\)</td><td>porta a zero i coefficienti poco utili: fa selezione delle variabili</td><td>prior «Laplace»</td></tr>
+    <tr><td>L2, Ridge</td><td>\(\tfrac12\sum\beta_i^2\)</td><td>restringe tutti i coefficienti senza azzerarli; meglio quando il target dipende da molte variabili</td><td>prior «Gauss»</td></tr>
+  </tbody></table></div>
+  <figure>
+    <div class="w" id="b17reg"></div>
+    <figcaption>Sei coefficienti stimati senza penalità (a sinistra di ogni riquadro, con \(\lambda=0\)) e come cambiano aumentando \(\lambda\). Nel primo riquadro L1: i coefficienti piccoli arrivano a zero uno dopo l'altro. Nel secondo L2: tutti si accorciano, nessuno si spegne. Illustrazione nel caso più semplice (predittori indipendenti e standardizzati), non i dati della campagna.</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="col">
+  <h2>Quale modello è migliore?</h2>
+  <p>Aggiungere variabili fa sempre crescere un po' la verosimiglianza, anche quando non servono. Per confrontare modelli diversi bisogna quindi pesare la bontà dell'adattamento contro la complessità. L'<strong>AIC</strong> (Akaike Information Criterion) fa esattamente questo:</p>
+  <div class="eq">\[\text{AIC}=-2\ln L(M)+2(k+1)\]</div>
+  <p>dove \(L(M)\) è la verosimiglianza del modello stimato e \(k\) il numero di variabili indipendenti. Si preferisce il modello con l'AIC più basso: è il miglior compromesso fra adattamento e complessità.</p>
+  <div class="ex" data-ex="17c"></div>
+  <p>Un'alternativa è il <strong>test del rapporto di verosimiglianza</strong>, l'analogo del test F della regressione lineare. Si confrontano un modello base e uno esteso con qualche variabile in più; l'ipotesi nulla è che i coefficienti aggiunti siano tutti zero. Se il p-value è piccolo, le variabili aggiunte insieme spiegano qualcosa.</p>
+  <p>Infine gli <strong>pseudo-R²</strong>, che imitano l'R² della regressione lineare ma non si leggono come «varianza spiegata»: servono a confrontare modelli. Il ρ² di McFadden è \(1-\ln L(M)/\ln L(0)\), dove \(L(0)\) è la verosimiglianza del modello con la sola costante; tende a essere più piccolo di un R², e valori fra 0,2 e 0,4 sono già molto buoni. L'R² di Cox e Snell tiene conto della numerosità ma non può arrivare a 1; quello di Nagelkerke lo corregge dividendo per il suo massimo, così 1 diventa raggiungibile.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Dalla probabilità alla classe</h2>
+  <p>Per trasformare una probabilità in una previsione 0 o 1 serve una <strong>soglia</strong> (cut-off): sopra si prevede 1, sotto 0. Il valore di partenza è 0,5; per risultati più affidabili con classi sbilanciate le slide suggeriscono di usare la probabilità a priori, cioè la quota di 1 nei dati. Ogni soglia dà una matrice di confusione diversa, e quindi accuratezza, sensibilità (veri positivi sul totale dei positivi) e specificità (veri negativi sul totale dei negativi) diverse.</p>
+  <p>La <strong>curva ROC</strong> mette insieme tutte le soglie: per ognuna, un punto con in ascissa 1 − specificità (quota di falsi positivi) e in ordinata la sensibilità. Il punto (0, 1) è il modello perfetto; (0, 0) è il modello che dice sempre 0, (1, 1) quello che dice sempre 1. La curva migliore è quella più vicina all'angolo in alto a sinistra, e l'<strong>AUC</strong>, l'area sotto la curva, lo riassume in un numero: 0,5 per un classificatore a caso, 1 per uno perfetto.</p>
+  <figure>
+    <div class="w" id="b17roc"></div>
+    <figcaption>Probabilità previste da un modello logistico per 400 clienti simulati (120 hanno risposto, 280 no). Le barre accese sono i clienti sopra la soglia, cioè previsti «Sì». Muovi la soglia: la matrice di confusione cambia, e il punto arancione scorre sulla curva ROC. La curva e l'AUC invece non cambiano, perché riassumono tutte le soglie insieme.</figcaption>
+  </figure>
+  <div class="ex" data-ex="17d"></div>
+</div></section>
+
+<section class="recap"><div class="col">
+  <h2>La lezione 17 in sintesi</h2>
+  <figure><div class="w" data-mappa="17"></div><figcaption>La lezione in una mappa.</figcaption></figure>
+  <div class="scroll"><table><thead><tr><th>Concetto</th><th>Idea</th><th>Formula o numero</th></tr></thead><tbody>
+    <tr><td>Risposta binaria</td><td>si modella la probabilità, non la classe</td><td>\(\Pr(Y=1\mid X)\)</td></tr>
+    <tr><td>Funzione logistica</td><td>resta fra 0 e 1</td><td>\(\pp=1/(1+e^{-(\bz+\bo x)})\)</td></tr>
+    <tr><td>Odds e logit</td><td>il modello è lineare sui log-odds</td><td>\(\OO=\pp/(1-\pp)\)</td></tr>
+    <tr><td>Coefficiente</td><td>variazione dei log-odds per +1 nel predittore</td><td>ACTIVITY: 0,935</td></tr>
+    <tr><td>Odds ratio</td><td>quante volte cambiano gli odds</td><td>\(e^{0{,}935}=2{,}55\)</td></tr>
+    <tr><td>Stima</td><td>massima verosimiglianza, metodi iterativi</td><td>Newton-Raphson (IRLS), SGD</td></tr>
+    <tr><td>Regolarizzazione</td><td>penalità sui coefficienti grandi</td><td>L1 Laplace, L2 Gauss</td></tr>
+    <tr><td>Confronto</td><td>adattamento contro complessità</td><td>AIC, rapporto di verosimiglianza, pseudo-R²</td></tr>
+    <tr><td>Valutazione</td><td>soglia, matrice, ROC</td><td>AUC: 0,5 caso, 1 perfetto</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="17"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>la regressione logistica è una regressione lineare sui log-odds, e \(e^{\beta}\) dice quante volte cambiano gli odds quando il predittore aumenta di 1</strong>.</p>
+  <p>Nella prossima lezione la stessa formula diventa un neurone: una somma pesata degli input passata in una funzione che la schiaccia. Mettendone tanti in fila si ottiene una rete neurale.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>
+<!-- ===================== LEZIONE 18 ===================== -->
+<article class="lesson" data-n="18" data-docente="D. Tonini" id="lezione-18" data-title="Come impara una rete di neuroni artificiali?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lezione 18 · D. Tonini, slide della lezione 17 «Artificial Neural Networks: Intro, Perceptron and MLP» e caso d'uso sulle frodi</p>
+  <h1>Come impara una rete di neuroni artificiali?</h1>
+  <p class="desc">Dal singolo neurone al percettrone, che impara correggendo i propri errori; perché una retta non basta; come il percettrone multistrato e la discesa del gradiente risolvono i problemi non lineari.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Nella lezione 17 la regressione logistica faceva una somma pesata dei predittori e la passava nella sigmoide. Tieni a mente questa frase: è la descrizione quasi esatta di un neurone artificiale. Questa lezione mette tanti neuroni insieme.</p>
+  <h2>Un cervello fatto di somme pesate</h2>
+  <p>Le fondamenta risalgono al 1943, quando Warren McCulloch e Walter Pitts (un neurofisiologo e un logico americani) proposero il primo modello matematico di una cellula nervosa. Nel 1958 Frank Rosenblatt, psicologo, costruì il <strong>percettrone</strong>, la prima rete neurale implementata come algoritmo capace di imparare.</p>
+  <p>Una <strong>rete neurale artificiale</strong> (ANN, Artificial Neural Network) è un sistema ispirato, alla lontana, al cervello: tante unità di calcolo semplici, i <strong>neuroni</strong>, collegate da canali che trasportano numeri. Ogni unità lavora solo sui propri dati e su ciò che riceve dai collegamenti, quindi il calcolo è distribuito e si presta al parallelismo. La rete impara dagli esempi, come un bambino impara a riconoscere i cani vedendo dei cani, e riesce a generalizzare a casi nuovi.</p>
+  <p>Le reti si distinguono per il modo di imparare (supervisionato, cioè con le risposte giuste negli esempi, oppure non supervisionato), per la topologia (uno strato, più strati, auto-organizzate) e per il tipo di collegamento: nelle reti <strong>feedforward</strong> l'informazione va solo in avanti, senza cicli; nelle reti <strong>ricorrenti</strong> ci sono anelli di ritorno, con dinamiche più complesse. Gli usi analitici sono il raggruppamento (clustering), la classificazione e il riconoscimento di forme, l'approssimazione di funzioni ignote e rumorose, la previsione di serie storiche e la ricerca di anomalie.</p>
+  <div class="scroll"><table><thead><tr><th>Punti di forza</th><th>Limiti</th></tr></thead><tbody>
+    <tr><td>input flessibili: qualunque valore reale, anche molto correlati fra loro</td><td>addestramento lungo e costoso</td></tr>
+    <tr><td>target qualitativo (binario o a più classi) o quantitativo</td><td>rischio di overfitting</td></tr>
+    <tr><td>resistenti agli errori nei dati di addestramento</td><td>scatola nera: è difficile spiegare il legame fra input e output</td></tr>
+    <tr><td>valutazione rapida e dinamiche non lineari</td><td></td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Che cosa impara davvero una rete?</h2>
+  <p>Una rete è fatta di neuroni organizzati in <strong>strati</strong> (layer): uno di input, uno o più nascosti (hidden), uno di output. I neuroni di strati vicini sono uniti da <strong>connessioni</strong> orientate, e ogni connessione ha un <strong>peso</strong>, un numero che rinforza o smorza il segnale che la attraversa.</p>
+  <figure>
+    <div class="w" id="b18net"></div>
+    <figcaption>Una rete feedforward con due input, tre neuroni nascosti e un output. Lo spessore di ogni connessione è la grandezza del suo peso, il colore il segno (verde acqua positivo, rosso negativo). Il riquadro arancione separa ciò che decide chi progetta la rete (numero di strati e di neuroni) da ciò che la rete impara.</figcaption>
+  </figure>
+  <p><strong>L'architettura la sceglie chi progetta la rete; durante l'addestramento la rete impara solo i pesi delle connessioni.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Dentro un neurone</h2>
+  <p>Ogni neurone riceve gli input \(x_j\) (dall'esterno, se è nel primo strato, o dai neuroni dello strato prima), ciascuno con il suo peso \(\ww_j\). Fa due cose in fila. La funzione di input somma gli input pesati e produce l'<strong>input netto</strong>, \(\nt=\sum_j \ww_j x_j\). Poi la <strong>funzione di attivazione</strong>, di solito non lineare, trasforma l'input netto nell'output del neurone, \(f(\nt)\). Le slide assumono che l'output del neurone sia proprio il risultato dell'attivazione.</p>
+  <p>Perché non lineare? Una catena di somme pesate resta una somma pesata: senza la piega dell'attivazione, cento strati varrebbero quanto uno, e la rete non potrebbe imparare forme complicate.</p>
+  <figure>
+    <div class="w" id="b18neuron"></div>
+    <figcaption>Un neurone con due input e un bias \(b\) (che vedrai fra poco). Muovi input, pesi e bias e scegli l'attivazione: il primo riquadro mostra il calcolo, il secondo dove cade l'input netto sulla curva di attivazione. Con la sigmoide il neurone è una regressione logistica.</figcaption>
+  </figure>
+  <p>Le attivazioni più usate sono il <strong>gradino</strong> del percettrone (0 o 1), la <strong>sigmoide logistica</strong> \(e^{\nt}/(1+e^{\nt})\), che va da 0 a 1, la <strong>tangente iperbolica</strong> \(\tanh(\nt)\), che va da −1 a 1, e la <strong>ReLU</strong> (Rectified Linear Unit) \(\max(0,\nt)\), che lascia passare i valori positivi e azzera i negativi. Un percettrone con un'attivazione diversa dal gradino, a rigore, non è più un percettrone: con la sigmoide si chiama neurone sigmoide.</p>
+  <div class="quiz inq" data-quiz="18a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Il percettrone impara dai propri errori</h2>
+  <p>Il <strong>percettrone</strong> è la rete più semplice: un solo neurone, attivazione a gradino. Confronta l'input netto con una soglia \(\tht\) e risponde 1 se la supera, 0 altrimenti. Per questo serve a classificare in due classi.</p>
+  <div class="eq">\[\hat y=\begin{cases}1&\text{se }\sum_j \ww_j x_j\gt\tht\\0&\text{se }\sum_j \ww_j x_j\le\tht\end{cases}\]</div>
+  <p>Come impara? Con la <strong>regola di apprendimento del percettrone</strong>: dopo ogni osservazione, ogni peso cambia di una quantità proporzionale all'errore e all'input corrispondente.</p>
+  <div class="eq">\[\Delta \ww_j=\al\cdot x_j\cdot(y-\hat y)\qquad\qquad \ww_j'=\ww_j+\Delta \ww_j\]</div>
+  <p>Qui \(y\) è il valore vero, \(\hat y\) la risposta del percettrone, \(\al\) il <strong>tasso di apprendimento</strong> (learning rate), una costante fra 0 e 1 scelta prima, spesso 0,1 o 0,2. Se la risposta è giusta l'errore è zero e i pesi restano fermi. Un \(\al\) grande fa imparare in fretta, ma con dati molto variabili la rete può rimbalzare intorno ai pesi giusti senza fermarsi. Nota: nelle slide la definizione a parole scambia i nomi di \(y\) e \(\hat y\); qui si usa la convenzione degli esempi, \(y\) vero e \(\hat y\) previsto.</p>
+  <p>La procedura parte da pesi casuali (di solito fra −1 e 1), presenta le osservazioni una alla volta, corregge i pesi solo quando sbaglia e ricomincia dall'inizio. Un passaggio completo su tutti i dati si chiama <strong>epoca</strong>. Quando un'intera epoca passa senza errori, tutti i \(\Delta\ww\) sono zero e l'addestramento <strong>converge</strong>.</p>
+  <figure>
+    <div class="w" id="b18perc1"></div>
+    <figcaption>Il primo esempio delle slide: due osservazioni, pesi iniziali 0,6 e 0,2, soglia 0,1, tasso di apprendimento 0,2. Avvia l'animazione: ogni riga è un'osservazione presentata al percettrone; l'errore della seconda osservazione abbassa i pesi di 0,08 e 0,02 a ogni epoca, finché alla sesta epoca anche lei finisce sotto la soglia.</figcaption>
+  </figure>
+  <div class="ex" data-ex="18a"></div>
+  <p>Con due soli input si vede che cosa sta facendo il percettrone: l'equazione \(\ww_1x_1+\ww_2x_2=\tht\) è una <strong>retta</strong> nel piano, e il percettrone prevede 1 da una parte e 0 dall'altra. Imparare vuol dire spostare la retta finché separa le due classi.</p>
+  <figure>
+    <div class="w" id="b18perc2"></div>
+    <figcaption>Il secondo esempio delle slide: cinque osservazioni (rosa la classe 1, grigio la classe 0), soglia 0,15 e pesi iniziali −0,3 e 0,5. Il tasso di apprendimento non è indicato nelle slide: qui vale 0,2. Il punto cerchiato è quello presentato; quando è sbagliato la retta si sposta. Alla settima epoca nessun errore: la retta separa le due classi.</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="col">
+  <h2>La soglia diventa un peso: il bias</h2>
+  <p>Il risultato dipende molto dalla soglia \(\tht\), e sceglierla a mano è scomodo. Il trucco è spostarla a sinistra: \(\sum \ww_j x_j-\tht\gt 0\). Chiamando <strong>bias</strong> \(b=-\tht\), la regola diventa \(\sum \ww_j x_j+b\gt 0\). Il bias si tratta come il peso \(\ww_0\) di un input fittizio sempre uguale a 1, e la rete lo impara come gli altri pesi.</p>
+  <p>Il bias è l'intercetta di una regressione: senza, la retta di separazione sarebbe costretta a passare per l'origine. Nelle reti più grandi di solito c'è un bias per ogni neurone.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Quando una retta non basta</h2>
+  <p>Il percettrone traccia un iperpiano (una retta in due dimensioni) e può classificare solo classi <strong>linearmente separabili</strong>. Se nessuna retta separa le due classi, l'algoritmo non converge. L'esempio classico è lo XOR (o esclusivo): vale 1 quando esattamente uno dei due input è 1.</p>
+  <figure>
+    <div class="w" id="b18xor"></div>
+    <figcaption>Nel primo riquadro l'AND: una retta separa l'unico punto rosa dai tre grigi. Nel secondo lo XOR: i due punti rosa stanno su una diagonale e i grigi sull'altra. Trascina le due maniglie arancioni per spostare la retta: con l'AND arrivi a zero errori, con lo XOR almeno un punto resta sempre dalla parte sbagliata.</figcaption>
+  </figure>
+  <p>La soluzione è aggiungere strati. Il <strong>percettrone multistrato</strong> (MLP, Multilayer Perceptron) mette uno o più strati nascosti fra input e output. Lo strato di input passa i valori senza elaborarli; gli strati nascosti estraggono caratteristiche utili per prevedere l'output; lo strato di output funziona come uno nascosto e consegna il risultato. Il nome confonde un po': non è un percettrone con più strati, ma tanti neuroni organizzati in strati, e di solito con attivazione sigmoide invece che a gradino. Per questo un MLP può fare classificazione o regressione.</p>
+  <figure>
+    <div class="w" id="b18reg"></div>
+    <figcaption>Le regioni di decisione che riesce a formare una rete, come nella tabella delle slide. Senza strati nascosti un semipiano; con uno strato nascosto le intersezioni dei semipiani, cioè regioni convesse aperte o chiuse; con due strati nascosti unioni di regioni convesse, cioè forme arbitrarie, limitate solo dal numero di neuroni.</figcaption>
+  </figure>
+  <p>I neuroni del primo strato nascosto tagliano lo spazio in semipiani; quelli del secondo strato li intersecano in regioni convesse; i neuroni di output uniscono le regioni in forme qualsiasi, anche non convesse o staccate. Un MLP con un solo strato nascosto abbastanza grande può approssimare qualunque funzione continua con la precisione voluta; due strati nascosti bastano per moltissimi problemi, quelli molto complessi chiedono reti più profonde.</p>
+  <figure>
+    <div class="w" id="b18play"></div>
+    <figcaption>Un piccolo MLP addestrato nel browser, nello spirito del TensorFlow Playground citato nelle slide. Scegli i dati e il numero di neuroni nascosti, poi avvia: il colore di sfondo è l'output della rete (rosa vicino a 1, azzurro vicino a 0) e cambia mentre la rete impara. Con un solo neurone nascosto lo XOR resta irrisolto; con tre o quattro la rete lo piega.</figcaption>
+  </figure>
+  <div class="quiz inq" data-quiz="18b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Come si addestra un MLP: discesa del gradiente</h2>
+  <p>La regola del percettrone non funziona più: per i neuroni nascosti non esiste un output «vero» con cui confrontarsi. Il metodo più usato è l'<strong>algoritmo di retropropagazione</strong> (backpropagation), che applica la <strong>regola della discesa del gradiente</strong>.</p>
+  <p>Immagina i pesi come un punto in uno spazio con tante dimensioni quanti sono i pesi. L'errore della rete, per esempio la somma dei quadrati degli scarti fra output vero e previsto su tutte le osservazioni, è una funzione di quel punto: una superficie con valli e creste.</p>
+  <div class="eq">\[E(\ww)=\sum_{d}\sum_{k}\big(y_{kd}-\hat y_{kd}\big)^2\qquad\qquad\Delta \ww_i=-\al\,\frac{\partial E}{\partial \ww_i}\]</div>
+  <p>Il gradiente è la direzione in cui l'errore sale più in fretta; la regola fa un piccolo passo, lungo \(\al\), nella direzione opposta. Per calcolare le derivate l'attivazione deve essere continua e derivabile: ecco perché la sigmoide ha sostituito il gradino.</p>
+  <figure>
+    <div class="w" id="b18gd"></div>
+    <figcaption>La discesa del gradiente su un errore con un solo peso e due valli, la più profonda a destra. Scegli il punto di partenza e il tasso di apprendimento, poi avvia: con \(\al\) piccolo la pallina scende piano, con \(\al\) grande rimbalza da una parete all'altra. Partendo da sinistra si ferma nella valle sbagliata, un minimo locale.</figcaption>
+  </figure>
+  <p>La discesa non garantisce errore zero: può fermarsi in un minimo locale o oscillare senza fine. Il rimedio delle slide è ripartire più volte da pesi casuali diversi (random restart) e tenere il risultato migliore.</p>
+  <p>La retropropagazione alterna due fasi, ripetute finché l'errore su un insieme di controllo smette di migliorare o finché si raggiunge il numero massimo di epoche. Nella fase in avanti (feedforward) si calcolano le attivazioni dei neuroni nascosti e poi di quelli di output. Nella fase all'indietro si aggiornano i pesi con la discesa del gradiente, prima quelli fra nascosti e output, poi quelli fra input e nascosti: l'errore viene «propagato all'indietro» strato per strato.</p>
+  <div class="ex" data-ex="18b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Il caso: prevedere le frodi con un MLP in KNIME</h2>
+  <p>Le slide chiudono con un caso: PayPal usa reti neurali contro i frodatori, che diventano sempre più abili, perché servono modelli capaci di riconoscere schemi d'attacco mai visti e di girare in fretta su volumi enormi. L'esercitazione del corso fa la stessa cosa in piccolo, con il workflow «Fraud detection MLP».</p>
+  <p>La prima parte prepara i dati. Le frodi sono pochissime, e un modello addestrato così impara soprattutto a dire «legittima» (il modello pigro della lezione 12). Il workflow riequilibra quindi il training con <strong>SMOTE</strong>, una tecnica che crea esempi sintetici della classe rara interpolando fra esempi vicini, fino a un rapporto 20/80 fra frodi e non frodi. Poi <strong>normalizza</strong> i predittori: con una rete neurale va fatto sempre, perché input su scale diverse spingono i pesi in modo squilibrato e rallentano la discesa del gradiente.</p>
+  <p>La seconda parte prova nove architetture in un ciclo: uno, due o tre strati nascosti, con 10, 20 o 30 neuroni ciascuno. Ogni rete si applica ai dati di test, normalizzati con le stesse regole del training. La terza parte calcola accuratezza, sensibilità e AUC per tutte e nove e sceglie la migliore. Con le frodi conta soprattutto la sensibilità: una frode non vista costa molto più di un controllo in più.</p>
+  <p>Quanti neuroni nascosti? I libri danno regole a occhio: fra la dimensione dello strato di input e quella dell'output (Blum, 1992); \((\text{input}+\text{output})\cdot 2/3\); mai più del doppio degli input (Swingler, 1996; Berry e Linoff, 1997); un numero di pesi non superiore a un trentesimo dei casi di training. Sono solo punti di partenza: alla fine l'architettura si sceglie confrontando le configurazioni sui dati di test o con la validazione incrociata, come fa il ciclo del workflow.</p>
+  <div class="ex" data-ex="18c"></div>
+</div></section>
+
+<section class="recap"><div class="col">
+  <h2>La lezione 18 in sintesi</h2>
+  <figure><div class="w" data-mappa="18"></div><figcaption>La lezione in una mappa.</figcaption></figure>
+  <div class="scroll"><table><thead><tr><th>Concetto</th><th>Idea</th><th>Formula o numero</th></tr></thead><tbody>
+    <tr><td>Neurone</td><td>somma pesata, poi attivazione</td><td>\(f(\sum \ww_j x_j+b)\)</td></tr>
+    <tr><td>Attivazioni</td><td>gradino, sigmoide, tanh, ReLU</td><td>ReLU: \(\max(0,\nt)\)</td></tr>
+    <tr><td>Percettrone</td><td>un neurone a gradino, classi separabili</td><td>\(\Delta \ww_j=\al x_j(y-\hat y)\)</td></tr>
+    <tr><td>Epoca e convergenza</td><td>un passaggio su tutti i dati; stop quando nessun errore</td><td>esempio 1: 6 epoche</td></tr>
+    <tr><td>Bias</td><td>la soglia diventa un peso</td><td>\(b=-\tht\), input fisso 1</td></tr>
+    <tr><td>MLP</td><td>strati nascosti per problemi non lineari</td><td>XOR, regioni convesse e arbitrarie</td></tr>
+    <tr><td>Addestramento</td><td>retropropagazione con discesa del gradiente</td><td>\(\Delta \ww=-\al\,\partial E/\partial \ww\)</td></tr>
+    <tr><td>Rischi</td><td>minimi locali, overfitting, scatola nera</td><td>ripartenze casuali, test</td></tr>
+    <tr><td>Caso frodi</td><td>SMOTE 20/80, normalizzazione, 9 architetture</td><td>accuratezza, sensibilità, AUC</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="18"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>un neurone è una somma pesata con una piega; il percettrone sposta una retta correggendo i propri errori, e per i problemi non lineari servono strati nascosti addestrati con la discesa del gradiente</strong>.</p>
+  <p>Una rete con un solo strato nascosto oggi si chiama poco profonda (shallow); con molti strati si parla di rete profonda, e di deep learning. La prossima lezione lo applica alle immagini, dove un MLP classico avrebbe troppi pesi.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>
+<!-- ===================== LEZIONE 19 ===================== -->
+<article class="lesson" data-n="19" data-docente="D. Tonini" id="lezione-19" data-title="Come fa una rete a riconoscere un'immagine?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lezione 19 · D. Tonini, slide della lezione 18 «Deep Learning for Computer Vision» e caso d'uso sulle immagini del supermercato</p>
+  <h1>Come fa una rete a riconoscere un'immagine?</h1>
+  <p class="desc">Perché un MLP classico fatica con le immagini, come le reti convoluzionali imparano da sole i filtri giusti, che cosa fanno convoluzione, pooling e softmax, e dove stanno oggi i Vision Transformer.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Nella lezione 16 eri tu a decidere quali numeri estrarre da un'immagine: soglia, segmenti, tessitura. Nella lezione 18 hai visto una rete che impara i pesi da sola. Questa lezione mette insieme le due cose: una rete che impara da sola anche quali numeri estrarre.</p>
+  <h2>Che cosa è cambiato negli ultimi dieci anni</h2>
+  <p>Le reti neurali esistono dagli anni Cinquanta, ma solo nell'ultimo decennio sono diventate lo strumento dominante. Le slide indicano tre ragioni: reti più profonde, molti più dati e addestramento molto più veloce grazie alle schede grafiche (GPU) e ai processori dedicati (TPU); in più, funzioni d'errore, architetture e metodi di ottimizzazione migliori. Le famiglie che hanno avuto più successo sono le reti convoluzionali (CNN) per le immagini, le reti ricorrenti (RNN, LSTM, GRU) e i Transformer per le sequenze. I campi di ricerca più caldi: visione artificiale, linguaggio naturale, automazione e robotica, come le auto a guida autonoma.</p>
+  <p>La <strong>visione artificiale</strong> (computer vision) insegna ai computer a vedere: misurare proprietà del mondo dalle immagini, riconoscere oggetti, persone, scene e azioni, cercare e organizzare dati visivi. L'approccio classico, quello della lezione 16, sceglie a mano le feature (con algoritmi come SIFT, SURF e HoG, che descrivono bordi e punti notevoli) e poi addestra un classificatore: un lavoro lungo e legato al dominio. Il <strong>deep learning</strong> costruisce le feature da solo, a partire dai dati di addestramento, unendo estrazione e classificazione in un'unica rete; all'esperto resta da definire la topologia della rete e addestrarla.</p>
+  <p>Le applicazioni più comuni sono la classificazione (che cosa c'è nell'immagine), il rilevamento degli oggetti (che cosa e dove), la segmentazione (a quale oggetto appartiene ogni pixel), la descrizione a parole (captioning) e la generazione di immagini nuove.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Per un computer, un'immagine è un cubo di numeri</h2>
+  <p>Prendi la foto di un gatto larga 248 pixel e alta 400, a colori. Per il computer sono tre tabelle sovrapposte, una per canale di colore (rosso, verde, blu: RGB), con un intero da 0 (nero) a 255 (pieno) in ogni cella: \(248\cdot 400\cdot 3=297.600\) numeri. Il compito è trasformare questo quarto di milione di numeri in una sola parola: «gatto».</p>
+  <p>Per una persona è banale; per un algoritmo no, perché lo stesso gatto produce numeri completamente diversi se cambia il punto di vista, la distanza, la luce, la posa, se è in parte coperto o se si confonde con lo sfondo, e perché esistono gatti molto diversi fra loro (le slide mostrano questi casi in una figura tratta dal corso di Andrej Karpathy a Stanford).</p>
+  <h3>Perché un MLP classico non va bene</h3>
+  <p>Il candidato più ovvio sarebbe l'MLP della lezione 18: un neurone di input per ogni numero dell'immagine, strati nascosti completamente connessi, sigmoide. Va storto in tre modi. I parametri esplodono: già un'immagine 16×16 in bianco e nero con 100 neuroni nascosti e 26 output (le lettere) chiede \((256\cdot 100+100)+(100\cdot 26+26)=28.326\) pesi. La rete non ha alcuna resistenza agli spostamenti: la stessa lettera spostata di due pixel accende input completamente diversi. E la forma dei dati si perde, perché l'immagine viene srotolata in una fila e due pixel vicini non sono più vicini.</p>
+  <div class="ex" data-ex="19a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Tre idee: guardare vicino, riusare, rimpicciolire</h2>
+  <p>Le <strong>reti neurali convoluzionali</strong> (CNN, Convolutional Neural Networks) estendono l'MLP con tre idee, ispirate alle cellule della corteccia visiva che reagiscono solo a una piccola zona del campo visivo e a certe orientazioni. Primo, i <strong>campi recettivi locali</strong>: ogni neurone guarda solo una piccola regione dell'immagine. Secondo, i <strong>pesi condivisi</strong>: lo stesso filtro cerca lo stesso motivo in ogni punto dell'immagine, quindi un bordo è riconosciuto ovunque si trovi. Terzo, il <strong>sottocampionamento</strong>: la rappresentazione si rimpicciolisce strato dopo strato, tenendo le caratteristiche importanti.</p>
+  <p>Una CNN ha due parti. La parte di <strong>apprendimento delle feature</strong> estrae da sola le proprietà utili direttamente dai pixel; la parte di <strong>classificazione</strong> è un MLP classico che trasforma quelle feature in probabilità per classe. Con le immagini 32×32×3 della raccolta CIFAR-10, la sequenza tipica è questa:</p>
+  <div class="scroll"><table><thead><tr><th>Strato</th><th>Che cosa fa</th><th>Volume in uscita</th><th>Parametri da imparare</th></tr></thead><tbody>
+    <tr><td>INPUT</td><td>tiene i pixel grezzi</td><td>32×32×3</td><td>no</td></tr>
+    <tr><td>CONV</td><td>12 filtri scorrono sull'immagine, prodotto scalare con zone locali</td><td>32×32×12</td><td>sì</td></tr>
+    <tr><td>ReLU</td><td>\(\max(0,x)\) elemento per elemento</td><td>32×32×12</td><td>no</td></tr>
+    <tr><td>POOL</td><td>rimpicciolisce larghezza e altezza</td><td>16×16×12</td><td>no</td></tr>
+    <tr><td>FC</td><td>completamente connesso, punteggi delle 10 classi</td><td>1×1×10</td><td>sì</td></tr>
+  </tbody></table></div>
+  <p>CONV, ReLU e POOL di solito si ripetono molte volte prima della parte completamente connessa.</p>
+  <div class="quiz inq" data-quiz="19a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Che cos'è una convoluzione</h2>
+  <p>Molti motivi utili sono molto più piccoli dell'immagine (un bordo, un angolo, una macchia), e lo stesso motivo compare in posti diversi. Invece di un neurone per ogni pixel, conviene addestrare tanti piccoli rivelatori e farli scorrere su tutta l'immagine. Il rivelatore è il <strong>kernel</strong> (o filtro): una piccola matrice di pesi, per esempio 3×3. In ogni posizione si moltiplicano i pesi per i pixel sotto di loro, si somma, e il risultato va in una nuova tabella, la <strong>mappa delle feature</strong> (feature map o activation map).</p>
+  <figure>
+    <div class="w" id="b19conv"></div>
+    <figcaption>Una convoluzione con un kernel 3×3, passo 1 e nessun bordo aggiunto: da un'immagine 10×10 esce una mappa 8×8. Scegli il kernel, avvia l'animazione per vedere il riquadro scorrere e il calcolo di ogni cella, oppure tocca i pixel dell'immagine per disegnare. Nella mappa, il giallo indica valori positivi e il blu negativi. Il rivelatore di bordi delle slide si accende solo dove il disegno cambia.</figcaption>
+  </figure>
+  <p><strong>In una CNN i numeri dei kernel non li sceglie nessuno: sono i pesi della rete</strong>, imparati con la retropropagazione come in un MLP, in modo da ridurre l'errore di classificazione. Ogni filtro impara a riconoscere una caratteristica (un bordo, una curva, un colore); mettendo insieme molti filtri, strato dopo strato, la rete «capisce che cosa sta guardando». Con un'immagine a colori ogni filtro ha tre strati di pesi, uno per canale, che possono essere diversi.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Quanto è grande la mappa: profondità, passo, bordi</h2>
+  <p>Oltre alla dimensione del filtro \(\Fk\), uno strato convoluzionale ha altri tre iperparametri. La <strong>profondità</strong> è il numero di filtri usati insieme, ognuno alla ricerca di qualcosa di diverso: è la terza dimensione del volume in uscita. Il <strong>passo</strong> (stride) \(\Sd\) è di quanti pixel si sposta il filtro a ogni mossa: un passo più grande dà una mappa più piccola. Il <strong>bordo di zeri</strong> (zero padding) \(\Pd\) aggiunge zeri attorno all'immagine, di solito per mantenere la stessa larghezza e altezza fra input e output. Con un input largo \(\Wd\):</p>
+  <div class="eq">\[\text{larghezza in uscita}=\frac{\Wd-\Fk+2\Pd}{\Sd}+1\]</div>
+  <p>Il passo va scelto in modo che il risultato sia un intero. Ogni filtro ha \(\Fk\cdot\Fk\cdot C\) pesi più un bias, dove \(C\) è il numero di canali in ingresso.</p>
+  <figure>
+    <div class="w" id="b19size"></div>
+    <figcaption>Il calcolatore dello strato convoluzionale, che parte dal secondo esempio delle slide: immagine 5×5 con 3 canali, 2 filtri 3×3, passo 2, bordo 1, quindi uscita 3×3×2. Cambia i valori: se la formula non dà un intero, il filtro non si incastra e il riquadro lo segnala in rosso.</figcaption>
+  </figure>
+  <div class="ex" data-ex="19b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Pooling, ReLU e softmax</h2>
+  <p>Lo strato di <strong>pooling</strong> rende la rappresentazione più piccola e maneggevole: riduce larghezza e altezza, quindi parametri e calcoli, e aiuta contro l'overfitting. Lavora su ogni fetta di profondità separatamente, quindi il numero di filtri non cambia. La forma più comune è il max pooling 2×2 con passo 2: di ogni quadratino di quattro numeri tiene il più grande, e scarta il 75% delle attivazioni.</p>
+  <figure>
+    <div class="w" id="b19pool"></div>
+    <figcaption>Max pooling 2×2 con passo 2 sull'esempio classico di Karpathy: ogni colore è un quadratino di quattro celle, e nella mappa piccola finisce il suo massimo. Passa alla media per confronto.</figcaption>
+  </figure>
+  <p>Alla fine, gli strati <strong>completamente connessi</strong> trattano ogni valore delle mappe come un neurone di un MLP e combinano le feature locali in una decisione. L'ultimo strato ha un neurone per classe, e la funzione <strong>softmax</strong> trasforma i loro punteggi in probabilità che sommano a 1: \(e^{s_k}/\sum_j e^{s_j}\).</p>
+  <figure>
+    <div class="w" id="b19soft"></div>
+    <figcaption>La softmax sull'esempio delle slide con quattro etichette: gatto, cane, cappello, tazza. Muovi i punteggi: la probabilità più alta va alla classe con il punteggio più alto, ma conta la distanza fra i punteggi, non il loro valore assoluto (alzandoli tutti di 1 non cambia nulla).</figcaption>
+  </figure>
+  <p>In sintesi: una CNN trasforma l'immagine strato dopo strato, dai pixel alle probabilità delle classi. Gli strati CONV e FC hanno parametri (pesi e bias) e si addestrano con la discesa del gradiente e la retropropagazione; ReLU e POOL applicano una funzione fissa.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Dalle cifre degli assegni a ImageNet</h2>
+  <p><strong>LeNet-5</strong> (Yann LeCun e colleghi, 1998) è la prima vera rete convoluzionale, a 7 strati: riconosceva le cifre scritte a mano e varie banche la usarono per leggere gli assegni digitalizzati in immagini 32×32 in scala di grigi. <strong>AlexNet</strong> (Krizhevsky e colleghi, 2012) vinse la gara ImageNet, una competizione annuale di riconoscimento su oltre mille categorie, con un errore top-5 del 15,3%, più di 10,8 punti sotto il secondo classificato. Poi le reti si sono fatte sempre più profonde, fino alle 152 di ResNet.</p>
+  <figure>
+    <div class="w" id="b19inet"></div>
+    <figcaption>Errore top-5 dei vincitori della gara ImageNet (quota di immagini in cui la classe giusta non è fra le cinque più probabili), dal grafico delle slide (fonte: Lex Fridman). In grigio la visione artificiale classica, in viola il deep learning; la linea tratteggiata è l'errore umano, 5,1%, superato nel 2015. Il grafico arrotonda AlexNet al 16%; il testo delle slide dà 15,3% e 15,4%.</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="col">
+  <h2>Un'alternativa recente: i Vision Transformer</h2>
+  <p>I Transformer sono nati per il linguaggio (lezione 20) e sono arrivati alle immagini con i <strong>Vision Transformer</strong> (ViT). Invece di far scorrere filtri locali, il ViT taglia l'immagine in quadratini che non si sovrappongono, li srotola in vettori e li tratta come le parole di una frase, aggiungendo la posizione di ogni pezzo. Un meccanismo di attenzione (self-attention) confronta ogni pezzo con tutti gli altri, quindi coglie relazioni fra zone lontane dell'immagine, che una CNN vede solo con moduli speciali.</p>
+  <div class="scroll"><table><thead><tr><th>Aspetto</th><th>CNN</th><th>ViT</th></tr></thead><tbody>
+    <tr><td>Dati necessari</td><td>buone prestazioni anche con pochi dati o rumorosi</td><td>serve un grande preaddestramento</td></tr>
+    <tr><td>Interpretabilità</td><td>i filtri corrispondono a bordi, tessiture, gerarchie</td><td>mappe di attenzione globali, meno leggibili localmente</td></tr>
+    <tr><td>Crescita</td><td>oltre una certa profondità rende sempre meno</td><td>migliora con continuità con più dati e parametri</td></tr>
+    <tr><td>Contesto globale</td><td>soprattutto motivi locali</td><td>relazioni a distanza per costruzione</td></tr>
+    <tr><td>Usi tipici</td><td>dati limitati o strutturati, come le immagini mediche</td><td>grandi dataset e sistemi multimodali</td></tr>
+    <tr><td>Stato dell'arte (2025)</td><td>ancora molto efficienti (EfficientNetV2, ConvNeXt), spesso in architetture ibride</td><td>dominanti nel grande preaddestramento, spesso combinati con le CNN</td></tr>
+  </tbody></table></div>
+  <p>CNN e ViT non servono solo a classificare. Le slide elencano modelli pubblicati su Hugging Face per altri compiti: DETR (Facebook, 2020, 41,3 milioni di parametri) per il rilevamento, SegFormer-B0 (NVIDIA, 2021, 3,8 milioni) per la segmentazione, BLIP (Salesforce, 2022, 361 milioni) per descrivere immagini a parole, Stable Diffusion XL (Stability AI, 2023, 2,6 miliardi) per generarle e FLUX.1 Kontext (Black Forest Labs, 2025, 12 miliardi) per modificarle.</p>
+  <div class="quiz inq" data-quiz="19b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Il caso: riconoscere i prodotti sugli scaffali</h2>
+  <p>Per un supermercato, come sono disposti i prodotti sugli scaffali conta per le vendite e per le scorte. Il <em>realogramma</em> fotografa com'è lo scaffale, il <em>planogramma</em> descrive come dovrebbe essere; produrre i realogrammi a mano richiedeva molto lavoro. Con il riconoscimento delle immagini bastano le foto dei prodotti e degli scaffali: una CNN riconosce i prodotti e quanto sono visibili.</p>
+  <p>I dati vengono dal Freiburg Groceries Dataset: 5.000 foto a colori 256×256 di 25 categorie alimentari. L'esercitazione ne usa circa 1.000 di 10 categorie, ridimensionate a 100×100 per ridurre i parametri. Il workflow KNIME «Retail Images CNN» importa le immagini, ricava l'etichetta dal nome della cartella, divide in training e test, ridimensiona, normalizza e mescola le righe. La rete è una variante della ConvNet di LeCun resa più complessa per le immagini a colori: circa 4,5 milioni di pesi, ReLU dopo ogni strato convoluzionale, tasso di apprendimento 0,01.</p>
+  <p>Le regole a occhio di Karpathy per gli iperparametri: filtri piccoli (3×3, al massimo 5×5) con passo 1, filtri grandi come 7×7 solo nel primo strato; pooling 2×2 con passo 2. La memoria però cresce in fretta nei primi strati, e spesso si accetta un compromesso proprio lì: per esempio un primo strato 7×7 con passo 2, o gli 11×11 con passo 4 di AlexNet.</p>
+  <figure>
+    <div class="w" id="b19retail"></div>
+    <figcaption>La sensibilità per categoria della rete preaddestrata per 50 epoche, sui 346 prodotti di test, dalle tabelle KNIME delle slide. L'accuratezza complessiva è 67,1% (κ di Cohen 0,633). Con 5 o 10 epoche di addestramento in aula l'accuratezza è più bassa. Le slide mostrano anche un errore tipico: spezie scambiate per marmellata.</figcaption>
+  </figure>
+  <div class="ex" data-ex="19c"></div>
+</div></section>
+
+<section class="recap"><div class="col">
+  <h2>La lezione 19 in sintesi</h2>
+  <figure><div class="w" data-mappa="19"></div><figcaption>La lezione in una mappa.</figcaption></figure>
+  <div class="scroll"><table><thead><tr><th>Concetto</th><th>Idea</th><th>Formula o numero</th></tr></thead><tbody>
+    <tr><td>Immagine</td><td>un cubo di numeri da 0 a 255</td><td>248 × 400 × 3 = 297.600</td></tr>
+    <tr><td>Limiti dell'MLP</td><td>troppi pesi, niente invarianza, forma persa</td><td>28.326 pesi per 16×16</td></tr>
+    <tr><td>Idee delle CNN</td><td>campi locali, pesi condivisi, sottocampionamento</td><td>feature imparate, poi MLP</td></tr>
+    <tr><td>Convoluzione</td><td>un kernel scorre e fa prodotti scalari</td><td>i kernel sono pesi</td></tr>
+    <tr><td>Dimensioni</td><td>profondità, passo, bordo</td><td>\((\Wd-\Fk+2\Pd)/\Sd+1\)</td></tr>
+    <tr><td>Pooling</td><td>rimpicciolisce, scarta il 75%</td><td>max 2×2, passo 2</td></tr>
+    <tr><td>Softmax</td><td>punteggi in probabilità</td><td>\(e^{s_k}/\sum e^{s_j}\)</td></tr>
+    <tr><td>Storia</td><td>LeNet-5, AlexNet, ResNet</td><td>top-5 da 28% a 2,25%; umani 5,1%</td></tr>
+    <tr><td>ViT</td><td>pezzi d'immagine come parole, attenzione globale</td><td>serve tanto preaddestramento</td></tr>
+    <tr><td>Caso retail</td><td>10 categorie, 100×100, 4,5 milioni di pesi</td><td>accuratezza 67%</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="19"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>una CNN fa scorrere piccoli filtri di pesi sull'immagine, li impara da sola con la retropropagazione e rimpicciolisce le mappe strato dopo strato, fino a un MLP finale che dà le probabilità delle classi</strong>.</p>
+  <p>La prossima lezione passa dalle immagini alle parole: dati in sequenza, dove l'ordine conta, e le reti che hanno portato ai grandi modelli linguistici.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>
+<!-- ===================== LEZIONE 20 ===================== -->
+<article class="lesson" data-n="20" data-docente="D. Tonini" id="lezione-20" data-title="Come fa una rete a capire una frase?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lezione 20 · D. Tonini, slide della lezione 22 «Deep Learning for NLP: from word embeddings to Large Language Models»</p>
+  <h1>Come fa una rete a capire una frase?</h1>
+  <p class="desc">Dati in sequenza, parole trasformate in vettori che ne catturano il significato, reti ricorrenti con memoria, LSTM e infine i Transformer con l'attenzione, la base dei grandi modelli linguistici.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Nella lezione 15 le parole diventavano colonne di una tabella (bag of words) e l'ordine si perdeva. Nella lezione 19 una rete imparava da sola le feature delle immagini. Qui si fa lo stesso con il testo, e l'ordine delle parole torna a contare.</p>
+  <h2>Quando l'ordine fa il significato</h2>
+  <p>I <strong>dati sequenziali</strong> sono elementi ordinati nel tempo o nello spazio, in cui l'ordine è essenziale per capire il significato. Ogni elemento può dipendere da quelli prima, quindi il modello deve tenere conto del contesto. I più comuni sono le serie storiche (dati finanziari, sensori) e il testo; ma anche audio, video e sequenze di DNA. Con le serie storiche si fanno previsioni e si cercano anomalie; con il testo si traduce, si classifica il sentiment e si riconoscono le entità (Named Entity Recognition): nella frase «Giulia era furiosa per aver speso 100 euro a Milano per un pranzo pessimo», Giulia è una persona, 100 euro un valore monetario, Milano un luogo.</p>
+  <p>Le applicazioni si distinguono per il rapporto fra input e output. Nei compiti <strong>uno a molti</strong> un input singolo produce una sequenza: descrivere a parole la foto di un'auto danneggiata, generare musica da una parola. Nei compiti <strong>molti a uno</strong> una sequenza produce un output singolo: classificare un elettrocardiogramma («aritmia»), il sentiment di un commento, l'azione di un video. Nei compiti <strong>molti a molti</strong> sia input sia output sono sequenze, anche di lunghezza diversa: un chatbot, la traduzione, il riconoscimento vocale.</p>
+  <p>Una rete che lavora sul testo deve rispettare tre requisiti. Deve usare il <strong>contesto</strong>: «positivo» è una lode in «piatti gustosi, esperienza positiva» e una brutta notizia in «non vengo a cena, sono positivo al Covid». Deve usare l'<strong>ordine</strong>: «la terapia ha fermato l'aggravarsi della malattia» e «la gravità della malattia ha fermato la terapia» hanno le stesse parole e significati opposti. E deve accettare sequenze di <strong>lunghezza variabile</strong>: un cliente che aggiunge «sono all'estero per lavoro» alla stessa domanda sulla carta di pagamento cambia la risposta giusta.</p>
+  <div class="quiz inq" data-quiz="20a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Perché il linguaggio è difficile per una macchina</h2>
+  <p>Riconoscere un'immagine è difficile; capire il linguaggio lo è ancora di più, perché è pieno di sfumature, sottintesi, modi di dire e gergo. Basta la <strong>polisemia</strong>, una parola con più significati. Le slide la mostrano con la parola italiana «batteria» in un compito di traduzione:</p>
+  <div class="scroll"><table><thead><tr><th>Frase</th><th>Significato</th><th>In inglese</th></tr></thead><tbody>
+    <tr><td>Al liceo suonavo la batteria in un gruppo rock.</td><td>strumento musicale</td><td>drums</td></tr>
+    <tr><td>La nazione invierà una batteria di difesa aerea a corto raggio.</td><td>schieramento militare</td><td>battery</td></tr>
+    <tr><td>Nella nuova casa avremo bisogno di una nuova batteria di pentole.</td><td>gruppo di oggetti simili</td><td>set</td></tr>
+    <tr><td>Lo smartphone si è spento all'improvviso: la batteria era scarica.</td><td>dispositivo di alimentazione</td><td>battery</td></tr>
+    <tr><td>La nuotatrice Federica Pellegrini ha vinto la sua batteria dei 200 stile libero.</td><td>turno di una gara</td><td>heat</td></tr>
+  </tbody></table></div>
+  <p>L'elaborazione del linguaggio naturale (NLP, Natural Language Processing) esiste dagli anni Cinquanta: prima con regole scritte a mano, poi con metodi statistici e machine learning, oggi con il deep learning («NLP neurale»), che ha superato nettamente gli approcci precedenti. Le tappe principali secondo le slide: nel 2003 il primo modello linguistico con una rete feedforward; nel 2013 Word2Vec per creare vettori di parole; nel 2014 le reti ricorrenti LSTM per tradurre una sequenza in un'altra; nel 2015 il meccanismo di attenzione; nel 2017 i Transformer, oggi lo standard; dal 2018 i modelli preaddestrati riutilizzabili; nel 2023-2024 l'integrazione con immagini, video e suono. Funziona benissimo quando ci sono molti dati etichettati; con pochi o nessuno, ancora male.</p>
+  <p>Un sistema di NLP fa una di tre cose: assegna una classe a una frase (il sentiment), produce una sequenza di etichette (le entità), oppure genera un'altra frase (risposte, traduzioni, riassunti). In ogni caso deve risolvere due problemi: codificare la frase in numeri adatti alla rete, e generare in uscita una sequenza di parole o etichette.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Dalle parole ai numeri: one-hot e bag of words</h2>
+  <p>Come si rappresenta il significato di una parola in un computer? Una vecchia soluzione erano i thesaurus come WordNet, elenchi di sinonimi e di relazioni «è un». Utili, ma perdono le sfumature, includono sinonimi offensivi senza segnalarne la connotazione, ignorano i significati nuovi, sono soggettivi, costano lavoro umano e non permettono di calcolare quanto due parole si somigliano.</p>
+  <p>Il modo più semplice di trasformare parole in numeri è la codifica <strong>one-hot</strong>: un vettore con tanti posti quante sono le parole del vocabolario, tutti a 0 tranne un 1 nel posto della parola. Sommando i vettori di una frase si ottiene la <strong>bag of words</strong> della lezione 15: quante volte compare ogni parola.</p>
+  <figure>
+    <div class="w" id="b20bow"></div>
+    <figcaption>La frase delle slide codificata one-hot: una riga per parola della frase, una colonna per parola del vocabolario. La riga sotto è la bag of words. Scrivi un'altra frase per vedere crescere la matrice: quasi tutto è zero, e due colonne non dicono nulla di quanto due parole si somiglino.</figcaption>
+  </figure>
+  <p>Questa codifica è limitata, perché ogni colonna è indipendente dalle altre e non c'è alcuna relazione fra parole, ed è inefficiente, perché la matrice è enorme (larga quanto il vocabolario) e quasi tutta piena di zeri.</p>
+  <div class="ex" data-ex="20a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Una parola si conosce dalla compagnia che frequenta</h2>
+  <p>L'alternativa sono gli <strong>word embedding</strong>: vettori densi (senza zeri), molto più corti del vocabolario, in cui parole con significato simile hanno vettori vicini. L'idea di partenza è l'<strong>ipotesi distribuzionale</strong>: il significato di una parola è dato dalle parole che le compaiono spesso vicino. Il linguista John Rupert Firth la riassunse nel 1957 così: «conoscerai una parola dalla compagnia che frequenta». Le parole intorno a «birra» e quelle intorno a «vino» si somigliano, quindi i loro vettori si somiglieranno.</p>
+  <p>Nell'esempio delle slide, le parole FILM, STORY e CHARACTERS hanno vettori a 9 dimensioni quasi proporzionali, mentre BUGS è lontana. La vicinanza si misura con la <strong>similarità del coseno</strong>: il coseno dell'angolo fra due vettori, 1 se puntano nella stessa direzione, 0 se sono perpendicolari.</p>
+  <div class="eq">\[\cos(\mathbf a,\mathbf b)=\frac{\mathbf a\cdot\mathbf b}{\lVert\mathbf a\rVert\,\lVert\mathbf b\rVert}\]</div>
+  <figure>
+    <div class="w" id="b20emb"></div>
+    <figcaption>L'esempio a due dimensioni delle slide: nove parole di due frasi («deep learning simplifies the process» e «artificial intelligence supports the decisions») con le coordinate e₁ ed e₂. Tocca una parola: le linee la collegano alle altre, più spesse quanto più alta è la similarità del coseno. Le coppie di significato vicino (simplifies e supports, process e decisions) puntano nella stessa direzione. Le slide danno a «the» valori leggermente diversi nelle due frasi; qui si usano quelli della prima.</figcaption>
+  </figure>
+  <div class="ex" data-ex="20b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Come si imparano i vettori: Word2Vec</h2>
+  <p>I numeri degli embedding non si scrivono a mano: sono pesi di una rete neurale. Ci sono tre strade: una rete costruita apposta per ottenere gli embedding, uno o più strati di embedding dentro una rete addestrata per un altro scopo, oppure embedding già preaddestrati. Più dimensioni catturano relazioni più fini, ma chiedono più dati.</p>
+  <p><strong>Word2Vec</strong> (Tomas Mikolov e colleghi, Google, 2013) segue la prima strada. Prende un grande corpus di testo e lo scorre posizione per posizione: in ogni posizione c'è una parola centrale e, entro una finestra di ampiezza fissa, le parole di contesto. La rete, con un solo strato nascosto e senza funzione di attivazione, riceve e restituisce parole codificate one-hot, e impara a prevedere le une dalle altre. Gli embedding sono i pesi addestrati fra l'input e lo strato nascosto.</p>
+  <figure>
+    <div class="w" id="b20win"></div>
+    <figcaption>La finestra che scorre sulla frase delle slide. Avvia: la parola centrale è in giallo, il contesto in azzurro, e sotto compaiono gli esempi di addestramento. Con skip-gram ogni coppia (centro → una parola di contesto) è un esempio; con CBOW il contesto intero prevede il centro. Cambia l'ampiezza della finestra e guarda quanti esempi nascono.</figcaption>
+  </figure>
+  <p>Le due varianti si comportano in modo diverso. <strong>CBOW</strong> (Continuous Bag of Words) prevede la parola centrale dal contesto: si addestra più in fretta e impara meglio le relazioni sintattiche (il vettore di «dog» vicino a quello di «dogs»). <strong>Skip-gram</strong> prevede il contesto dalla parola centrale: funziona bene anche con corpus piccoli, impara meglio le relazioni semantiche («dog» vicino a «cat») e rappresenta meglio le parole rare. L'addestramento è <strong>auto-supervisionato</strong>: è supervisionato perché la rete prevede qualcosa, ma nessuno deve etichettare nulla, perché le risposte sono già nel testo.</p>
+  <div class="ex" data-ex="20c"></div>
+  <p>Word2Vec però ha un limite: ogni parola ha un solo vettore, lo stesso in ogni frase (embedding <strong>statico</strong>). «Batteria» finisce in una media dei suoi cinque significati che non ne rappresenta bene nessuno. Servono embedding <strong>contestuali</strong>, calcolati dalla frase intera: con le reti ricorrenti (LSTM bidirezionali, ELMo) oppure con i Transformer (BERT, GPT-2, XLNet).</p>
+  <div class="quiz inq" data-quiz="20b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Una rete con la memoria: le RNN</h2>
+  <p>Una rete feedforward potrebbe prevedere la parola successiva di «all'inizio della lezione, tutti gli studenti aprirono i loro...» guardando una finestra fissa delle ultime quattro parole. Ma la finestra fissa non gestisce lunghezze diverse ed è quasi sempre troppo corta, e la rete non condivide i parametri: la stessa parola in due posizioni viene moltiplicata per pesi completamente diversi.</p>
+  <p>Le <strong>reti neurali ricorrenti</strong> (RNN, Recurrent Neural Networks) hanno un anello di ritorno: leggono le parole una alla volta e si portano dietro uno <strong>stato nascosto</strong> \(\hh_t\), la memoria di ciò che hanno letto. Invece di tanti strati diversi, c'è un solo strato ripetuto a ogni passo con gli stessi pesi:</p>
+  <div class="eq">\[\hh_t=f\big(w_h\cdot \hh_{t-1}+w_x\cdot x_t+b_h\big)\qquad\qquad y_t=g\big(w_y\cdot \hh_t+b_y\big)\]</div>
+  <p>La funzione \(f\) è di solito la tangente iperbolica. Lo stesso schema, «srotolato» nel tempo, si adatta ai quattro tipi di compito: uno a molti (descrizione di un prodotto da una foto, referto da una radiografia), molti a uno (sentiment di una recensione, guasto di una macchina dai sensori), molti a molti sincrono (un'etichetta per ogni parola, come le categorie grammaticali o le entità) e asincrono (traduzione, chatbot, previsione dei prossimi mesi).</p>
+  <figure>
+    <div class="w" id="b20rnn"></div>
+    <figcaption>Una RNN molti a uno che legge una recensione parola per parola. Ogni parola porta un segnale (verde positivo, rosso negativo, per semplicità un solo numero); il cerchio è lo stato nascosto, che mescola la memoria con la parola nuova. Avvia, poi cambia il peso della memoria \(w_h\): con un peso piccolo conta quasi solo l'ultima parola, con un peso grande anche quelle lontane. Valori illustrativi, non un modello addestrato.</figcaption>
+  </figure>
+  <p>Rispetto alla rete feedforward, la RNN accetta input di qualunque lunghezza senza crescere di dimensione, usa la storia passata e condivide i pesi nel tempo. I difetti: il calcolo è lento perché sequenziale, non vede l'input futuro, e fatica a ricordare informazioni lontane a causa del problema del <strong>gradiente che svanisce o esplode</strong>: tornando indietro di \(k\) passi, l'effetto di una parola viene moltiplicato \(k\) volte per lo stesso peso.</p>
+  <figure>
+    <div class="w" id="b20vg"></div>
+    <figcaption>Quanto pesa, all'ultimo passo, una parola letta \(k\) passi prima, se a ogni passo il segnale si moltiplica per \(|w_h|\) (una semplificazione del gradiente). Sotto 1 il contributo svanisce in fretta; sopra 1 esplode.</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="col">
+  <h2>Ricordare più a lungo: le LSTM</h2>
+  <p>La memoria di una RNN semplice è corta perché lo stato nascosto viene riscritto a ogni passo. Le <strong>LSTM</strong> (Long Short-Term Memory) aggiungono una memoria separata a lungo termine, lo stato della cella \(c_t\), e tre <strong>cancelli</strong> (gate) che regolano il flusso. Il cancello di oblio (forget gate) decide quanta memoria a lungo termine tenere. Il cancello di input decide quale informazione nuova, combinazione della memoria breve e dell'input corrente, aggiungere. Il cancello di output usa input, memoria breve e memoria lunga aggiornata per produrre la nuova memoria breve e l'output.</p>
+  <figure>
+    <div class="w" id="b20lstm"></div>
+    <figcaption>Una cella di memoria semplificata, \(c_t=f\cdot c_{t-1}+i\cdot x_t\), che legge una sequenza con un'informazione importante solo al primo passo. Con il cancello di oblio vicino a 1 l'informazione sopravvive fino alla fine; vicino a 0 si perde subito, come in una RNN semplice. Illustrazione del meccanismo, non le equazioni complete della LSTM.</figcaption>
+  </figure>
+  <p>Una LSTM si usa per tutti i compiti delle RNN. Per il sentiment si mette uno <strong>strato di embedding</strong> davanti: testo, embedding, strato LSTM, strato denso, softmax. Così la rete impara insieme embedding e classificatore, ma l'addestramento dura di più perché i parametri sono molti di più; e con pochi dati, embedding preaddestrati su un corpus grande e poi congelati funzionano meglio. Dopo il 2017, le slide mostrano l'ascesa e il declino delle LSTM: i Transformer le hanno quasi sostituite.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>L'attenzione è tutto ciò che serve</h2>
+  <p>I <strong>Transformer</strong> sono stati introdotti nel 2017 da Ashish Vaswani e colleghi (Google) nell'articolo «Attention Is All You Need». In grande sono fatti di due blocchi: un <strong>encoder</strong> che elabora la sequenza in ingresso e un <strong>decoder</strong> che produce quella in uscita. Il cuore è il meccanismo di <strong>attenzione</strong>, che permette al modello di capire quanto ogni parola conta per ogni altra.</p>
+  <p>Prendi «I arrived at the bank after crossing the river». «Bank» è la riva o la banca? Per calcolare la nuova rappresentazione di «bank», il Transformer la confronta con tutte le altre parole e assegna a ciascuna un <strong>punteggio di attenzione</strong>; «river» toglie l'ambiguità e ottiene il punteggio più alto. I punteggi fanno da pesi in una media delle rappresentazioni di tutte le parole, che passa poi in una rete completamente connessa.</p>
+  <figure>
+    <div class="w" id="b20att"></div>
+    <figcaption>L'esempio delle slide. Tocca una parola: le barre e le linee mostrano quanta attenzione dedica alle altre (i pesi sommano a 1). I valori sono illustrativi, scelti per mostrare il meccanismo, non calcolati da un modello vero.</figcaption>
+  </figure>
+  <p>I Transformer leggono la frase tutta insieme invece che parola per parola: risolvono le dipendenze a distanza e si parallelizzano molto meglio delle RNN, quindi si addestrano più in fretta su hardware moderno. La posizione delle parole si conserva con la <strong>codifica posizionale</strong>. Pro: altissima qualità e parallelismo. Contro: costi di calcolo e tempi di addestramento.</p>
+  <div class="scroll"><table><thead><tr><th>Tipo</th><th>Esempio</th><th>Che cosa fa</th></tr></thead><tbody>
+    <tr><td>solo encoder</td><td>BERT</td><td>capisce e rappresenta il testo: classificazione, embedding</td></tr>
+    <tr><td>solo decoder</td><td>GPT</td><td>genera testo prevedendo la parola successiva dal contesto precedente</td></tr>
+    <tr><td>encoder-decoder</td><td>T5, il Transformer originale</td><td>trasforma una sequenza in un'altra: traduzione, riassunto</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Modelli preaddestrati e grandi modelli linguistici</h2>
+  <p>I <strong>modelli preaddestrati</strong> sono reti, quasi sempre Transformer, addestrate su corpus enormi: imparano rappresentazioni generali del linguaggio che si riusano per compiti specifici senza ripartire da zero. Google BERT (Bidirectional Encoder Representations from Transformers) è uno dei più noti. Per adattarli a un compito ci sono due strategie: usare le rappresentazioni come feature per un altro modello (approccio <em>feature-based</em>) oppure continuare l'addestramento sui propri dati (<em>fine-tuning</em>).</p>
+  <p>Il numero di parametri è cresciuto di ordini di grandezza, fino ai grandi modelli linguistici (LLM): GPT, LLaMA, Claude, Falcon, Gemini e molti altri; per GPT-4 il numero di parametri non è stato reso pubblico. Le slide li classificano su due assi: generalisti o specializzati (come BloombergGPT, per la finanza), e per accesso.</p>
+  <div class="scroll"><table><thead><tr><th>Accesso</th><th>Che cosa è pubblico</th><th>Esempi</th></tr></thead><tbody>
+    <tr><td>chiuso</td><td>niente: si usa solo tramite API o piattaforme controllate, licenza proprietaria</td><td>GPT-4, Claude, Gemini</td></tr>
+    <tr><td>pesi aperti</td><td>i pesi, con licenze più restrittive; codice in parte chiuso; uso e fine-tuning con limiti</td><td>LLaMA, Falcon, Gemma</td></tr>
+    <tr><td>open source</td><td>codice e pesi, licenze aperte: modifica, fine-tuning e uso in locale</td><td>Pythia, Mistral, OpenLLaMA</td></tr>
+  </tbody></table></div>
+  <p>Per un'azienda la prima scelta è fra modelli aperti e chiusi. Un modello aperto dà flessibilità, perché si può adattare ai bisogni dell'azienda, ma costa in gestione, manutenzione e fine-tuning. Un modello chiuso è semplice da gestire, ma si ha poco o nessun controllo sui suoi elementi essenziali: la domanda da farsi è se il modello sia un asset strategico per l'azienda.</p>
+</div></section>
+
+<section class="recap"><div class="col">
+  <h2>La lezione 20 in sintesi</h2>
+  <figure><div class="w" data-mappa="20"></div><figcaption>La lezione in una mappa.</figcaption></figure>
+  <div class="scroll"><table><thead><tr><th>Concetto</th><th>Idea</th><th>Esempio o formula</th></tr></thead><tbody>
+    <tr><td>Dati sequenziali</td><td>contano contesto, ordine, lunghezza</td><td>uno a molti, molti a uno, molti a molti</td></tr>
+    <tr><td>One-hot e bag of words</td><td>sparsi, nessuna relazione fra parole</td><td>«the»: 2, «of»: 2</td></tr>
+    <tr><td>Word embedding</td><td>vettori densi, significati vicini</td><td>similarità del coseno</td></tr>
+    <tr><td>Word2Vec</td><td>auto-supervisionato, finestra di contesto</td><td>CBOW (centro) e skip-gram (contesto)</td></tr>
+    <tr><td>Statico o contestuale</td><td>un vettore per parola o uno per frase</td><td>«batteria»</td></tr>
+    <tr><td>RNN</td><td>stato nascosto, stessi pesi a ogni passo</td><td>\(\hh_t=f(w_h \hh_{t-1}+w_x x_t+b_h)\)</td></tr>
+    <tr><td>LSTM</td><td>memoria lunga con tre cancelli</td><td>oblio, input, output</td></tr>
+    <tr><td>Transformer</td><td>attenzione, tutto in parallelo</td><td>«bank» guarda «river»</td></tr>
+    <tr><td>Tipi</td><td>encoder, decoder, encoder-decoder</td><td>BERT, GPT, T5</td></tr>
+    <tr><td>LLM</td><td>chiusi, pesi aperti, open source</td><td>flessibilità contro facilità</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="20"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>le parole diventano vettori densi in cui la vicinanza è somiglianza di significato; le RNN li leggono in fila con una memoria corta, i Transformer li guardano tutti insieme con l'attenzione</strong>.</p>
+  <p>Qui finiscono le slide della parte di D. Tonini disponibili nella cartella del corso. La pagina successiva riassume le sue lezioni in una cassetta degli attrezzi.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>
+<!-- ===================== LEZIONE 120 ===================== -->
+<article class="lesson" data-n="120" data-label="Riepilogo 17-20" data-docente="D. Tonini" id="lezione-120" data-title="Che cosa serve sapere della terza parte del corso?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Riepilogo · lezioni 17-20 di D. Tonini</p>
+  <h1>Che cosa serve sapere della terza parte del corso?</h1>
+  <p class="desc">La regressione logistica e le reti neurali come cassetta degli attrezzi: quale modello per quali dati, le formule da ricordare, gli iperparametri da scegliere, esercizi di calcolo e un quiz finale misto.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Questa pagina non aggiunge argomenti: rimette in ordine quelli della terza parte. Il numero fra parentesi rimanda alla lezione in cui ogni cosa è spiegata.</p>
+  <h2>Il percorso in una mappa</h2>
+  <figure>
+    <div class="w" data-mappa="120"></div>
+    <figcaption>Dal neurone singolo ai grandi modelli linguistici: ogni ramo è un passo, con le lezioni che lo trattano.</figcaption>
+  </figure>
+  <p class="stmt"><strong>Il filo:</strong> la regressione logistica è un neurone con la sigmoide; tanti neuroni in strati imparano forme non lineari con la discesa del gradiente; per le immagini i pesi si condividono in filtri che scorrono; per il testo le parole diventano vettori e una memoria (RNN, LSTM) o l'attenzione (Transformer) ne legge l'ordine.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Quale modello per quali dati</h2>
+  <div class="scroll"><table><thead><tr><th>Situazione</th><th>Strumento</th><th>Perché</th><th>Lezione</th></tr></thead><tbody>
+    <tr><td>target sì/no, serve spiegare l'effetto di ogni variabile</td><td>regressione logistica</td><td>coefficienti e odds ratio leggibili, p-value</td><td>17</td></tr>
+    <tr><td>tante colonne, rischio di overfitting</td><td>logistica regolarizzata</td><td>L1 seleziona le variabili, L2 restringe</td><td>17</td></tr>
+    <tr><td>classi separabili da una retta</td><td>percettrone</td><td>converge in poche epoche</td><td>18</td></tr>
+    <tr><td>dati tabellari con relazioni non lineari</td><td>MLP</td><td>strati nascosti, regioni arbitrarie</td><td>18</td></tr>
+    <tr><td>immagini, pochi dati</td><td>CNN</td><td>filtri locali e condivisi, pochi parametri</td><td>19</td></tr>
+    <tr><td>immagini, enorme preaddestramento</td><td>Vision Transformer</td><td>attenzione globale, scala con i dati</td><td>19</td></tr>
+    <tr><td>testo: somiglianza fra parole</td><td>word embedding (Word2Vec)</td><td>vettori densi, coseno</td><td>20</td></tr>
+    <tr><td>sequenze brevi, ordine importante</td><td>RNN, LSTM</td><td>memoria; LSTM per dipendenze lunghe</td><td>20</td></tr>
+    <tr><td>testo con contesto lungo, generazione</td><td>Transformer, LLM preaddestrati</td><td>attenzione, parallelismo, fine-tuning</td><td>20</td></tr>
+  </tbody></table></div>
+  <figure>
+    <div class="w" data-mappa="120a"></div>
+    <figcaption>Regressione logistica e reti neurali: i concetti che tornano in tutte e quattro le lezioni.</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="col">
+  <h2>Formule da tenere a portata di mano</h2>
+  <div class="scroll"><table><thead><tr><th>Che cosa</th><th>Formula</th><th>Esempio del corso</th><th>Lezione</th></tr></thead><tbody>
+    <tr><td>sigmoide</td><td>\(\pi=1/(1+e^{-z})\)</td><td>uomo attivo, 40 anni: 74,6%</td><td>17</td></tr>
+    <tr><td>odds e logit</td><td>\(O=\pi/(1-\pi)\), \(\ln O=\beta_0+\beta_1x_1+\dots\)</td><td>\(\pi=0{,}75\) → \(O=3\)</td><td>17</td></tr>
+    <tr><td>odds ratio</td><td>\(e^{\beta_k}\)</td><td>ACTIVITY: \(e^{0{,}935}=2{,}55\)</td><td>17</td></tr>
+    <tr><td>AIC</td><td>\(-2\ln L(M)+2(k+1)\)</td><td>1215,9</td><td>17</td></tr>
+    <tr><td>neurone</td><td>\(f(\sum w_jx_j+b)\)</td><td>ReLU: \(\max(0,net)\)</td><td>18</td></tr>
+    <tr><td>regola del percettrone</td><td>\(\Delta w_j=\alpha x_j(y-\hat y)\)</td><td>\(0{,}2\cdot0{,}4\cdot(-1)=-0{,}08\)</td><td>18</td></tr>
+    <tr><td>discesa del gradiente</td><td>\(\Delta w=-\alpha\,\partial E/\partial w\)</td><td>α troppo grande: rimbalzi</td><td>18</td></tr>
+    <tr><td>uscita di uno strato CONV</td><td>\((W-F+2P)/S+1\)</td><td>5×5, F 3, P 1, S 2 → 3</td><td>19</td></tr>
+    <tr><td>parametri di uno strato CONV</td><td>\((F\cdot F\cdot C+1)\cdot K\)</td><td>12 filtri 5×5×3: 912</td><td>19</td></tr>
+    <tr><td>softmax</td><td>\(e^{s_k}/\sum_j e^{s_j}\)</td><td>punteggi uguali → probabilità uguali</td><td>19</td></tr>
+    <tr><td>similarità del coseno</td><td>\(\mathbf a\cdot\mathbf b/(\lVert\mathbf a\rVert\lVert\mathbf b\rVert)\)</td><td>simplifies-supports 0,996</td><td>20</td></tr>
+    <tr><td>RNN</td><td>\(h_t=f(w_hh_{t-1}+w_xx_t+b_h)\)</td><td>stessi pesi a ogni passo</td><td>20</td></tr>
+  </tbody></table></div>
+  <div class="ex" data-ex="120a"></div>
+  <div class="ex" data-ex="120b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Scelte da fare quando si addestra una rete</h2>
+  <div class="scroll"><table><thead><tr><th>Scelta</th><th>Regola pratica</th><th>Lezione</th></tr></thead><tbody>
+    <tr><td>soglia di classificazione</td><td>0,5 di partenza; con classi rare la quota a priori, o la soglia dei costi</td><td>17</td></tr>
+    <tr><td>tasso di apprendimento</td><td>0,1-0,2 nel percettrone; troppo grande rimbalza, troppo piccolo è lento</td><td>18</td></tr>
+    <tr><td>neuroni nascosti</td><td>fra input e output, (input + output) · 2/3, mai oltre il doppio degli input; poi confrontare sul test</td><td>18</td></tr>
+    <tr><td>preparazione</td><td>normalizzare sempre i predittori; con classi rare SMOTE solo sul training</td><td>18</td></tr>
+    <tr><td>minimi locali</td><td>ripartire da pesi casuali diversi</td><td>18</td></tr>
+    <tr><td>filtri convoluzionali</td><td>3×3 o 5×5 con passo 1; 7×7 o più solo nel primo strato</td><td>19</td></tr>
+    <tr><td>pooling</td><td>max 2×2 con passo 2</td><td>19</td></tr>
+    <tr><td>embedding</td><td>preaddestrati e congelati con pochi dati; addestrati con la rete se i dati sono tanti</td><td>20</td></tr>
+    <tr><td>modello linguistico</td><td>aperto per controllo e fine-tuning, chiuso per semplicità</td><td>20</td></tr>
+  </tbody></table></div>
+  <figure>
+    <div class="w" data-mappa="120b"></div>
+    <figcaption>Immagini e testo: come le reti profonde trasformano dati non tabellari in numeri.</figcaption>
+  </figure>
+  <div class="ex" data-ex="120c"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="120"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa parte dovesse restarti una sola cosa: <strong>ogni rete è fatta di somme pesate e pieghe non lineari; cambia solo il modo in cui i pesi guardano i dati, tutti insieme (MLP), a pezzi che scorrono (CNN) o in fila con memoria e attenzione (RNN, Transformer)</strong>.</p>
+  <p>Nella cartella del corso ci sono le slide delle lezioni 17, 18 e 22 di Tonini, più i casi d'uso: se arriveranno le altre, si aggiungeranno qui.</p>
   <nav class="navend" aria-label="Altre lezioni"></nav>
 </div></section>
 </article>

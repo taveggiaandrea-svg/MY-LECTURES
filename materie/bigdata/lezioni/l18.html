@@ -1,0 +1,140 @@
+<article class="lesson" data-n="18" data-docente="D. Tonini" id="lezione-18" data-title="Come impara una rete di neuroni artificiali?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lezione 18 · D. Tonini, slide della lezione 17 «Artificial Neural Networks: Intro, Perceptron and MLP» e caso d'uso sulle frodi</p>
+  <h1>Come impara una rete di neuroni artificiali?</h1>
+  <p class="desc">Dal singolo neurone al percettrone, che impara correggendo i propri errori; perché una retta non basta; come il percettrone multistrato e la discesa del gradiente risolvono i problemi non lineari.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Nella lezione 17 la regressione logistica faceva una somma pesata dei predittori e la passava nella sigmoide. Tieni a mente questa frase: è la descrizione quasi esatta di un neurone artificiale. Questa lezione mette tanti neuroni insieme.</p>
+  <h2>Un cervello fatto di somme pesate</h2>
+  <p>Le fondamenta risalgono al 1943, quando Warren McCulloch e Walter Pitts (un neurofisiologo e un logico americani) proposero il primo modello matematico di una cellula nervosa. Nel 1958 Frank Rosenblatt, psicologo, costruì il <strong>percettrone</strong>, la prima rete neurale implementata come algoritmo capace di imparare.</p>
+  <p>Una <strong>rete neurale artificiale</strong> (ANN, Artificial Neural Network) è un sistema ispirato, alla lontana, al cervello: tante unità di calcolo semplici, i <strong>neuroni</strong>, collegate da canali che trasportano numeri. Ogni unità lavora solo sui propri dati e su ciò che riceve dai collegamenti, quindi il calcolo è distribuito e si presta al parallelismo. La rete impara dagli esempi, come un bambino impara a riconoscere i cani vedendo dei cani, e riesce a generalizzare a casi nuovi.</p>
+  <p>Le reti si distinguono per il modo di imparare (supervisionato, cioè con le risposte giuste negli esempi, oppure non supervisionato), per la topologia (uno strato, più strati, auto-organizzate) e per il tipo di collegamento: nelle reti <strong>feedforward</strong> l'informazione va solo in avanti, senza cicli; nelle reti <strong>ricorrenti</strong> ci sono anelli di ritorno, con dinamiche più complesse. Gli usi analitici sono il raggruppamento (clustering), la classificazione e il riconoscimento di forme, l'approssimazione di funzioni ignote e rumorose, la previsione di serie storiche e la ricerca di anomalie.</p>
+  <div class="scroll"><table><thead><tr><th>Punti di forza</th><th>Limiti</th></tr></thead><tbody>
+    <tr><td>input flessibili: qualunque valore reale, anche molto correlati fra loro</td><td>addestramento lungo e costoso</td></tr>
+    <tr><td>target qualitativo (binario o a più classi) o quantitativo</td><td>rischio di overfitting</td></tr>
+    <tr><td>resistenti agli errori nei dati di addestramento</td><td>scatola nera: è difficile spiegare il legame fra input e output</td></tr>
+    <tr><td>valutazione rapida e dinamiche non lineari</td><td></td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Che cosa impara davvero una rete?</h2>
+  <p>Una rete è fatta di neuroni organizzati in <strong>strati</strong> (layer): uno di input, uno o più nascosti (hidden), uno di output. I neuroni di strati vicini sono uniti da <strong>connessioni</strong> orientate, e ogni connessione ha un <strong>peso</strong>, un numero che rinforza o smorza il segnale che la attraversa.</p>
+  <figure>
+    <div class="w" id="b18net"></div>
+    <figcaption>Una rete feedforward con due input, tre neuroni nascosti e un output. Lo spessore di ogni connessione è la grandezza del suo peso, il colore il segno (verde acqua positivo, rosso negativo). Il riquadro arancione separa ciò che decide chi progetta la rete (numero di strati e di neuroni) da ciò che la rete impara.</figcaption>
+  </figure>
+  <p><strong>L'architettura la sceglie chi progetta la rete; durante l'addestramento la rete impara solo i pesi delle connessioni.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Dentro un neurone</h2>
+  <p>Ogni neurone riceve gli input \(x_j\) (dall'esterno, se è nel primo strato, o dai neuroni dello strato prima), ciascuno con il suo peso \(\ww_j\). Fa due cose in fila. La funzione di input somma gli input pesati e produce l'<strong>input netto</strong>, \(\nt=\sum_j \ww_j x_j\). Poi la <strong>funzione di attivazione</strong>, di solito non lineare, trasforma l'input netto nell'output del neurone, \(f(\nt)\). Le slide assumono che l'output del neurone sia proprio il risultato dell'attivazione.</p>
+  <p>Perché non lineare? Una catena di somme pesate resta una somma pesata: senza la piega dell'attivazione, cento strati varrebbero quanto uno, e la rete non potrebbe imparare forme complicate.</p>
+  <figure>
+    <div class="w" id="b18neuron"></div>
+    <figcaption>Un neurone con due input e un bias \(b\) (che vedrai fra poco). Muovi input, pesi e bias e scegli l'attivazione: il primo riquadro mostra il calcolo, il secondo dove cade l'input netto sulla curva di attivazione. Con la sigmoide il neurone è una regressione logistica.</figcaption>
+  </figure>
+  <p>Le attivazioni più usate sono il <strong>gradino</strong> del percettrone (0 o 1), la <strong>sigmoide logistica</strong> \(e^{\nt}/(1+e^{\nt})\), che va da 0 a 1, la <strong>tangente iperbolica</strong> \(\tanh(\nt)\), che va da −1 a 1, e la <strong>ReLU</strong> (Rectified Linear Unit) \(\max(0,\nt)\), che lascia passare i valori positivi e azzera i negativi. Un percettrone con un'attivazione diversa dal gradino, a rigore, non è più un percettrone: con la sigmoide si chiama neurone sigmoide.</p>
+  <div class="quiz inq" data-quiz="18a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Il percettrone impara dai propri errori</h2>
+  <p>Il <strong>percettrone</strong> è la rete più semplice: un solo neurone, attivazione a gradino. Confronta l'input netto con una soglia \(\tht\) e risponde 1 se la supera, 0 altrimenti. Per questo serve a classificare in due classi.</p>
+  <div class="eq">\[\hat y=\begin{cases}1&\text{se }\sum_j \ww_j x_j\gt\tht\\0&\text{se }\sum_j \ww_j x_j\le\tht\end{cases}\]</div>
+  <p>Come impara? Con la <strong>regola di apprendimento del percettrone</strong>: dopo ogni osservazione, ogni peso cambia di una quantità proporzionale all'errore e all'input corrispondente.</p>
+  <div class="eq">\[\Delta \ww_j=\al\cdot x_j\cdot(y-\hat y)\qquad\qquad \ww_j'=\ww_j+\Delta \ww_j\]</div>
+  <p>Qui \(y\) è il valore vero, \(\hat y\) la risposta del percettrone, \(\al\) il <strong>tasso di apprendimento</strong> (learning rate), una costante fra 0 e 1 scelta prima, spesso 0,1 o 0,2. Se la risposta è giusta l'errore è zero e i pesi restano fermi. Un \(\al\) grande fa imparare in fretta, ma con dati molto variabili la rete può rimbalzare intorno ai pesi giusti senza fermarsi. Nota: nelle slide la definizione a parole scambia i nomi di \(y\) e \(\hat y\); qui si usa la convenzione degli esempi, \(y\) vero e \(\hat y\) previsto.</p>
+  <p>La procedura parte da pesi casuali (di solito fra −1 e 1), presenta le osservazioni una alla volta, corregge i pesi solo quando sbaglia e ricomincia dall'inizio. Un passaggio completo su tutti i dati si chiama <strong>epoca</strong>. Quando un'intera epoca passa senza errori, tutti i \(\Delta\ww\) sono zero e l'addestramento <strong>converge</strong>.</p>
+  <figure>
+    <div class="w" id="b18perc1"></div>
+    <figcaption>Il primo esempio delle slide: due osservazioni, pesi iniziali 0,6 e 0,2, soglia 0,1, tasso di apprendimento 0,2. Avvia l'animazione: ogni riga è un'osservazione presentata al percettrone; l'errore della seconda osservazione abbassa i pesi di 0,08 e 0,02 a ogni epoca, finché alla sesta epoca anche lei finisce sotto la soglia.</figcaption>
+  </figure>
+  <div class="ex" data-ex="18a"></div>
+  <p>Con due soli input si vede che cosa sta facendo il percettrone: l'equazione \(\ww_1x_1+\ww_2x_2=\tht\) è una <strong>retta</strong> nel piano, e il percettrone prevede 1 da una parte e 0 dall'altra. Imparare vuol dire spostare la retta finché separa le due classi.</p>
+  <figure>
+    <div class="w" id="b18perc2"></div>
+    <figcaption>Il secondo esempio delle slide: cinque osservazioni (rosa la classe 1, grigio la classe 0), soglia 0,15 e pesi iniziali −0,3 e 0,5. Il tasso di apprendimento non è indicato nelle slide: qui vale 0,2. Il punto cerchiato è quello presentato; quando è sbagliato la retta si sposta. Alla settima epoca nessun errore: la retta separa le due classi.</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="col">
+  <h2>La soglia diventa un peso: il bias</h2>
+  <p>Il risultato dipende molto dalla soglia \(\tht\), e sceglierla a mano è scomodo. Il trucco è spostarla a sinistra: \(\sum \ww_j x_j-\tht\gt 0\). Chiamando <strong>bias</strong> \(b=-\tht\), la regola diventa \(\sum \ww_j x_j+b\gt 0\). Il bias si tratta come il peso \(\ww_0\) di un input fittizio sempre uguale a 1, e la rete lo impara come gli altri pesi.</p>
+  <p>Il bias è l'intercetta di una regressione: senza, la retta di separazione sarebbe costretta a passare per l'origine. Nelle reti più grandi di solito c'è un bias per ogni neurone.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Quando una retta non basta</h2>
+  <p>Il percettrone traccia un iperpiano (una retta in due dimensioni) e può classificare solo classi <strong>linearmente separabili</strong>. Se nessuna retta separa le due classi, l'algoritmo non converge. L'esempio classico è lo XOR (o esclusivo): vale 1 quando esattamente uno dei due input è 1.</p>
+  <figure>
+    <div class="w" id="b18xor"></div>
+    <figcaption>Nel primo riquadro l'AND: una retta separa l'unico punto rosa dai tre grigi. Nel secondo lo XOR: i due punti rosa stanno su una diagonale e i grigi sull'altra. Trascina le due maniglie arancioni per spostare la retta: con l'AND arrivi a zero errori, con lo XOR almeno un punto resta sempre dalla parte sbagliata.</figcaption>
+  </figure>
+  <p>La soluzione è aggiungere strati. Il <strong>percettrone multistrato</strong> (MLP, Multilayer Perceptron) mette uno o più strati nascosti fra input e output. Lo strato di input passa i valori senza elaborarli; gli strati nascosti estraggono caratteristiche utili per prevedere l'output; lo strato di output funziona come uno nascosto e consegna il risultato. Il nome confonde un po': non è un percettrone con più strati, ma tanti neuroni organizzati in strati, e di solito con attivazione sigmoide invece che a gradino. Per questo un MLP può fare classificazione o regressione.</p>
+  <figure>
+    <div class="w" id="b18reg"></div>
+    <figcaption>Le regioni di decisione che riesce a formare una rete, come nella tabella delle slide. Senza strati nascosti un semipiano; con uno strato nascosto le intersezioni dei semipiani, cioè regioni convesse aperte o chiuse; con due strati nascosti unioni di regioni convesse, cioè forme arbitrarie, limitate solo dal numero di neuroni.</figcaption>
+  </figure>
+  <p>I neuroni del primo strato nascosto tagliano lo spazio in semipiani; quelli del secondo strato li intersecano in regioni convesse; i neuroni di output uniscono le regioni in forme qualsiasi, anche non convesse o staccate. Un MLP con un solo strato nascosto abbastanza grande può approssimare qualunque funzione continua con la precisione voluta; due strati nascosti bastano per moltissimi problemi, quelli molto complessi chiedono reti più profonde.</p>
+  <figure>
+    <div class="w" id="b18play"></div>
+    <figcaption>Un piccolo MLP addestrato nel browser, nello spirito del TensorFlow Playground citato nelle slide. Scegli i dati e il numero di neuroni nascosti, poi avvia: il colore di sfondo è l'output della rete (rosa vicino a 1, azzurro vicino a 0) e cambia mentre la rete impara. Con un solo neurone nascosto lo XOR resta irrisolto; con tre o quattro la rete lo piega.</figcaption>
+  </figure>
+  <div class="quiz inq" data-quiz="18b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Come si addestra un MLP: discesa del gradiente</h2>
+  <p>La regola del percettrone non funziona più: per i neuroni nascosti non esiste un output «vero» con cui confrontarsi. Il metodo più usato è l'<strong>algoritmo di retropropagazione</strong> (backpropagation), che applica la <strong>regola della discesa del gradiente</strong>.</p>
+  <p>Immagina i pesi come un punto in uno spazio con tante dimensioni quanti sono i pesi. L'errore della rete, per esempio la somma dei quadrati degli scarti fra output vero e previsto su tutte le osservazioni, è una funzione di quel punto: una superficie con valli e creste.</p>
+  <div class="eq">\[E(\ww)=\sum_{d}\sum_{k}\big(y_{kd}-\hat y_{kd}\big)^2\qquad\qquad\Delta \ww_i=-\al\,\frac{\partial E}{\partial \ww_i}\]</div>
+  <p>Il gradiente è la direzione in cui l'errore sale più in fretta; la regola fa un piccolo passo, lungo \(\al\), nella direzione opposta. Per calcolare le derivate l'attivazione deve essere continua e derivabile: ecco perché la sigmoide ha sostituito il gradino.</p>
+  <figure>
+    <div class="w" id="b18gd"></div>
+    <figcaption>La discesa del gradiente su un errore con un solo peso e due valli, la più profonda a destra. Scegli il punto di partenza e il tasso di apprendimento, poi avvia: con \(\al\) piccolo la pallina scende piano, con \(\al\) grande rimbalza da una parete all'altra. Partendo da sinistra si ferma nella valle sbagliata, un minimo locale.</figcaption>
+  </figure>
+  <p>La discesa non garantisce errore zero: può fermarsi in un minimo locale o oscillare senza fine. Il rimedio delle slide è ripartire più volte da pesi casuali diversi (random restart) e tenere il risultato migliore.</p>
+  <p>La retropropagazione alterna due fasi, ripetute finché l'errore su un insieme di controllo smette di migliorare o finché si raggiunge il numero massimo di epoche. Nella fase in avanti (feedforward) si calcolano le attivazioni dei neuroni nascosti e poi di quelli di output. Nella fase all'indietro si aggiornano i pesi con la discesa del gradiente, prima quelli fra nascosti e output, poi quelli fra input e nascosti: l'errore viene «propagato all'indietro» strato per strato.</p>
+  <div class="ex" data-ex="18b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Il caso: prevedere le frodi con un MLP in KNIME</h2>
+  <p>Le slide chiudono con un caso: PayPal usa reti neurali contro i frodatori, che diventano sempre più abili, perché servono modelli capaci di riconoscere schemi d'attacco mai visti e di girare in fretta su volumi enormi. L'esercitazione del corso fa la stessa cosa in piccolo, con il workflow «Fraud detection MLP».</p>
+  <p>La prima parte prepara i dati. Le frodi sono pochissime, e un modello addestrato così impara soprattutto a dire «legittima» (il modello pigro della lezione 12). Il workflow riequilibra quindi il training con <strong>SMOTE</strong>, una tecnica che crea esempi sintetici della classe rara interpolando fra esempi vicini, fino a un rapporto 20/80 fra frodi e non frodi. Poi <strong>normalizza</strong> i predittori: con una rete neurale va fatto sempre, perché input su scale diverse spingono i pesi in modo squilibrato e rallentano la discesa del gradiente.</p>
+  <p>La seconda parte prova nove architetture in un ciclo: uno, due o tre strati nascosti, con 10, 20 o 30 neuroni ciascuno. Ogni rete si applica ai dati di test, normalizzati con le stesse regole del training. La terza parte calcola accuratezza, sensibilità e AUC per tutte e nove e sceglie la migliore. Con le frodi conta soprattutto la sensibilità: una frode non vista costa molto più di un controllo in più.</p>
+  <p>Quanti neuroni nascosti? I libri danno regole a occhio: fra la dimensione dello strato di input e quella dell'output (Blum, 1992); \((\text{input}+\text{output})\cdot 2/3\); mai più del doppio degli input (Swingler, 1996; Berry e Linoff, 1997); un numero di pesi non superiore a un trentesimo dei casi di training. Sono solo punti di partenza: alla fine l'architettura si sceglie confrontando le configurazioni sui dati di test o con la validazione incrociata, come fa il ciclo del workflow.</p>
+  <div class="ex" data-ex="18c"></div>
+</div></section>
+
+<section class="recap"><div class="col">
+  <h2>La lezione 18 in sintesi</h2>
+  <figure><div class="w" data-mappa="18"></div><figcaption>La lezione in una mappa.</figcaption></figure>
+  <div class="scroll"><table><thead><tr><th>Concetto</th><th>Idea</th><th>Formula o numero</th></tr></thead><tbody>
+    <tr><td>Neurone</td><td>somma pesata, poi attivazione</td><td>\(f(\sum \ww_j x_j+b)\)</td></tr>
+    <tr><td>Attivazioni</td><td>gradino, sigmoide, tanh, ReLU</td><td>ReLU: \(\max(0,\nt)\)</td></tr>
+    <tr><td>Percettrone</td><td>un neurone a gradino, classi separabili</td><td>\(\Delta \ww_j=\al x_j(y-\hat y)\)</td></tr>
+    <tr><td>Epoca e convergenza</td><td>un passaggio su tutti i dati; stop quando nessun errore</td><td>esempio 1: 6 epoche</td></tr>
+    <tr><td>Bias</td><td>la soglia diventa un peso</td><td>\(b=-\tht\), input fisso 1</td></tr>
+    <tr><td>MLP</td><td>strati nascosti per problemi non lineari</td><td>XOR, regioni convesse e arbitrarie</td></tr>
+    <tr><td>Addestramento</td><td>retropropagazione con discesa del gradiente</td><td>\(\Delta \ww=-\al\,\partial E/\partial \ww\)</td></tr>
+    <tr><td>Rischi</td><td>minimi locali, overfitting, scatola nera</td><td>ripartenze casuali, test</td></tr>
+    <tr><td>Caso frodi</td><td>SMOTE 20/80, normalizzazione, 9 architetture</td><td>accuratezza, sensibilità, AUC</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="18"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>un neurone è una somma pesata con una piega; il percettrone sposta una retta correggendo i propri errori, e per i problemi non lineari servono strati nascosti addestrati con la discesa del gradiente</strong>.</p>
+  <p>Una rete con un solo strato nascosto oggi si chiama poco profonda (shallow); con molti strati si parla di rete profonda, e di deep learning. La prossima lezione lo applica alle immagini, dove un MLP classico avrebbe troppi pesi.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>

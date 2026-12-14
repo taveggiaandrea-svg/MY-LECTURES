@@ -326,3 +326,83 @@ html.lp .askbtn,html.lp .askp{right:27px}
 .fb .rev{font:500 .85rem var(--sans);background:none;border:0;color:var(--theme);text-decoration:underline;cursor:pointer;padding:0;margin-left:.2rem}
 
 .top nav a.xlang small{font-size:.62rem;font-weight:600;letter-spacing:.04em;padding:.05rem .3rem;border-radius:5px;background:rgba(255,255,255,.12);margin-left:.2rem;vertical-align:1px}
+
+/* ===== Stile più giocoso (dicembre 2026, su richiesta): colori vivi ma leggibili, piccoli movimenti, festa per le risposte giuste ===== */
+:root{--r:14px;--pop:cubic-bezier(.34,1.56,.64,1)}
+/* apertura delle lezioni: macchie di colore morbide dietro il titolo */
+.lesson>section.hero,main>section.hero{position:relative;overflow:hidden;isolation:isolate}
+.lesson>section.hero::before{content:"";position:absolute;inset:-40% -10%;z-index:-1;pointer-events:none;opacity:.55;
+  background:radial-gradient(28rem 16rem at 12% 30%,rgba(88,196,221,.32),transparent 70%),radial-gradient(22rem 14rem at 88% 20%,rgba(220,117,205,.26),transparent 70%),radial-gradient(26rem 14rem at 70% 110%,rgba(131,193,103,.22),transparent 70%);
+  animation:blob 22s ease-in-out infinite alternate}
+:root[data-theme="light"] .lesson>section.hero::before{opacity:.8}
+@keyframes blob{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(3%,2%,0) scale(1.06)}100%{transform:translate3d(-3%,-1%,0) scale(1)}}
+.hero h1{letter-spacing:-.01em}
+.hero .chap{display:inline-block;margin-inline:auto;padding:.15rem .85rem;border-radius:999px;background:color-mix(in srgb,var(--theme) 14%,transparent)}
+/* titoli di sezione con un segno colorato che cambia di sezione in sezione */
+.lesson>section h2{position:relative;padding-bottom:.55rem}
+.lesson>section h2::after{content:"";position:absolute;left:50%;bottom:0;width:2.6rem;height:4px;border-radius:4px;transform:translateX(-50%);background:var(--blue)}
+.lesson>section:nth-of-type(4n+2) h2::after{background:var(--pink)}
+.lesson>section:nth-of-type(4n+3) h2::after{background:var(--green)}
+.lesson>section:nth-of-type(4n) h2::after{background:var(--orange)}
+.lesson>section.recap h2::after{background:linear-gradient(90deg,var(--blue),var(--pink),var(--yellow))}
+/* pulsanti: angoli più morbidi, piccolo rimbalzo */
+.btn{border-radius:12px;transition:background-color .15s,transform .18s var(--pop),box-shadow .18s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(1px) scale(.97)}
+.btn[aria-pressed="true"],.btn.solid{box-shadow:0 4px 14px -6px var(--theme)}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 1.5px var(--tint2)}
+/* riquadri delle figure: angoli arrotondati e un alone appena accennato */
+.stage{border-radius:var(--r);box-shadow:0 10px 30px -18px rgba(88,196,221,.45)}
+:root[data-theme="light"] .stage{box-shadow:0 12px 28px -16px rgba(0,0,0,.45)}
+.th{border-radius:8px}
+.navend a{border-radius:var(--r);transition:transform .2s var(--pop),background .15s}
+.navend a:hover{transform:translateY(-3px)}
+.top nav a{transition:background .15s,transform .18s var(--pop)}
+.top nav a:hover{transform:translateY(-1px)}
+.top nav a.star::after{content:"★";margin-left:.3rem;color:#FFFF00;font-size:.8em}
+/* quiz: scheda per domanda, giusta che rimbalza, sbagliata che trema */
+.quiz .q{background:color-mix(in srgb,var(--theme) 6%,transparent);border-radius:var(--r);padding:1.1rem 1.2rem;border:1px solid color-mix(in srgb,var(--theme) 22%,transparent)}
+.inq .q{background:none;border:0;padding:0}
+.q.done:has(.btn.right):not(:has(.btn.wrong)){border-color:color-mix(in srgb,var(--green) 55%,transparent)}
+.opts .btn.right{animation:pop .45s var(--pop)}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+.q.shake .opts .btn.wrong{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+canvas.confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+/* avanzamento della lezione nell'apertura */
+.lprog{display:flex;align-items:center;justify-content:center;gap:.7rem;font:400 .9rem/1.4 var(--sans);color:var(--gray);margin-top:.3rem}
+.lpbar{width:9rem;height:.5rem;border-radius:99px;background:color-mix(in srgb,var(--fg) 12%,transparent);overflow:hidden}
+.lpbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--green));transition:width .6s var(--pop)}
+.lprog.full{color:var(--green);font-weight:600}
+/* esercizi «Calcola tu» */
+.exbox{display:flex;flex-direction:column;gap:.9rem;border-radius:var(--r);padding:1.2rem 1.3rem;background:color-mix(in srgb,var(--yellow) 7%,transparent);border:1.5px dashed color-mix(in srgb,var(--yellow) 45%,transparent)}
+.exbox.done{border-style:solid;border-color:color-mix(in srgb,var(--green) 60%,transparent);background:color-mix(in srgb,var(--green) 8%,transparent)}
+.extag{font:600 .85rem/1 var(--sans);letter-spacing:.04em;color:var(--yellow);text-transform:none}
+.extag span{display:inline-grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--yellow);color:#000;margin-right:.35rem}
+.exq{margin:0}
+.exf{display:flex;flex-wrap:wrap;gap:.7rem 1.2rem}
+.exin{display:flex;align-items:center;gap:.5rem;font:400 .95rem/1.3 var(--sans)}
+.exin input{width:7.5rem;font:500 1rem var(--sans);padding:.45rem .6rem;border-radius:10px;border:1.5px solid var(--rule);background:var(--bg);color:var(--fg);text-align:right}
+.exin input:focus{outline:none;border-color:var(--theme);box-shadow:0 0 0 3px var(--tint)}
+.exin input.no{border-color:var(--red)}
+.exm{width:1rem;font-family:var(--sans)}.exm.ok{color:var(--green)}.exm.no{color:var(--red)}
+/* palestra SQL */
+.sqlx{display:flex;flex-direction:column;gap:.8rem;align-items:stretch!important}
+.sqltabs,.sqlpick{display:flex;flex-wrap:wrap;gap:.45rem}
+.sqltabs .btn{font-size:.85rem;padding:.4rem .7rem;min-height:2rem}
+.sqltabs .btn small{color:var(--dim);font-size:.78em}
+.sqlpick .btn.okb::after{content:" ✓";color:var(--green)}
+.sqlpick .btn[aria-pressed="true"].okb::after{color:inherit}
+.sqltask{font-family:var(--sans);line-height:1.6;color:var(--fg)}
+.sqled{width:100%;min-height:6.5rem;resize:vertical;font:400 .92rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#0b0b0b;color:#e8e8e8;border:1.5px solid #333;border-radius:10px;padding:.7rem .8rem;tab-size:2}
+.sqled:focus{outline:none;border-color:#58C4DD;box-shadow:0 0 0 3px rgba(88,196,221,.18)}
+.sqlkbd{font:400 .8rem var(--sans);color:var(--dim);align-self:center}
+.sqlres .scroll{max-height:18rem;overflow:auto}
+.sqlt td i{color:var(--dim)}
+.sqlmsg{font:400 .9rem var(--sans);color:var(--dim);margin:0}
+.fb .good{color:var(--green)}.fb .bad{color:var(--red)}
+/* scheda «Laboratorio»: titolo sopra le figure interattive */
+.labtag{font:600 .8rem/1 var(--sans);letter-spacing:.06em;color:#58C4DD;align-self:flex-start;display:flex;align-items:center;gap:.4rem}
+.labtag::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:#83C167;box-shadow:0 0 0 4px rgba(131,193,103,.2);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(131,193,103,0)}}
+@media (prefers-reduced-motion:reduce){.lesson>section.hero::before,.labtag::before{animation:none}.btn,.navend a{transition:none}}
