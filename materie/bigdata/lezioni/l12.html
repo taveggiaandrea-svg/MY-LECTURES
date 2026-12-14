@@ -54,6 +54,7 @@
     <div class="w" id="b12cmp"></div>
     <figcaption>Albero di decisione (grigio) e random forest (verde) sullo stesso insieme di test, valori del nodo Scorer riportati nelle slide. L'accuratezza differisce di 2 punti, kappa e MCC di 7: premiano chi riconosce bene la classe rara.</figcaption>
   </figure>
+  <div class="ex" data-ex="12a"></div>
 </div></section>
 
 <section><div class="col">
@@ -92,6 +93,10 @@
     <tr><td>40-50%</td><td>0,4%</td><td>0,02</td><td>99,8%</td><td>2,00</td></tr>
   </tbody></table></div>
   <p>Un lift maggiore di 1 vuol dire che il modello concentra i positivi meglio di una selezione casuale. Dopo il terzo decile non resta quasi nessun soggiorno High e il lift è praticamente zero. Gain e lift servono ovunque si possa agire solo su una parte: campagne di marketing, controlli antifrode, contatti commerciali. Nelle slide una frase dice 97,9% per il primo decile, mentre la tabella dice 97,7%; il lift 4,79 torna con 97,7%.</p>
+  <figure>
+    <div class="w" id="lab12lab"></div>
+    <figcaption>Il laboratorio della soglia, con punteggi simulati per 440 soggiorni (90 High e 350 Standard, una proporzione simile a quella del caso). Sposta la soglia: la matrice di confusione e gli indici cambiano, il punto arancione scorre sulla curva ROC, mentre l'AUC resta fissa.</figcaption>
+  </figure>
 </div></section>
 
 <section><div class="col">

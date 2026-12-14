@@ -47,6 +47,11 @@
   <h3>Quando fermarsi</h3>
   <p>Senza limiti l'albero cresce finché ogni foglia è pura: troppo grande da leggere, ottimo sui dati di addestramento e scarso su quelli nuovi. Lo si ferma con limiti di dimensione (un numero minimo di unità per nodo, una profondità massima), con un'impurità minima (il nodo è già abbastanza omogeneo) o con un guadagno minimo (il taglio migliore spiega troppo poco). Oppure lo si <strong>pota</strong>: si fa crescere l'albero più grande e poi si tagliano i rami che aggiungono poco valore predittivo. Il risultato è un albero più piccolo, più stabile e più accurato fuori campione.</p>
   <p>Nel Decision Tree Learner di KNIME la potatura usa l'<strong>MDL</strong> (<em>minimum description length</em>, lunghezza minima della descrizione): un ramo resta solo se descriverlo costa meno che descrivere gli errori che elimina. Si può aggiungere la potatura per riduzione dell'errore. La regola di arresto è il numero minimo di unità per nodo: di partenza 2, che produce alberi enormi; nel workflow 20.</p>
+  <figure>
+    <div class="w" id="lab13gini"></div>
+    <figcaption>Sedici prenotazioni ordinate per giorni di anticipo, in rosa quelle cancellate. Trascina la soglia: per ogni taglio si calcola il Gini dei due figli, e la curva gialla è il loro Gini pesato. L'albero sceglie il taglio con il valore più basso. Dati inventati per l'esempio.</figcaption>
+  </figure>
+  <div class="ex" data-ex="13a"></div>
 </div></section>
 
 <section><div class="col">

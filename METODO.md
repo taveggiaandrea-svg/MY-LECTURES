@@ -277,6 +277,35 @@ Problemi già incontrati e la loro causa:
 
 ---
 
+## 12 bis. Lezioni giocose e interattive (richiesta di dicembre 2026)
+
+L'utente ha chiesto lezioni più interattive e uno stile più giocoso, quindi alcune regole delle parti 0 e 13 si allentano così.
+
+**Laboratori «Prova tu».** In ogni lezione almeno un laboratorio in cui uno slider, un trascinamento o un'animazione fa vedere il meccanismo dal vivo:
+- la soglia che muove matrice di confusione e ROC;
+- il kernel che scorre sull'immagine;
+- la rete che si addestra.
+
+Restano le regole di fondo:
+- una figura mostra un meccanismo;
+- i numeri sono calcolati;
+- i dati delle slide si usano quando ci sono, e quelli simulati si dichiarano nella didascalia;
+- la didascalia dice che cosa muovere e che cosa notare.
+
+**Esercizi «Calcola tu».** Almeno uno per lezione quando la lezione ha numeri: un calcolo con i dati di un esempio, risposta numerica con tolleranza, suggerimento, soluzione spiegata. Usare anche gli esercizi dei mock d'esame.
+
+**Palestre SQL** nelle lezioni con SQL: compiti graduati sulle tabelle della lezione, dal SELECT alle funzioni analitiche.
+
+**Stile.** Sono ammessi, perché li ha chiesti l'utente:
+- macchie di colore morbide dietro il titolo;
+- il segno colorato sotto i titoli di sezione;
+- angoli arrotondati;
+- piccoli rimbalzi dei pulsanti;
+- coriandoli sulle risposte giuste;
+- barra di avanzamento della lezione.
+
+Il testo resta leggibile e contrastato, i riquadri delle figure restano neri, e niente diventa decorazione che non serve.
+
 ## 13. Che cosa evitare
 
 Elementi tipici delle pagine generate automaticamente: etichette in maiuscolo monospaziato, schede con bordo e angoli arrotondati attorno a ogni blocco, barre colorate sul lato delle definizioni, «pillole», emoji come segnaposto, font come Inter o IBM Plex, tavolozze grigio-blu smorzate, didascalie in corsivo, gradienti decorativi, animazioni che non spiegano nulla.

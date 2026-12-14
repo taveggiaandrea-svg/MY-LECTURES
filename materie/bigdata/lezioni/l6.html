@@ -48,6 +48,11 @@
     <div class="w" id="b6rdd"></div>
     <figcaption>L'esempio della lezione: un RDD di quattro partizioni (in verde acqua) sparse su tre nodi, ciascuno con un executor. Il primo executor gestisce due partizioni, gli altri una ciascuno; tutte e quattro vengono elaborate contemporaneamente.</figcaption>
   </figure>
+  <figure>
+    <div class="w" id="lab6waves"></div>
+    <figcaption>Ogni partizione diventa un task, e ogni core esegue un task alla volta. Muovi partizioni e core: i task partono a ondate (un colore per ondata), e quando le partizioni non sono un multiplo dei core, nell'ultima ondata alcuni core restano fermi.</figcaption>
+  </figure>
+  <div class="ex" data-ex="6a"></div>
 </div></section>
 
 <section><div class="col">

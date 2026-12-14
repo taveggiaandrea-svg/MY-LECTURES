@@ -228,95 +228,11 @@ function gameMatrix(rows,cols,cells,o){
 }
 
 
-/* Computer Programming: interface in English and small drawing helpers shared by the lessons */
-Object.assign(UI,{check:'Check',pickFirst:'Pick an answer first.',right:'Correct.',wrong:'Not quite.',play:'Play',pause:'Pause',seek:'Position in the animation',
-  prev:'Previous lesson',next:'Next lesson',toLight:'Switch to light theme',toDark:'Switch to dark theme',ask:'Ask AI',askSend:'Ask',askKey:'Change key',askPrompt:'Gemini API key (kept only in this browser):',
-  qnum:'Question',dl:'Download the lessons (Markdown, for NotebookLM)',dlFig:'Figure',dlMap:'Mind map',dlQuiz:'Quiz',dlAns:'Correct answer',dlExp:'Explanation',dlHint:'Hint',dlLesson:'Lesson',dlInq:'In-text quiz',reveal:'Show the solution',expl:'Why',askSys:'You are a tutor. Answer in English, briefly and clearly, based on the lessons provided: first the open lesson, then the course map and the excerpts from other lessons. When you use another lesson, say which one. If the question goes beyond the course, say so.',
-  askSlow:'no reply in time, trying the next model.',
-  askFmt:'Write formulas in LaTeX between \\( \\) or \\[ \\], never with dollar signs.'});
-/* colour roles of this subject: ndarray and its data BLUE, Python list PUR, header and metadata ORG, pointers and results PINK,
-   bits set to 1 and the estimate of pi YEL, views TEAL, correct GRN, overflow and errors RED, virtual copies dashed grey */
-const ARR=BLUE,LST=PUR,HDR=ORG,PTR=PINK,ONE=YEL,VW=TEAL;
-Object.assign(MAC,{'\\bits':col(ORG,'b'),'\\Npts':col(ORG,'n'),'\\Nin':col(PINK,R`n_{\text{in}}`),'\\piest':col(YEL,R`\hat\pi`),'\\dimd':col(ORG,'d')});
-/* numbers in English: point as decimal separator, trailing zeros removed; fk adds thousands separators */
-const fe=(v,d)=>{const p=Math.pow(10,d===undefined?2:d);return String(Math.round(v*p)/p).replace('-','−')};
-const fk=v=>Math.round(v).toLocaleString('en-US');
-const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const rect=(x,y,w,h,f,st,o)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+(f||'none')+'"'+(st?' stroke="'+st+'"':'')+(o||'')+'/>';
-const line=(x1,y1,x2,y2,c,w,o)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+(w||1.5)+'"'+(o||'')+'/>';
-/* label with a black outline, readable over lines */
-const lbl=(x,y,t,c,o)=>{o=o||{};return '<text x="'+x+'" y="'+y+'" font-size="'+(o.s||13.5)+'" text-anchor="'+(o.a||'middle')+'"'+(o.w?' font-weight="'+o.w+'"':'')+' style="paint-order:stroke;stroke:#000;stroke-width:4px;fill:'+(c||'#fff')+'">'+t+'</text>'};
-const MONO='font-family:ui-monospace,Menlo,Consolas,monospace';
-const mono=(x,y,t,o)=>{o=o||{};return '<text x="'+x+'" y="'+y+'" font-size="'+(o.s||13)+'" text-anchor="'+(o.a||'start')+'"'+(o.w?' font-weight="'+o.w+'"':'')+' style="'+MONO+';fill:'+(o.f||'#ddd')+'">'+t+'</text>'};
-/* seeded random numbers, so every figure shows the same sample on every visit */
-const lcg=seed=>{let x=seed;return()=>{x=(x*16807)%2147483647;return (x-1)/2147483646}};
-/* English slider: label, value on the right formatted by show(v) */
-const sld=(label,min,max,step,val,on,show)=>{
-  const l=el('label','sl'),s=el('span','',label),i=el('input'),v=el('span','v');
-  i.type='range';i.min=min;i.max=max;i.step=step;i.value=val;
-  i.oninput=()=>{v.textContent=show(+i.value);on(+i.value)};v.textContent=show(val);
-  l.append(s,i,v);return l;
-};
-/* a grid of cells with numbers. vals: 2-d array; o: cw, ch, f (text colour), fill(i,j), dash(i,j) for virtual cells, s font size */
-function grid(x,y,vals,o){
-  o=o||{};const cw=o.cw||34,ch=o.ch||30,fs=o.s||14;let s='';
-  vals.forEach((row,i)=>row.forEach((v,j)=>{const X=x+j*cw,Y=y+i*ch,dv=o.dash&&o.dash(i,j);
-    s+=rect(X,Y,cw,ch,(o.fill&&o.fill(i,j))||'#0d0d0d',dv?'#666':'#555',dv?' stroke-dasharray="3 3"':'')+
-      (v===''||v===null||v===undefined?'':tx(X+cw/2,Y+ch/2+fs*0.36,v,{s:fs,f:dv?'#7a7a7a':(o.fc&&o.fc(i,j))||o.f||'#fff'}))}));
-  return s;
-}
-/* python keywords in pre.code blocks, comments in grey (text nodes outside coloured spans only) */
-const PYK=/\b(import|from|as|for|in|if|else|def|return|while|True|False|None|and|or|not|print)\b/g;
-function codeHL(root){root.querySelectorAll('pre.code:not([data-hl])').forEach(pre=>{pre.dataset.hl=1;
-  [...pre.childNodes].forEach(n=>{if(n.nodeType!==3)return;
-    const html=n.nodeValue.split('\n').map(ln=>{const k=ln.indexOf('#');const a=k<0?ln:ln.slice(0,k),c=k<0?'':ln.slice(k);
-      return esc(a).replace(PYK,m=>'<span class="kw">'+m+'</span>')+(c?'<span style="color:var(--dim)">'+esc(c)+'</span>':'')}).join('\n');
-    const sp=document.createElement('span');sp.innerHTML=html;n.replaceWith(...sp.childNodes)})})}
-/* arrow markers, one id per figure */
-const arrowM=(id,c)=>'<defs>'+arrowDef(id,c)+'</defs>';
-
-/* miniatures: each one recalls the main figure of its lesson */
-(function(){
-  const sv=s=>'<svg viewBox="0 0 108 72" aria-hidden="true">'+s+'</svg>';
-  /* lesson 1: the 4-bit wheel with the seam between 7 and -8 */
-  let t='<circle cx="54" cy="36" r="24" fill="none" stroke="#555" stroke-width="2"/>';
-  for(let k=0;k<16;k++){const a=(-90+k*22.5)*Math.PI/180;t+='<circle cx="'+(54+24*Math.cos(a)).toFixed(1)+'" cy="'+(36+24*Math.sin(a)).toFixed(1)+'" r="2.6" fill="'+(k<8?BLUE:PUR)+'"/>'}
-  const s1=(-90+7.5*22.5)*Math.PI/180;t+='<line x1="'+(54+14*Math.cos(s1)).toFixed(1)+'" y1="'+(36+14*Math.sin(s1)).toFixed(1)+'" x2="'+(54+33*Math.cos(s1)).toFixed(1)+'" y2="'+(36+33*Math.sin(s1)).toFixed(1)+'" stroke="'+RED+'" stroke-width="2.5"/>';
-  THUMB[1]=sv(t);
-  /* lesson 2: pointer, header, contiguous data */
-  t='<line x1="6" y1="44" x2="102" y2="44" stroke="#444"/><line x1="6" y1="58" x2="102" y2="58" stroke="#444"/>'+
-    '<rect x="12" y="44" width="12" height="14" fill="'+PINK+'" fill-opacity=".7"/><rect x="50" y="44" width="14" height="14" fill="'+ORG+'" fill-opacity=".8"/>';
-  for(let k=0;k<4;k++)t+='<rect x="'+(66+k*9)+'" y="45" width="7" height="12" fill="'+BLUE+'" fill-opacity=".75"/>';
-  t+='<path d="M18 44C18 18 52 18 56 40" fill="none" stroke="'+PINK+'" stroke-width="2"/>';
-  THUMB[2]=sv(t);
-  /* lesson 3: Monte Carlo points and the quarter circle */
-  t='<rect x="30" y="8" width="56" height="56" fill="none" stroke="#666"/>';
-  let sd=11;const r=()=>{sd=(sd*16807)%2147483647;return (sd-1)/2147483646};for(let k=0;k<70;k++){const x=r(),y=r();t+='<circle cx="'+(30+x*56).toFixed(1)+'" cy="'+(64-y*56).toFixed(1)+'" r="1.6" fill="'+(x*x+y*y<=1?BLUE:'#666')+'"/>'}
-  t+='<path d="M86 64A56 56 0 0 0 30 8" fill="none" stroke="'+YEL+'" stroke-width="2"/>';
-  THUMB[3]=sv(t);
-  /* lesson 4: a small configuration graph with a local minimum */
-  t='';const g4=[[20,52],[40,22],[60,46],[82,20],[92,54]],e4=[[0,1],[1,2],[2,3],[3,4],[0,2],[2,4]];
-  e4.forEach(([a,b])=>{t+='<line x1="'+g4[a][0]+'" y1="'+g4[a][1]+'" x2="'+g4[b][0]+'" y2="'+g4[b][1]+'" stroke="#555" stroke-width="2"/>'});
-  g4.forEach((p,k)=>{t+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="6" fill="#111" stroke="'+(k===2?PUR:k===4?PINK:'#999')+'" stroke-width="2.5"/>'});
-  t+='<path d="M24 46Q34 30 54 44" fill="none" stroke="'+GRN+'" stroke-width="2"/>';
-  THUMB[4]=sv(t);
-  /* lesson 5: a TSP route through random cities */
-  t='';sd=77;const pts5=[];for(let k=0;k<12;k++){const a=2*Math.PI*k/12;pts5.push([54+30*Math.cos(a)+(r()-.5)*10,36+24*Math.sin(a)+(r()-.5)*8])}
-  t+='<path d="M'+pts5.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z" fill="none" stroke="'+PINK+'" stroke-width="2"/>';
-  pts5.forEach(p=>{t+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="2.4" fill="#fff"/>'});
-  THUMB[5]=sv(t);
-  /* lesson 6: two objects, one shared array */
-  t='<rect x="10" y="10" width="34" height="18" fill="none" stroke="#999"/><rect x="10" y="44" width="34" height="18" fill="none" stroke="#999"/>';
-  for(let k=0;k<4;k++)t+='<rect x="'+(62+k*10)+'" y="28" width="9" height="16" fill="'+BLUE+'" fill-opacity=".75"/>';
-  t+='<path d="M44 19C56 19 54 32 62 34" fill="none" stroke="'+PINK+'" stroke-width="2"/><path d="M44 53C56 53 54 40 62 38" fill="none" stroke="'+PINK+'" stroke-width="2"/>';
-  THUMB[6]=sv(t);
-})();
-
 /* ===== Parti giocose comuni: coriandoli, esercizi «Calcola tu», palestre SQL, avanzamento =====
    EX['12a']=()=>({q:'testo', f:[{l:'Accuratezza (in %)', a:81.7, t:0.15}], h:'suggerimento', s:'soluzione'})  → <div class="ex" data-ex="12a"></div>
    SQLDB['nome']='CREATE TABLE ...; INSERT ...;'
    SQLX['3s']=()=>({db:'nome', start:'SELECT ...', t:[{q:'compito', sol:'SELECT ...', ord:false, chk:'SELECT ... (dopo un UPDATE)'}]}) → <div class="w sqlx" data-sql="3s"></div> */
-const EX={},SQLX={},SQLDB={};
+const EX={},SQLX={},SQLDB={},LAB={};
 Object.assign(UI,{exTag:'Calcola tu',exCheck:'Verifica',exEmpty:'Scrivi un numero in ogni casella.',exRight:'Giusto!',exWrong:'Non ancora.',exSol:'Soluzione',
   sqlRun:'Esegui',sqlTask:'Compito',sqlSol:'Mostra la soluzione',sqlLoad:'Carico SQLite nel browser…',sqlFail:'Non riesco a caricare SQLite in questa pagina.',
   sqlOk:'Risultato corretto!',sqlNo:'Il risultato non coincide con quello atteso',sqlRows:'righe',sqlTables:'Tabelle (tocca per vederne il contenuto)',
@@ -428,6 +344,90 @@ function progresso(){
 }
 /* etichetta «Prova tu» sopra una figura interattiva */
 const provaTu=(host,t)=>{const d=el('div','labtag','Prova tu'+(t?' · '+t:''));host.append(d);return d};
+
+/* Computer Programming: interface in English and small drawing helpers shared by the lessons */
+Object.assign(UI,{check:'Check',pickFirst:'Pick an answer first.',right:'Correct.',wrong:'Not quite.',play:'Play',pause:'Pause',seek:'Position in the animation',
+  prev:'Previous lesson',next:'Next lesson',toLight:'Switch to light theme',toDark:'Switch to dark theme',ask:'Ask AI',askSend:'Ask',askKey:'Change key',askPrompt:'Gemini API key (kept only in this browser):',
+  qnum:'Question',dl:'Download the lessons (Markdown, for NotebookLM)',dlFig:'Figure',dlMap:'Mind map',dlQuiz:'Quiz',dlAns:'Correct answer',dlExp:'Explanation',dlHint:'Hint',dlLesson:'Lesson',dlInq:'In-text quiz',reveal:'Show the solution',expl:'Why',askSys:'You are a tutor. Answer in English, briefly and clearly, based on the lessons provided: first the open lesson, then the course map and the excerpts from other lessons. When you use another lesson, say which one. If the question goes beyond the course, say so.',
+  askSlow:'no reply in time, trying the next model.',
+  askFmt:'Write formulas in LaTeX between \\( \\) or \\[ \\], never with dollar signs.'});
+/* colour roles of this subject: ndarray and its data BLUE, Python list PUR, header and metadata ORG, pointers and results PINK,
+   bits set to 1 and the estimate of pi YEL, views TEAL, correct GRN, overflow and errors RED, virtual copies dashed grey */
+const ARR=BLUE,LST=PUR,HDR=ORG,PTR=PINK,ONE=YEL,VW=TEAL;
+Object.assign(MAC,{'\\bits':col(ORG,'b'),'\\Npts':col(ORG,'n'),'\\Nin':col(PINK,R`n_{\text{in}}`),'\\piest':col(YEL,R`\hat\pi`),'\\dimd':col(ORG,'d')});
+/* numbers in English: point as decimal separator, trailing zeros removed; fk adds thousands separators */
+const fe=(v,d)=>{const p=Math.pow(10,d===undefined?2:d);return String(Math.round(v*p)/p).replace('-','−')};
+const fk=v=>Math.round(v).toLocaleString('en-US');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const rect=(x,y,w,h,f,st,o)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+(f||'none')+'"'+(st?' stroke="'+st+'"':'')+(o||'')+'/>';
+const line=(x1,y1,x2,y2,c,w,o)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+(w||1.5)+'"'+(o||'')+'/>';
+/* label with a black outline, readable over lines */
+const lbl=(x,y,t,c,o)=>{o=o||{};return '<text x="'+x+'" y="'+y+'" font-size="'+(o.s||13.5)+'" text-anchor="'+(o.a||'middle')+'"'+(o.w?' font-weight="'+o.w+'"':'')+' style="paint-order:stroke;stroke:#000;stroke-width:4px;fill:'+(c||'#fff')+'">'+t+'</text>'};
+const MONO='font-family:ui-monospace,Menlo,Consolas,monospace';
+const mono=(x,y,t,o)=>{o=o||{};return '<text x="'+x+'" y="'+y+'" font-size="'+(o.s||13)+'" text-anchor="'+(o.a||'start')+'"'+(o.w?' font-weight="'+o.w+'"':'')+' style="'+MONO+';fill:'+(o.f||'#ddd')+'">'+t+'</text>'};
+/* seeded random numbers, so every figure shows the same sample on every visit */
+const lcg=seed=>{let x=seed;return()=>{x=(x*16807)%2147483647;return (x-1)/2147483646}};
+/* English slider: label, value on the right formatted by show(v) */
+const sld=(label,min,max,step,val,on,show)=>{
+  const l=el('label','sl'),s=el('span','',label),i=el('input'),v=el('span','v');
+  i.type='range';i.min=min;i.max=max;i.step=step;i.value=val;
+  i.oninput=()=>{v.textContent=show(+i.value);on(+i.value)};v.textContent=show(val);
+  l.append(s,i,v);return l;
+};
+/* a grid of cells with numbers. vals: 2-d array; o: cw, ch, f (text colour), fill(i,j), dash(i,j) for virtual cells, s font size */
+function grid(x,y,vals,o){
+  o=o||{};const cw=o.cw||34,ch=o.ch||30,fs=o.s||14;let s='';
+  vals.forEach((row,i)=>row.forEach((v,j)=>{const X=x+j*cw,Y=y+i*ch,dv=o.dash&&o.dash(i,j);
+    s+=rect(X,Y,cw,ch,(o.fill&&o.fill(i,j))||'#0d0d0d',dv?'#666':'#555',dv?' stroke-dasharray="3 3"':'')+
+      (v===''||v===null||v===undefined?'':tx(X+cw/2,Y+ch/2+fs*0.36,v,{s:fs,f:dv?'#7a7a7a':(o.fc&&o.fc(i,j))||o.f||'#fff'}))}));
+  return s;
+}
+/* python keywords in pre.code blocks, comments in grey (text nodes outside coloured spans only) */
+const PYK=/\b(import|from|as|for|in|if|else|def|return|while|True|False|None|and|or|not|print)\b/g;
+function codeHL(root){root.querySelectorAll('pre.code:not([data-hl])').forEach(pre=>{pre.dataset.hl=1;
+  [...pre.childNodes].forEach(n=>{if(n.nodeType!==3)return;
+    const html=n.nodeValue.split('\n').map(ln=>{const k=ln.indexOf('#');const a=k<0?ln:ln.slice(0,k),c=k<0?'':ln.slice(k);
+      return esc(a).replace(PYK,m=>'<span class="kw">'+m+'</span>')+(c?'<span style="color:var(--dim)">'+esc(c)+'</span>':'')}).join('\n');
+    const sp=document.createElement('span');sp.innerHTML=html;n.replaceWith(...sp.childNodes)})})}
+/* arrow markers, one id per figure */
+const arrowM=(id,c)=>'<defs>'+arrowDef(id,c)+'</defs>';
+
+/* miniatures: each one recalls the main figure of its lesson */
+(function(){
+  const sv=s=>'<svg viewBox="0 0 108 72" aria-hidden="true">'+s+'</svg>';
+  /* lesson 1: the 4-bit wheel with the seam between 7 and -8 */
+  let t='<circle cx="54" cy="36" r="24" fill="none" stroke="#555" stroke-width="2"/>';
+  for(let k=0;k<16;k++){const a=(-90+k*22.5)*Math.PI/180;t+='<circle cx="'+(54+24*Math.cos(a)).toFixed(1)+'" cy="'+(36+24*Math.sin(a)).toFixed(1)+'" r="2.6" fill="'+(k<8?BLUE:PUR)+'"/>'}
+  const s1=(-90+7.5*22.5)*Math.PI/180;t+='<line x1="'+(54+14*Math.cos(s1)).toFixed(1)+'" y1="'+(36+14*Math.sin(s1)).toFixed(1)+'" x2="'+(54+33*Math.cos(s1)).toFixed(1)+'" y2="'+(36+33*Math.sin(s1)).toFixed(1)+'" stroke="'+RED+'" stroke-width="2.5"/>';
+  THUMB[1]=sv(t);
+  /* lesson 2: pointer, header, contiguous data */
+  t='<line x1="6" y1="44" x2="102" y2="44" stroke="#444"/><line x1="6" y1="58" x2="102" y2="58" stroke="#444"/>'+
+    '<rect x="12" y="44" width="12" height="14" fill="'+PINK+'" fill-opacity=".7"/><rect x="50" y="44" width="14" height="14" fill="'+ORG+'" fill-opacity=".8"/>';
+  for(let k=0;k<4;k++)t+='<rect x="'+(66+k*9)+'" y="45" width="7" height="12" fill="'+BLUE+'" fill-opacity=".75"/>';
+  t+='<path d="M18 44C18 18 52 18 56 40" fill="none" stroke="'+PINK+'" stroke-width="2"/>';
+  THUMB[2]=sv(t);
+  /* lesson 3: Monte Carlo points and the quarter circle */
+  t='<rect x="30" y="8" width="56" height="56" fill="none" stroke="#666"/>';
+  let sd=11;const r=()=>{sd=(sd*16807)%2147483647;return (sd-1)/2147483646};for(let k=0;k<70;k++){const x=r(),y=r();t+='<circle cx="'+(30+x*56).toFixed(1)+'" cy="'+(64-y*56).toFixed(1)+'" r="1.6" fill="'+(x*x+y*y<=1?BLUE:'#666')+'"/>'}
+  t+='<path d="M86 64A56 56 0 0 0 30 8" fill="none" stroke="'+YEL+'" stroke-width="2"/>';
+  THUMB[3]=sv(t);
+  /* lesson 4: a small configuration graph with a local minimum */
+  t='';const g4=[[20,52],[40,22],[60,46],[82,20],[92,54]],e4=[[0,1],[1,2],[2,3],[3,4],[0,2],[2,4]];
+  e4.forEach(([a,b])=>{t+='<line x1="'+g4[a][0]+'" y1="'+g4[a][1]+'" x2="'+g4[b][0]+'" y2="'+g4[b][1]+'" stroke="#555" stroke-width="2"/>'});
+  g4.forEach((p,k)=>{t+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="6" fill="#111" stroke="'+(k===2?PUR:k===4?PINK:'#999')+'" stroke-width="2.5"/>'});
+  t+='<path d="M24 46Q34 30 54 44" fill="none" stroke="'+GRN+'" stroke-width="2"/>';
+  THUMB[4]=sv(t);
+  /* lesson 5: a TSP route through random cities */
+  t='';sd=77;const pts5=[];for(let k=0;k<12;k++){const a=2*Math.PI*k/12;pts5.push([54+30*Math.cos(a)+(r()-.5)*10,36+24*Math.sin(a)+(r()-.5)*8])}
+  t+='<path d="M'+pts5.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z" fill="none" stroke="'+PINK+'" stroke-width="2"/>';
+  pts5.forEach(p=>{t+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="2.4" fill="#fff"/>'});
+  THUMB[5]=sv(t);
+  /* lesson 6: two objects, one shared array */
+  t='<rect x="10" y="10" width="34" height="18" fill="none" stroke="#999"/><rect x="10" y="44" width="34" height="18" fill="none" stroke="#999"/>';
+  for(let k=0;k<4;k++)t+='<rect x="'+(62+k*10)+'" y="28" width="9" height="16" fill="'+BLUE+'" fill-opacity=".75"/>';
+  t+='<path d="M44 19C56 19 54 32 62 34" fill="none" stroke="'+PINK+'" stroke-width="2"/><path d="M44 53C56 53 54 40 62 38" fill="none" stroke="'+PINK+'" stroke-width="2"/>';
+  THUMB[6]=sv(t);
+})();
 
 /* Lesson 1: why numpy, fixed-width integers, the ndarray */
 INIT[1]=function(){
@@ -1490,6 +1490,7 @@ function show(n,scroll){
   if(!done[n]){done[n]=true;const art=byN(n);
     renderMath(art);
     try{if(INIT[n])INIT[n]()}catch(e){console.error(e)}
+    try{if(LAB[n])LAB[n]()}catch(e){console.error(e)}
     art.querySelectorAll('[data-quiz]').forEach(q=>{const f=QZ[q.dataset.quiz];if(f)quiz(q,f())});
     art.querySelectorAll('[data-mappa]').forEach(q=>{const m=MAPPA[q.dataset.mappa];if(m)try{mappa(q,m)}catch(e){console.error(e)}});
     art.querySelectorAll('[data-ex]').forEach(q=>{const f=EX[q.dataset.ex];if(f)try{esercizio(q,f())}catch(e){console.error(e)}});

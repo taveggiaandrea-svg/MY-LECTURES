@@ -26,6 +26,10 @@ streamingCountsDF = (streamingInputDF
 query = (streamingCountsDF.writeStream.format("memory")
     .queryName("counts").outputMode("complete").start())</pre>
   <p>L'unica differenza rispetto alla versione statica è <code>readStream</code> al posto di <code>read</code>. <code>window(time, "1 hour")</code> raggruppa gli eventi per l'ora in cui sono avvenuti; la destinazione (sink) è una tabella in memoria chiamata <code>counts</code>, per le prove, e <code>outputMode("complete")</code> tiene in essa tutti i conteggi. Interrogando <code>counts</code> con SQL a pochi secondi di distanza si vedono i numeri crescere man mano che i file vengono letti.</p>
+  <figure>
+    <div class="w" id="lab7win"></div>
+    <figcaption>Quaranta eventi (punti gialli) in un minuto di stream, raggruppati in finestre temporali. Con scorrimento uguale all'ampiezza le finestre sono a cascata e non si sovrappongono; con scorrimento più piccolo scorrono e si sovrappongono, quindi ogni evento viene contato più volte. Il numero nella finestra è il conteggio. Eventi simulati.</figcaption>
+  </figure>
 </div></section>
 
 <section><div class="col">

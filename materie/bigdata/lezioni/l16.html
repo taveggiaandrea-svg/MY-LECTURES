@@ -49,6 +49,10 @@
     <div class="w" id="b16otsu"></div>
     <figcaption>Il metodo di Otsu sull'immagine della figura precedente, ricalcolato. In grigio l'istogramma dei livelli di grigio dei suoi 16.384 pixel; in rosa la varianza fra le classi per ogni soglia possibile (scala a parte). Il massimo cade a 116: i pixel più chiari, cioè il fondo chiaro e gli anelli chiari del pezzo, diventano 1; quelli più scuri 0.</figcaption>
   </figure>
+  <figure>
+    <div class="w" id="lab16otsu"></div>
+    <figcaption>Un pezzo simulato con due fori: muovi la soglia e guarda la maschera (giallo il pixel sopra soglia). La linea verde è la soglia di Otsu, quella che massimizza la varianza fra le due classi di pixel: lì il pezzo si separa meglio dallo sfondo.</figcaption>
+  </figure>
   <p>Lo stesso nodo offre altri metodi (Huang, Li, Triangle, Mean...): confrontarli è uno degli esercizi delle slide.</p>
   <h3>Secondo e terzo passo: dalla maschera ai segmenti</h3>
   <p>Connected Component Analysis dà lo stesso identificativo ai pixel di primo piano che si toccano (qui con 4 vicini: sopra, sotto, destra, sinistra): ogni gruppo è un <strong>segmento</strong>, l'equivalente di un sottografo connesso nella teoria dei grafi. Labeling Filter toglie i segmenti più piccoli di 10 pixel, granelli di polvere e rumore. Nelle slide un pezzo buono dà 2 segmenti puliti e uno difettoso 8, perché bave e porosità possono spezzare gli anelli chiari; la figura mostra un esempio analogo ricalcolato qui, con 2 e 6 segmenti.</p>

@@ -109,12 +109,11 @@ def build_page(mid, meta, src, out, up, cur, langs):
             '<script src="' + up + 'assets/katex/katex.min.js"></script>\n'
             '<script src="' + up + 'assets/katex/contrib/auto-render.min.js"></script>\n'
             '<script src="app.js"></script>\n</body>\n</html>\n')
-    js = [rd('shared', 'core.js')]
-    for f in ('macro.js', 'thumbs.js', 'shared.js'):
+    js = [rd('shared', 'core.js'), rd('shared', 'gioco.js')]
+    for f in ('macro.js', 'thumbs.js', 'shared.js', 'labs.js'):
         p = pick('js', f)
         if os.path.exists(p):
             js.append(rf(p))
-    js.append(rd('shared', 'gioco.js'))
     js += [rf(os.path.join(src, 'js', 'l%d.js' % n)) for n in nums if os.path.exists(os.path.join(src, 'js', 'l%d.js' % n))]
     js.append(rd('shared', 'boot.js'))
     js.append(rd('shared', 'topgrid.js'))

@@ -123,6 +123,11 @@
     <figcaption>Le vendite del corso come un cubo a tre dimensioni (città, prodotto, data), come il cubo della slide, tagliato in una fetta per ogni data: ogni cella piena contiene la quantità venduta per quella combinazione. Accanto alle fette, una pivot del cubo: date sommate, città sulle righe, prodotti sulle colonne.</figcaption>
   </figure>
   <p>Ogni scelta di righe e colonne è una vista dello stesso cubo. È questo il <strong>report dinamico</strong> della fase 3, contrapposto al report statico e stampato delle fasi 1 e 2.</p>
+  <figure>
+    <div class="w" id="lab1pivot"></div>
+    <figcaption>Una pivot vera sulle sei vendite del corso. Scegli che cosa mettere sulle righe e sulle colonne e quale misura sommare: «nessuna» sulle colonne fa un roll-up, cioè somma tutto lungo quella dimensione. Ogni clic è una nuova vista dello stesso cubo, senza scrivere SQL.</figcaption>
+  </figure>
+  <div class="ex" data-ex="1a"></div>
   <div class="quiz inq" data-quiz="1c"></div>
 </div></section>
 
@@ -346,6 +351,15 @@ ORDER BY quantity DESC;</pre>
   <div class="quiz inq" data-quiz="2c"></div>
 </div></section>
 
+<section><div class="col">
+  <h2>Palestra SQL: prova tu le query</h2>
+  <p>Qui sotto c'è un vero motore SQL (SQLite, che gira nel browser) con le tabelle della lezione. Scrivi la query, premi «Esegui» o Ctrl+Invio: il risultato viene confrontato con quello atteso. Puoi sbagliare quanto vuoi, le tabelle ripartono pulite a ogni esecuzione.</p>
+  <figure>
+    <div class="w sqlx" data-sql="2s"></div>
+    <figcaption>Le tabelle customers e Sales della lezione, ricreate in SQLite. Scegli un compito, scrivi la query ed eseguila: il segno verde nel compito vuol dire risultato corretto (resta salvato in questo browser). Tocca il nome di una tabella per vederne il contenuto. SQLite ha qualche differenza da SQL Server: per esempio non ha YEAR(), e i nomi di tabella non distinguono maiuscole e minuscole.</figcaption>
+  </figure>
+</div></section>
+
 <section class="recap"><div class="col">
   <h2>La lezione 2 in sintesi</h2>
   <p>Le definizioni e le idee di questa lezione in un solo posto, da ripassare prima del quiz: prima la mappa, poi le tabelle con i dettagli.</p>
@@ -552,6 +566,15 @@ FROM Orders;</pre>
   <div class="quiz inq" data-quiz="3b"></div>
 </div></section>
 
+<section><div class="col">
+  <h2>Palestra SQL: prova tu le query</h2>
+  <p>Qui sotto c'è un vero motore SQL (SQLite, che gira nel browser) con le tabelle della lezione. Scrivi la query, premi «Esegui» o Ctrl+Invio: il risultato viene confrontato con quello atteso. Puoi sbagliare quanto vuoi, le tabelle ripartono pulite a ogni esecuzione.</p>
+  <figure>
+    <div class="w sqlx" data-sql="3s"></div>
+    <figcaption>Le tabelle della lezione (buyers e sales; Customer, Orders, Product e OrderItem dello script OrdersDB) ricreate in SQLite. I compiti vanno dai join alle funzioni analitiche. Il cliente Moreno non ha ordini: è lui la riga che un LEFT JOIN conserva e un INNER JOIN perde.</figcaption>
+  </figure>
+</div></section>
+
 <section class="recap"><div class="col">
   <h2>La lezione 3 in sintesi</h2>
   <p>Le definizioni e le idee di questa lezione in un solo posto, da ripassare prima del quiz: prima la mappa, poi le tabelle con i dettagli.</p>
@@ -663,6 +686,10 @@ FROM Orders;</pre>
   <p><strong>La codifica run-length comprime di più quando ci sono molti valori uguali e la colonna è ordinata.</strong> Negli archivi a colonne del mondo NoSQL, i dati sono tenuti come coppie chiave/valore (o colonna/valore) raggruppate sotto una chiave unica, che la slide chiama chiave primaria, così ogni riga può avere valori per un qualunque sottoinsieme di colonne.</p>
   <p><strong>HBase</strong> è il database orientato alle colonne di Apache ispirato a Bigtable. Fa parte dell'ecosistema Hadoop e memorizza i suoi dati su HDFS, il file system di Hadoop (lezione 5). Si può interrogare in SQL attraverso Apache Phoenix (open source, un sottoinsieme di ANSI SQL, la versione standard del linguaggio), Hive (parte dell'ecosistema Hadoop) o Splice Machine (un prodotto commerciale con SQL standard e transazioni, adatto all'OLTP, l'uso transazionale della lezione 2). La slide mostra anche la shell di HBase, dove un comando scan o get legge le righe per chiave.</p>
   <div class="quiz inq" data-quiz="4b"></div>
+  <figure>
+    <div class="w" id="lab4store"></div>
+    <figcaption>Quanti dati legge una query che somma poche colonne di una tabella di un milione di righe e 20 colonne. Un archivio per righe deve leggere righe intere; uno per colonne legge solo le colonne usate, e in più le comprime bene perché valori dello stesso tipo stanno vicini. Il fattore 4 di compressione è indicativo.</figcaption>
+  </figure>
 </div></section>
 
 <section><div class="col">
@@ -804,6 +831,11 @@ RETURN m.title, a.name</pre>
     <figcaption>Spazio su disco occupato da un file da 1 GB. Il bianco è il file stesso, il grigio lo spazio in più che compra la tolleranza ai guasti: due copie complete in più con fattore di replica 3 (sovraccarico del 200%), mezzo file di dati codificati con l'erasure coding (sovraccarico del 50%).</figcaption>
   </figure>
   <div class="quiz inq" data-quiz="5b"></div>
+  <figure>
+    <div class="w" id="lab5hdfs"></div>
+    <figcaption>Un file tagliato in blocchi e distribuito su tre rack da quattro nodi, con la regola di HDFS per tre copie: la prima su un nodo, le altre due su due nodi di un altro rack. Ogni colore è un blocco. Tocca i nodi per spegnerli: un blocco si perde solo se si spengono tutti i nodi che ne hanno una copia, anche un rack intero non basta. La disposizione è semplificata.</figcaption>
+  </figure>
+  <div class="ex" data-ex="5a"></div>
 </div></section>
 
 <section><div class="col">
@@ -966,6 +998,11 @@ RETURN m.title, a.name</pre>
     <div class="w" id="b6rdd"></div>
     <figcaption>L'esempio della lezione: un RDD di quattro partizioni (in verde acqua) sparse su tre nodi, ciascuno con un executor. Il primo executor gestisce due partizioni, gli altri una ciascuno; tutte e quattro vengono elaborate contemporaneamente.</figcaption>
   </figure>
+  <figure>
+    <div class="w" id="lab6waves"></div>
+    <figcaption>Ogni partizione diventa un task, e ogni core esegue un task alla volta. Muovi partizioni e core: i task partono a ondate (un colore per ondata), e quando le partizioni non sono un multiplo dei core, nell'ultima ondata alcuni core restano fermi.</figcaption>
+  </figure>
+  <div class="ex" data-ex="6a"></div>
 </div></section>
 
 <section><div class="col">
@@ -1083,6 +1120,10 @@ streamingCountsDF = (streamingInputDF
 query = (streamingCountsDF.writeStream.format("memory")
     .queryName("counts").outputMode("complete").start())</pre>
   <p>L'unica differenza rispetto alla versione statica è <code>readStream</code> al posto di <code>read</code>. <code>window(time, "1 hour")</code> raggruppa gli eventi per l'ora in cui sono avvenuti; la destinazione (sink) è una tabella in memoria chiamata <code>counts</code>, per le prove, e <code>outputMode("complete")</code> tiene in essa tutti i conteggi. Interrogando <code>counts</code> con SQL a pochi secondi di distanza si vedono i numeri crescere man mano che i file vengono letti.</p>
+  <figure>
+    <div class="w" id="lab7win"></div>
+    <figcaption>Quaranta eventi (punti gialli) in un minuto di stream, raggruppati in finestre temporali. Con scorrimento uguale all'ampiezza le finestre sono a cascata e non si sovrappongono; con scorrimento più piccolo scorrono e si sovrappongono, quindi ogni evento viene contato più volte. Il numero nella finestra è il conteggio. Eventi simulati.</figcaption>
+  </figure>
 </div></section>
 
 <section><div class="col">
@@ -1252,6 +1293,10 @@ query = (streamingCountsDF.writeStream.format("memory")
     <figcaption>La distillazione dei dati, animata. Premi play: un job Spark legge una grande quantità di dati grezzi nel lago (i puntini, che restano dove sono), calcola un risultato piccolo, e il risultato entra nel warehouse, dove i soliti report di BI possono usarlo. Le dimensioni sono illustrative.</figcaption>
   </figure>
   <div class="quiz inq" data-quiz="8c"></div>
+  <figure>
+    <div class="w" id="lab8sort"></div>
+    <figcaption>Un piccolo gioco: per ogni insieme di dati scegli dove lo metteresti. Dopo la risposta giusta compare il motivo.</figcaption>
+  </figure>
 </div></section>
 
 <section><div class="col">
@@ -1593,6 +1638,10 @@ spark.sql("SELECT product, SUM(quantity) FROM sales GROUP BY product").show()</p
     <div class="w" id="b9iot"></div>
     <figcaption>I dispositivi IoT connessi secondo IoT Analytics (State of IoT 2025, citato nella lezione): 21,1 miliardi nel 2025 e 39 miliardi attesi entro il 2030. Nel secondo riquadro, la quota delle connessioni IoT per tecnologia; il restante 22% è distribuito su altre tecnologie.</figcaption>
   </figure>
+  <figure>
+    <div class="w" id="lab9scale"></div>
+    <figcaption>Le unità di misura dei dati, ognuna mille volte la precedente (in base 10). Gli esempi sono ordini di grandezza indicativi, non misure esatte.</figcaption>
+  </figure>
 </div></section>
 
 <section><div class="col">
@@ -1888,6 +1937,10 @@ spark.sql("SELECT product, SUM(quantity) FROM sales GROUP BY product").show()</p
   </tbody></table></div>
   <p>Tutte e tre le correlazioni sono significative all'1%. La più forte è quella fra permanenza e spesa totale, e non è un caso: la spesa totale è circa la permanenza per la spesa mensile. Predittori così legati fra loro creano <strong>multicollinearità</strong> nei modelli di regressione: il modello fatica a separare l'effetto di uno da quello dell'altro.</p>
   <div class="quiz inq" data-quiz="10f"></div>
+  <figure>
+    <div class="w" id="lab10corr"></div>
+    <figcaption>Settanta punti generati con la correlazione scelta. La riga sotto ricalcola r sui punti (non coincide esattamente con il valore scelto: è un campione) e la retta arancione è quella dei minimi quadrati. Prova r vicino a 0: i punti formano una nuvola senza direzione.</figcaption>
+  </figure>
 </div></section>
 
 <section><div class="col">
@@ -2071,6 +2124,11 @@ spark.sql("SELECT product, SUM(quantity) FROM sales GROUP BY product").show()</p
     <figcaption>La spesa totale dei 7.043 clienti Telco (con i mancanti a zero) in tre versioni, ciascuna in 12 classi uguali fra minimo e massimo, con l'asimmetria calcolata sul dataset. Nel primo riquadro i valori originali, con una coda lunga a destra (+0,96). Nel secondo la radice quadrata, quasi simmetrica (+0,31). Nel terzo il logaritmo di (spesa + 1), che corregge troppo (−0,82) per via dei molti clienti recenti con spese piccole.</figcaption>
   </figure>
   <p>La trasformazione si sceglie guardando il risultato, non per abitudine. In KNIME la scrive il nodo Math Formula, per esempio <code>ln($TotalCharges$ + 1)</code>; il «+ 1» evita il logaritmo di zero.</p>
+  <figure>
+    <div class="w" id="lab11fence"></div>
+    <figcaption>Il box plot di 120 prezzi simulati, asimmetrici come quelli degli hotel, con le barriere di Tukey in arancione. I punti rossi sono quelli oltre le barriere. Con k = 1,5 la regola classica; abbassando k si segnalano molti più valori, alzandolo solo quelli estremi.</figcaption>
+  </figure>
+  <div class="ex" data-ex="11a"></div>
 </div></section>
 
 <section><div class="col">
@@ -2243,6 +2301,7 @@ spark.sql("SELECT product, SUM(quantity) FROM sales GROUP BY product").show()</p
     <div class="w" id="b12cmp"></div>
     <figcaption>Albero di decisione (grigio) e random forest (verde) sullo stesso insieme di test, valori del nodo Scorer riportati nelle slide. L'accuratezza differisce di 2 punti, kappa e MCC di 7: premiano chi riconosce bene la classe rara.</figcaption>
   </figure>
+  <div class="ex" data-ex="12a"></div>
 </div></section>
 
 <section><div class="col">
@@ -2281,6 +2340,10 @@ spark.sql("SELECT product, SUM(quantity) FROM sales GROUP BY product").show()</p
     <tr><td>40-50%</td><td>0,4%</td><td>0,02</td><td>99,8%</td><td>2,00</td></tr>
   </tbody></table></div>
   <p>Un lift maggiore di 1 vuol dire che il modello concentra i positivi meglio di una selezione casuale. Dopo il terzo decile non resta quasi nessun soggiorno High e il lift è praticamente zero. Gain e lift servono ovunque si possa agire solo su una parte: campagne di marketing, controlli antifrode, contatti commerciali. Nelle slide una frase dice 97,9% per il primo decile, mentre la tabella dice 97,7%; il lift 4,79 torna con 97,7%.</p>
+  <figure>
+    <div class="w" id="lab12lab"></div>
+    <figcaption>Il laboratorio della soglia, con punteggi simulati per 440 soggiorni (90 High e 350 Standard, una proporzione simile a quella del caso). Sposta la soglia: la matrice di confusione e gli indici cambiano, il punto arancione scorre sulla curva ROC, mentre l'AUC resta fissa.</figcaption>
+  </figure>
 </div></section>
 
 <section><div class="col">
@@ -2414,6 +2477,11 @@ spark.sql("SELECT product, SUM(quantity) FROM sales GROUP BY product").show()</p
   <h3>Quando fermarsi</h3>
   <p>Senza limiti l'albero cresce finché ogni foglia è pura: troppo grande da leggere, ottimo sui dati di addestramento e scarso su quelli nuovi. Lo si ferma con limiti di dimensione (un numero minimo di unità per nodo, una profondità massima), con un'impurità minima (il nodo è già abbastanza omogeneo) o con un guadagno minimo (il taglio migliore spiega troppo poco). Oppure lo si <strong>pota</strong>: si fa crescere l'albero più grande e poi si tagliano i rami che aggiungono poco valore predittivo. Il risultato è un albero più piccolo, più stabile e più accurato fuori campione.</p>
   <p>Nel Decision Tree Learner di KNIME la potatura usa l'<strong>MDL</strong> (<em>minimum description length</em>, lunghezza minima della descrizione): un ramo resta solo se descriverlo costa meno che descrivere gli errori che elimina. Si può aggiungere la potatura per riduzione dell'errore. La regola di arresto è il numero minimo di unità per nodo: di partenza 2, che produce alberi enormi; nel workflow 20.</p>
+  <figure>
+    <div class="w" id="lab13gini"></div>
+    <figcaption>Sedici prenotazioni ordinate per giorni di anticipo, in rosa quelle cancellate. Trascina la soglia: per ogni taglio si calcola il Gini dei due figli, e la curva gialla è il loro Gini pesato. L'albero sceglie il taglio con il valore più basso. Dati inventati per l'esempio.</figcaption>
+  </figure>
+  <div class="ex" data-ex="13a"></div>
 </div></section>
 
 <section><div class="col">
@@ -2693,6 +2761,10 @@ spark.sql("SELECT product, SUM(quantity) FROM sales GROUP BY product").show()</p
   </figure>
   <p>Il conto che ogni proposta di fidelizzazione deve superare è semplice: il costo della campagna è 300 volte il costo di una chiamata (tempo del consulente più incentivo); il valore restituito è 83 volte il margine di un cliente. È l'unica riga che paga il modello.</p>
   <div class="quiz inq" data-quiz="14d"></div>
+  <figure>
+    <div class="w" id="lab14profit"></div>
+    <figcaption>Le tre soglie della tabella delle slide trasformate in euro: abbandoni intercettati = chiamate × precisione, guadagno = intercettati × quota convinta a restare × margine − chiamate × costo. Muovi le ipotesi di costo e di successo: la soglia più conveniente cambia.</figcaption>
+  </figure>
 </div></section>
 
 <section class="recap"><div class="col">
@@ -2863,6 +2935,10 @@ spark.sql("SELECT product, SUM(quantity) FROM sales GROUP BY product").show()</p
   <p>Quattro azioni. <strong>Smistare</strong>: i tweet su cancellazioni e attese al telefono vanno subito al team delle riprenotazioni, segnalati dal modello in tempo reale. <strong>Seguire</strong>: un punteggio settimanale con il dizionario per topic e per concorrente, economico e trasparente, buono per le tendenze. <strong>Correggere la causa</strong>: i topic più negativi sono processi operativi e di servizio, non comunicazione; vanno condivisi con le operazioni. <strong>Ricordare i limiti</strong>: dati del 2015, solo Stati Uniti, chi twitta non rappresenta tutti i clienti, e ironia e sarcasmo ingannano ancora tutti i metodi.</p>
   <p class="stmt"><strong>La text analytics non sostituisce la lettura: ti dice quali 50 tweet leggere oggi.</strong></p>
   <div class="quiz inq" data-quiz="15d"></div>
+  <figure>
+    <div class="w" id="lab15dict"></div>
+    <figcaption>Un dizionario minimo in inglese, come i tweet del caso: ogni parola positiva vale +1, ogni negativa −1, e una negazione («not», «never») rovescia la parola di sentiment che segue. Scrivi un tweet e guarda il punteggio. Il dizionario è inventato per l'esempio, molto più piccolo di quello del workflow.</figcaption>
+  </figure>
 </div></section>
 
 <section class="recap"><div class="col">
@@ -2942,6 +3018,10 @@ spark.sql("SELECT product, SUM(quantity) FROM sales GROUP BY product").show()</p
   <figure>
     <div class="w" id="b16otsu"></div>
     <figcaption>Il metodo di Otsu sull'immagine della figura precedente, ricalcolato. In grigio l'istogramma dei livelli di grigio dei suoi 16.384 pixel; in rosa la varianza fra le classi per ogni soglia possibile (scala a parte). Il massimo cade a 116: i pixel più chiari, cioè il fondo chiaro e gli anelli chiari del pezzo, diventano 1; quelli più scuri 0.</figcaption>
+  </figure>
+  <figure>
+    <div class="w" id="lab16otsu"></div>
+    <figcaption>Un pezzo simulato con due fori: muovi la soglia e guarda la maschera (giallo il pixel sopra soglia). La linea verde è la soglia di Otsu, quella che massimizza la varianza fra le due classi di pixel: lì il pezzo si separa meglio dallo sfondo.</figcaption>
   </figure>
   <p>Lo stesso nodo offre altri metodi (Huang, Li, Triangle, Mean...): confrontarli è uno degli esercizi delle slide.</p>
   <h3>Secondo e terzo passo: dalla maschera ai segmenti</h3>
@@ -3912,6 +3992,7 @@ spark.sql("SELECT product, SUM(quantity) FROM sales GROUP BY product").show()</p
 <footer><div class="col">
   <p>Rielaborazione a scopo di studio del materiale del corso <em>30416 Big Data and Databases</em>, Università Bocconi, anno accademico 2026/2027 (responsabile del corso L. Molteni). Slide di A. Rezzani: lezione 1, <em>The data analytics timeline: from mainframes to predictive analytics</em>; lezione 2, <em>Querying a relational database: the SQL language part I</em>; lezione 3, <em>Querying a relational database: the SQL language part II</em>; lezione 4, <em>The big data toolbox: NoSQL databases, distributed computation and Hadoop</em>; lezione 5, <em>Hadoop: the big data "Ecosystem"</em>; lezioni 6 e 7, <em>Lightning fast computing with Spark</em>; lezione 8, <em>Big Data Architectures. Integrating the big data tools in the company's information system</em>. Slide di L. Molteni: lezione 9, <em>Predictive vs Generative AI, Data Structures, Business Use Cases</em>; lezione 10, <em>Introduction to Knime</em> e <em>Quick review of basic data analysis</em>; lezione 11, <em>Data engineering for predictive modeling</em> e <em>Predicting hotel cancellations: data preparation</em>; lezione 12, <em>Predictive Models Evaluation</em>; lezione 13, <em>Decision Trees, Random Forest and Gradient Boosting</em>; lezione 14, <em>Predicting hotel cancellations: tree-based models</em> e <em>Bank Churn: an Applied Case</em>; lezione 15, <em>Text Analytics: Sentiment and Topics in KNIME</em>; lezione 16, <em>Image Analytics: the Classic Approach in KNIME</em>.</p>
   <p>Gli insiemi di dati vengono dagli script SQL del corso: lezione 2 (SQL Basics, PK and FK), lezione 3 (07.union.sql, 08.joins.sql e gli script di OrdersDB) e dalle tabelle mostrate nelle slide; dagli script Spark della lezione 6 (sales.csv, word count, script su RDD, DataFrame e SQL) e della lezione 7 (notebook su structured streaming, GraphFrames, regressione logistica e regressione lineare). Le previsioni della regressione logistica della lezione 7 sono state ottenute eseguendo lo script del corso con Spark 3.5. Fonti citate nelle slide della lezione 9 e riportate qui: McKinsey &amp; Company, <em>The economic potential of generative AI</em> (2023) e <em>The State of AI</em> (2026); IDC Global DataSphere via Statista; IoT Analytics, <em>State of IoT 2025</em>; SDA Bocconi, P. Pasini (definizione di Big Data); W. H. Inmon (1996); i casi aziendali nominati nella tabella dei casi d'uso, come citati in ogni slide. Il grafico dei costi della lezione 8 è di Hortonworks, come mostrato nelle slide. Lezioni da 10 a 16: dataset IBM Telco Customer Churn (github.com/IBM/telco-customer-churn-on-icp4d) e Hotel Booking Demand (N. Antonio, A. de Almeida, L. Nunes, <em>Data in Brief</em> 22, 2019, CC BY 4.0), scaricati dalle copie pubbliche e usati qui per ricalcolare e ridisegnare i numeri delle slide; tweet di Twitter US Airline Sentiment (Figure Eight, 2015, CC BY-NC-SA 4.0) e immagini del dataset di fusioni di R. Dabhi (Kaggle, PILOT TECHNOCAST), presi dai workflow KNIME del corso (Lesson10_Basic_Data_Analysis, Lesson11_Data_Preparation, Lesson14_Bank_Churn, Lesson15_01_Airline_Tweets_Text_Analytics, Lesson16_Casting_Quality_Inspection); i risultati dei modelli (matrici di confusione, indici, importanza delle variabili, SHAP, gain e lift) sono quelli riportati nelle slide. Fonti citate nelle slide delle lezioni da 10 a 16 e riportate qui: Anaconda, <em>State of Data Science 2020</em>; D. B. Rubin (1976), <em>Biometrika</em>; Hosmer, Lemeshow e Sturdivant, <em>Applied Logistic Regression</em>, 3ª ed. (2013); L. Breiman (2001); J. Friedman (2001); T. Chen e C. Guestrin (2016); S. Lundberg e S.-I. Lee (2017); Uber Engineering, COTA (2018); T. Loughran e B. McDonald (2011), <em>Journal of Finance</em>; M. Hu e B. Liu (2004); D. Blei, A. Ng e M. Jordan (2003); N. Otsu (1979); R. M. Haralick e altri (1973); Google I/O 2025; YouScan; ResearchAndMarkets; ASQ; BMW Group, John Deere, Tractable e The Hartford, come citati nelle slide. Letture di approfondimento suggerite nella lezione 1: R. Kimball e M. Ross, <em>The Data Warehouse Toolkit</em>, 3ª edizione; <em>Fundamentals of Business Intelligence</em>, Springer. Libri di testo del corso: P. Wilton e J. W. Colby, <em>Beginning SQL</em>, Wrox, 2005; N. Dasgupta, <em>Practical Big Data Analytics</em>, Packt, 2018.</p>
+  <p>Slide di D. Tonini: lezione 17, <em>Logistic Regression Model</em> e <em>Artificial Neural Networks: Intro, Perceptron and MLP</em> (sito: lezioni 17 e 18); lezione 18, <em>Artificial Neural Networks: Deep Learning for Computer Vision</em> (sito: lezione 19); lezione 22, <em>Deep Learning for NLP: from Word embeddings to Large Language Models</em> (sito: lezione 20); <em>Artificial Neural Networks: Supervised Deep Learning use cases</em> (frodi con MLP e immagini del supermercato con CNN, dati Freiburg Groceries Dataset). Esercizi di calcolo anche dal mock d'esame del corso. I laboratori interattivi delle lezioni 1-20 usano i dati delle slide quando ci sono; altrimenti dati simulati, dichiarati nella didascalia. Le palestre SQL girano nel browser con sql.js (SQLite in WebAssembly, licenza MIT).</p>
   <p>Definizioni, esempi e numeri sono quelli delle slide e degli script; testo e figure sono riscritti. Gli esempi indicati come illustrativi, simulati o aggiunti in questa pagina non sono nelle slide. Il corso è in inglese: questa è la versione italiana delle lezioni, con i termini tecnici originali tra parentesi alla prima comparsa; la versione inglese delle lezioni da 1 a 9 si apre con il selettore EN in alto, le lezioni da 10 a 16 per ora esistono solo in italiano. Solo per uso personale di studio: non condividere.</p>
 </div></footer>
 <script src="../assets/katex/katex.min.js"></script>

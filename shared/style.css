@@ -406,3 +406,14 @@ canvas.confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
 .labtag::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:#83C167;box-shadow:0 0 0 4px rgba(131,193,103,.2);animation:pulse 2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(131,193,103,0)}}
 @media (prefers-reduced-motion:reduce){.lesson>section.hero::before,.labtag::before{animation:none}.btn,.navend a{transition:none}}
+/* gioco di smistamento, token del dizionario, pivot */
+.smista{display:flex;flex-direction:column;gap:.55rem;width:100%}
+.smr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding:.55rem .7rem;border-radius:12px;background:#111;border:1px solid #2a2a2a;font-family:var(--sans);line-height:1.4}
+.smr.giusto{border-color:rgba(131,193,103,.6);background:rgba(131,193,103,.08)}
+.smt small{display:block;color:#83C167;font-size:.82em}
+.smb{display:flex;gap:.4rem}.smb .btn{font-size:.85rem;min-height:2rem;padding:.35rem .7rem}
+.btn.nope{background:rgba(252,98,85,.45);animation:shake .4s}
+.toks{font:400 1.05rem/2.2 var(--sans);width:100%}
+.tok{padding:.1rem .3rem;border-radius:6px}.tok.p{background:rgba(131,193,103,.3)}.tok.n{background:rgba(252,98,85,.3)}
+.tok sup{font-size:.7em;margin-left:.15rem;color:#ddd}
+table.pivot td,table.pivot th{padding:.3rem .7rem}table.pivot tr.tot td{border-top:1.5px solid #555}

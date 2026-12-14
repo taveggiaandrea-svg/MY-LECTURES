@@ -44,11 +44,26 @@ site/                il sito pubblicato: si genera con build.py, non si modifica
 
 Aggiungere `lezioni/lN.html` e `js/lN.js`, un link in `top.html`, una miniatura in `js/thumbs.js`, poi ricostruire e testare.
 
-Se il corso è diviso fra più docenti, ogni `<article class="lesson">` porta `data-docente="L. Molteni"` (stesso valore per tutte le lezioni di un docente). Dove il valore cambia, `shared/boot.js` aggiunge da solo lo stacco: etichetta «Parte N · docente» nell'apertura di ogni lezione, riquadro «Fine della parte di …» prima dei link in fondo all'ultima lezione del docente, riquadro «Inizia la parte di …» e segno colorato nel menu sulla prima lezione del docente successivo (parte 1 blu, 2 arancione, 3 verde). Big Data: lezioni 1-8 A. Rezzani, 9-16 L. Molteni, 17-24 Tonini.
+Se il corso è diviso fra più docenti, ogni `<article class="lesson">` porta `data-docente="L. Molteni"` (stesso valore per tutte le lezioni di un docente). Dove il valore cambia, `shared/boot.js` aggiunge da solo lo stacco: etichetta «Parte N · docente» nell'apertura di ogni lezione, riquadro «Fine della parte di …» prima dei link in fondo all'ultima lezione del docente, riquadro «Inizia la parte di …» e segno colorato nel menu sulla prima lezione del docente successivo (parte 1 blu, 2 arancione, 3 verde). Big Data: lezioni 1-8 A. Rezzani, 9-16 L. Molteni, 17-20 D. Tonini (le lezioni 17-20 del sito vengono dalle slide delle lezioni 17, 18 e 22 del corso, le sole disponibili), con i riepiloghi `l108`, `l116` e `l120`.
 
 ### Lezioni di riepilogo
 
 Alla fine del gruppo di lezioni di ogni docente c'è una lezione di riepilogo (mappe mentali, definizioni pratiche, tabelle per scegliere lo strumento, quiz misto). Il file si chiama `l1NN.html` con NN = ultima lezione del gruppo (Big Data: `l108.html` dopo la lezione 8, `l116.html` dopo la 16): `build.py` la mette subito dopo quella lezione. L'articolo porta `data-label="Riepilogo 1-8"`, usato al posto del numero nei link in fondo alle lezioni, e lo stesso `data-docente` del gruppo. Le mappe multiple usano chiavi come `MAPPA['108a']`.
+
+### Parti interattive (dicembre 2026)
+
+`shared/gioco.js` (caricato in tutte le materie subito dopo `core.js`) aggiunge:
+- coriandoli sulle risposte giuste;
+- avanzamento di quiz ed esercizi nell'apertura di ogni lezione;
+- stella nel menu per le lezioni completate.
+
+Contiene anche quattro componenti:
+- **Esercizi «Calcola tu».** `EX['12a']=()=>({q, f:[{l:'etichetta', a:valore, t:tolleranza}], h:'suggerimento', s:'soluzione'})` nel js della lezione, `<div class="ex" data-ex="12a"></div>` nell'HTML. La risposta giusta resta salvata nel browser.
+- **Palestre SQL.** Usano sql.js, cioè SQLite in WebAssembly, copiato da `build.py` da `shared/vendor/sqljs/` in `site/assets/sqljs/` e caricato solo alla prima apertura. Il database va in `SQLDB['nome']='CREATE ...; INSERT ...;'`, i compiti in `SQLX['3s']=()=>({db:'nome', start:'query iniziale', t:[{q:'compito', sol:'query giusta', ord:false, chk:'SELECT per controllare un UPDATE/DELETE', h:'suggerimento'}]})`. Nell'HTML: `<figure><div class="w sqlx" data-sql="3s"></div>...</figure>`. Il risultato si confronta con quello della soluzione, in qualunque ordine se `ord` è falso.
+- **Laboratori.** `LAB[N]=function(){...}` gira dopo `INIT[N]`. Per Big Data i laboratori delle lezioni 1-16 stanno in `materie/bigdata/js/labs.js`, con id `labN...` per non scontrarsi con gli id delle figure esistenti; i componenti comuni (`liveSvg`, `rocLab`, `gaussR`, `fpath`) stanno in `js/shared.js`. Ogni laboratorio si apre con `provaTu(host,'che cosa fare')`.
+- **Gioco di smistamento.** `smista(host, voci, categorie)`, in `labs.js`.
+
+La versione inglese di Big Data ha un `en/js/labs.js` vuoto: i laboratori aggiunti esistono solo in italiano.
 
 ### Quiz e assistente
 
@@ -64,7 +79,7 @@ Una materia può avere una seconda lingua in una sottocartella di due lettere (o
 
 Le due versioni sono copie separate: testo, figure (le etichette stanno dentro `js/lN.js`) e quiz. Una correzione a una figura o a un dato va fatta in entrambe le cartelle. Nella versione italiana i numeri seguono le convenzioni italiane (virgola decimale; punto delle migliaia dalle cinque cifre in su; in `js/macro.js` la funzione `fi`), mentre codice SQL e Spark, contenuto delle tabelle e risultati delle query restano con il punto decimale (funzione `fe`).
 
-**Big Data: le lezioni nuove si scrivono prima in italiano** (in `materie/bigdata/`). La versione inglese in `materie/bigdata/en/` si aggiunge solo su richiesta; finché manca, la pagina inglese non ha quella lezione: sulle lezioni che esistono solo in italiano il link EN del selettore è spento (`build.py` scrive in `data-nums` le lezioni di ogni lingua, `boot.js` lo legge), e il reindirizzamento automatico alla lingua scelta non scatta se la lezione dell'indirizzo in quella lingua non c'è. Oggi: lezioni 1-9 in italiano e inglese, 10-16 solo in italiano. Le lezioni 10-16 usano anche i dati veri dei dataset pubblici del corso (Telco, Hotel Booking Demand, tweet, immagini di fusioni), salvati come piccoli estratti dentro `js/l10.js`, `js/l11.js` e `js/l16.js`; gli helper `st10`, `gauss10`, `vbars11` e `cm12` definiti in una lezione sono riusati dalle successive.
+**Big Data: le lezioni nuove si scrivono prima in italiano** (in `materie/bigdata/`). La versione inglese in `materie/bigdata/en/` si aggiunge solo su richiesta; finché manca, la pagina inglese non ha quella lezione: sulle lezioni che esistono solo in italiano il link EN del selettore è spento (`build.py` scrive in `data-nums` le lezioni di ogni lingua, `boot.js` lo legge), e il reindirizzamento automatico alla lingua scelta non scatta se la lezione dell'indirizzo in quella lingua non c'è. Oggi: lezioni 1-9 in italiano e inglese, 10-20 solo in italiano. Le lezioni 10-16 usano anche i dati veri dei dataset pubblici del corso (Telco, Hotel Booking Demand, tweet, immagini di fusioni), salvati come piccoli estratti dentro `js/l10.js`, `js/l11.js` e `js/l16.js`; gli helper `st10`, `gauss10`, `vbars11` e `cm12` definiti in una lezione sono riusati dalle successive.
 
 ## Pubblicazione
 

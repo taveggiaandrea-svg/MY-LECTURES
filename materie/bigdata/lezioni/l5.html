@@ -33,6 +33,11 @@
     <figcaption>Spazio su disco occupato da un file da 1 GB. Il bianco è il file stesso, il grigio lo spazio in più che compra la tolleranza ai guasti: due copie complete in più con fattore di replica 3 (sovraccarico del 200%), mezzo file di dati codificati con l'erasure coding (sovraccarico del 50%).</figcaption>
   </figure>
   <div class="quiz inq" data-quiz="5b"></div>
+  <figure>
+    <div class="w" id="lab5hdfs"></div>
+    <figcaption>Un file tagliato in blocchi e distribuito su tre rack da quattro nodi, con la regola di HDFS per tre copie: la prima su un nodo, le altre due su due nodi di un altro rack. Ogni colore è un blocco. Tocca i nodi per spegnerli: un blocco si perde solo se si spengono tutti i nodi che ne hanno una copia, anche un rack intero non basta. La disposizione è semplificata.</figcaption>
+  </figure>
+  <div class="ex" data-ex="5a"></div>
 </div></section>
 
 <section><div class="col">

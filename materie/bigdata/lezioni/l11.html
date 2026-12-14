@@ -119,6 +119,11 @@
     <figcaption>La spesa totale dei 7.043 clienti Telco (con i mancanti a zero) in tre versioni, ciascuna in 12 classi uguali fra minimo e massimo, con l'asimmetria calcolata sul dataset. Nel primo riquadro i valori originali, con una coda lunga a destra (+0,96). Nel secondo la radice quadrata, quasi simmetrica (+0,31). Nel terzo il logaritmo di (spesa + 1), che corregge troppo (−0,82) per via dei molti clienti recenti con spese piccole.</figcaption>
   </figure>
   <p>La trasformazione si sceglie guardando il risultato, non per abitudine. In KNIME la scrive il nodo Math Formula, per esempio <code>ln($TotalCharges$ + 1)</code>; il «+ 1» evita il logaritmo di zero.</p>
+  <figure>
+    <div class="w" id="lab11fence"></div>
+    <figcaption>Il box plot di 120 prezzi simulati, asimmetrici come quelli degli hotel, con le barriere di Tukey in arancione. I punti rossi sono quelli oltre le barriere. Con k = 1,5 la regola classica; abbassando k si segnalano molti più valori, alzandolo solo quelli estremi.</figcaption>
+  </figure>
+  <div class="ex" data-ex="11a"></div>
 </div></section>
 
 <section><div class="col">

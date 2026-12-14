@@ -59,6 +59,10 @@
   <p><strong>La codifica run-length comprime di più quando ci sono molti valori uguali e la colonna è ordinata.</strong> Negli archivi a colonne del mondo NoSQL, i dati sono tenuti come coppie chiave/valore (o colonna/valore) raggruppate sotto una chiave unica, che la slide chiama chiave primaria, così ogni riga può avere valori per un qualunque sottoinsieme di colonne.</p>
   <p><strong>HBase</strong> è il database orientato alle colonne di Apache ispirato a Bigtable. Fa parte dell'ecosistema Hadoop e memorizza i suoi dati su HDFS, il file system di Hadoop (lezione 5). Si può interrogare in SQL attraverso Apache Phoenix (open source, un sottoinsieme di ANSI SQL, la versione standard del linguaggio), Hive (parte dell'ecosistema Hadoop) o Splice Machine (un prodotto commerciale con SQL standard e transazioni, adatto all'OLTP, l'uso transazionale della lezione 2). La slide mostra anche la shell di HBase, dove un comando scan o get legge le righe per chiave.</p>
   <div class="quiz inq" data-quiz="4b"></div>
+  <figure>
+    <div class="w" id="lab4store"></div>
+    <figcaption>Quanti dati legge una query che somma poche colonne di una tabella di un milione di righe e 20 colonne. Un archivio per righe deve leggere righe intere; uno per colonne legge solo le colonne usate, e in più le comprime bene perché valori dello stesso tipo stanno vicini. Il fattore 4 di compressione è indicativo.</figcaption>
+  </figure>
 </div></section>
 
 <section><div class="col">
