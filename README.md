@@ -15,7 +15,7 @@ shared/boot.js       riquadri neri, tema, navigazione fra le lezioni, montaggio 
 shared/home.js       tema della pagina iniziale
 shared/topgrid.js    griglia animata nella barra superiore (una griglia che subisce lente trasformazioni lineari), in tutte le pagine
 materie/<id>/
-  materia.json       titolo, breve, descrizione, fonte, ordine nella pagina iniziale, numero della miniatura, lingua (facoltativa, "it" se manca), nome_lingua per il selettore (facoltativo, per esempio "IT")
+  materia.json       titolo, breve, descrizione, fonte, ordine nella pagina iniziale, numero della miniatura, lingua (facoltativa, "it" se manca), nome_lingua per il selettore (facoltativo, per esempio "IT"), archiviata (facoltativo: con `true` il corso resta online ma nella pagina iniziale va in fondo, nel blocco richiudibile «Corsi archiviati»; per riattivarlo basta togliere il campo)
   top.html           barra superiore della materia (il nome porta alla pagina iniziale) e apertura di <main>
   lezioni/lN.html    una lezione per file (si può partire da l0, per esempio una mappa del corso): <article class="lesson" data-n="N" id="lezione-N" data-title="...">
   foot.html          chiusura di <main> e piè di pagina con le fonti

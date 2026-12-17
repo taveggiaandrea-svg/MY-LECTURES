@@ -161,22 +161,32 @@ def thumb_svg(mid, k):
 LANGLINKS = ("document.querySelectorAll('.subj[data-alt]').forEach(function(a){try{var p=localStorage.getItem('lingua-'+a.dataset.mid),"
              "m=JSON.parse(a.dataset.alt);if(p&&m[p])a.href=a.dataset.mid+'/'+m[p]}catch(e){}});")
 
+def subject_card(mid, meta, nums, extra_class=''):
+    alt = {v: v + '/' for v in variants_of(mid)}
+    return ('<a class="subj' + extra_class + '" href="' + mid + '/"' + (' data-mid="' + mid + '" data-alt=\'' + json.dumps(alt) + '\'' if alt else '') + '>'
+            '<span class="th" aria-hidden="true">' + thumb_svg(mid, meta.get('miniatura', 1)) + '</span>'
+            '<span class="tx"><b>' + html.escape(meta['titolo']) + '</b>'
+            '<span>' + html.escape(meta['descrizione']) + '</span>'
+            '<small>' + str(len(nums)) + ' lezioni · ' + html.escape(meta.get('fonte', '')) + '</small></span></a>\n')
+
 def build_home(subjects):
-    cards = ''
-    for mid, meta, nums, titles in subjects:
-        alt = {v: v + '/' for v in variants_of(mid)}
-        cards += ('<a class="subj" href="' + mid + '/"' + (' data-mid="' + mid + '" data-alt=\'' + json.dumps(alt) + '\'' if alt else '') + '>'
-                  '<span class="th" aria-hidden="true">' + thumb_svg(mid, meta.get('miniatura', 1)) + '</span>'
-                  '<span class="tx"><b>' + html.escape(meta['titolo']) + '</b>'
-                  '<span>' + html.escape(meta['descrizione']) + '</span>'
-                  '<small>' + str(len(nums)) + ' lezioni · ' + html.escape(meta.get('fonte', '')) + '</small></span></a>\n')
+    # Un corso con "archiviata": true in materia.json resta online, ma nella pagina iniziale
+    # finisce in fondo, dentro il blocco richiudibile «Corsi archiviati».
+    attivi = [s for s in subjects if not s[1].get('archiviata')]
+    archiviati = [s for s in subjects if s[1].get('archiviata')]
+    cards = ''.join(subject_card(mid, meta, nums) for mid, meta, nums, titles in attivi)
+    archivio = ''
+    if archiviati:
+        archivio = ('<details class="archivio">\n<summary>Corsi archiviati (' + str(len(archiviati)) + ')</summary>\n'
+                    '<div class="subjects">\n' + ''.join(subject_card(mid, meta, nums, ' arch') for mid, meta, nums, titles in archiviati) +
+                    '</div>\n</details>\n')
     page = (head('Le mie lezioni', '') +
             '<header class="top solo">\n  <a class="name" href="./">Le mie lezioni</a>\n  <div class="right">\n'
             '  <button class="tog" id="tog" type="button"></button>\n  </div>\n</header>\n<main>\n'
             '<section class="hero"><div class="col">\n  <p class="chap">Un posto solo per tutte le materie</p>\n'
             '  <h1>Le mie lezioni</h1>\n  <p class="desc">Lezioni interattive costruite dalle fonti di ciascun corso: '
             'figure da guardare, formule colorate, quiz per verificarsi.</p>\n</div></section>\n'
-            '<section><div class="col">\n<h2>Materie</h2>\n<div class="subjects">\n' + cards + '</div>\n'
+            '<section><div class="col">\n<h2>Materie</h2>\n<div class="subjects">\n' + cards + '</div>\n' + archivio +
             '<p class="domlink"><a href="domande/">Le domande fatte a «Chiedi all\'AI»</a></p>\n</div></section>\n</main>\n'
             '<footer><div class="col"><p>Rielaborazioni a scopo di studio personale. Le fonti di ogni materia sono indicate in fondo alle sue lezioni; '
             'alcune licenze non permettono di distribuire opere derivate, quindi questo sito non va reso pubblico.</p></div></footer>\n'
