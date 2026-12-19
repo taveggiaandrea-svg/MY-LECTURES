@@ -26,6 +26,25 @@ function chiedi(msg) {
   });
 }
 
+// I file statici rispondono sempre con il file intero. Per i video serve la risposta parziale (richieste Range):
+// Safari la pretende, e gli altri browser la usano per cominciare subito e per saltare da un punto all'altro.
+// Vale solo per audio e video già autorizzati dalla password; ogni file sta sotto i 25 MiB, quindi si può leggere in memoria.
+async function parziale(request, r) {
+  if (request.method !== "GET" || r.status !== 200 || !/^(video|audio)\//.test(r.headers.get("Content-Type") || "")) return r;
+  const h = new Headers(r.headers);
+  h.set("Accept-Ranges", "bytes");
+  const m = /^bytes=(\d*)-(\d*)$/.exec((request.headers.get("Range") || "").trim());
+  if (!m || (m[1] === "" && m[2] === "")) return new Response(r.body, { status: 200, headers: h });
+  const buf = await r.arrayBuffer(), n = buf.byteLength;
+  let a, b;
+  if (m[1] === "") { a = Math.max(0, n - Number(m[2])); b = n - 1; }            // «bytes=-N»: gli ultimi N byte
+  else { a = Number(m[1]); b = m[2] === "" ? n - 1 : Math.min(Number(m[2]), n - 1); }
+  if (a >= n || a > b) return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${n}` } });
+  h.set("Content-Range", `bytes ${a}-${b}/${n}`);
+  h.set("Content-Length", String(b - a + 1));
+  return new Response(buf.slice(a, b + 1), { status: 206, headers: h });
+}
+
 export default {
   async fetch(request, env) {
     const user = env.SITE_USER, pass = env.SITE_PASSWORD;
@@ -49,7 +68,8 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/api/domande" || url.pathname.startsWith("/api/domande/")) return domande(request, url, env);
 
-    const r = await env.ASSETS.fetch(request);
+    let r = await env.ASSETS.fetch(request);
+    try { r = await parziale(request, r); } catch { r = await env.ASSETS.fetch(request); }
     const out = new Response(r.body, r);
     out.headers.set("X-Robots-Tag", "noindex, nofollow");
     out.headers.set("Cache-Control", "private, no-store");
