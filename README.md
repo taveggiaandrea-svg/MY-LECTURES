@@ -69,6 +69,14 @@ Contiene anche quattro componenti:
 
 La versione inglese di Big Data ha un `en/js/labs.js` vuoto: i laboratori aggiunti esistono solo in italiano.
 
+### Machine Learning: sfide ed esercizi (dicembre 2026)
+
+Le figure di ML non stanno in `js/lN.js` ma nel motore `materie/ml/js/shared.js` (`FIG.nome`, montate da `<figure data-fig="nome">`). Le parti interattive aggiunte stanno in `materie/ml/js/labs.js`:
+- **una sfida per lezione** (1-18), cioè una figura `FIG.lab_*` con un obiettivo dichiarato nella riga «Sfida · ...» (funzione `sfida(st,id,obiettivo)`: stella e coriandoli quando è superata, stato in `localStorage` con chiave `sfida|ml|id`). Nella lezione 1 c'è anche un gioco di smistamento (`FIG.lab_sort`);
+- **due esercizi «Calcola tu» per lezione** (`EX['1a']` ... `EX['18b']`), con i numeri degli esempi della lezione quando ci sono.
+
+Nell'HTML stanno in una sezione propria, subito prima di «Mettiti alla prova», che comincia con `<section><div class="col"><!-- sfida -->` e ha un titolo «Ora tocca a te: ...». Tutti i dati delle sfide sono simulati e ogni didascalia lo dice. I testi di `labs.js` sono scritti nelle due lingue nello stesso file, con `L('italiano','english')`, che sceglie in base a `<html lang>`: una correzione al codice vale così per entrambe le pagine.
+
 ### Quiz e assistente
 
 Le domande del quiz finale sono numerate («Domanda 1.»). Con la risposta giusta compare la spiegazione («Perché.»); con una sbagliata il suggerimento e il pulsante «Mostra la soluzione», che rivela la risposta e la spiegazione. «Chiedi all'AI» riceve anche i quiz della lezione aperta: domande, opzioni, risposta giusta, spiegazione e risposta già data dallo studente (letta da `localStorage`), con l'istruzione di guidare con indizi se lo studente non ha ancora risposto. L'indice iniziale della lezione è compatto, su una colonna.

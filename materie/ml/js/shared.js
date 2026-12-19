@@ -23,8 +23,10 @@ const NS='http://www.w3.org/2000/svg';
 function S(tag,at,par){const e=document.createElementNS(NS,tag);if(at)for(const k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e}
 function H(tag,at,par,html){const e=document.createElement(tag);if(at)for(const k in at){if(k==='class')e.className=at[k];else e.setAttribute(k,at[k])}if(html!=null)e.innerHTML=html;if(par)par.appendChild(e);return e}
 const C={blue:'#58C4DD',yellow:'#FFFF00',pink:'#DC75CD',green:'#83C167',orange:'#FF862F',teal:'#5CD0B3',purple:'#CAA3E8',red:'#FC6255',gray:'#8c8c8c',lg:'#c9c9c9',white:'#fff'};
-const nf=(x,d=2)=>{if(!isFinite(x))return '∞';let s=x.toFixed(d);if(parseFloat(s)===0)s=(0).toFixed(d);return s.replace('.',',').replace('-','−')};
-const kn=(x,d=2)=>{let s=x.toFixed(d);if(parseFloat(s)===0)s=(0).toFixed(d);return s.replace('.','{,}')};
+/* separatore decimale secondo la lingua della pagina: virgola in italiano, punto in inglese */
+const DEC=document.documentElement.lang==='en'?'.':',',DECT=DEC===','?'{,}':'.';
+const nf=(x,d=2)=>{if(!isFinite(x))return '∞';let s=x.toFixed(d);if(parseFloat(s)===0)s=(0).toFixed(d);return s.replace('.',DEC).replace('-','−')};
+const kn=(x,d=2)=>{let s=x.toFixed(d);if(parseFloat(s)===0)s=(0).toFixed(d);return s.replace('.',DECT)};
 const big=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function rng(seed){let a=seed>>>0;const r=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -48,9 +50,9 @@ function Plot(host,o){
     S('line',{x1:ax,y1:ay+ah,x2:ax+aw,y2:ay+ah,stroke:'#555','stroke-width':1},p.axg);
     S('line',{x1:ax,y1:ay,x2:ax,y2:ay+ah,stroke:'#555','stroke-width':1},p.axg);
     (xt||[]).forEach(v=>{const X=p.sx(v);S('line',{x1:X,y1:ay+ah,x2:X,y2:ay+ah+4,stroke:'#555'},p.axg);
-      S('text',{x:X,y:ay+ah+18,'text-anchor':'middle'},p.axg).textContent=fx?fx(v):String(v).replace('.',',').replace('-','−')});
+      S('text',{x:X,y:ay+ah+18,'text-anchor':'middle'},p.axg).textContent=fx?fx(v):String(v).replace('.',DEC).replace('-','−')});
     (yt||[]).forEach(v=>{const Y=p.sy(v);S('line',{x1:ax-4,y1:Y,x2:ax,y2:Y,stroke:'#555'},p.axg);
-      S('text',{x:ax-8,y:Y+4.5,'text-anchor':'end'},p.axg).textContent=fy?fy(v):String(v).replace('.',',').replace('-','−')});
+      S('text',{x:ax-8,y:Y+4.5,'text-anchor':'end'},p.axg).textContent=fy?fy(v):String(v).replace('.',DEC).replace('-','−')});
     if(xl)S('text',{x:ax+aw/2,y:Hh-6,'text-anchor':'middle',class:'tag'},p.axg).textContent=xl;
     if(yl)S('text',{x:ax+6,y:ay+12,'text-anchor':'start',class:'tag'},p.axg).textContent=yl;
   };
@@ -112,7 +114,7 @@ function polyFit(xs,ys,deg,a,b){const w=lstsq(xs.map(x=>cheb(x,deg,a,b)),ys);ret
 const mse=(fn,xs,ys)=>{let s=0;for(let i=0;i<xs.length;i++){const e=ys[i]-fn(xs[i]);s+=e*e}return s/xs.length};
 
 const FIG={};
-window.__ML={FIG,K,S,H,C,nf,kn,big,clamp,rng,Plot,drag,slider,buttons,btn,player,out,legend,lstsq,cheb,polyFit,mse,KOPT,MAC};
+window.__ML={DEC,DECT,FIG,K,S,H,C,nf,kn,big,clamp,rng,Plot,drag,slider,buttons,btn,player,out,legend,lstsq,cheb,polyFit,mse,KOPT,MAC};
 })();
 (function(){
 'use strict';
@@ -430,7 +432,7 @@ FIG.gd2=function(st,o){
     let s=o.mom?`Numero di condizionamento ${K('\\kappa='+a)}. `:'';
     if(!o.mom||beta===0)s+=`A ogni passo ${K('\\Ws_1')} viene moltiplicato per ${K(kn(f1,2))} e ${K('\\Ws_2')} per ${K(kn(f2,2))}.<br>`;else s+='<br>';
     s+=(!o.mom||beta===0)&&div?`<span class="ko">Lo step supera la soglia ${K('1/'+a+'='+kn(1/a,2))}: il percorso diverge.</span>`
-      :`Dopo ${T} passi ${K('f(\\Wv)='+(fin<1e-4?fin.toExponential(1).replace('.','{,}').replace('e','\\cdot10^{')+'}':kn(fin,3)))}`+(fin>1e3?' <span class="ko">(diverge)</span>.':'.');
+      :`Dopo ${T} passi ${K('f(\\Wv)='+(fin<1e-4?fin.toExponential(1).replace('.',window.__ML.DECT).replace('e','\\cdot10^{')+'}':kn(fin,3)))}`+(fin>1e3?' <span class="ko">(diverge)</span>.':'.');
     res.innerHTML=s}
   drag(p,p.svg,(x,y)=>{w0=[Math.round(clamp(x,-4,4)*10)/10,Math.round(clamp(y,-1.4,4.7)*10)/10];draw()});
   draw();
@@ -1379,7 +1381,7 @@ FIG.logsum=function(st){
   function draw(){g.textContent='';const N=Math.round(Math.pow(10,ln));const pts=[];for(let k=0;k<=N;k+=Math.max(1,Math.floor(N/200)))pts.push([k,cum[k]/Math.LN10]);pts.push([N,cum[N]/Math.LN10]);
     S('path',{d:p.poly(pts),fill:'none',stroke:C.purple,'stroke-width':2.5},g);S('circle',{cx:p.sx(N),cy:p.sy(cum[N]/Math.LN10),r:5,fill:C.purple},g);
     let prod=1;for(let k=0;k<N;k++)prod*=Math.exp(lp[k]);
-    res.innerHTML=`Con ${big(N)} dati: prodotto delle densità calcolato dal computer = <b>${prod===0?'<span class="ko">0</span>':K(prod.toExponential(2).replace('.','{,}').replace(/e([+-]?\d+)/,'\\cdot10^{$1}'))}</b>; somma dei logaritmi = <b>${nf(cum[N],1)}</b>.<br>`+(prod===0?'Il prodotto è diventato troppo piccolo per essere rappresentato, e ogni confronto fra modelli è perso. La somma dei logaritmi resta un numero qualsiasi.':'Ogni fattore è minore di 1, quindi il prodotto si rimpicciolisce a ogni dato in più.')}
+    res.innerHTML=`Con ${big(N)} dati: prodotto delle densità calcolato dal computer = <b>${prod===0?'<span class="ko">0</span>':K(prod.toExponential(2).replace('.',window.__ML.DECT).replace(/e([+-]?\d+)/,'\\cdot10^{$1}'))}</b>; somma dei logaritmi = <b>${nf(cum[N],1)}</b>.<br>`+(prod===0?'Il prodotto è diventato troppo piccolo per essere rappresentato, e ogni confronto fra modelli è perso. La somma dei logaritmi resta un numero qualsiasi.':'Ogni fattore è minore di 1, quindi il prodotto si rimpicciolisce a ogni dato in più.')}
   draw();
 };
 
@@ -4774,7 +4776,7 @@ FIG.whatis=function(st){
 /* ---------- distanze ---------- */
 FIG.unitballs=function(st){
   const PS=[1,1.5,2,3,6,Infinity];let pi=2,B=[1.5,0.9];
-  slider(st,'Esponente '+K('p')+' della distanza',0,PS.length-1,1,pi,v=>isFinite(PS[v])?String(PS[v]).replace('.',','):'∞',v=>{pi=v;draw()});
+  slider(st,'Esponente '+K('p')+' della distanza',0,PS.length-1,1,pi,v=>isFinite(PS[v])?String(PS[v]).replace('.',window.__ML.DEC):'∞',v=>{pi=v;draw()});
   const pxu=420/5.2,p=Plot(st,{W:470,H:462,m:[40,10,10,42],xr:[-2.6,2.6],yr:[-2.6,2.6],label:'Punti alla stessa distanza da A al variare della metrica'});p.axes([-2,-1,0,1,2],[-2,-1,0,1,2],'x₁','x₂');
   S('line',{x1:p.sx(0),x2:p.sx(0),y1:p.ay,y2:p.ay+p.ah,stroke:'#444'},p.bg);S('line',{x1:p.ax,x2:p.ax+p.aw,y1:p.sy(0),y2:p.sy(0),stroke:'#444'},p.bg);
   const g=S('g',null,p.g),res=out(st);res.style.minHeight='3.4em';const dp=(q,pp)=>isFinite(pp)?Math.pow(Math.pow(Math.abs(q[0]),pp)+Math.pow(Math.abs(q[1]),pp),1/pp):Math.max(Math.abs(q[0]),Math.abs(q[1]));

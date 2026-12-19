@@ -132,3 +132,13 @@ sup a{text-decoration:none;font-family:Figtree,sans-serif;font-size:.8em}
 .notes sup{font-family:var(--sans);margin-right:.2em}
 .stage .katex-display{margin:0}
 @media (max-width:640px){.lesson>section.hero{padding-top:3.6rem}.stage .sl{grid-template-columns:1fr 3.8rem}.stage .sl span:first-child{grid-column:1/-1}.stage .trio{grid-template-columns:1fr;max-width:300px}.stage .duo{grid-template-columns:1fr}}
+/* sfide ed esercizi (js/labs.js) */
+.stage .labtag{align-self:center;text-align:center;line-height:1.35;flex-wrap:wrap;justify-content:center}
+.sfok{color:#FFFF00;font-size:1.05rem;margin-left:.15rem}
+.sortg{display:flex;flex-direction:column;gap:.55rem;width:100%}
+.sortr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;padding:.6rem .75rem;border-radius:12px;background:#111;border:1px solid #2a2a2a;font-family:Figtree,sans-serif;font-size:1rem;line-height:1.4}
+.sortr.fatto{border-color:rgba(131,193,103,.6);background:rgba(131,193,103,.08)}
+.sortt{flex:1 1 15rem}
+.sortt small{display:block;color:#83C167;font-size:.9rem}
+.stage button.nope{background:rgba(252,98,85,.45);animation:shake .4s}
+.stage .cellb{display:grid;gap:3px;touch-action:manipulation}

@@ -118,6 +118,16 @@
   <p>Resta un dettaglio: finora l'output era uno solo. Con \(K\) classi, come le dieci cifre di MNIST, la soluzione più semplice è «uno contro tutti»: \(K\) output, ciascuno allenato a dire sì o no per la propria classe. Ce n'è una migliore, ed è l'argomento della prossima lezione.</p>
 </div></section>
 
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: quanti neuroni servono?</h2>
+  <p>Ogni neurone nascosto traccia una retta nello spazio degli input, e lo strato di uscita combina le rette. Quante ne servono per chiudere una classe dentro l'altra?</p>
+  <figure data-fig="lab_hidden">
+    <figcaption>Dati simulati: 60 punti blu dentro un disco e 80 arancioni in un anello attorno. La rete ha uno strato nascosto con attivazione tanh e un'uscita sigmoide, ed è allenata con la discesa del gradiente su tutti i dati per 3000 passi. Scegli il numero di neuroni e premi play: lo sfondo mostra la classe prevista, la linea bianca il confine. Poi rispondi con i pulsanti in basso.</figcaption>
+  </figure>
+  <div class="ex" data-ex="12a"></div>
+  <div class="ex" data-ex="12b"></div>
+</div></section>
+
 <section><div class="col">
   <h2>Mettiti alla prova</h2>
   <div class="quiz" data-quiz="12"></div>

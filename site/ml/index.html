@@ -335,6 +335,20 @@
   </figure>
 </div></section>
 
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: riconosci il problema, poi fai tu il k-NN</h2>
+  <p>Prima di chiudere, due cose da fare con le mani. Riconoscere il tipo di problema è il primo passo di ogni progetto: la domanda è sempre che cosa riceve chi impara.</p>
+  <figure data-fig="lab_sort">
+    <figcaption>Sei problemi inventati per l'esercizio. Per ognuno scegli il tipo di apprendimento; quando è giusto, sotto compare il perché.</figcaption>
+  </figure>
+  <p>Poi il classificatore dell'apertura. Il k-NN non prepara nulla in anticipo: per ogni punto nuovo misura le distanze da tutti i dati e fa votare i più vicini. Fallo tu.</p>
+  <figure data-fig="lab_knn">
+    <figcaption>Dati simulati: 13 punti per classe e un punto bianco da classificare. Tocca i tre punti più vicini a lui; dopo la verifica compare un cerchio tratteggiato che arriva fino al terzo vicino. Le distanze sul disegno sono quelle vere, perché i due assi hanno la stessa scala.</figcaption>
+  </figure>
+  <div class="ex" data-ex="1a"></div>
+  <div class="ex" data-ex="1b"></div>
+</div></section>
+
 <section><div class="col">
   <h2>Mettiti alla prova</h2>
   <div class="quiz" data-quiz="1"></div>
@@ -611,6 +625,16 @@
   <p>Lì possono esserci molti minimi locali e punti di sella, punti iniziali diversi portano a soluzioni diverse, e trovare il minimo globale è in generale intrattabile. <b>Si usano comunque gli stessi metodi di discesa: senza la garanzia di arrivare al fondo, ma con ottimi risultati in pratica.</b></p>
 </div></section>
 
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: scendi a occhi bendati</h2>
+  <p>Il gradient descent non vede la valle. In ogni punto conosce solo la pendenza sotto i piedi, e deve decidere da solo quanto lungo fare il passo. Mettiti al suo posto.</p>
+  <figure data-fig="lab_blind">
+    <figcaption>Una valle a forma di parabola, con il fondo e la curvatura estratti a caso e nascosti. Il pallino giallo è la tua posizione; la freccia verde acqua indica da che parte si scende ed è tanto più lunga quanto più ripida è la pendenza. A ogni passo ti sposti di \(\Et\) per la pendenza, come nella regola della lezione. Alla fine la valle compare, con il percorso fatto.</figcaption>
+  </figure>
+  <div class="ex" data-ex="2a"></div>
+  <div class="ex" data-ex="2b"></div>
+</div></section>
+
 <section><div class="col">
   <h2>Mettiti alla prova</h2>
   <div class="quiz" data-quiz="2"></div>
@@ -811,6 +835,16 @@
   <figure data-fig="noise2loss">
     <figcaption>Nel primo riquadro due ipotesi sul rumore. Nel secondo il meno logaritmo di ciascuna densità, a meno di costanti: è la loss che ne discende.</figcaption>
   </figure>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: quanto conta un punto solo?</h2>
+  <p>I minimi quadrati elevano gli errori al quadrato: un punto lontano dalla retta pesa molto più di tanti punti vicini. Qui lo senti sotto le dita.</p>
+  <figure data-fig="lab_pull">
+    <figcaption>Otto punti bianchi inventati per l'esercizio e un punto rosa da trascinare. La retta gialla è quella dei minimi quadrati su tutti e nove i punti, ricalcolata a ogni movimento; quella grigia tratteggiata è la retta senza il punto rosa. Il segmento rosa è l'errore del punto trascinato, la stella verde è il bersaglio.</figcaption>
+  </figure>
+  <div class="ex" data-ex="3a"></div>
+  <div class="ex" data-ex="3b"></div>
 </div></section>
 
 <section><div class="col">
@@ -1030,6 +1064,16 @@
   </table></div>
 </div></section>
 
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: sai riconoscere il grado giusto?</h2>
+  <p>L'errore di training premia sempre il polinomio più flessibile. Quello che conta è l'errore sui dati mai visti, che qui resta nascosto finché non hai scelto.</p>
+  <figure data-fig="lab_degree">
+    <figcaption>Dati simulati: a ogni round una funzione polinomiale di grado 1, 2 o 3, più rumore. Nel primo riquadro i dodici punti di training e il polinomio del grado scelto. Nel secondo l'errore di training per ogni grado e, dopo il controllo, l'errore sui quaranta punti di test, con in verde il grado migliore. Prendi il punto se il tuo grado è il migliore, o è entro il 10% dal migliore.</figcaption>
+  </figure>
+  <div class="ex" data-ex="4a"></div>
+  <div class="ex" data-ex="4b"></div>
+</div></section>
+
 <section><div class="col">
   <h2>Mettiti alla prova</h2>
   <div class="quiz" data-quiz="4"></div>
@@ -1152,6 +1196,16 @@
   <p><b>La cross-validation dà una stima più stabile dell'hold-out usando tutti i dati, e si paga in tempo di calcolo.</b></p>
 </div></section>
 
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: quanto è facile sembrare bravi?</h2>
+  <p>Se provi molti modelli sullo stesso test set e tieni il migliore, il suo errore di test non è più una stima onesta: hai scelto proprio quello a cui il caso ha dato una mano. Prova con modelli che non sanno niente.</p>
+  <figure data-fig="lab_fake">
+    <figcaption>Simulazione: ogni modello risponde a caso a 40 domande con due risposte possibili, quindi il suo errore vero è 50% (linea rossa). Le barre grigie contano quanti modelli fanno un certo numero di errori sul test; il punto giallo segna il migliore. La fascia azzurra è 50% più o meno l'\(\epsilon\) della lezione per \(p\) modelli, con \(\delta=0{,}05\): si allarga quando \(p\) cresce. Il cerchio bianco è lo stesso modello su 40 domande nuove.</figcaption>
+  </figure>
+  <div class="ex" data-ex="5a"></div>
+  <div class="ex" data-ex="5b"></div>
+</div></section>
+
 <section><div class="col">
   <h2>Mettiti alla prova</h2>
   <div class="quiz" data-quiz="5"></div>
@@ -1257,6 +1311,16 @@
   </figure>
   <p>Riduci il budget. Il cerchio è liscio: le ellissi lo toccano in un punto qualsiasi del bordo, quasi mai su un asse. Il rombo ha gli spigoli proprio sugli assi, e uno spigolo «sporge»: le ellissi finiscono spesso per toccarlo lì. Stare su un asse significa che l'altro peso è zero.</p>
   <p><b>Sono gli spigoli del rombo a produrre i pesi nulli del lasso.</b></p>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: trova λ senza vedere la curva</h2>
+  <p>Nella pratica la curva dell'errore al variare di \(\Rl\) non si vede: ogni suo punto costa un allenamento e una misura sul validation set. Qui hai sei misure.</p>
+  <figure data-fig="lab_lambda">
+    <figcaption>Dati simulati: 11 punti di training attorno a una sinusoide (grigia tratteggiata) e 80 punti di validation che non si vedono. Nel primo riquadro il polinomio di grado 9 con ridge per il \(\Rl\) scelto; nel secondo ogni punto arancione è una misura dell'errore di validation. Alla fine compare in rosso la curva intera, con una croce bianca sul minimo.</figcaption>
+  </figure>
+  <div class="ex" data-ex="6a"></div>
+  <div class="ex" data-ex="6b"></div>
 </div></section>
 
 <section><div class="col">
@@ -1414,6 +1478,16 @@
   <p>Nell'esempio dei mille clienti la precision è 8 / 30 ≈ 0,27 e la recall 8 / 10 = 0,8: la F1 vale 0,4. La seconda formula, \(F_\beta\), permette di dire quale delle due conta di più: con \(\beta\) maggiore di 1 pesa di più la recall (meglio un falso allarme che un caso sfuggito), con \(\beta\) minore di 1 la precision.</p>
 </div></section>
 
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: quale soglia costa meno?</h2>
+  <p>La soglia ½ tratta i due errori allo stesso modo. Ma per una banca accettare un cliente che non pagherà costa molto più che rifiutarne uno buono. Se i costi sono diversi, la soglia migliore si sposta.</p>
+  <figure data-fig="lab_cost">
+    <figcaption>Dati simulati: 100 clienti con la probabilità di insolvenza prevista da un modello, 70 che poi pagano e 30 insolventi. I costi, 5 per ogni insolvente accettato e 1 per ogni buon cliente rifiutato, sono scelti per l'esercizio. Nel primo riquadro i clienti e la soglia: a destra della linea il prestito è rifiutato, e gli anelli rossi segnano gli errori. Nel secondo, un punto giallo per ogni soglia provata; trovato il minimo compare la curva intera.</figcaption>
+  </figure>
+  <div class="ex" data-ex="7a"></div>
+  <div class="ex" data-ex="7b"></div>
+</div></section>
+
 <section><div class="col">
   <h2>Mettiti alla prova</h2>
   <div class="quiz" data-quiz="7"></div>
@@ -1510,6 +1584,16 @@
   </figure>
   <p>La hinge è una versione convessa della loss 0-1, quindi minimizzabile. Ha uno spigolo in \(m=1\), dove non è derivabile: si usa il subgradiente della lezione 2. E il tratto piatto oltre il bordo spiega i vettori di supporto: i punti ben oltre il margine hanno loss zero e gradiente zero, quindi non influenzano la soluzione.</p>
   <p>Le SVM funzionano bene anche con molte features, e il confine dipende da pochi punti. In cambio non restituiscono una probabilità ma solo un punteggio, e richiedono di scegliere \(\Rl\) con la cross-validation della lezione 5.</p>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: chi regge la strada?</h2>
+  <p>Il confine della SVM dipende solo dai vettori di supporto, i pochi punti che toccano il bordo della strada. Sai riconoscerli a occhio, prima di vedere la strada?</p>
+  <figure data-fig="lab_sv">
+    <figcaption>Dati simulati: sei punti per classe, sempre separabili. Tocca i punti che secondo te sono vettori di supporto e premi «Controlla»: compaiono il confine a margine massimo (bianco), i bordi della strada (gialli tratteggiati) e, con l'anello giallo, i vettori di supporto veri. I due assi hanno la stessa scala.</figcaption>
+  </figure>
+  <div class="ex" data-ex="8a"></div>
+  <div class="ex" data-ex="8b"></div>
 </div></section>
 
 <section><div class="col">
@@ -1670,6 +1754,16 @@
   </table></div>
 </div></section>
 
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: a ogni dataset il suo kernel</h2>
+  <p>Il kernel decide quali forme può prendere il confine. Uno troppo povero non separa i dati; uno troppo ricco li separa sempre, ma rischia di inseguire il rumore. La scelta giusta è il più semplice che basta.</p>
+  <figure data-fig="lab_kernel">
+    <figcaption>Tre dataset simulati: due nuvole, un disco dentro un anello, due mezzelune. Per ciascuno scegli il kernel; il classificatore è la regressione ridge con kernel vista nella lezione, e si guarda il segno della previsione. Il colore dello sfondo è la classe prevista, la linea bianca il confine, gli anelli rossi i punti sbagliati. I kernel sono in ordine di flessibilità: lineare, polinomiale di grado 2, RBF con \(\Gk=2\).</figcaption>
+  </figure>
+  <div class="ex" data-ex="9a"></div>
+  <div class="ex" data-ex="9b"></div>
+</div></section>
+
 <section><div class="col">
   <h2>Mettiti alla prova</h2>
   <div class="quiz" data-quiz="9"></div>
@@ -1794,6 +1888,16 @@
   <p>Quanti punti dare a ogni albero e quante features considerare a ogni divisione sono iperparametri, da scegliere con la cross-validation della lezione 5.</p>
 </div></section>
 
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: venti domande, ma te ne bastano tre</h2>
+  <p>Un albero di decisione gioca a indovinare con domande sì o no, e a ogni nodo sceglie quella con l'information gain più alto. Gioca tu la stessa partita.</p>
+  <figure data-fig="lab_20q">
+    <figcaption>Otto oggetti inventati per il gioco, tutti ugualmente probabili; uno è quello segreto. Su ogni domanda leggi quanti dei candidati rimasti risponderebbero sì e il guadagno atteso in bit, cioè l'entropia di quella divisione. Dopo ogni risposta gli oggetti esclusi sbiadiscono.</figcaption>
+  </figure>
+  <div class="ex" data-ex="10a"></div>
+  <div class="ex" data-ex="10b"></div>
+</div></section>
+
 <section><div class="col">
   <h2>Mettiti alla prova</h2>
   <div class="quiz" data-quiz="10"></div>
@@ -1898,6 +2002,16 @@
   </figure>
   <p>Le due medie sono identiche: ogni casella vale ¼. Ora, un classificatore lineare che desse punteggio positivo a tutte le traslazioni di A lo darebbe anche alla loro media, perché il punteggio di una media è la media dei punteggi. Per la stessa ragione dovrebbe dare punteggio negativo alla media delle traslazioni di B. Ma è lo stesso vettore: contraddizione. Nessun classificatore lineare risolve il problema.</p>
   <p>Un neurone, da solo, sa fare soltanto tagli dritti. Per questi problemi servono più neuroni collegati fra loro, con uno strato intermedio fra input e output.</p>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: fai tu il perceptron</h2>
+  <p>La regola del perceptron guarda un punto sbagliato per volta e sposta i pesi verso di lui. Qui scegli tu quale errore correggere, e conti quante correzioni servono.</p>
+  <figure data-fig="lab_perc">
+    <figcaption>Dati simulati: nove punti per classe, separabili da una retta. La linea bianca è il confine del perceptron, il trattino blu indica il lato che classifica come +1. Tocca un punto con l'anello rosso per applicare la regola della lezione, \(\Wv\leftarrow\Wv+\Et\,\Yy\,\Xv\), con il bias trattato come un peso in più. I due assi hanno la stessa scala.</figcaption>
+  </figure>
+  <div class="ex" data-ex="11a"></div>
+  <div class="ex" data-ex="11b"></div>
 </div></section>
 
 <section><div class="col">
@@ -2032,6 +2146,16 @@
   <p>Resta un dettaglio: finora l'output era uno solo. Con \(K\) classi, come le dieci cifre di MNIST, la soluzione più semplice è «uno contro tutti»: \(K\) output, ciascuno allenato a dire sì o no per la propria classe. Ce n'è una migliore, ed è l'argomento della prossima lezione.</p>
 </div></section>
 
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: quanti neuroni servono?</h2>
+  <p>Ogni neurone nascosto traccia una retta nello spazio degli input, e lo strato di uscita combina le rette. Quante ne servono per chiudere una classe dentro l'altra?</p>
+  <figure data-fig="lab_hidden">
+    <figcaption>Dati simulati: 60 punti blu dentro un disco e 80 arancioni in un anello attorno. La rete ha uno strato nascosto con attivazione tanh e un'uscita sigmoide, ed è allenata con la discesa del gradiente su tutti i dati per 3000 passi. Scegli il numero di neuroni e premi play: lo sfondo mostra la classe prevista, la linea bianca il confine. Poi rispondi con i pulsanti in basso.</figcaption>
+  </figure>
+  <div class="ex" data-ex="12a"></div>
+  <div class="ex" data-ex="12b"></div>
+</div></section>
+
 <section><div class="col">
   <h2>Mettiti alla prova</h2>
   <div class="quiz" data-quiz="12"></div>
@@ -2130,6 +2254,16 @@
       <tr><td>13</td><td>Softmax e cross-entropy</td><td>Punteggi → probabilità; la loss guarda la classe vera</td><td>\(\partial\cL/\partial a_k=p_k-\Yy_k\)</td></tr>
     </tbody>
   </table></div>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: centra le probabilità</h2>
+  <p>La softmax trasforma tre punteggi in tre probabilità che sommano a 1. Per capire come ragiona conviene fare il percorso al contrario: date le probabilità che vuoi, trova i punteggi.</p>
+  <figure data-fig="lab_soft">
+    <figcaption>Tre cursori, uno per punteggio. Le barre gialle sono le probabilità calcolate dalla softmax; le linee verdi sono il bersaglio, da raggiungere con una tolleranza di un punto e mezzo. I pulsanti in basso spostano tutti e tre i punteggi della stessa quantità.</figcaption>
+  </figure>
+  <div class="ex" data-ex="13a"></div>
+  <div class="ex" data-ex="13b"></div>
 </div></section>
 
 <section><div class="col">
@@ -2241,6 +2375,16 @@
   <p>Un limite: encoder e decoder della PCA sono lineari, una moltiplicazione per una matrice. Se li si sostituisce con due reti neurali si ottiene un <em>autoencoder</em>, che vedremo nella lezione 16; con reti lineari si ritrova la PCA.</p>
 </div></section>
 
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: trova la direzione principale a occhio</h2>
+  <p>La PCA cerca la direzione lungo cui le proiezioni dei dati hanno la varianza più grande. In due dimensioni l'occhio ci arriva quasi da solo: prova senza aiuti, poi confronta.</p>
+  <figure data-fig="lab_pc">
+    <figcaption>Dati simulati: settanta punti a media zero, ogni volta con un'orientazione e un allungamento diversi. Trascina per ruotare la retta bianca, poi premi «Controlla»: compaiono le proiezioni dei punti sulla tua retta (arancioni) e la prima componente principale (gialla tratteggiata), calcolata dalla matrice di covarianza dei punti. I due assi hanno la stessa scala.</figcaption>
+  </figure>
+  <div class="ex" data-ex="14a"></div>
+  <div class="ex" data-ex="14b"></div>
+</div></section>
+
 <section><div class="col">
   <h2>Mettiti alla prova</h2>
   <div class="quiz" data-quiz="14"></div>
@@ -2343,6 +2487,16 @@
   </figure>
   <p>k-means è semplice e veloce: ogni passo costa in proporzione al numero di dati per il numero di gruppi. In cambio richiede \(K\), dipende dall'inizializzazione, è sensibile ai dati anomali, gli outlier (che spostano le medie) e funziona solo dove ha senso calcolare una media.</p>
   <p>Per forme non convesse esistono altri metodi: i modelli a misture di gaussiane, che danno a ogni punto una probabilità di appartenere a ciascun gruppo; lo spectral clustering, che lavora su una matrice di somiglianze; DBSCAN, che cerca regioni dense e sa etichettare i punti isolati come rumore.</p>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: metti tu i centroidi</h2>
+  <p>k-means non peggiora mai la distorsione, ma dove si ferma dipende da dove parte. Qui la partenza la scegli tu: cerca prima quella buona, poi quella che lo manda fuori strada.</p>
+  <figure data-fig="lab_seed">
+    <figcaption>Dati simulati: cento punti in tre gruppi, due piccoli e vicini fra loro e uno grande. Tocca il disegno tre volte per mettere i centroidi di partenza, poi premi play: assegnazione e aggiornamento si alternano per sei giri. Alla fine la distorsione \(J\) viene confrontata con la migliore possibile con tre centroidi. I due assi hanno la stessa scala.</figcaption>
+  </figure>
+  <div class="ex" data-ex="15a"></div>
+  <div class="ex" data-ex="15b"></div>
 </div></section>
 
 <section><div class="col">
@@ -2478,6 +2632,16 @@
   </table></div>
 </div></section>
 
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: disegna, e guarda che cosa ne esce</h2>
+  <p>Un autoencoder ricostruisce bene solo ciò che somiglia ai dati su cui è stato allenato. Questo ha visto solo cifre: disegna tu qualcosa e guarda come te lo restituisce.</p>
+  <figure data-fig="lab_draw">
+    <figcaption>Un autoencoder lineare con un codice di 6 numeri, allenato su 70 piccole immagini di cifre da 5 × 7 quadretti: dieci cifre disegnate per questa pagina, più sei copie di ciascuna con due quadretti cambiati a caso. Con encoder e decoder lineari la soluzione migliore coincide con la PCA della lezione 14, ed è così che viene calcolata qui. Nel primo riquadro il tuo disegno, nel secondo i sei numeri del codice, nel terzo la ricostruzione.</figcaption>
+  </figure>
+  <div class="ex" data-ex="16a"></div>
+  <div class="ex" data-ex="16b"></div>
+</div></section>
+
 <section><div class="col">
   <h2>Mettiti alla prova</h2>
   <div class="quiz" data-quiz="16"></div>
@@ -2582,6 +2746,16 @@
     <figcaption>Un braccio con perdita sempre 0,5 (la linea rosa tratteggiata). Le righe grigie sono le stime nei round in cui viene giocato, la curva gialla la loro media fin lì. Più raramente lo si gioca, più le stime sono rare e alte; la loro media resta attorno al valore vero, ma oscilla di più.</figcaption>
   </figure>
   <p>Una stima rumorosa ma corretta in media basta per avere ancora un regret sublineare. Rispetto al machine learning visto finora cambiano quindi tre cose: si decide mentre si impara, senza separazione fra training e test; si usa il caso per non essere prevedibili; e si lavora con un'informazione parziale.</p>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: sfida un algoritmo</h2>
+  <p>Hai visto tre strategie: esplorare e poi fissarsi su una macchina, esplorare ogni tanto a caso, essere ottimisti. Ora gioca contro una di loro, con le stesse macchine e la stessa fortuna.</p>
+  <figure data-fig="lab_duel">
+    <figcaption>Tre macchine con probabilità di vincita 0,3, 0,5 e 0,7, in ordine nascosto. A ogni tuo tiro l'avversario fa il suo. Per equità, l'esito dell'ennesimo tiro di ciascuna macchina è estratto in anticipo ed è lo stesso per tutti e due. Sotto ogni macchina i tuoi tiri (verde se ha vinto) e quanti ne ha fatti l'avversario. UCB usa l'indice della lezione, con \(T=40\).</figcaption>
+  </figure>
+  <div class="ex" data-ex="17a"></div>
+  <div class="ex" data-ex="17b"></div>
 </div></section>
 
 <section><div class="col">
@@ -2711,6 +2885,16 @@
       <tr><td>18</td><td>Q-learning</td><td>Spostare \(Q(s,a)\) verso ricompensa più miglior valore successivo</td><td>\(Q\leftarrow(1-\Et)Q+\Et(r+\gamma\max_{a'}Q')\)</td></tr>
     </tbody>
   </table></div>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: insegna la strada all'agente</h2>
+  <p>Il Q-learning non conosce le regole: aggiorna il valore di una mossa solo dopo averla fatta. Guida tu l'agente e guarda i valori nascere dal premio e arretrare, un episodio alla volta.</p>
+  <figure data-fig="lab_agent">
+    <figcaption>Una griglia tre per tre inventata per l'esercizio: partenza nell'angolo in basso a sinistra, premio da +10 nell'angolo in alto a destra, trappola da −10 subito sotto il premio. Le altre mosse valgono 0, e contro il bordo si resta fermi. Ogni casella è divisa in quattro spicchi, uno per mossa, colorati secondo Q. Con «Fai provare a lui» l'agente riparte e in ogni casella segue la mossa con il Q più alto.</figcaption>
+  </figure>
+  <div class="ex" data-ex="18a"></div>
+  <div class="ex" data-ex="18b"></div>
 </div></section>
 
 <section><div class="col">

@@ -108,6 +108,16 @@
   <p><b>La cross-validation dà una stima più stabile dell'hold-out usando tutti i dati, e si paga in tempo di calcolo.</b></p>
 </div></section>
 
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: quanto è facile sembrare bravi?</h2>
+  <p>Se provi molti modelli sullo stesso test set e tieni il migliore, il suo errore di test non è più una stima onesta: hai scelto proprio quello a cui il caso ha dato una mano. Prova con modelli che non sanno niente.</p>
+  <figure data-fig="lab_fake">
+    <figcaption>Simulazione: ogni modello risponde a caso a 40 domande con due risposte possibili, quindi il suo errore vero è 50% (linea rossa). Le barre grigie contano quanti modelli fanno un certo numero di errori sul test; il punto giallo segna il migliore. La fascia azzurra è 50% più o meno l'\(\epsilon\) della lezione per \(p\) modelli, con \(\delta=0{,}05\): si allarga quando \(p\) cresce. Il cerchio bianco è lo stesso modello su 40 domande nuove.</figcaption>
+  </figure>
+  <div class="ex" data-ex="5a"></div>
+  <div class="ex" data-ex="5b"></div>
+</div></section>
+
 <section><div class="col">
   <h2>Mettiti alla prova</h2>
   <div class="quiz" data-quiz="5"></div>

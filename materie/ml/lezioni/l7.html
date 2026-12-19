@@ -141,6 +141,16 @@
   <p>Nell'esempio dei mille clienti la precision è 8 / 30 ≈ 0,27 e la recall 8 / 10 = 0,8: la F1 vale 0,4. La seconda formula, \(F_\beta\), permette di dire quale delle due conta di più: con \(\beta\) maggiore di 1 pesa di più la recall (meglio un falso allarme che un caso sfuggito), con \(\beta\) minore di 1 la precision.</p>
 </div></section>
 
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: quale soglia costa meno?</h2>
+  <p>La soglia ½ tratta i due errori allo stesso modo. Ma per una banca accettare un cliente che non pagherà costa molto più che rifiutarne uno buono. Se i costi sono diversi, la soglia migliore si sposta.</p>
+  <figure data-fig="lab_cost">
+    <figcaption>Dati simulati: 100 clienti con la probabilità di insolvenza prevista da un modello, 70 che poi pagano e 30 insolventi. I costi, 5 per ogni insolvente accettato e 1 per ogni buon cliente rifiutato, sono scelti per l'esercizio. Nel primo riquadro i clienti e la soglia: a destra della linea il prestito è rifiutato, e gli anelli rossi segnano gli errori. Nel secondo, un punto giallo per ogni soglia provata; trovato il minimo compare la curva intera.</figcaption>
+  </figure>
+  <div class="ex" data-ex="7a"></div>
+  <div class="ex" data-ex="7b"></div>
+</div></section>
+
 <section><div class="col">
   <h2>Mettiti alla prova</h2>
   <div class="quiz" data-quiz="7"></div>
