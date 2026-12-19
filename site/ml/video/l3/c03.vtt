@@ -1,0 +1,80 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.366
+Look at the cost as a function of the two parameters: a height above each point of the parameter
+
+00:00:06.366 --> 00:00:09.610
+plane. Every point on the right is a line on the left.
+
+00:00:11.600 --> 00:00:17.462
+The bowl has a single bottom. The cost is strictly convex, so it has one global minimum.
+
+00:00:17.462 --> 00:00:23.124
+And for a convex function, it is enough to find the point where the gradient is zero.
+
+00:00:24.733 --> 00:00:30.085
+The gradient has two components. Raise the intercept slightly: the whole line goes up,
+
+00:00:30.085 --> 00:00:36.433
+every prediction rises by the same amount, and the cost reacts in proportion to the sum of the errors.
+
+00:00:36.933 --> 00:00:43.256
+Increase the slope slightly: the line rotates. Each prediction moves in proportion to its input,
+
+00:00:43.256 --> 00:00:46.219
+so each error counts multiplied by its input.
+
+00:00:46.719 --> 00:00:53.096
+At the bottom of the bowl no push helps: both sensitivities are zero. Two equations, in two unknowns.
+
+00:00:55.719 --> 00:01:00.822
+The first says that the errors add up to zero: the line passes through the point of the means.
+
+00:01:01.322 --> 00:01:04.828
+The second, once the intercept is substituted, gives the slope.
+
+00:01:09.433 --> 00:01:15.000
+The same two sensitivities on the data of the opening. They are two sections of the bowl:
+
+00:01:15.000 --> 00:01:22.254
+one moving only the slope, the other only the intercept. The partial derivatives are the slopes of the two tangents.
+
+00:01:22.754 --> 00:01:28.743
+They vanish together only at the bottom. These two equations are called the normal equations.
+
+00:01:28.743 --> 00:01:31.834
+No descent step, no learning rate: two formulas.
+
+00:01:33.433 --> 00:01:39.081
+Here they are. The intercept formula says that the best line always passes through the point of
+
+00:01:39.081 --> 00:01:41.161
+the means: the centre of the cloud.
+
+00:01:41.661 --> 00:01:46.505
+The slope is a ratio. Divide top and bottom by the number of data points:
+
+00:01:46.505 --> 00:01:52.279
+on top the covariance, how much input and response move away from their means together.
+
+00:01:52.279 --> 00:01:54.468
+Below, the variance of the input.
+
+00:01:56.067 --> 00:02:00.644
+Here the line is always the least squares one, and it is the data that move.
+
+00:02:00.644 --> 00:02:05.885
+Wherever a point goes, the line still passes through the cross: the point of the means.
+
+00:02:08.167 --> 00:02:13.194
+And this is the covariance, drawn. Each point makes a rectangle with the means.
+
+00:02:13.194 --> 00:02:19.239
+Green rectangles push the slope up, red ones push it down. Points far from the mean have larger
+
+00:02:19.239 --> 00:02:21.212
+rectangles, so they count more.
+
+00:02:21.712 --> 00:02:28.769
+Positively correlated: positive slope. Negatively: negative. Uncorrelated: a horizontal line.
+

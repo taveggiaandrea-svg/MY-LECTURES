@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.643
+To make the problem tractable, we start from two simplifications, which we will remove later.
+
+00:00:06.643 --> 00:00:12.622
+First: input and output are each a single number, so every data point is a point on a plane.
+
+00:00:13.122 --> 00:00:19.085
+Second: the linear approximation. The mean response for each input, which is what we would like
+
+00:00:19.085 --> 00:00:22.224
+to know, can be reasonably approximated by a line.
+
+00:00:22.724 --> 00:00:28.580
+Real relationships are rarely linear. But this is often enough: when the relationship is almost
+
+00:00:28.580 --> 00:00:34.189
+linear over the observed range, when the features are transformed to capture the curvature,
+
+00:00:34.189 --> 00:00:38.195
+or when the linear model is a building block of something larger.
+
+00:00:39.800 --> 00:00:46.445
+A line is fixed by two numbers. The slope, m: how much the prediction rises for each extra unit
+
+00:00:46.445 --> 00:00:50.991
+of input. And the intercept, b: its value when the input is zero.
+
+00:00:51.491 --> 00:00:57.153
+With slope three and intercept five, an input of ten gives a prediction of thirty-five.
+
+00:00:57.153 --> 00:01:01.774
+The hat on y reminds us that it is a prediction, not the true response.
+
+00:01:03.367 --> 00:01:07.943
+Every pair of slope and intercept is a hypothesis: one line on the left,
+
+00:01:07.943 --> 00:01:13.218
+one point in the parameter plane on the right. Choosing a line is choosing a point.
+

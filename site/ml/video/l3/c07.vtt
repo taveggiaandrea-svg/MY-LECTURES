@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.537
+Even when the formula works, computing it has a cost. With N data points and d features,
+
+00:00:06.537 --> 00:00:12.542
+forming X transpose X takes about N d squared operations, and inverting it about d cubed.
+
+00:00:13.042 --> 00:00:18.438
+Gradient descent costs only about N times d per iteration, with no inversion.
+
+00:00:18.438 --> 00:00:23.623
+In return, the step size must be tuned, and many iterations may be needed.
+
+00:00:24.124 --> 00:00:28.364
+But when the number of features grows, the d cubed term becomes prohibitive.
+
+00:00:33.233 --> 00:00:38.203
+The rule of thumb: the closed formula when the features are moderate in number,
+
+00:00:38.203 --> 00:00:44.180
+the problem is well conditioned, and the data fit in memory. Iterative methods when features or
+
+00:00:44.180 --> 00:00:50.219
+data are very many, when the matrix is ill conditioned, or when an approximate but fast solution
+
+00:00:50.219 --> 00:00:54.182
+is enough. Libraries such as scikit-learn choose by themselves.
+

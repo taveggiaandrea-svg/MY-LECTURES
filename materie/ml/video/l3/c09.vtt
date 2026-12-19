@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.261
+If one thing from this lesson stays with you: the least squares line is three things at once.
+
+00:00:06.261 --> 00:00:12.469
+The minimum of a convex bowl. The orthogonal projection of the outputs onto the space of the features.
+
+00:00:12.469 --> 00:00:15.817
+And the most likely estimate, if the noise is Gaussian.
+
+00:00:17.433 --> 00:00:23.106
+On the page, below this video: drag a single point, and feel how much it pulls the line.
+
+00:00:23.106 --> 00:00:25.168
+Then the exercises and the quiz.
+
+00:00:27.533 --> 00:00:32.550
+A line, though, can only be a line. In the next lesson we give it a way to bend,
+
+00:00:32.550 --> 00:00:36.625
+and discover that a more powerful model is not always less wrong.
+

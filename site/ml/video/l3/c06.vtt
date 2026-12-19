@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.814
+Everything depends on being able to invert X transpose X. There are three important cases in which
+
+00:00:06.814 --> 00:00:11.697
+we cannot. Perfect multicollinearity: if one feature is always twice another,
+
+00:00:11.697 --> 00:00:17.531
+what is taken off one weight can be given back to the other, and the solution is not unique.
+
+00:00:18.031 --> 00:00:24.033
+Redundant encoding, the problem announced in lesson one: with one-hot encoding and the intercept,
+
+00:00:24.033 --> 00:00:26.879
+the indicators add up to the intercept column.
+
+00:00:27.378 --> 00:00:33.830
+And the high-dimensional regime: with more features than data points, the matrix is necessarily singular.
+
+00:00:35.433 --> 00:00:40.669
+With two uncorrelated features, the bowl has a clear bottom. The more correlated they are,
+
+00:00:40.669 --> 00:00:42.821
+the more it stretches into a channel.
+
+00:00:46.433 --> 00:00:52.034
+The first remedy is ridge regularization: add a small positive number, lambda,
+
+00:00:52.034 --> 00:00:57.275
+to the diagonal of X transpose X before inverting. The bottom comes back.
+
+00:00:57.775 --> 00:01:04.175
+The other two: remove the redundant features, or reduce the dimension, for example with principal
+
+00:01:04.175 --> 00:01:10.311
+component analysis. The closed formula needs features that carry really distinct information.
+

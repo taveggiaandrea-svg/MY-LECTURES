@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.811
+The formula has a geometric reading. Think of all the responses as one vector,
+
+00:00:05.811 --> 00:00:12.158
+with a coordinate for each data point. Each column of the design matrix is a vector of the same
+
+00:00:12.158 --> 00:00:17.970
+space, and every possible prediction is a combination of the columns: the column space.
+
+00:00:18.470 --> 00:00:24.210
+Here is the smallest case: two data points and one feature, so the column space is a line.
+
+00:00:24.210 --> 00:00:30.907
+In general the response vector does not lie on it. Move the weight: the prediction slides along the line.
+
+00:00:31.407 --> 00:00:36.592
+The distance is smallest exactly when the residual is perpendicular to the line.
+
+00:00:36.592 --> 00:00:42.296
+The best prediction is the orthogonal projection of the responses onto the column space.
+
+00:00:42.796 --> 00:00:49.409
+The normal equations say exactly that: the residual is orthogonal to every column of the design matrix.
+

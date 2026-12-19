@@ -1,0 +1,50 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.407
+To rank the lines we use the mean squared error, rebuilt here for a line,
+
+00:00:05.407 --> 00:00:12.256
+on four small data points. For each one, the line gives a prediction: slope times input, plus intercept.
+
+00:00:12.756 --> 00:00:16.932
+The error is the right answer minus the prediction: the pink segments.
+
+00:00:17.432 --> 00:00:22.003
+Each error is squared, so that positive and negative ones cannot cancel.
+
+00:00:22.003 --> 00:00:26.066
+In the drawing, it is the area of a square built on the segment.
+
+00:00:26.566 --> 00:00:31.544
+The squares are added up, and divided by the number of data points: the average area.
+
+00:00:34.566 --> 00:00:40.731
+Change the line, and the number changes. It is the cost of the line: a function of slope and intercept.
+
+00:00:42.333 --> 00:00:47.342
+On the data of the opening, the cost of a line is the average area of these squares.
+
+00:00:47.342 --> 00:00:51.634
+A point far from the line weighs much more than many points close to it.
+
+00:00:53.333 --> 00:00:58.698
+This mean is also called the empirical risk: the loss we expect from a hypothesis,
+
+00:00:58.698 --> 00:01:00.595
+computed on the data we have.
+
+00:01:02.200 --> 00:01:07.946
+What we would really like to minimize is the true risk: the same mean, over all the data that
+
+00:01:07.946 --> 00:01:13.693
+reality could produce. We cannot compute it. But if the data are drawn independently from the
+
+00:01:13.693 --> 00:01:20.428
+same distribution, the law of large numbers says the empirical risk approaches the true one as the data grow.
+
+00:01:20.928 --> 00:01:26.559
+That is what gives hope that a small error on the data we have seen means a small error on the
+
+00:01:26.559 --> 00:01:30.932
+data we have not. When that really happens is the subject of lesson four.
+

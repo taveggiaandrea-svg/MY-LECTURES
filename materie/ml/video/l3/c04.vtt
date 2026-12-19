@@ -1,0 +1,68 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.345
+Now remove the first assumption. Each data point has several features, collected in a vector.
+
+00:00:06.345 --> 00:00:13.572
+In place of one slope, we need a weight for each feature. The prediction is the sum of each feature times its weight.
+
+00:00:15.167 --> 00:00:20.718
+With two features the model is a plane, and the errors are the vertical distances from it.
+
+00:00:20.718 --> 00:00:24.789
+With more, it can no longer be drawn, but the algebra is the same.
+
+00:00:26.167 --> 00:00:32.096
+And the intercept? It is absorbed with a trick: add to every data point a fake feature that is
+
+00:00:32.096 --> 00:00:34.619
+always one. Its weight is the intercept.
+
+00:00:36.233 --> 00:00:42.629
+To handle all the data at once, we stack them. The design matrix, X, has one row per data point
+
+00:00:42.629 --> 00:00:48.621
+and one column per feature. Each prediction is the dot product of a row with the weights.
+
+00:00:48.621 --> 00:00:52.324
+So all the predictions are a single product: X times w.
+
+00:00:53.933 --> 00:00:58.645
+The cost becomes compact too. Subtract the predictions from the responses:
+
+00:00:58.645 --> 00:01:04.566
+what is left is the vector of errors. The sum of the squares of its components is its squared
+
+00:01:04.566 --> 00:01:09.596
+length. Minimizing the cost means making the error vector as short as possible.
+
+00:01:11.200 --> 00:01:16.552
+The route is the same: one sensitivity for each weight, all set to zero.
+
+00:01:16.552 --> 00:01:19.823
+X times w, minus y, is the vector of errors.
+
+00:01:20.323 --> 00:01:26.528
+X transpose multiplies each column by the errors, and adds up: exactly what we did by hand,
+
+00:01:26.528 --> 00:01:30.755
+one column at a time. With the factor two, it is the gradient.
+
+00:01:31.255 --> 00:01:34.812
+Setting it to zero gives the normal equations, one per weight.
+
+00:01:37.255 --> 00:01:43.175
+And solving them gives the weights: the inverse of X transpose X, times X transpose y.
+
+00:01:43.175 --> 00:01:47.511
+The same formula as before, written for any number of features.
+
+00:01:49.100 --> 00:01:55.107
+What does the model predict on the training data? Multiply the design matrix by the weights we
+
+00:01:55.107 --> 00:02:00.667
+found. Everything in front of y is a single matrix, which depends only on the features.
+
+00:02:00.667 --> 00:02:05.332
+It is called H, the hat matrix, because it puts the hat on the responses.
+

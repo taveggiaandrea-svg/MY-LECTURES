@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.642
+Lesson three. Which line explains the data best?
+
+00:00:07.100 --> 00:00:13.560
+In lesson two we learned to minimize a cost in small steps. Now we apply it to the simplest model
+
+00:00:13.560 --> 00:00:16.291
+that really depends on the input: a line.
+
+00:00:16.791 --> 00:00:21.749
+Each point here is a person: years of education across, annual income up.
+
+00:00:21.749 --> 00:00:25.892
+Which line describes these data best? Let's place one by eye.
+
+00:00:26.791 --> 00:00:33.447
+It looks reasonable. But reasonable by which criterion? Here is the line that the method of this lesson finds.
+
+00:00:33.947 --> 00:00:38.947
+By eye you get close. But by eye is not a criterion. To say which line is best,
+
+00:00:38.947 --> 00:00:44.517
+we need a number that ranks them. This lesson builds that number, and finds its minimum.
+

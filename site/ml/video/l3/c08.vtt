@@ -1,0 +1,71 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.823
+So far the squared error was a choice. But there is a deeper reason, which comes from probability.
+
+00:00:06.823 --> 00:00:11.586
+Change the question: which weights make the data we observed most probable?
+
+00:00:11.586 --> 00:00:14.189
+That is the maximum likelihood estimator.
+
+00:00:14.689 --> 00:00:19.538
+To answer, we must say how the data are generated. The standard assumption:
+
+00:00:19.538 --> 00:00:24.517
+the response is the linear prediction, plus noise. And the noise is Gaussian:
+
+00:00:24.517 --> 00:00:29.237
+bell-shaped, with zero mean, independent from one data point to the next.
+
+00:00:30.833 --> 00:00:36.496
+So each data point has its own bell, centred on the line. The density at the height of the point
+
+00:00:36.496 --> 00:00:40.979
+says how likely it is: the farther from the line, the shorter the white bar.
+
+00:00:41.479 --> 00:00:47.755
+The noise terms are independent, so the densities multiply. That product is the likelihood of the line.
+
+00:00:48.256 --> 00:00:53.148
+A product of small numbers is awkward. Take the logarithm: it is increasing,
+
+00:00:53.148 --> 00:00:59.392
+so the maximum does not move. One piece collects the constants, and does not contain the weights.
+
+00:00:59.892 --> 00:01:04.914
+The other piece is what the logarithm leaves of the exponents: the squared errors,
+
+00:01:04.914 --> 00:01:06.628
+added up, with a minus sign.
+
+00:01:07.127 --> 00:01:10.597
+So to raise the likelihood, we must lower the sum of squares.
+
+00:01:16.233 --> 00:01:21.896
+On the data of the opening: move the line, and the log-likelihood is highest exactly where the
+
+00:01:21.896 --> 00:01:25.330
+sum of squares is lowest. Whatever the width of the bell.
+
+00:01:30.333 --> 00:01:36.810
+The logarithm is not just a convenience. With many data points, the product of the densities becomes
+
+00:01:36.810 --> 00:01:43.545
+so small that a computer can no longer represent it. The sum of the logarithms stays an ordinary number.
+
+00:01:45.133 --> 00:01:51.010
+To sum up: the weights that maximize the log-likelihood are the same that minimize the sum of
+
+00:01:51.010 --> 00:01:57.834
+squares. Linear regression with squared error is the maximum likelihood estimate when the noise is Gaussian.
+
+00:01:59.433 --> 00:02:04.283
+Change the assumption about the noise, and the loss changes. Laplace noise,
+
+00:02:04.283 --> 00:02:10.619
+more peaked and with heavier tails, leads to the absolute value: the mean absolute error of lesson
+
+00:02:10.619 --> 00:02:16.244
+two. Heavy tails in general motivate robust losses, which give less weight to outliers.
+
