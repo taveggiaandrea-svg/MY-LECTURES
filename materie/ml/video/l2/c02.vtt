@@ -1,0 +1,77 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.140
+Before any algorithm, we must say what kind of point we want. A local minimum is lower than all
+
+00:00:06.140 --> 00:00:07.889
+the points close enough to it.
+
+00:00:08.389 --> 00:00:13.051
+Here the yellow point wins inside its neighbourhood. Widen the neighbourhood,
+
+00:00:13.051 --> 00:00:16.321
+and a lower point appears: the minimum was only local.
+
+00:00:16.821 --> 00:00:20.317
+A global minimum is lower than every other point, everywhere.
+
+00:00:23.821 --> 00:00:29.491
+The distinction matters: an algorithm that only looks around itself can stop at a local minimum,
+
+00:00:29.491 --> 00:00:32.916
+without noticing that there is something better elsewhere.
+
+00:00:34.500 --> 00:00:40.071
+Three cases to keep in mind. A single global minimum. Infinitely many global minima,
+
+00:00:40.071 --> 00:00:45.244
+all at the same height. And several local minima, of which only one is global.
+
+00:00:46.833 --> 00:00:52.656
+There is a family of functions in which a local minimum that is not global cannot exist:
+
+00:00:52.656 --> 00:00:57.882
+convex functions. To define them, take two points, x and y, and a number alpha,
+
+00:00:57.882 --> 00:01:01.587
+between zero and one, that slides from one to the other.
+
+00:01:02.087 --> 00:01:05.295
+Above that intermediate point, look at the height of the graph.
+
+00:01:05.795 --> 00:01:09.736
+And at the height of the chord: the segment joining the two points of the graph.
+
+00:01:10.236 --> 00:01:16.635
+A function is convex if the graph never rises above the chord, for every pair of points and every alpha.
+
+00:01:18.233 --> 00:01:23.630
+Try it. In a convex function, wherever the two points go, the chord stays above the graph.
+
+00:01:27.233 --> 00:01:33.286
+In a non-convex one, it is enough to find a single pair of points for which the chord passes below.
+
+00:01:34.900 --> 00:01:40.722
+There is a second reading, for smooth functions: the tangent line at any point lies entirely below
+
+00:01:40.722 --> 00:01:46.009
+the graph. So knowing the slope at one point tells us something about the whole function.
+
+00:01:46.509 --> 00:01:52.721
+The consequence is the one we wanted: for a convex function, every local minimum is also global.
+
+00:01:54.333 --> 00:02:01.232
+A few rules are often enough to recognize one. Norms are convex. Sums and positive multiples of
+
+00:02:01.232 --> 00:02:07.986
+convex functions are convex. So is the maximum of two. And so is a convex function applied to
+
+00:02:07.986 --> 00:02:10.673
+a linear transformation of its input.
+
+00:02:11.173 --> 00:02:15.304
+That is enough to show that mean squared error and mean absolute error,
+
+00:02:15.304 --> 00:02:17.165
+with a linear model, are convex.
+

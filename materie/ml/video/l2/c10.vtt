@@ -1,0 +1,62 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.188
+Sometimes the parameters cannot be wherever they like. They may have to be non-negative.
+
+00:00:06.188 --> 00:00:11.141
+Or have a limited length. Or add up to one, when they represent probabilities:
+
+00:00:11.141 --> 00:00:14.443
+the simplex. Or lie between a minimum and a maximum.
+
+00:00:14.943 --> 00:00:19.295
+A descent step can leave the feasible set. There are two ways to deal with that.
+
+00:00:20.900 --> 00:00:25.575
+The first is to project: replace the point with the nearest point of the set.
+
+00:00:25.575 --> 00:00:31.039
+Inside the set, the projection does not move it. Outside, it brings it back to the border.
+
+00:00:31.539 --> 00:00:36.859
+The same works for a box, and for non-negative parameters. The set must be convex,
+
+00:00:36.859 --> 00:00:39.909
+so that the nearest point exists and is unique.
+
+00:00:41.500 --> 00:00:46.211
+Projected gradient descent alternates two moves: an ordinary descent step,
+
+00:00:46.211 --> 00:00:52.259
+which may leave the set, and the projection, which brings it back. Here the minimum of the cost
+
+00:00:52.259 --> 00:00:53.660
+lies outside the disc.
+
+00:00:55.500 --> 00:01:00.255
+Every point we visit is feasible. It is practical only when projecting is cheap.
+
+00:01:01.867 --> 00:01:07.425
+The second way is to charge for leaving. The parameter must stay between minus one and one,
+
+00:01:07.425 --> 00:01:09.746
+but the cost has its minimum at three.
+
+00:01:10.246 --> 00:01:16.105
+We add a penalty: zero inside the interval and, outside, the squared distance from the border.
+
+00:01:16.606 --> 00:01:22.945
+How much leaving weighs is decided by the severity, rho. As it rises, the minimum of the sum comes
+
+00:01:22.945 --> 00:01:24.756
+down from three towards one.
+
+00:01:25.606 --> 00:01:28.630
+Then we minimize the sum, with no constraints left.
+
+00:01:32.700 --> 00:01:39.365
+The higher the severity, the smaller the violation. This is convenient when projecting is expensive,
+
+00:01:39.365 --> 00:01:43.964
+or when small violations are acceptable in exchange for a lower cost.
+

@@ -1,5 +1,5 @@
 """Video delle lezioni di Machine Learning: copione -> voce -> ripresa delle scene -> montaggio (vedi README, «Video delle lezioni»).
-   python3 video/render.py script N | tts N | stills N [scena ...] | still N scena t1 t2 ... | film N [scena ...] [--force] | join N
+   python3 video/render.py script N | tts N | stills N [scena ...] | still N scena t1 t2 ... | film N [scena ...] [--force] | join N | publish N
    Le scene si filmano sulla pagina vera del sito (site/ml/en), quindi prima va lanciato build.py.
    I file di lavoro (voce, scene, video montati) stanno in video/.work/, fuori da git."""
 import asyncio, sys, json, os, hashlib, subprocess, time, threading, http.server, functools, base64, re, shutil
@@ -55,7 +55,7 @@ async def open_stage(p, n):
     await pg.add_style_tag(content=font_css())
     await pg.evaluate('''Promise.all(['300 20px Figtree','400 20px Figtree','600 20px Figtree','20px "Source Serif 4"','italic 20px "Source Serif 4"'].map(f=>document.fonts.load(f)))''')
     await pg.evaluate('document.fonts.ready')
-    for f in ('stage.js', 'run.js', 'vfigs.js'):
+    for f in ('stage.js', 'run.js', 'vfigs.js', 'common.js'):
         await pg.add_script_tag(path='%s/%s' % (ROOT, f))
     await pg.wait_for_function('window.V&&V.ready')
     await pg.evaluate('V.clock.install()')
@@ -243,6 +243,25 @@ def cmd_join(n):
     print('durata %d:%02d' % (t // 60, t % 60), ' capitoli', len(chapters), ' file intero %.1f MB' % (os.path.getsize(whole) / 1e6))
     for k, c in enumerate(chapters): print('  %6.1f  %6.1fs  %5.1f MB  %s' % (c['t'], c['dur'], os.path.getsize(parts[k]) / 1e6, c['title']))
 
+def cmd_publish(n):
+    """Porta nel sito il video montato: i file dei capitoli in materie/ml/video/lN/ e il riquadro in cima alla lezione,
+    nelle due lingue (prima cosa dentro la prima sezione dopo il titolo). Poi restano build.py, test.py e il commit."""
+    d = out_dir(n); mat = os.path.join(os.path.dirname(ROOT), 'materie', 'ml'); dst = os.path.join(mat, 'video', 'l%s' % n)
+    cfg = json.load(open(d + '/site.json'))
+    if os.path.isdir(dst): shutil.rmtree(dst)
+    os.makedirs(dst)
+    for f in sorted(os.listdir(d + '/site')): shutil.copyfile(os.path.join(d, 'site', f), os.path.join(dst, f))
+    for page, rel in (('lezioni/l%s.html' % n, 'video/l%s/' % n), ('en/lezioni/l%s.html' % n, '../video/l%s/' % n)):
+        path = os.path.join(mat, page); h = open(path, encoding='utf-8').read()
+        js = json.dumps(dict(cfg, dir=rel), ensure_ascii=False, separators=(',', ':')).replace('&', '&amp;').replace("'", '&#39;')
+        div = '  <div class="lvid" data-video=\'%s\'></div>\n' % js
+        h = re.sub(r'[ \t]*<div class="lvid"[^\n]*\n', '', h)
+        m = re.search(r'</section>\s*<section><div class="col">\n', h)
+        if not m: raise SystemExit('non trovo la prima sezione in ' + page)
+        open(path, 'w', encoding='utf-8').write(h[:m.end()] + div + h[m.end():])
+    print('pubblicato: %d file in materie/ml/video/l%s (%.1f MB), riquadro nelle due pagine' % (
+        len(os.listdir(dst)), n, sum(os.path.getsize(os.path.join(dst, f)) for f in os.listdir(dst)) / 1e6))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]; n = sys.argv[2]; rest = sys.argv[3:]
     if cmd in ('script', 'still', 'stills', 'film'): threading.Thread(target=serve, daemon=True).start()
@@ -252,3 +271,4 @@ if __name__ == '__main__':
     elif cmd == 'stills': asyncio.run(cmd_stills(n, rest))
     elif cmd == 'film': asyncio.run(cmd_film(n, [x for x in rest if not x.startswith('--')], '--force' in rest))
     elif cmd == 'join': cmd_join(n)
+    elif cmd == 'publish': cmd_publish(n)

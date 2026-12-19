@@ -966,6 +966,9 @@
 'Costo al variare dell\'intercetta'
 'Cost as the intercept varies'
 
+'m (con b fermo)'
+'m (with b fixed)'
+
 'b (con m fermo)'
 'b (with m fixed)'
 

@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:07.166
+Take the constant model again. There, each step multiplies the distance from the mean by one minus eta.
+
+00:00:07.666 --> 00:00:11.277
+With a small step we approach slowly, always from the same side.
+
+00:00:13.666 --> 00:00:18.783
+With eta equal to one, the factor is zero, and we land on the mean in a single step.
+
+00:00:18.783 --> 00:00:22.865
+Between one and two we jump over the minimum, but still get closer.
+
+00:00:24.666 --> 00:00:27.363
+Beyond two, every step takes us further away.
+
+00:00:30.666 --> 00:00:37.120
+Too large and it diverges, too small and it crawls. The step size is one of the most influential
+
+00:00:37.120 --> 00:00:38.666
+hyperparameters of all.
+
+00:00:40.267 --> 00:00:46.715
+The step can be kept constant. Or it can shrink as we go: divided by the number of steps taken,
+
+00:00:46.715 --> 00:00:51.534
+or more gently by its square root. Or step decay: constant for a while,
+
+00:00:51.534 --> 00:00:53.842
+then multiplied by a fixed factor.
+
+00:00:54.342 --> 00:00:59.898
+In practice we often pick the largest step that does not diverge, and reduce it gradually.
+
+00:00:59.898 --> 00:01:05.269
+And there are optimizers, such as Adam, that adapt a different step for each parameter.
+

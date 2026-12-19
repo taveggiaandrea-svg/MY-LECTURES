@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.350
+How do we find the best parameters? The naive way is grid search: choose a list of values for
+
+00:00:06.350 --> 00:00:10.926
+each parameter, compute the cost for every combination, and keep the best.
+
+00:00:11.426 --> 00:00:17.351
+It is simple, it needs no assumption about the cost, and every evaluation is independent.
+
+00:00:17.351 --> 00:00:21.611
+But each extra parameter multiplies the number of points by ten.
+
+00:00:23.200 --> 00:00:28.187
+With ten values per parameter, d parameters need ten to the d evaluations.
+
+00:00:28.187 --> 00:00:30.006
+Each parameter adds a zero.
+
+00:00:33.200 --> 00:00:39.201
+Modern models have from a hundred thousand to ten billion parameters. Grid search dies with the
+
+00:00:39.201 --> 00:00:45.138
+dimension. It survives only where the parameters are few, as in the choice of hyperparameters.
+

@@ -1,0 +1,47 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.061
+Put the pieces together. We are at a point of the map, with the parameters we have after t steps.
+
+00:00:06.561 --> 00:00:10.343
+We compute the gradient there: it says which way the cost rises.
+
+00:00:10.843 --> 00:00:12.955
+The minus sign turns the arrow around.
+
+00:00:15.843 --> 00:00:20.719
+A step that long would take us to the other side of the valley. So we shorten it,
+
+00:00:20.719 --> 00:00:24.631
+multiplying by the step size, eta, also called the learning rate.
+
+00:00:25.131 --> 00:00:30.926
+And we arrive at the new point. That is one step of gradient descent. From there, we start again.
+
+00:00:32.533 --> 00:00:37.494
+Nine steps, one after the other: gradient, opposite direction, shortened, move.
+
+00:00:48.533 --> 00:00:53.534
+There are three choices to make: where to start, how long to make the step, and when to stop.
+
+00:00:55.133 --> 00:01:01.503
+The algorithm stops by itself where the gradient is zero, because there the step has length zero.
+
+00:01:01.503 --> 00:01:06.954
+Such a point is called stationary. Every local minimum is one. But so is a maximum.
+
+00:01:06.954 --> 00:01:12.536
+And so is a saddle, where the function rises in one direction and falls in the other.
+
+00:01:14.133 --> 00:01:20.533
+Here convexity pays off. If the cost is convex, a point with zero gradient is always a global
+
+00:01:20.533 --> 00:01:25.006
+minimum. If it is not, where we arrive depends on where we start.
+
+00:01:26.133 --> 00:01:32.071
+In practice we stop when the gradient is small, after a maximum number of passes over the data,
+
+00:01:32.071 --> 00:01:35.946
+or when the performance on the validation set stops improving.
+

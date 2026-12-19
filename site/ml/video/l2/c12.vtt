@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.061
+If one thing from this lesson stays with you: once model and cost are fixed,
+
+00:00:05.061 --> 00:00:10.637
+learning is going down along the opposite of the gradient. And how long to make the step is the
+
+00:00:10.637 --> 00:00:13.044
+choice that decides whether we get there.
+
+00:00:14.633 --> 00:00:20.273
+On the page, below this video, it is your turn: go down a hidden valley blindfolded,
+
+00:00:20.273 --> 00:00:24.906
+choosing the step size yourself. Then try the exercises and the quiz.
+
+00:00:26.500 --> 00:00:31.109
+In the next lesson we apply all this to the most important model of the course:
+
+00:00:31.109 --> 00:00:36.067
+the line. And we will discover that there, the minimum can be written with a formula,
+
+00:00:36.067 --> 00:00:37.759
+without taking a single step.
+

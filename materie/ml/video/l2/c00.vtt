@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.217
+Lesson two. How do you find the bottom of a valley without seeing it?
+
+00:00:07.100 --> 00:00:13.739
+In lesson one we said that learning means adjusting the parameters of a model to minimize an objective
+
+00:00:13.739 --> 00:00:18.620
+function. Today we see what that function is, and how its minimum is found.
+
+00:00:19.120 --> 00:00:24.021
+Start from the poorest possible model: it always predicts the same number,
+
+00:00:24.021 --> 00:00:27.929
+w. And we have four observations: one, two, three and four.
+
+00:00:28.429 --> 00:00:34.258
+Move w. The pink segments are the errors, and the curve below is the sum of their squares.
+
+00:00:34.258 --> 00:00:37.690
+It is lowest at two point five: the mean of the data.
+
+00:00:38.429 --> 00:00:45.556
+Now add a fifth observation: twenty. The minimum jumps to six, larger than four of the five observations.
+
+00:00:45.556 --> 00:00:48.950
+One anomalous point has dragged the model with it.
+
+00:00:49.450 --> 00:00:53.052
+As we will see, that depends on how we chose to count the errors.
+

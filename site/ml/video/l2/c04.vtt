@@ -1,0 +1,77 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.448
+The alternative uses what grid search ignores: the local slope. Imagine being in the mountains,
+
+00:00:06.448 --> 00:00:12.174
+in the fog. You cannot see the valley, but under your feet you feel which way the ground goes
+
+00:00:12.174 --> 00:00:14.821
+down. You take a step that way, and repeat.
+
+00:00:16.433 --> 00:00:21.636
+Start with one parameter. Stand at a point of the cost curve, and shift w slightly.
+
+00:00:21.636 --> 00:00:23.516
+How much does the cost change?
+
+00:00:24.016 --> 00:00:29.862
+Make the shift smaller and smaller. The ratio between the change in the cost and the shift settles
+
+00:00:29.862 --> 00:00:32.427
+on a number: the slope of the tangent line.
+
+00:00:33.016 --> 00:00:38.310
+That number is the derivative. If it is negative, it pays to increase the parameter.
+
+00:00:38.310 --> 00:00:42.847
+If it is positive, to decrease it. Either way, we move against its sign.
+
+00:00:44.433 --> 00:00:50.686
+With two parameters the cost is a surface, drawn here from above: each curve joins points with
+
+00:00:50.686 --> 00:00:55.675
+the same cost, like contour lines on a map. Shift only the first parameter.
+
+00:00:55.675 --> 00:01:00.398
+The change in the cost is the partial derivative with respect to w one.
+
+00:01:00.898 --> 00:01:04.013
+Shift only the second: another partial derivative.
+
+00:01:06.898 --> 00:01:13.263
+Put the two numbers in a vector. That is the gradient: the arrow that points where the cost rises fastest.
+
+00:01:14.867 --> 00:01:19.235
+Move the point: the two sensitivities change, and the gradient with them.
+
+00:01:19.235 --> 00:01:24.801
+It is always perpendicular to the contour line, and it points outwards, where the cost grows.
+
+00:01:26.867 --> 00:01:32.847
+With a million parameters, the gradient has a million components. The idea does not change:
+
+00:01:32.847 --> 00:01:35.608
+one partial derivative for each parameter.
+
+00:01:37.200 --> 00:01:42.581
+The gradient points uphill. To go down, we do not need to go exactly the opposite way:
+
+00:01:42.581 --> 00:01:49.151
+any direction at more than ninety degrees from the gradient will do, as long as the step is small enough.
+
+00:01:49.651 --> 00:01:55.992
+The steepest of them is the opposite of the gradient. Minus the gradient is always a descent direction,
+
+00:01:55.992 --> 00:01:58.085
+except where the gradient is zero.
+
+00:01:59.700 --> 00:02:05.295
+One thing is not guaranteed: that a step of any length goes down. The slope describes the surface
+
+00:02:05.295 --> 00:02:07.717
+only near the point where it was measured.
+
+00:02:08.217 --> 00:02:13.834
+Short steps go down. Beyond a certain length, you jump over the valley and climb up the other side.
+

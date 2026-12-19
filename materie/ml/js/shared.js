@@ -1865,7 +1865,7 @@ const {K,S,H,C,nf,kn,clamp,rng,Plot,arrow,Svg}=M,{lab,plane,ez,tx}=M.bld,BUILD=M
    Retta «di prova» m=0,5 b=1,5 (costo 0,375); retta dei minimi quadrati m=0,8 b=1 (costo 0,2). */
 const D=[[1,2],[2,2],[3,4],[4,4]],G=[0.5,1.5],O=[0.8,1],U=54,X=v=>50+v*U,Y=v=>286-v*U;
 const mix=(t)=>[G[0]+(O[0]-G[0])*t,G[1]+(O[1]-G[1])*t];
-const num=(v,d)=>nf(v,d==null?2:d),short=v=>nf(v,2).replace(/0+$/,'').replace(/,$/,'');
+const num=(v,d)=>nf(v,d==null?2:d),short=v=>nf(v,2).replace(/0+$/,'').replace(/[,.]$/,'');
 function axes(g){S('line',{x1:X(0),x2:X(5),y1:Y(0),y2:Y(0),stroke:'#666'},g);S('line',{x1:X(0),x2:X(0),y1:Y(0),y2:Y(5),stroke:'#666'},g);
   [1,2,3,4,5].forEach(v=>{lab(g,X(v),Y(0)+18,String(v),'#888',null,13);lab(g,X(0)-10,Y(v)+5,String(v),'#888','end',13)})}
 function line(g,m,b,c,w,dash){const a={x1:X(0),y1:Y(b),x2:X(5),y2:Y(5*m+b),stroke:c||C.yellow,'stroke-width':w||2.6};if(dash)a['stroke-dasharray']=dash;return S('line',a,g)}
@@ -2475,7 +2475,7 @@ BUILD.l9_rbf={
         lab(g,X(1.62),YY[2](0.36),'γ = 0,5',C.yellow,'start',14)}
       S('path',{d:path(f,Yf,DM*a),fill:'none',stroke:COL[j],'stroke-width':2.6},g);
       [0,1,3].forEach(d=>{if(d>DM*a+0.01)return;const v=f(d),y=Yf(v);S('circle',{cx:X(d),cy:y,r:6,fill:'#fff',stroke:'#000','stroke-width':1.5},g);
-        lab(g,X(d)+10,j===1?y+20:y-10,nf(v,j===0?0:j===1?1:2).replace(/^1,00$/,'1').replace(/^0,0$/,'0'),'#fff','start',14)})}}};
+        lab(g,X(d)+10,j===1?y+20:y-10,nf(v,j===0?0:j===1?1:2).replace(/^1[,.]00$/,'1').replace(/^0[,.]0$/,'0'),'#fff','start',14)})}}};
 
 /* ---------- 3. il punteggio della SVM con kernel: somiglianza → voto → peso → somma ---------- */
 BUILD.l9_score={

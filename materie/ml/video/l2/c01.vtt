@@ -1,0 +1,98 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.122
+We want a single number that says how good the predictions are. It is built in two moves.
+
+00:00:06.122 --> 00:00:10.837
+First, on each data point, the error: the right answer minus the prediction.
+
+00:00:11.337 --> 00:00:16.247
+Then a function, the loss, turns each error into a cost. Here, the square:
+
+00:00:16.247 --> 00:00:19.764
+being off by minus one or by plus one is equally bad.
+
+00:00:20.264 --> 00:00:22.721
+The costs of all the data points are added up.
+
+00:00:23.221 --> 00:00:27.730
+And divided by their number, so that twice the data does not mean twice the cost.
+
+00:00:28.231 --> 00:00:32.830
+The result depends on the parameters: one number for each possible choice.
+
+00:00:32.830 --> 00:00:34.446
+That is the cost function.
+
+00:00:36.033 --> 00:00:40.748
+Here is the same calculation for another model: a line through the origin,
+
+00:00:40.748 --> 00:00:46.672
+whose only parameter is the slope. On the left the errors. On the right the cost of each data
+
+00:00:46.672 --> 00:00:49.284
+point, and the dashed line is their mean.
+
+00:00:49.784 --> 00:00:54.741
+Change the slope, and the mean changes with it. That mean is the number to minimize.
+
+00:00:58.784 --> 00:01:04.988
+This scheme has a name: empirical risk minimization. We minimize the mean error on the data we
+
+00:01:04.988 --> 00:01:10.267
+have, in place of the mean error on all possible data, which cannot be computed.
+
+00:01:11.867 --> 00:01:17.569
+What shape should the loss have? Two properties are often desirable. Symmetry around zero:
+
+00:01:17.569 --> 00:01:20.357
+positive and negative errors weigh the same.
+
+00:01:20.857 --> 00:01:26.979
+And treating large and very large errors in a similar way, to limit the influence of outliers.
+
+00:01:26.979 --> 00:01:32.449
+These four losses differ exactly there: the more slowly a curve rises far from zero,
+
+00:01:32.449 --> 00:01:35.120
+the less an outlier can move the minimum.
+
+00:01:35.620 --> 00:01:41.840
+Neither property is an obligation. In medicine, for example, losses are deliberately asymmetric,
+
+00:01:41.840 --> 00:01:45.340
+because the two kinds of mistake do not cost the same.
+
+00:01:46.933 --> 00:01:52.153
+The two most common choices are built in the same way, and differ in a single step.
+
+00:01:52.153 --> 00:01:57.372
+Take four data points: on three the model is off by one, on the fourth by fourteen.
+
+00:01:57.872 --> 00:02:03.676
+First choice: square the error. One stays one, but fourteen becomes one hundred and ninety-six.
+
+00:02:04.176 --> 00:02:10.171
+The mean is the MSE, the mean squared error. Almost all of it comes from a single data point.
+
+00:02:10.671 --> 00:02:16.188
+Second choice: the absolute value. One stays one, and fourteen stays fourteen.
+
+00:02:16.188 --> 00:02:19.371
+The mean is the MAE, the mean absolute error.
+
+00:02:20.967 --> 00:02:25.685
+Back to our five observations, now with both cost curves. With the outlier,
+
+00:02:25.685 --> 00:02:31.221
+the minimum of the squares is at six. The minimum of the absolute values stays at three,
+
+00:02:31.221 --> 00:02:33.612
+in the middle of the data: the median.
+
+00:02:34.112 --> 00:02:39.523
+So the MAE is more robust. But it has a flaw: it is not differentiable at zero.
+
+00:02:39.523 --> 00:02:46.853
+Squaring is useful when large errors really are unacceptable, and harmful when the outliers are only noise.
+

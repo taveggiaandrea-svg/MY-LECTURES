@@ -1,0 +1,71 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:07.760
+With several parameters a new problem appears: a step that is good in one direction can be terrible
+
+00:00:07.760 --> 00:00:14.847
+in another. On this first cost the contour lines are almost round, and a step of 0.105 works well.
+
+00:00:15.347 --> 00:00:20.422
+Now make the cost ten times steeper along w one. The valley becomes narrow,
+
+00:00:20.422 --> 00:00:27.594
+with almost vertical walls. The same step is too large: the path bounces between the walls and moves away.
+
+00:00:28.093 --> 00:00:35.648
+Reduce the step to 0.055, and it converges. But along the flat direction, progress is slow.
+
+00:00:37.233 --> 00:00:43.265
+To see why, look at one direction at a time. Along a direction, each step covers a fixed fraction
+
+00:00:43.265 --> 00:00:47.928
+of the distance from the minimum: the step size, times the curvature there.
+
+00:00:48.428 --> 00:00:54.534
+So at every step the distance is multiplied by the same factor: one minus eta times lambda.
+
+00:00:57.533 --> 00:01:02.749
+Here are the two directions of the narrow valley. A cautious step works for the steep one,
+
+00:01:02.749 --> 00:01:04.661
+and makes the flat one very slow.
+
+00:01:05.161 --> 00:01:10.813
+A step that makes good progress in the flat direction makes the steep one bounce, and then diverge.
+
+00:01:14.161 --> 00:01:20.092
+So the largest safe step is dictated by the largest curvature. And the ratio between the largest
+
+00:01:20.092 --> 00:01:24.788
+curvature and the smallest is called the condition number: the larger it is,
+
+00:01:24.788 --> 00:01:26.641
+the more elongated the valley.
+
+00:01:28.233 --> 00:01:34.270
+The practical message: normalize the input features. Features on very different scales produce
+
+00:01:34.270 --> 00:01:40.757
+exactly these long, narrow valleys. Brought to the same scale, the contour lines are almost circular,
+
+00:01:40.757 --> 00:01:42.876
+and twenty-five steps are enough.
+
+00:01:44.467 --> 00:01:47.965
+A second help is momentum. We begin with the usual step.
+
+00:01:50.467 --> 00:01:54.944
+Then we add a push: a fraction beta of the movement we were already making,
+
+00:01:54.944 --> 00:01:57.511
+like a ball that gathers speed as it rolls.
+
+00:01:58.011 --> 00:02:03.493
+If the steps keep going the same way, the pushes add up. If they bounce back and forth, they cancel.
+
+00:02:05.100 --> 00:02:10.954
+In the narrow valley, with the same cautious step, raise beta. The steps along the flat direction
+
+00:02:10.954 --> 00:02:13.610
+add up, and we reach the bottom much sooner.
+

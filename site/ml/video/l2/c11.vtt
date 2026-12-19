@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.711
+All the guarantees of this lesson hold for convex functions. The objectives of neural networks
+
+00:00:06.711 --> 00:00:11.002
+are not convex: their landscapes are an expanse of peaks and dips.
+
+00:00:11.502 --> 00:00:17.284
+There can be many local minima and saddle points, different starting points lead to different
+
+00:00:17.284 --> 00:00:23.067
+solutions, and finding the global minimum is in general intractable. The same descent methods
+
+00:00:23.067 --> 00:00:27.792
+are used anyway: without guarantees, but with excellent results in practice.
+

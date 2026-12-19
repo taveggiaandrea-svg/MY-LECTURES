@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.345
+Not every objective is differentiable everywhere. The absolute value has a corner at zero.
+
+00:00:06.345 --> 00:00:12.410
+The hinge loss, which we will meet with support vector machines, has one where the sloping line
+
+00:00:12.410 --> 00:00:16.623
+meets zero. At a corner there is no single slope, and no gradient.
+
+00:00:18.233 --> 00:00:24.116
+For convex functions there is a remedy. A smooth convex function lies above its tangents.
+
+00:00:24.116 --> 00:00:30.924
+At a corner the tangent is not unique, but many lines pass through that point and stay below the graph.
+
+00:00:31.424 --> 00:00:37.840
+The slope of each one is a subgradient. At the corner, every slope between minus one and one will
+
+00:00:37.840 --> 00:00:39.625
+do. Away from it, only one.
+
+00:00:42.424 --> 00:00:47.322
+The algorithm stays the same, with any subgradient in place of the gradient.
+
+00:00:47.322 --> 00:00:53.896
+It works, but converges more slowly. Where the function is smooth, gradient methods remain preferable.
+

@@ -1,0 +1,47 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.690
+So far we ignored what the gradient costs. The cost is a mean over the data,
+
+00:00:05.690 --> 00:00:10.444
+and so is its gradient: each example pushes the parameters its own way,
+
+00:00:10.444 --> 00:00:13.592
+and the gradient is the mean of all the pushes.
+
+00:00:14.092 --> 00:00:18.645
+With millions of data points, that is millions of arrows at every step.
+
+00:00:18.645 --> 00:00:21.595
+Stochastic gradient descent computes just one.
+
+00:00:22.095 --> 00:00:27.285
+The example is drawn at random at each step. A single arrow may point the wrong way.
+
+00:00:27.285 --> 00:00:30.065
+But on average, they point like the true one.
+
+00:00:30.566 --> 00:00:37.251
+The step is the same as before. We give up certain descent, in exchange for steps that cost N times less.
+
+00:00:38.867 --> 00:00:45.480
+The usual compromise is the mini-batch: average the gradients over a small random group of examples.
+
+00:00:45.480 --> 00:00:49.448
+With a batch of one, the path is very noisy, and very cheap.
+
+00:00:49.948 --> 00:00:51.884
+With eight examples, it is smoother.
+
+00:00:55.948 --> 00:01:00.261
+With all sixty-four, it is the full gradient: smooth, and expensive.
+
+00:01:02.948 --> 00:01:09.190
+The noise is not only a price. It can help to escape saddle points, and it tends to favour minima
+
+00:01:09.190 --> 00:01:13.952
+that generalize better: an implicit regularization. And one practical tip:
+
+00:01:13.952 --> 00:01:18.779
+shuffle the dataset and go through it, instead of drawing with replacement.
+
