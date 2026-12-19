@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.565
+We have a sample, S: pairs of input and output, drawn independently from a source we do not know.
+
+00:00:06.565 --> 00:00:11.853
+What we care about is how wrong the model will be on a new point from the same source.
+
+00:00:11.853 --> 00:00:16.772
+That is the true risk: the mean loss over all the points the source can produce.
+
+00:00:16.772 --> 00:00:20.523
+But the source is unknown, so this number cannot be computed.
+
+00:00:21.023 --> 00:00:26.337
+The number we have is the same mean, over a finite set of points: the empirical risk.
+
+00:00:26.337 --> 00:00:31.464
+By the law of large numbers, it approaches the true risk when the points are many.
+
+00:00:31.464 --> 00:00:33.465
+But there is a hidden condition.
+
+00:00:35.067 --> 00:00:40.259
+If we evaluate the model on the same data we built it with, those data are used twice:
+
+00:00:40.259 --> 00:00:46.780
+once to choose the curve, and once to judge it. It is like marking a test when you already know the answers.
+
+00:00:47.280 --> 00:00:52.381
+For each degree, the grey bar is the training error, and the red bar the true error.
+
+00:00:52.381 --> 00:00:56.268
+The distance between them is the optimism of the training error.
+
+00:00:56.768 --> 00:01:02.627
+A model must be evaluated on data it has not seen during training. The rest of the lesson is a
+
+00:01:02.627 --> 00:01:04.747
+way of getting hold of those data.
+

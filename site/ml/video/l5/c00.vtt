@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.603
+Lesson five. How do you choose a model without cheating?
+
+00:00:07.100 --> 00:00:13.500
+In lesson four, the error on new data had the shape of a U. But to draw that U we used the true
+
+00:00:13.500 --> 00:00:19.025
+function, and hundreds of simulated datasets. In reality there is only one sample.
+
+00:00:19.525 --> 00:00:25.529
+Here are thirty points, and a polynomial fitted by least squares. The only number we can compute
+
+00:00:25.529 --> 00:00:30.657
+is the error on the points themselves. Raise the degree: it goes down, every time.
+
+00:00:31.158 --> 00:00:37.105
+If that were the criterion, the most complex model would always win. Choosing the degree is an
+
+00:00:37.105 --> 00:00:43.811
+example of model selection: deciding between classes of models, or between the values of a hyperparameter,
+
+00:00:43.811 --> 00:00:47.670
+a knob that the training algorithm does not adjust by itself.
+

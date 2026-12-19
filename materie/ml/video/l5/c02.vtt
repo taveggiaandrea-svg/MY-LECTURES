@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.711
+The simplest method is called hold-out. Divide the sample into two parts that do not overlap:
+
+00:00:06.711 --> 00:00:11.770
+a training set, to fit the model, and a test set, also called validation set,
+
+00:00:11.770 --> 00:00:17.290
+to evaluate it. Here, twenty-four points for training, and six set aside, in orange.
+
+00:00:17.790 --> 00:00:23.326
+To choose between models: train them all on the training set, compute the error of each on the
+
+00:00:23.326 --> 00:00:26.800
+test set, and keep the lowest. That is the highlighted bar.
+
+00:00:27.300 --> 00:00:31.825
+But shuffle the split, and the chosen degree changes. With only six points,
+
+00:00:31.825 --> 00:00:35.867
+the verdict depends a lot on which points ended up in the test set.
+
+00:00:38.400 --> 00:00:43.885
+The price of splitting goes in two opposite directions. If the test set is too small,
+
+00:00:43.885 --> 00:00:49.563
+the estimate of the error oscillates a lot: the orange band is wide. If it is too large,
+
+00:00:49.563 --> 00:00:54.983
+few data are left for training, and the model really gets worse: the red line rises.
+
+00:00:55.483 --> 00:01:01.012
+The usual proportions are eighty-twenty, or seventy-thirty. With very large datasets,
+
+00:01:01.012 --> 00:01:07.387
+a smaller percentage is enough. And once the model is chosen, it can be retrained on all the data:
+
+00:01:07.387 --> 00:01:11.355
+it improves, but then no data are left to estimate its error.
+

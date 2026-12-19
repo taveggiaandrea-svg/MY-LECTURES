@@ -1,0 +1,80 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.999
+Hold-out has a flaw: twenty or thirty percent of the data are never used for training.
+
+00:00:05.999 --> 00:00:10.456
+When data are few, that waste costs. Start from what we can already do:
+
+00:00:10.456 --> 00:00:15.038
+one model, trained on twenty-four points, and tried on the six set aside.
+
+00:00:15.538 --> 00:00:21.490
+Those six points were picked by chance. So let everyone take a turn. Divide the sample into k
+
+00:00:21.490 --> 00:00:26.290
+groups, called folds. In each round, a different fold acts as the test set,
+
+00:00:26.290 --> 00:00:28.786
+and all the others as the training set.
+
+00:00:29.286 --> 00:00:32.854
+Five rounds, five quite different errors. We keep their mean.
+
+00:00:36.286 --> 00:00:42.036
+That single number is the cross-validation error. Each point has been used for testing exactly
+
+00:00:42.036 --> 00:00:44.667
+once, and for training all the other times.
+
+00:00:46.267 --> 00:00:51.756
+The same five rounds, seen on the data. At each round the orange points are set aside,
+
+00:00:51.756 --> 00:00:56.990
+and the polynomial is refitted on the others. On the right, the errors accumulate,
+
+00:00:56.990 --> 00:00:59.352
+and the dashed line marks their mean.
+
+00:01:01.367 --> 00:01:06.868
+To choose between models, repeat the procedure for each, and keep the lowest mean error.
+
+00:01:06.868 --> 00:01:12.494
+Compare it with hold-out: each orange line is the error estimated for the various degrees,
+
+00:01:12.494 --> 00:01:18.307
+in one reshuffle of the same thirty points. With cross-validation the curves are more tightly
+
+00:01:18.307 --> 00:01:21.058
+bunched, and the chosen degree changes less.
+
+00:01:21.558 --> 00:01:27.277
+The price is time: each model must be trained k times. But the rounds are independent,
+
+00:01:27.277 --> 00:01:29.139
+so they can run in parallel.
+
+00:01:30.733 --> 00:01:36.404
+The extreme case is k equal to N: one fold for each point. It is called leave-one-out.
+
+00:01:36.404 --> 00:01:42.669
+Each training set contains all the points but one, but there are as many rounds as data points.
+
+00:01:42.669 --> 00:01:47.087
+It is convenient when the data are very few, and training is cheap.
+
+00:01:48.700 --> 00:01:54.888
+One more caution, for classification. When a class is rare, a random split can leave some fold
+
+00:01:54.888 --> 00:02:00.088
+almost without it, and the error of that fold no longer says anything. Shuffle,
+
+00:02:00.088 --> 00:02:03.709
+and the six rare examples can end up badly distributed.
+
+00:02:04.209 --> 00:02:10.118
+Stratified cross-validation builds the folds so that each one preserves the proportions of the
+
+00:02:10.118 --> 00:02:11.941
+classes in the whole dataset.
+

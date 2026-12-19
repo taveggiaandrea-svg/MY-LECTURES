@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.936
+If one thing from this lesson stays with you: the error that counts is the one on data never used
+
+00:00:06.936 --> 00:00:12.422
+to decide anything. It is estimated by setting data aside: just once, with hold-out.
+
+00:00:12.422 --> 00:00:14.708
+Or in turns, with cross-validation.
+
+00:00:16.300 --> 00:00:22.794
+On the page, below this video, you can run that experiment yourself. Then the exercises and the quiz.
+
+00:00:24.400 --> 00:00:29.687
+So far, complexity was adjusted in jumps: degree two, degree three, degree four.
+
+00:00:29.687 --> 00:00:35.568
+In the next lesson a continuous knob appears, which leaves the model all its flexibility,
+
+00:00:35.568 --> 00:00:40.656
+but makes it pay for it. Its value will be chosen with exactly today's tools.
+

@@ -1,0 +1,56 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.183
+The test error is a mean over a few points drawn at random. Another test set would have given
+
+00:00:06.183 --> 00:00:12.126
+a slightly different number. How far can it be from the true risk? Take a classifier that is really
+
+00:00:12.126 --> 00:00:19.210
+wrong twenty percent of the time, and test sets of two hundred points. The grey hill shows where the test errors fall.
+
+00:00:19.710 --> 00:00:25.434
+A result from probability, Hoeffding's inequality, says that the mean of many independent,
+
+00:00:25.434 --> 00:00:31.348
+bounded quantities strays from its expected value with a probability that falls exponentially
+
+00:00:31.348 --> 00:00:37.899
+with their number. The resulting band narrows as one over the square root of the number of test points.
+
+00:00:38.398 --> 00:00:44.721
+At most, with what confidence? Fix delta: the probability of falling outside that we are willing
+
+00:00:44.721 --> 00:00:51.570
+to tolerate. It enters through a logarithm, so asking for more confidence widens the band only slightly.
+
+00:00:52.070 --> 00:00:57.013
+Last, the scale of the loss: the largest value it can take, minus the smallest.
+
+00:01:00.167 --> 00:01:06.044
+Under a single square root, this is the form in the lecture notes. With probability at least one
+
+00:01:06.044 --> 00:01:12.778
+minus delta, the true risk and the test error are closer than this. It is the concentration of the test error.
+
+00:01:14.367 --> 00:01:20.319
+Try it on two thousand different test sets for the same classifier. The grey histogram is the
+
+00:01:20.319 --> 00:01:25.375
+test errors, the blue band the one guaranteed by the formula. More test points,
+
+00:01:25.375 --> 00:01:29.599
+and the band tightens: to halve it, four times as many are needed.
+
+00:01:30.099 --> 00:01:36.003
+Ask for more confidence, and it widens, but only slightly. And the errors that fall outside are
+
+00:01:36.003 --> 00:01:37.495
+always fewer than delta.
+
+00:01:38.099 --> 00:01:42.539
+Rearranged, the formula gives a computable upper bound for the true error:
+
+00:01:42.539 --> 00:01:45.419
+the test error, plus the half-width of the band.
+

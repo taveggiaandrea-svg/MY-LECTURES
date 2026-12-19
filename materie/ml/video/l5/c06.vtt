@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.776
+One last warning. Take models that answer at random, forty questions with two possible answers:
+
+00:00:06.776 --> 00:00:12.757
+their true error is fifty percent. Try many of them on the same test set, and keep the best.
+
+00:00:13.257 --> 00:00:19.256
+It looks good. But its test error is no longer an honest estimate: we chose precisely the one
+
+00:00:19.256 --> 00:00:23.965
+that chance gave a hand to. On forty new questions, it is back to chance.
+
