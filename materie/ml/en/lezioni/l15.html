@@ -1,0 +1,113 @@
+<article class="lesson" data-n="15" id="lezione-15" data-title="How do you find the groups without labels?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lesson 15</p>
+  <h1>How do you find the groups without labels?</h1>
+  <p class="desc">Clustering: what "similar" means, how a hierarchy of groups is built, and how k-means works, with its limits.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Dividing customers into segments, the pixels of a photo into regions, genes into families with similar behaviour. In all these cases nobody tells us what the groups are: they must be found. <b>Clustering</b> organizes the data into groups, called <em>clusters</em>, so that the members of a group resemble each other and differ from the members of the others.</p>
+  <figure data-fig="whatis">
+    <figcaption>In the first panel what the algorithm receives: points without labels. In the second what a human eye would consider the right answer.</figcaption>
+  </figure>
+  <p>It is an ill-defined problem, and it is best to say so at once. There is no such thing as "the" right grouping: it depends on what is meant by similar, and on the purpose. Two ingredients are needed: a measure of distance between two data points, and an algorithm that uses it to form the groups.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>What close means</h2>
+  <p>To say that two data points are similar we need a number that measures how different they are: a <b>distance</b>. To deserve the name it is asked a few common-sense things. It is never negative, and is zero only between an object and itself. It is symmetric: from A to B is as long as from B to A.</p>
+  <p>Often the <em>triangle inequality</em> is also required: going from A to B with a stop at a third point C cannot shorten the route.</p>
+  <p>For data made of numbers there is not just one possible distance, but a whole family, called the Minkowski family. We build it on two points of the plane.</p>
+  <figure data-fig="build" data-opts='{"id":"l15_mink"}'>
+    <figcaption>The Minkowski distance built on two points: \(\Xv\) in blue and \(\mathbf y\) in white. In orange the path along the axes, in teal the one as the crow flies. At the end the yellow point on the ruler shows how the distance changes as the exponent \(p\) grows.</figcaption>
+  </figure>
+  <p>The exponent \(p\) decides how much large differences count compared with small ones. With exponent 1 they all count the same: it is the Manhattan distance. With exponent 2 we have the Euclidean distance, the one as the crow flies. As \(p\) grows the coordinate in which the two points differ most weighs more and more, and in the limit only that one counts: it is the Chebyshev distance.</p>
+  <figure data-fig="unitballs">
+    <figcaption>Now you try: drag B and change the exponent. The same pair of points has different distances depending on the metric. The yellow line is the "circle" of the chosen metric, that is the set of points as far from A as B is: a diamond with \(p=1\), a circle with \(p=2\), a square in the limit.</figcaption>
+  </figure>
+  <p>For very long vectors made almost entirely of zeros, like those representing texts, what often matters is the direction of the vector and not its length. Then <em>cosine similarity</em> is used:</p>
+  <div class="math-block">\[\cos\theta=\frac{\Xv\cdot\mathbf y}{\lVert\Xv\rVert\,\lVert\mathbf y\rVert}\]</div>
+  <p>It is the dot product of the two vectors divided by their lengths, that is the cosine of the angle \(\theta\) between the two: it looks at the angle and ignores the length. There is no general rule: the right distance must be chosen knowing the problem.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Building a hierarchy</h2>
+  <p>The first algorithm does not even ask how many groups are wanted. <b>Agglomerative hierarchical clustering</b> starts with each data point in a group of its own. Then it repeats: it finds the two closest groups, merges them into one, and recomputes the distances between the new group and the others. It stops when a single group is left.</p>
+  <p>It remains to decide what the distance between two <em>groups</em> is. There are three common choices, called <em>linkage</em> criteria: single linkage uses the distance between the two closest points, one per group; complete linkage that between the two farthest; average linkage the average over all pairs.</p>
+  <figure data-fig="linkage">
+    <figcaption>The same two groups, one blue and one orange, and three ways of measuring their distance. The yellow lines are the pairs of points that enter the calculation: just one in the first two panels, all of them in the third.</figcaption>
+  </figure>
+  <p>Single linkage tends to create long thin groups, because one pair of close points is enough to join two groups. Complete linkage produces compact groups. Average linkage is the most used and is less sensitive to noise.</p>
+  <p>The history of the merges is drawn as a tree, the <b>dendrogram</b>: the leaves are the data points, and each merge is a horizontal bridge placed at the height of the distance at which it happened.</p>
+  <figure data-fig="agglo">
+    <figcaption>Fourteen points, average linkage. At each step the dashed line shows the two groups about to be joined.</figcaption>
+  </figure>
+  <h3>An example to do by hand</h3>
+  <p>Four points from the slides: A at (1, 6), B at (1, 4), C at (1, 1) and D at (5, 1), with the Manhattan distance. The first merge is always A with B, at distance 2. From there the three criteria diverge.</p>
+  <figure data-fig="abcd">
+    <figcaption>At the top the points and the table of distances. At the bottom the three dendrograms. With single linkage C is 3 away from {A,B} (B is enough), less than the 4 that separates it from D; with complete linkage it is 5 away and joins D first; with average linkage it is 4 away, level with D, and the tie is broken by joining it to D.</figcaption>
+  </figure>
+  <div class="quiz" data-quiz="15a"></div>
+  <h3>Reading the dendrogram</h3>
+  <p>The dendrogram contains all the possible groupings, from \(N\) groups to one. To get one we cut the tree at a certain height: each cut branch is a group. Where the bridges are very high compared with those below, the groups are well separated.</p>
+  <figure data-fig="cut">
+    <figcaption>Two clouds and an isolated point. Raise and lower the cut, the dashed white line in the second panel: the number of groups changes, and in the first panel the points take the colour of the branch they stay attached to.</figcaption>
+  </figure>
+  <p>A branch that stays alone almost to the top signals a data point very different from all the others.</p>
+  <p>The method has two flaws. It must compare all the pairs of data points, so with \(N\) data points the cost grows at least like \(N^2\). And it never retraces its steps: a wrong merge stays.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>k-means</h2>
+  <p>The second algorithm is the most used of all. We must tell it in advance how many groups we want: this number is called \(K\). Each group is represented by a single point, its <b>centroid</b>, which acts as the typical data point of the group.</p>
+  <p>Before the algorithm we need a way of saying whether a choice of groups and centroids is good or bad. The idea is that it is good when each data point is close to its own centroid. We turn it into a number, on five data points in a row.</p>
+  <figure data-fig="build" data-opts='{"id":"l15_J"}'>
+    <figcaption>The distortion built on five data points along a line. The data points have the colour of their group, blue or orange; the crosses below the line are the two centroids. The pink bars are the squared distances between each data point and its centroid, and \(J\) is their sum. In the last steps first the centroids move, then a data point changes group.</figcaption>
+  </figure>
+  <p>The two moves seen at the end are the whole algorithm. We start from \(K\) centroids chosen at random, for example any \(K\) data points. Then two steps alternate: in the <em>assignment</em> step each data point goes to the nearest centroid; in the <em>update</em> step each centroid moves to the mean of the data points assigned to it. We stop when nothing changes any more.</p>
+  <figure data-fig="kmeans">
+    <figcaption>Now in two dimensions, with three centroids that start badly, all at the bottom. In the first panel the two alternating steps: the points take the colour of the nearest centroid, then the crosses move. In the second panel the distortion \(J\) after each step.</figcaption>
+  </figure>
+  <p>Why does the distortion always go down? The assignment minimizes it with respect to the groups, with the centroids fixed: each data point chooses the centroid that gives it the smallest square. The update minimizes it with respect to the centroids, with the groups fixed, because the point that minimizes the sum of the squared distances from a set of points is their mean.</p>
+  <p>So \(J\) can never go up. And since the ways of dividing \(N\) data points into \(K\) groups are finite in number, the algorithm always stops.</p>
+  <h3>It stops, but not always in the right place</h3>
+  <p>\(J\) is not convex. k-means finds a local minimum, and which one depends on where the centroids start.</p>
+  <figure data-fig="kinit">
+    <figcaption>Four obvious groups and \(K=4\). Press several times: each time the centroids start from four data points taken at random, the dashed circles, and end up at the crosses. In the second panel the final distortion of each attempt: in yellow the lowest found so far.</figcaption>
+  </figure>
+  <p>The remedy is simple: the algorithm is run many times with different starts and we keep the result with the lowest distortion. There are also smarter initialization methods, such as k-means++.</p>
+  <h3>How many groups</h3>
+  <p>\(K\) must be chosen by us. The distortion alone does not help: the more groups are used the lower it goes, down to zero with one group per data point. So we look at <em>how</em> it goes down: as long as we add groups that really exist the distortion collapses, beyond that it falls only slightly. We choose the \(K\) at which the curve makes an "elbow".</p>
+  <figure data-fig="elbow">
+    <figcaption>The data of the figure on the steps of k-means. For each \(K\) the best distortion over twelve starts. The yellow point marks the elbow.</figcaption>
+  </figure>
+  <h3>Where k-means goes wrong</h3>
+  <p>Assigning each point to the nearest centroid means dividing the space with straight boundaries, into convex regions. If the true groups do not have that shape, k-means cannot find them.</p>
+  <figure data-fig="kfail">
+    <figcaption>Two situations from the slides in which the groups found by k-means are not the ones we would like.</figcaption>
+  </figure>
+  <p>k-means is simple and fast: each step costs in proportion to the number of data points times the number of groups. In return it requires \(K\), depends on the initialization, is sensitive to anomalous data, the outliers (which shift the means) and works only where it makes sense to compute a mean.</p>
+  <p>For non-convex shapes there are other methods: Gaussian mixture models, which give each point a probability of belonging to each group; spectral clustering, which works on a matrix of similarities; DBSCAN, which looks for dense regions and can label isolated points as noise.</p>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Your turn: place the centroids yourself</h2>
+  <p>k-means never makes the distortion worse, but where it stops depends on where it starts. Here you choose the start: first look for the good one, then for the one that sends it off course.</p>
+  <figure data-fig="lab_seed">
+    <figcaption>Simulated data: a hundred points in three groups, two small ones close to each other and a large one. Tap the drawing three times to place the starting centroids, then press play: assignment and update alternate for six rounds. At the end the distortion \(J\) is compared with the best possible with three centroids. The two axes have the same scale.</figcaption>
+  </figure>
+  <div class="ex" data-ex="15a"></div>
+  <div class="ex" data-ex="15b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Test yourself</h2>
+  <div class="quiz" data-quiz="15"></div>
+</div></section>
+
+<section><div class="col">
+  <p>If only one thing from this lesson were to stay with you: <b>clustering depends on the chosen distance; the hierarchical method merges the closest groups step by step and produces a dendrogram, k-means alternates assignment and mean and always goes down in distortion, but only as far as a local minimum.</b></p>
+  <p>PCA and clustering compress the data with simple tools. In the next lesson the compression is learned by a neural network.</p>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>

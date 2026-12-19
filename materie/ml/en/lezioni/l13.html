@@ -1,0 +1,110 @@
+<article class="lesson" data-n="13" id="lezione-13" data-title="How does a network choose among many classes?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lesson 13</p>
+  <h1>How does a network choose among many classes?</h1>
+  <p class="desc">The softmax layer and the cross-entropy: turning \(K\) scores into probabilities, measuring the error, and deriving the rule by which the last layer corrects itself.</p>
+</div></section>
+
+<section><div class="col">
+  <p>A network that recognizes handwritten digits must choose among ten classes. Its last layer produces ten numbers, one per class: we call them <em>scores</em>, and they can be any real number. Lesson 12 suggested "one against all": passing each score through a sigmoid and reading it as the probability of that class. Let us see why that is not enough.</p>
+  <p>Let us take three classes with scores 2.5, 2.0 and −1. The three sigmoids give 0.92, 0.88 and 0.27. The classes do not talk to each other: two both declare themselves "almost certain", and the sum is 2.07. But the classes are mutually exclusive, a digit is a 3 or an 8: the probabilities must add up to 1.</p>
+  <p>We need a rule that looks at all the scores together and returns positive numbers adding up to 1. We build it in two moves.</p>
+  <figure data-fig="build" data-opts='{"id":"l13_softmax"}'>
+    <figcaption>The three scores of the example, one bar per class (blue, green, orange). First they become exponentials, all positive; then each is divided by their sum, and the bars become probabilities. In the last step only the third score rises, written in yellow: watch how the other two bars go down even though their scores stay still.</figcaption>
+  </figure>
+  <p>This rule is the <b>softmax</b>, already met in lesson 7. In the formula \(a_k\) is the score of class \(k\) and \(p_k\) the probability the network assigns to it. Each probability lies between 0 and 1 and the sum is always 1: raising the score of one class lowers the probability of all the others.</p>
+  <figure data-fig="ovr">
+    <figcaption>Now you try: move the three scores. In the first panel each class decides on its own, with a sigmoid; in the second there is the softmax. Below each, the sum of the three outputs: green if it is 1, red otherwise.</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="col">
+  <h2>Where the scores come from</h2>
+  <p>The last layer is an ordinary linear layer. If \(z_1,\dots,z_m\) are the outputs of the last hidden layer, the score of class \(k\) is a weighted sum plus a bias:</p>
+  <div class="math-block">\[a_k=\sum_{j=1}^{m}\Ws_{kj}\,z_j+\Bi_k\]</div>
+  <p>There is a weight \(\Ws_{kj}\) for each pair (class \(k\), hidden unit \(j\)). These are the parameters whose update rule we want.</p>
+  <h3>The target and the loss</h3>
+  <p>The correct class is written as a <em>one-hot</em> vector \(\Yv=(\Yy_1,\dots,\Yy_K)\): it is 1 in the position of the true class and 0 elsewhere. With four classes, if the true one is the third, \(\Yv=(0,0,1,0)\).</p>
+  <p>As in lesson 7 we use maximum likelihood: we want the network to give high probability to the class that was observed. From this request a cost is obtained, the <b>cross-entropy</b>.</p>
+  <figure data-fig="build" data-opts='{"id":"l13_ce"}'>
+    <figcaption>In the first part the four predicted probabilities (yellow bars): that of the true class is solid, the others faded. In the second the pink curve of the cost as the probability given to the true class varies; the white point marks where we are. In the last step the one-hot target appears, in green.</figcaption>
+  </figure>
+  <p>The two lines say the same thing. With the one-hot vector the probability of the observed class is written as the product \(\prod_k p_k^{\Yy_k}\): the factors with exponent 0 are 1, and only \(p_t\) is left. The logarithm turns the product into the sum of the second line, and the minus sign makes it a cost to minimize.</p>
+  <figure data-fig="celoss">
+    <figcaption>Now you try. In yellow the probabilities the network assigns to the classes for a certain input (they do not change); in green the one-hot target. Choose which class is the true one: the loss depends on a single yellow bar, that of the true class.</figcaption>
+  </figure>
+  <p>The loss is small when the network gives a lot of probability to the right class, and grows without limit when it gives it little. With two classes it is the log loss of lesson 7.</p>
+  <div class="quiz" data-quiz="13a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>The derivative that counts</h2>
+  <p>To update the weights we need to know how the loss changes if each score is shifted slightly. Let us try with numbers: three classes with scores 0.3, 1.6 and −0.4, and the true class is the first. For now the network prefers the second.</p>
+  <figure data-fig="build" data-opts='{"id":"l13_pmy"}'>
+    <figcaption>The bars are the probabilities of the three classes; below each its score. In turn one score (in yellow) rises by 0.1: the dashed lines recall where the bars were before, and in pink you read how much the loss has changed. At the end, below each class, probability minus target; the yellow arrows show the direction in which descent will move that score.</figcaption>
+  </figure>
+  <p>The result is surprisingly simple: predicted probability minus target. It is the same error signal \(\delta\) as in lesson 12, and it has the same form already seen for least squares and for logistic regression. With the pushes we saw it on an example; the exact calculation is below.</p>
+  <details class="rev"><summary>How it is derived</summary>
+    <p>First the derivative of the softmax is needed: \(\partial p_i/\partial a_k=p_i(1-p_k)\) if \(i=k\), and \(-p_ip_k\) if \(i\ne k\). Then the chain rule: \(\frac{\partial\cL}{\partial a_k}=\sum_i\frac{\partial\cL}{\partial p_i}\frac{\partial p_i}{\partial a_k}\), with \(\partial\cL/\partial p_i=-\Yy_i/p_i\). The factor \(p_i\) cancels and what is left is \(-\Yy_k(1-p_k)+\sum_{i\ne k}\Yy_ip_k=-\Yy_k+p_k\sum_i\Yy_i\). Since \(\Yv\) is one-hot, \(\sum_i\Yy_i=1\), and the result is \(p_k-\Yy_k\).</p>
+  </details>
+  <p>For the true class \(p_t-1\) is negative: going down along the gradient makes its score <em>rise</em>. For every other class \(p_k-0\) is positive: its score falls, the more so the more probability it had been given by mistake.</p>
+  <figure data-fig="delta">
+    <figcaption>The same three scores as before, with gradient descent applied directly to them. The bars are the probabilities, the white lines the target, the pink arrows the direction in which each score moves. At the start the network prefers the second class.</figcaption>
+  </figure>
+  <h3>From the scores to the weights</h3>
+  <p>A weight \(\Ws_{kj}\) enters the loss only through the score of its class. In that score the weight multiplies \(z_j\): a small push on the weight reaches the score multiplied by \(z_j\). So, as for every layer in lesson 12, the derivative is "error of the unit of arrival times output of the unit of departure":</p>
+  <div class="math-block">\[\frac{\partial\cL}{\partial \Ws_{kj}}=(p_k-\Yy_k)\,z_j,\qquad \frac{\partial\cL}{\partial \Bi_k}=p_k-\Yy_k\]</div>
+  <p>For the bias there is nothing to multiply: only the error is left. A gradient descent step with step size \(\Et\) moves each parameter the opposite way to its derivative:</p>
+  <div class="math-block">\[\Ws_{kj}\leftarrow \Ws_{kj}-\Et\,(p_k-\Yy_k)\,z_j,\qquad \Bi_k\leftarrow \Bi_k-\Et\,(p_k-\Yy_k)\]</div>
+  <figure data-fig="outer">
+    <figcaption>An example with three classes and four hidden units. Each cell is the change of one weight: the error of its row times the output of its column, with the sign changed. Green: the weight grows. Red: it falls.</figcaption>
+  </figure>
+  <p>A hidden unit that was not active for this input (\(z_j=0\)) did not contribute to the prediction, and the weights leaving it are not touched.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Inside backpropagation</h2>
+  <p>This is only the last layer; the rest is the backpropagation of lesson 12. Forward we compute the hidden layers, then the scores, the softmax and the loss. Backward we start from \(\delta_k=p_k-\Yy_k\) and propagate the error to the previous layers with the usual formula: each hidden unit collects the \(\delta\) of the next layer through the weights, and multiplies them by the derivative of its own activation.</p>
+  <figure data-fig="smtrain">
+    <figcaption>A network with ten hidden units and softmax output, trained on three classes arranged in a spiral.</figcaption>
+  </figure>
+</div></section>
+
+<section class="recap"><div class="col">
+  <h2>Lessons 10 to 13 in a table</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Lesson</th><th>Concept</th><th>Idea</th><th>Formula</th></tr></thead>
+    <tbody>
+      <tr><td>10</td><td>Entropy</td><td>The average surprise: high if the classes are mixed, zero if the node is pure</td><td>\(H(Y)=\sum_k P_k\log_2\frac{1}{P_k}\)</td></tr>
+      <tr><td>10</td><td>Information gain</td><td>How much a question reduces the entropy</td><td>\(H(Y)-H(Y\mid X)\)</td></tr>
+      <tr><td>10</td><td>Random forest</td><td>Many different trees vote: the variance is reduced</td><td>\(\sigma^2/n\)</td></tr>
+      <tr><td>11</td><td>k-NN</td><td>The \(\Kk\) nearest training points vote</td><td>none</td></tr>
+      <tr><td>11</td><td>Perceptron</td><td>It corrects the weights only when it is wrong; at most \(R^2/\Gk^2\) mistakes</td><td>\(\Wv\leftarrow\Wv+\Et\,\Yy\,\Xv\)</td></tr>
+      <tr><td>12</td><td>MLP</td><td>Nonlinear layers in sequence: the network learns its own features</td><td>\(\phi(W\Xv+\mathbf b)\)</td></tr>
+      <tr><td>12</td><td>Backpropagation</td><td>Error of the unit of arrival times output of the unit of departure</td><td>\(\delta_j^{(l)}z_i^{(l-1)}\)</td></tr>
+      <tr><td>13</td><td>Softmax and cross-entropy</td><td>Scores → probabilities; the loss looks at the true class</td><td>\(\partial\cL/\partial a_k=p_k-\Yy_k\)</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Your turn: hit the probabilities</h2>
+  <p>The softmax turns three scores into three probabilities that add up to 1. To understand how it reasons it helps to go the other way round: given the probabilities you want, find the scores.</p>
+  <figure data-fig="lab_soft">
+    <figcaption>Three sliders, one per score. The yellow bars are the probabilities computed by the softmax; the green lines are the target, to be reached within a tolerance of one and a half points. The buttons at the bottom shift all three scores by the same amount.</figcaption>
+  </figure>
+  <div class="ex" data-ex="13a"></div>
+  <div class="ex" data-ex="13b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Test yourself</h2>
+  <div class="quiz" data-quiz="13"></div>
+</div></section>
+
+<section><div class="col">
+  <p>If only one thing from this lesson were to stay with you: <b>with softmax output and cross-entropy, the error of each class is predicted probability minus target, \(p_k-\Yy_k\); the whole of backpropagation starts from there.</b></p>
+  <p>Supervised learning ends here. In the next lessons the labels disappear: only the data are left, and the question becomes how to describe them more compactly. We begin with PCA.</p>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>

@@ -12,6 +12,8 @@
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="style.css">
+<script>try{var p=localStorage.getItem('lingua-ml'),m={it:'./',en:'en/'},L={it:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],en:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]},h=location.hash.match(/lezione-(\d+)/);if(!document.prerendering&&p&&p!=='it'&&m[p]&&!(h&&L[p].indexOf(+h[1])<0))location.replace(m[p]+location.hash)}catch(e){}</script>
+<script type="speculationrules">{"prerender":[{"where":{"selector_matches":".lang a:not([aria-current])"},"eagerness":"eager"}]}</script>
 <script>document.documentElement.classList.add('lp')</script>
 <script>try{if(localStorage.getItem('tema')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 </head>
@@ -40,6 +42,7 @@
     <a href="#lezione-17" data-go="17">17 · Bandits</a>
     <a href="#lezione-18" data-go="18">18 · RL</a>
   </nav>
+  <div class="lang" role="group" aria-label="Lingua / Language"><a href="./" data-lang="it" data-mid="ml" data-nums="0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18" aria-current="true">IT</a><a href="en/" data-lang="en" data-mid="ml" data-nums="0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18">EN</a></div>
   <button class="tog" id="tog" type="button"></button>
   </div>
 </header>

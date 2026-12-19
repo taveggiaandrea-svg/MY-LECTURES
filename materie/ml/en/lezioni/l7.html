@@ -1,0 +1,164 @@
+<article class="lesson" data-n="7" id="lezione-7" data-title="How do you predict a yes or a no?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lesson 7</p>
+  <h1>How do you predict a yes or a no?</h1>
+  <p class="desc">Classification: why linear regression is not enough, how the sigmoid turns a score into a probability, and how a classifier is judged.</p>
+</div></section>
+
+<section><div class="col">
+  <p>A bank wants to know which customers will not repay their credit card debt. For each customer it knows the balance to pay and the income; the answer is a yes or a no: default or not.</p>
+  <p>When the answer \(\Yy\) is a category and not a number, the problem is called <b>classification</b>. With only two categories, called <em>classes</em>, by convention they are written \(\Yy=1\) (here: defaults) and \(\Yy=0\) (repays).</p>
+  <figure data-fig="defscat">
+    <figcaption>Two hundred and forty customers simulated on the model of the <em>Default</em> dataset used in class: horizontally the balance, vertically the income. In orange the defaulters, in blue those who repay. Move the threshold: whoever has a balance higher than the white line is predicted to default; the white border marks the customers that are wrong.</figcaption>
+  </figure>
+  <p>The defaulters are almost all on the right: the balance says a lot, the income almost nothing. The simplest rule is a threshold on the balance. No threshold is perfect, because the two clouds overlap; but some are much less wrong than others.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>A classifier is a boundary</h2>
+  <p>A classifier divides the feature space into two regions, one per class. The line that separates them is the <b>decision boundary</b>. If the boundary is a line (a plane, in more dimensions) the classifier is called <b>linear</b>.</p>
+  <p>To write it the ingredients of regression are enough: a weight vector \(\Wv\) and an intercept \(\Ws_0\). With these a <em>score</em> is computed for each customer, the sum of their features multiplied by the weights, plus the intercept. Then we look only at the sign:</p>
+  <div class="math-block">\[\text{predict } 1 \ \text{ if }\ \Wv^\top\Xv+\Ws_0\ge 0,\qquad \text{otherwise } 0\]</div>
+  <p>The score is positive on one side of the boundary, negative on the other, and zero exactly on it. For example, with a single weight 4 and intercept −6, a customer with balance 2 has score 4 · 2 − 6 = 2: positive, so predicted to default.</p>
+  <figure data-fig="linbound">
+    <figcaption>Two features, two classes (blue class 0, orange class 1). The white line is the boundary, the coloured region is where 1 is predicted. The yellow arrow is \(\Wv\): it is perpendicular to the boundary and points towards that region. Rotating \(\Wv\) rotates the boundary; changing \(\Ws_0\) shifts it.</figcaption>
+  </figure>
+  <p>The usual question remains: how are \(\Wv\) and \(\Ws_0\) found from the data?</p>
+</div></section>
+
+<section><div class="col">
+  <h2>First attempt: linear regression</h2>
+  <p>The laziest idea: treating 0 and 1 as any numbers, fitting a line by least squares (lesson 3) and predicting 1 when the line exceeds 0.5.</p>
+  <figure data-fig="olsclass">
+    <figcaption>A single feature, the balance; the customers are at the bottom (answer 0) or at the top (answer 1). The yellow line is the least squares one; the dashed white line is the resulting threshold, where the line is 0.5. Add defaulting customers with a very high balance, which nobody would get wrong, and watch the threshold.</figcaption>
+  </figure>
+  <p>There are two problems. The first: the line leaves the interval between 0 and 1, so its value cannot be read as a probability. The second is more serious: the new customers are very easy to classify, yet they move the threshold and make others wrong. The squared loss punishes the line even when it predicts 3 for a customer whose answer is 1: <b>it punishes predictions that are "too right"</b>.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Second attempt: counting the errors</h2>
+  <p>So let us measure directly what we care about. The <b>0-1 loss</b> is 1 if the prediction is wrong and 0 if it is right; the total cost is the number of errors. Let us try to minimize it over the threshold on the balance.</p>
+  <figure data-fig="zeroone">
+    <figcaption>At the top the customers along the balance axis, at the bottom the number of errors for each possible threshold (pink curve); the yellow point is the chosen threshold. The curve is a staircase: between one customer and the next it does not change.</figcaption>
+  </figure>
+  <p>A staircase is flat almost everywhere: the gradient is zero and does not say which way to go. The gradient descent of lesson 2 is blind here, and in more dimensions finding the exact minimum is an intractable problem. We need a smooth cost function.</p>
+  <h3>What an ideal classifier would do</h3>
+  <p>Before looking for it, let us ask what the best possible is. Imagine knowing, for each customer, the probability that their answer is 1 given their features: it is written \(P(\Yy=1\mid\Xv)\), where the vertical bar is read "given that". Then the rule that is least wrong is obvious: choose the most probable class. It is called the <b>Bayes classifier</b>.</p>
+  <figure data-fig="bayes">
+    <figcaption>At the top how the balance is distributed in the two classes. At the bottom the probability of defaulting given the balance. The Bayes classifier predicts 1 where this exceeds ½; the light area at the top is the errors that remain anyway.</figcaption>
+  </figure>
+  <p>In reality we do not know this probability. But the figure suggests the way: <b>instead of predicting the class directly, we estimate the probability</b>, and then compare it with a threshold.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>The sigmoid: from a score to a probability</h2>
+  <p>We already have a number for each customer: the linear score. But it can be −7 or 300, while a probability must lie between 0 and 1. We need a function that squashes the whole number line into that interval.</p>
+  <p>Clipping the score at 0 and at 1 will not do: flat stretches would appear, and we have just seen that where the cost is flat the gradient says nothing. We need a smooth curve that always rises. The most used is the <b>sigmoid</b>, and it is built in three moves.</p>
+  <figure data-fig="build" data-opts='{"id":"l07_sigmoid"}'>
+    <figcaption>The sigmoid built one move at a time. The yellow curve is the function at each step, the two white points follow the scores 1 and −1, the green band is the interval between 0 and 1. At the last move the chart zooms in on the band.</figcaption>
+  </figure>
+  <figure data-fig="sigmoid">
+    <figcaption>Now you try: move the score. For very negative scores the sigmoid is almost 0, for very positive scores almost 1, and at zero it is exactly ½. The filled point is \(z\), the hollow one is \(-z\): the symmetry says that the two values always add up to 1.</figcaption>
+  </figure>
+  <p>The model you saw come into being in the last step, the sigmoid applied to the linear score, is called <b>logistic regression</b>. Despite the name, it is a classification method.</p>
+  <p>With a single feature there are two parameters: the weight \(\Ws\) decides how steep the rise is, the intercept \(\Ws_0\) where it happens. Try fitting it by hand to the bank's customers.</p>
+  <figure data-fig="logit1d">
+    <figcaption>The customers are at the bottom if they repay (blue) and at the top if they default (orange). The yellow curve is the probability of default predicted for each balance. The dashed line marks where it is ½, that is where the score is zero: \(\Xs=-\Ws_0/\Ws\). The number below measures how much the curve disagrees with the data: try to lower it. We will soon see how it is made.</figcaption>
+  </figure>
+  <h3>The boundary is still a line</h3>
+  <p>In the end we still need a class, not a probability. We choose a threshold \(t\) and predict 1 when the probability exceeds it. The sigmoid always rises: asking the probability to exceed a threshold is like asking the score to exceed another threshold, the one the sigmoid sends to \(t\).</p>
+  <div class="math-block">\[\sigma(\Wv^\top\Xv+\Ws_0)\ge t\quad\Longleftrightarrow\quad \Wv^\top\Xv+\Ws_0\ \ge\ \log\frac{t}{1-t}\]</div>
+  <p>The condition is again "score greater than a fixed number": a linear classifier. With the threshold at ½ that number is zero, and we find the boundary of the beginning again. With another threshold the boundary moves parallel to itself, but is still a line.</p>
+  <figure data-fig="logit2d">
+    <figcaption>The colour is the predicted probability: blue near 0, orange near 1. The white line is the boundary for the chosen threshold \(t\). Multiplying all the weights by the same number does not move the boundary at ½: it only makes the transition sharper.</figcaption>
+  </figure>
+  <div class="quiz" data-quiz="7a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>How the weights are found</h2>
+  <p>We need a smooth cost that says how much a choice of weights disagrees with the data. We use the maximum likelihood principle of lesson 3: the best weights are those that make the observed data most probable.</p>
+  <p>Let us call \(p_i\) the probability of default that the model assigns to customer number \(i\), that is the sigmoid of their score. To lighten the formulas the intercept is absorbed into \(\Wv\) by adding a constant feature, as in lesson 3. The cost is built starting from a question: how right was the model?</p>
+  <figure data-fig="build" data-opts='{"id":"l07_logloss"}'>
+    <figcaption>The log loss built on four customers: two who default and two who repay. The green bars are the probabilities the model had given to the true answer, the teal ones their logarithms (negative, pointing down), the pink ones the costs after the change of sign.</figcaption>
+  </figure>
+  <p>Let us look closely at the cost of a single defaulting customer: they pay \(-\log p\).</p>
+  <figure data-fig="logloss">
+    <figcaption>The cost of a customer with \(\Yy=1\) as a function of the probability \(p\) assigned to the right answer. In pink the log loss, in grey the squared loss \((1-p)^2\) for comparison.</figcaption>
+  </figure>
+  <p>If the model is confident and right (probability close to 1) the cost is almost zero, and it never grows for being "too right": the flaw of linear regression has gone. If it is confident and wrong (probability close to 0) the cost explodes. The squared loss, instead, charges at most 1 for the most serious possible error.</p>
+  <h3>The gradient has a familiar form</h3>
+  <p>To go down along the log loss we need its gradient: for each weight, how much the cost changes if I shift it slightly. The weight does not act on the cost directly: it changes the score, which changes the probability, which changes the cost. Let us follow the push along this chain, for one customer and one weight.</p>
+  <figure data-fig="build" data-opts='{"id":"l07_grad"}'>
+    <figcaption>The chain of dependencies for a defaulting customer with balance 2. Each box is a quantity; the numbers above the arrows say by how much a small shift is multiplied in going from one to the next; below the boxes is the shift that reaches each one when the weight rises by 0.01.</figcaption>
+  </figure>
+  <p>The result has the same structure as least squares: (prediction − answer) × input, added up over the data. If the model is already right the difference is almost zero and that customer no longer pushes; if it is badly wrong, it pushes hard.</p>
+  <p>The log loss is convex, so every minimum is global (lesson 2). However, unlike least squares, setting the gradient to zero does not give a closed formula: gradient descent is used.</p>
+  <details class="rev"><summary>The same gradient, obtained by a direct calculation</summary>
+    <p>Writing \(z_i=\Wv^\top\Xv_i\) and using \(\log\sigma(z)=z-\log(1+e^{z})\) and \(\log(1-\sigma(z))=-\log(1+e^{z})\), the log loss becomes \(\cL(\Wv)=\sum_i\big[\log(1+e^{z_i})-\Yy_i z_i\big]\). The derivative of \(\log(1+e^{z})\) with respect to \(z\) is \(e^{z}/(1+e^{z})=\sigma(z)\), and the derivative of \(z_i\) with respect to \(\Wv\) is \(\Xv_i\). So each term contributes \((\sigma(z_i)-\Yy_i)\Xv_i\).</p>
+  </details>
+  <figure data-fig="logitgd">
+    <figcaption>Gradient descent on the bank's customers. In the first panel the sigmoid at each step, in the second the mean log loss going down.</figcaption>
+  </figure>
+  <h3>When the data are too easy</h3>
+  <p>There is a curious case. If the classes are <em>linearly separable</em>, that is there is a boundary that gets no point wrong, the minimum does not exist. Every time the weights are doubled the sigmoid becomes steeper, all the probabilities move closer to 0 or 1 on the right side and the log loss goes down again, without ever stopping.</p>
+  <figure data-fig="separable">
+    <figcaption>Separable data. In yellow logistic regression without penalty: the sigmoid tends to a step and the size of the weight grows without stopping. In orange the same with the ridge penalty: it stops.</figcaption>
+  </figure>
+  <p>Huge weights mean predictions that are always extremely confident, even one step from the boundary: it is overfitting. The remedy is that of lesson 6: adding to the log loss the ridge penalty \(\Rl\lVert\Wv\rVert_2^2\), which makes large weights pay.</p>
+  <h3>More than two classes</h3>
+  <p>With more than two classes, say \(K\), each is given its own weight vector and so its own score: \(z_k\) for class number \(k\). We need as many probabilities, all positive and adding up to 1. The idea of the sigmoid is repeated: the exponential makes each score positive, and dividing by the total brings the sum back to 1. It is the <b>softmax</b>:</p>
+  <div class="math-block">\[P(\Yy=k\mid\Xv)=\frac{e^{z_k}}{\sum_{j=1}^{K}e^{z_j}}\]</div>
+  <figure data-fig="softmax">
+    <figcaption>Three classes, like the three iris species of lesson 1: move the three scores and watch the three probabilities. The exponential makes the scores positive; dividing by the sum makes them add up to 1. Only the difference between the scores counts.</figcaption>
+  </figure>
+  <p>With two classes the softmax coincides with the sigmoid applied to the difference of the two scores.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>How good is a classifier?</h2>
+  <p>A binary classifier can be wrong in two different ways, and it helps to keep them separate. Crossing the prediction with reality gives four cells, the <b>confusion matrix</b>: true positives (TP, predicted 1 and it was 1), true negatives (TN, predicted 0 and it was 0), false positives (FP, predicted 1 but it was 0: a false alarm) and false negatives (FN, predicted 0 but it was 1: a missed case).</p>
+  <figure data-fig="confusion">
+    <figcaption>The bank's customers ordered by probability of default predicted by logistic regression. Move the threshold \(t\): the matrix and the measures update.</figcaption>
+  </figure>
+  <p>From the four cells the most used measures are obtained, and each answers a different question. How many predictions are right, in all? It is the <b>accuracy</b>. Of all the true defaulters, how many did I find? It is the <b>recall</b> (or sensitivity), \(TP/(TP+FN)\). Of all the alarms raised, how many were justified? It is the <b>precision</b>, \(TP/(TP+FP)\).</p>
+  <p>The last two look at the negatives. Of all those who really repay, how many did I recognize? It is the <b>specificity</b>, \(TN/(TN+FP)\). Those left over are the false alarms: their share is the <b>false positive rate</b>, \(FP/(FP+TN)\), FPR for short.</p>
+  <p>Lowering the threshold finds more defaulters (recall rises) but raises more false alarms (precision falls). There is no threshold that is right in absolute terms: it depends on which error costs more.</p>
+  <div class="quiz" data-quiz="7b"></div>
+  <h3>All the thresholds at once: the ROC curve</h3>
+  <p>To judge the model without committing to one threshold, we try them all. For each \(t\) we mark a point: horizontally the false positive rate, vertically the recall. The resulting curve is called the <b>ROC</b>.</p>
+  <figure data-fig="roc">
+    <figcaption>In the first panel the scores of the two classes and the threshold; in the second the corresponding point on the ROC curve. A perfect model passes through the corner with zero false positives and recall 1; one that guesses at random lies on the diagonal.</figcaption>
+  </figure>
+  <p>The area under the curve, called <b>AUC</b>, sums everything up in one number: 1 for the perfect model, 0.5 for the one that guesses at random. It can be read like this: it is the probability that a positive taken at random receives a higher score than a negative taken at random.</p>
+  <h3>When a class is rare</h3>
+  <p>Out of a thousand customers, ten default. A model that always answers "repays" has an accuracy of 99%, and is of no use.</p>
+  <figure data-fig="imbal">
+    <figcaption>A thousand customers, one per small square. In the first panel the model that always says no; in the second one that flags thirty customers, eight of whom really default.</figcaption>
+  </figure>
+  <p>With unbalanced classes accuracy is misleading; recall and precision are needed. But two numbers are awkward for comparing models, and the simple mean is easily fooled: a model that flags everyone has recall 1 and precision almost zero, yet the mean would say 0.5. So they are combined in the <b>F1</b>, their harmonic mean, which is high only if both are:</p>
+  <div class="math-block">\[F_1=\frac{2\cdot\text{precision}\cdot\text{recall}}{\text{precision}+\text{recall}}\qquad\qquad F_\beta=\frac{(1+\beta^2)\cdot\text{precision}\cdot\text{recall}}{\beta^2\cdot\text{precision}+\text{recall}}\]</div>
+  <p>In the example of the thousand customers the precision is 8 / 30 ≈ 0.27 and the recall 8 / 10 = 0.8: the F1 is 0.4. The second formula, \(F_\beta\), lets us say which of the two counts more: with \(\beta\) greater than 1 recall weighs more (better a false alarm than a missed case), with \(\beta\) smaller than 1 precision does.</p>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Your turn: which threshold costs least?</h2>
+  <p>The threshold ½ treats the two errors in the same way. But for a bank accepting a customer who will not pay costs much more than turning away a good one. If the costs are different, the best threshold moves.</p>
+  <figure data-fig="lab_cost">
+    <figcaption>Simulated data: 100 customers with the probability of default predicted by a model, 70 who then pay and 30 who default. The costs, 5 for every defaulter accepted and 1 for every good customer turned away, are chosen for the exercise. In the first panel the customers and the threshold: to the right of the line the loan is refused, and the red rings mark the errors. In the second, a yellow point for each threshold tried; once the minimum is found the whole curve appears.</figcaption>
+  </figure>
+  <div class="ex" data-ex="7a"></div>
+  <div class="ex" data-ex="7b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Test yourself</h2>
+  <div class="quiz" data-quiz="7"></div>
+</div></section>
+
+<section><div class="col">
+  <p>If only one thing from this lesson were to stay with you: <b>logistic regression passes a linear score through the sigmoid to get a probability, and finds the weights by minimizing the log loss; the boundary is still a line.</b></p>
+  <p>When the data are separable, though, there are infinitely many lines that make no mistakes. Logistic regression prefers none of them. The next lesson starts from here: which one is it best to choose?</p>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>

@@ -1,0 +1,116 @@
+<article class="lesson" data-n="6" id="lezione-6" data-title="How do you stop a model from overdoing it?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lesson 6</p>
+  <h1>How do you stop a model from overdoing it?</h1>
+  <p class="desc">Regularization: leaving the model all its flexibility, but making it pay for every large weight. Ridge, lasso and the geometry that tells them apart.</p>
+</div></section>
+
+<section><div class="col">
+  <p>In lesson 5 we learned to choose between models of different complexity. But complexity was adjusted in jumps, by changing the degree of the polynomial. Here we see a finer way.</p>
+  <p>Below there is a polynomial of degree 9 fitted to twelve points. With no brake it passes close to all of them and oscillates in between. The slider controls a brake, which we call \(\Rl\) (lambda) and will build shortly. Move it: the degree never changes.</p>
+  <figure data-fig="ridgefit">
+    <figcaption>In the first panel the twelve points (white) and the curve of the polynomial (yellow); in the second the size of its ten weights, one bar per weight. As \(\Rl\) increases the weights shrink and the curve calms down; with a huge \(\Rl\) it becomes almost a horizontal line.</figcaption>
+  </figure>
+  <p>Look at the bars with \(\Rl\) at its minimum: to pass through all the points the polynomial uses huge weights, positive and negative, that offset one another. Shifting one data point slightly is enough for that balance to collapse. <b>Large weights are the sign of a model that is chasing the noise.</b></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Making complexity pay</h2>
+  <p>If large weights are the symptom, why not forbid them? Because sometimes they are really needed: an outright ban would also throw away the good models. Better to make them <em>pay</em>. To the usual cost, which measures the error on the data, we add a second number that grows when the weights grow, and minimize the total:</p>
+  <div class="math-block">\[\min_{\Wv}\ \big\{\,\cL(\Wv)+R(\Wv)\,\big\}\]</div>
+  <p>The first term is the cost function of the previous lessons. The second, \(R\), is called the <b>regularizer</b>: it measures how complex the model described by the weights is. The model can still use large weights to lower the error, but only if the gain exceeds the penalty. It is a way of preferring simple explanations.</p>
+  <p>If the regularizer is differentiable, everything we know about gradient descent (lesson 2) still holds. Here we talk about it for linear models, but the same idea applies to many other models.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Ridge: the penalty is the square of the weights</h2>
+  <p>It remains to decide how to measure "how large the weights are" with a single number. Adding them up does not work: a weight of +1000 and one of −1000 would give zero. The most common choice is to add up their squares. With the squared error of lesson 3 we get <b>ridge regression</b>.</p>
+  <figure data-fig="build" data-opts='{"id":"l06_ridge"}'>
+    <figcaption>The ridge cost built one piece at a time on two candidate models. The pink bars are the error on the data, the orange squares are the squares of the two weights, the orange part of the bars is the penalty. The white box marks who has the lowest total.</figcaption>
+  </figure>
+  <p>The sum of the squares of the weights is also written \(\lVert\Wv\rVert_2^2\), and is read "two-norm squared". The number \(\Rl\) is a hyperparameter: the model does not find it, we choose it. If it is zero we are back to least squares; if it is large almost only the penalty counts.</p>
+  <p>A detail: in the penalty the sum starts from weight number 1. The intercept \(\Ws_0\) is not penalized, because it moves the whole curve up or down and has nothing to do with its complexity.</p>
+  <p>What happens to the individual weights as \(\Rl\) grows? Let us take a problem with ten features, of which only three are really needed to predict the response.</p>
+  <figure data-fig="ridgepath">
+    <figcaption>Each line is the weight of one feature as \(\Rl\) varies, growing from left to right on a logarithmic scale. Coloured the weights of the three useful features, grey the other seven. They all approach zero together, but none gets there.</figcaption>
+  </figure>
+  <p><b>The effect of ridge is to shrink all the weights, thus reducing the risk of overfitting.</b></p>
+  <h3>What λ should be</h3>
+  <p>Shrinking the weights makes the model more rigid: it is the same knob as the trade-off between bias and variance of lesson 4, only continuous. With a small \(\Rl\) the model depends a lot on the sample (high variance); with a large \(\Rl\) it can no longer follow the true function (high bias).</p>
+  <figure data-fig="lamU">
+    <figcaption>The polynomial of degree 9 as \(\Rl\) varies: in blue the bias², in teal the variance, in red the expected test error, estimated on 300 simulated datasets. The white cross marks the minimum of the error; the dashed purple line is the irreducible error, below which we cannot go.</figcaption>
+  </figure>
+  <p>The best value lies in between, and in practice it is not known: it is chosen with the cross-validation of lesson 5, trying a grid of values.</p>
+  <div class="quiz" data-quiz="6a"></div>
+  <h3>It is computed as before, and it always works</h3>
+  <p>In the chart of the ten weights they all shrank and none reached zero. To understand why, and to find the minimum of the new cost, it is enough to look at a single weight. Imagine that without the penalty its best value is \(a\), and that moving away from it costs \(\tfrac12(\Ws-a)^2\). Let us ask: if I shift the weight slightly, how much do error and penalty change?</p>
+  <figure data-fig="build" data-opts='{"id":"l06_shrink"}'>
+    <figcaption>A single weight, with best value without the penalty equal to 2 (dashed pink line). In pink the error, in orange the penalty, in white their sum; the yellow point is the weight. Below the chart the two arrows show which way error and penalty go down: the longer they are, the stronger the slope.</figcaption>
+  </figure>
+  <p>With many weights the reasoning is identical, only written with vectors. The gradient of the new cost is the sum of two gradients, one per term:</p>
+  <div class="math-block">\[\Gr\big(\cL+R\big)(\Wv)=-\frac1N\Xm^\top(\Yv-\Xm\Wv)+2\Rl\Wv\]</div>
+  <p>The first piece is the gradient of the error of lesson 3. The second is the slope of the penalty: each weight is pushed towards zero with a force proportional to the weight itself.</p>
+  <p>We can use gradient descent, or set the gradient to zero and solve, as in lesson 3. Again we get a closed formula:</p>
+  <div class="math-block">\[\Wv^*=(\Xm^\top\Xm+2N\Rl\, I)^{-1}\Xm^\top\Yv\]</div>
+  <p>It is the least squares formula with an addition. \(I\) is the identity matrix (one on the diagonal, zero elsewhere): a positive number is therefore added to the diagonal of the matrix to invert. It is the "dividing by a larger number" from before, in matrix form.</p>
+  <p>Often the factor \(2N\) is absorbed into \(\Rl\), and in the brackets we write only \(\Xm^\top\Xm+\Rl I\).</p>
+  <p>There is an extra gift. In lesson 3 the formula broke when the matrix \(\Xm^\top\Xm\) was not invertible, for example with two identical features: the cost function had a flat channel, with infinitely many minima. Adding a positive multiple of the identity makes the matrix always invertible.</p>
+  <figure data-fig="valley2">
+    <figcaption>The cost as a function of two weights, when the two features are identical. In the first panel least squares: a channel with infinitely many minima, an ill-posed problem. In the second the same cost with the ridge term: a bowl with a single bottom.</figcaption>
+  </figure>
+  <p><b>With ridge the solution exists and is unique, whatever the data.</b></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Lasso: the penalty is the absolute value</h2>
+  <p>The square is not the only way of removing the sign from the weights before adding them up: there is also the absolute value. The sum of the absolute values of the weights is written \(\lVert\Wv\rVert_1\), "one-norm". Using it as the penalty in place of the squares gives the <b>lasso</b>:</p>
+  <div class="math-block">\[\min_{\Wv}\ \frac{1}{2N}\sum_{i=1}^{N}\big(\Yy_i-\Xv_i^\top\Wv\big)^2+\Rl\sum_{j=1}^{d}|\Ws_j|\]</div>
+  <p>It looks like a minor variation. Let us redo the experiment of the ten features with the two methods side by side.</p>
+  <figure data-fig="paths2">
+    <figcaption>The same data, the same ten features: in the first panel the weights with ridge, in the second with the lasso, as \(\Rl\) grows. Coloured the three useful features, grey the others. With ridge the useless weights stay small but non-zero. With the lasso, beyond a certain \(\Rl\), they become exactly zero and only the three useful features are left.</figcaption>
+  </figure>
+  <p>A model in which many weights are exactly zero is called <b>sparse</b>. It is an advantage for interpretability: the lasso not only estimates the weights, it also says which features can be thrown away. In ridge, instead, all the features stay in the final model: a weight would reach zero only with an infinite \(\Rl\).</p>
+  <h3>Why the absolute value sets weights to zero and the square does not</h3>
+  <p>Let us take up the single weight from before, with best value \(a\) without the penalty. With ridge the push of the penalty was proportional to the weight, and near zero it died out. Let us redo the same calculation with the absolute value.</p>
+  <figure data-fig="build" data-opts='{"id":"l06_lasso"}'>
+    <figcaption>The same weight as before, with the lasso penalty: in pink the error, in orange the penalty (now V-shaped), in white the sum, in yellow the weight. Below the chart the orange arrow, the slope of the penalty, always has the same length.</figcaption>
+  </figure>
+  <figure data-fig="shrink1d">
+    <figcaption>Now you try, with the two penalties side by side: in the first panel the lasso, in the second ridge. In pink the cost without the penalty, in orange the penalty, in white their sum; the yellow point is the minimum. Take the value without the penalty \(a\) towards zero: with the lasso the minimum sticks to zero before that value gets there; with ridge it follows it, shrunk, and is zero only if that value is zero too.</figcaption>
+  </figure>
+  <p>It all lies in the shape of the two penalties near zero. The square is flat there: the last little bit of weight costs almost nothing, so it never pays to remove it completely. The absolute value has constant slope \(\Rl\) all the way: if the gain on the error is smaller than \(\Rl\), it pays to set the weight to zero. <b>Ridge shrinks in proportion; the lasso takes off a fixed amount and, if that is not enough, sets to zero.</b></p>
+</div></section>
+
+<section><div class="col">
+  <h2>A budget for the weights</h2>
+  <p>There is a second way of writing the same two problems, useful because it can be drawn. Instead of making the weights pay, we fix a <em>budget</em> \(s\): a ceiling on their overall size. Then we minimize the error on the data without exceeding it:</p>
+  <div class="math-block">\[\text{ridge:}\ \ \min_{\Wv}\sum_{i=1}^{N}(\Yy_i-\Wv^\top\Xv_i)^2\ \ \text{with}\ \sum_{j}\Ws_j^2\le s \qquad\quad \text{lasso:}\ \ \text{the same, with}\ \sum_{j}|\Ws_j|\le s\]</div>
+  <p>In words: the error is the usual one, but the allowed weights are only those whose sum of squares (ridge) or of absolute values (lasso) does not exceed the budget. The two formulations are equivalent: to each \(\Rl\) corresponds a budget that gives the same solution, and the stronger the penalty the smaller the budget. It is a constrained problem like those of lesson 2.</p>
+  <figure data-fig="budget">
+    <figcaption>The pink ellipses are the contour lines of the error, with the unconstrained minimum at the centre. The light blue region is the weights allowed by the budget: a circle for ridge (first panel), a diamond for the lasso (second panel). The solution, the yellow point, is the point of the light blue region that touches the smallest ellipse.</figcaption>
+  </figure>
+  <p>Reduce the budget. The circle is smooth: the ellipses touch it at any point of the border, almost never on an axis. The diamond has its corners right on the axes, and a corner "sticks out": the ellipses often end up touching it there. Being on an axis means that the other weight is zero.</p>
+  <p><b>It is the corners of the diamond that produce the zero weights of the lasso.</b></p>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Your turn: find λ without seeing the curve</h2>
+  <p>In practice the curve of the error as \(\Rl\) varies cannot be seen: each of its points costs a training run and a measurement on the validation set. Here you have six measurements.</p>
+  <figure data-fig="lab_lambda">
+    <figcaption>Simulated data: 11 training points around a sine wave (dashed grey) and 80 validation points that are not shown. In the first panel the polynomial of degree 9 with ridge for the chosen \(\Rl\); in the second each orange point is a measurement of the validation error. At the end the whole curve appears in red, with a white cross on the minimum.</figcaption>
+  </figure>
+  <div class="ex" data-ex="6a"></div>
+  <div class="ex" data-ex="6b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Test yourself</h2>
+  <div class="quiz" data-quiz="6"></div>
+</div></section>
+
+<section><div class="col">
+  <p>If only one thing from this lesson were to stay with you: <b>regularizing means adding to the cost a penalty on the weights; with the square (ridge) the weights all shrink, with the absolute value (lasso) many become exactly zero.</b></p>
+  <p>So far the answer to predict was always a number. From the next lesson it becomes a category: yes or no, ill or healthy. We will discover that linear regression, used as it is, does not work, and what to put in its place.</p>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>

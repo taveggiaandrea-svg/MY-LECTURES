@@ -1,0 +1,63 @@
+<article class="lesson" data-n="0" id="lezione-0" data-title="How is this course organized?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Before you start</p>
+  <h1>How is this course organized?</h1>
+  <p class="desc">Three ways of learning from data, a single thread that holds them together, and the instructions for using this page.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>One course, three ways of learning</h2>
+  <p>The course syllabus is divided into three parts, and the difference between one part and the next lies in <em>what the machine is given to learn from</em>.</p>
+  <p>In the first part, <b>supervised learning</b>, the machine receives examples that are already solved: each data point comes with the right answer, and the goal is to predict the answer on data never seen before. It is the longest part, and it also includes the question "how do I know whether the model is good?".</p>
+  <p>In the second, <b>unsupervised learning</b>, there are no answers: there are only the data, and we look for a more efficient way of representing them, for example by compressing or grouping them.</p>
+  <p>In the third, <b>reinforcement learning</b>, the machine acts, observes a reward and must learn which action pays in each situation.</p>
+  <div class="cards" data-cards></div>
+  <div data-upwrap><p>These are the lessons on this page. The topics of the course not yet covered are:</p>
+  <div class="tw"><table data-upcoming></table></div></div>
+  <p><b>Almost the whole course lies in the first part: first we learn to predict and to measure the error, then we reuse the same tools where the answers are missing.</b></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Every lesson follows the same path</h2>
+  <p>According to the introductory slides, a machine learning system has three components: <b>the data</b>, <b>the mathematical model</b> and <b>the learning algorithm</b>, which automatically adjusts the parameters of the model using the data.</p>
+  <p>The trick that holds everything together is always the same: the question is turned into an <em>optimization problem</em>. We define an objective function that measures how wrong we are, and the answer is the point where that function is lowest.</p>
+  <p>Below, the path is at work on a tiny problem. The filled points are the <em>training</em> data, those used to adjust the model. The hollow points are the <em>test</em> data, set aside to check how it copes with data it has never seen. The model is a line, and it starts out wrong. Press play, or drag the bar to go back and forth one round at a time.</p>
+  <figure data-fig="loop">
+    <figcaption>At each round the model makes its predictions, the cost measures how wrong they are (the pink segments), and the optimization corrects the two parameters of the line. In the second panel, the cost on the training data and on the test data, round after round.</figcaption>
+  </figure>
+  <p>In that loop there are five ingredients: the data, the model, the cost, the optimization and the check on new data, that is generalization. The first four lessons build them one at a time. Then come the tools for choosing a model and keeping it in check (lessons 5 and 6) and the models change (logistic regression, SVM, trees, neural networks), but <b>the steps stay the same: choose a model, choose a cost, minimize it, check that it works on new data.</b></p>
+</div></section>
+
+<section><div class="col">
+  <h2>What to expect</h2>
+  <p>The course states a precise aim: machine learning should not be seen as a collection of black boxes. No method works well in all applications, and to choose the right one you need to understand the gears inside the box.</p>
+  <p>This is why every topic comes with its mathematical structure, and we start from the simplest methods: they are needed to understand the more sophisticated ones.</p>
+  <p>There are two types of lessons. The <b>standard</b> ones cover theory, method and computational aspects, at the blackboard or with slides. The <b>hands-on sessions</b> are programming sessions on scikit-learn and PyTorch, two Python libraries: the first for the classical methods, the second for neural networks.</p>
+  <details class="rev"><summary>The reference books listed in the slides</summary><div class="in">
+    <p>There is no compulsory textbook. The slides list these references, with precise pointers on Blackboard lesson by lesson:</p>
+    <p>Lindholm et al., <em>Machine Learning: A First Course for Engineers and Scientists</em> (Cambridge University Press, 2022); James et al., <em>An Introduction to Statistical Learning: With Applications in Python</em> (2023); Bishop, <em>Pattern Recognition and Machine Learning</em> (Springer, 2006); MacKay, <em>Information Theory, Inference, and Learning Algorithms</em> (Cambridge University Press); Hastie, Tibshirani and Friedman, <em>The Elements of Statistical Learning</em> (Springer); Goodfellow, Bengio and Courville, <em>Deep Learning</em>; Deisenroth, Faisal and Ong, <em>Mathematics for Machine Learning</em> (Cambridge University Press, 2019).</p>
+    <p>The "Review material" folder contains material for revising linear algebra and probability.</p>
+  </div></details>
+</div></section>
+
+<section><div class="col">
+  <h2>How to read this page</h2>
+  <p>Every lesson has a title in the form of a question and opens with something to touch. The figures in the black boxes can be manipulated: you drag points, move sliders, press buttons. Below each figure a line says in words what is happening.</p>
+  <p>In the formulas and in the figures <b>each type of quantity always has the same colour</b>, so you can tell at a glance what is a data point and what is a parameter.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Colour</th><th>What it denotes</th><th>Symbols</th></tr></thead>
+    <tbody>
+      <tr><td><span class="sw" style="background:var(--yellow)"></span>yellow</td><td>parameters the machine adjusts</td><td>\(\Ws,\ \Wv,\ \Mm,\ \Bi\)</td></tr>
+      <tr><td><span class="sw" style="background:var(--blue)"></span>blue</td><td>input data</td><td>\(\Xs,\ \Xv,\ \Xm,\ \Ph\)</td></tr>
+      <tr><td><span class="sw" style="background:var(--green)"></span>green</td><td>answers: the true ones and the predicted ones</td><td>\(\Yy,\ \Yh,\ \Ff,\ \Fh\)</td></tr>
+      <tr><td><span class="sw" style="background:var(--pink)"></span>pink</td><td>cost and error</td><td>\(\cL,\ \cl\)</td></tr>
+      <tr><td><span class="sw" style="background:var(--orange)"></span>orange</td><td>choices you make (hyperparameters)</td><td>\(\Et,\ \Kk,\ \Bw\)</td></tr>
+      <tr><td><span class="sw" style="background:var(--purple)"></span>purple</td><td>noise</td><td>\(\Eps,\ \Sg^2\)</td></tr>
+      <tr><td><span class="sw" style="background:var(--teal)"></span>teal</td><td>gradient (the slope of the cost: lesson 2)</td><td>\(\Gr\cL\)</td></tr>
+    </tbody>
+  </table></div>
+  <p>In the charts, moreover, the error on the training data is always grey and the error on the test data is always red.</p>
+  <p>The fold-out boxes hide the longer derivations. Along the text and at the end of every lesson there are multiple-choice questions to test yourself. The button at the top right changes the theme.</p>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>

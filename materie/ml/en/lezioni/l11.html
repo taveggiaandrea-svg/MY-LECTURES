@@ -1,0 +1,115 @@
+<article class="lesson" data-n="11" id="lezione-11" data-title="What can a single neuron do?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lesson 11</p>
+  <h1>What can a single neuron do?</h1>
+  <p class="desc">Two opposite ways of classifying: looking at the neighbours (k-NN) or learning a line one mistake at a time, as the perceptron does, the building block of neural networks.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Lemons and oranges, described by two numbers: width and height. Oranges are almost round, lemons taller than they are wide. To decide what a new fruit is there are two routes. The first is to draw a boundary, as in lessons 7 and 8. The second builds no boundary: it looks among the fruits already known for those most similar to the new one.</p>
+  <p>It is the <b>k-NN</b> method (<em>k nearest neighbours</em>) met in lesson 1. It has no parameters to learn: "training" it only means storing the data. To classify a point we find the \(\Kk\) nearest training points and take the most frequent class among them.</p>
+  <figure data-fig="voronoi">
+    <figcaption>The background is the class k-NN would assign to each point of the plane. Among the data there is an atypical lemon, which ended up among the oranges: a wrong label or a strange fruit.</figcaption>
+  </figure>
+  <p>With \(\Kk=1\) the plane is divided into cells, one for each training point: the cell contains all the positions closer to that point than to any other. This drawing is called a <em>Voronoi diagram</em>, and the boundary between the classes is made of the borders between cells of different class. The result is a very flexible boundary, but a single wrong data point is enough to create an island of errors. Letting several neighbours vote, the atypical data point is outvoted.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>How many neighbours</h2>
+  <p>\(\Kk\) is a hyperparameter. If it is too small the model chases the noise. If it is too large it ends up consulting distant points, which no longer have anything to do with the point to classify.</p>
+  <figure data-fig="kchoice">
+    <figcaption>A problem with a curved boundary and a few wrong labels. The training error is lowest with \(\Kk=1\), because every point is its own neighbour; the validation error has its minimum elsewhere.</figcaption>
+  </figure>
+  <p>The right value is chosen with a validation set or with cross-validation (lesson 5). With two classes an odd \(\Kk\) is better, so the vote never ends in a tie.</p>
+  <div class="quiz" data-quiz="11a"></div>
+  <h3>When it works, and how much it costs</h3>
+  <p>With many data k-NN works surprisingly well. On the MNIST dataset, 60,000 images of handwritten digits of 28 × 28 pixels, it beats a linear classifier and comes close to much more elaborate methods.</p>
+  <figure data-fig="mnisterr">
+    <figcaption>Test errors on MNIST reported in the slides. The grey bars are other methods, for comparison: a linear classifier, the kernel SVM of lesson 9 and two neural networks, which we will meet from the next lesson. The versions of k-NN improve by changing only the way the distance between two images is measured.</figcaption>
+  </figure>
+  <p>It has three limits. It is sensitive to wrong labels, as we have seen. It is slow at prediction time: for each new point the distance from all the data must be computed, and the cost grows with their number (structures such as <em>k-d trees</em> speed up the search, but do not work miracles). And it suffers when the features are many.</p>
+  <figure data-fig="curse">
+    <figcaption>Two hundred points taken at random and a reference point. At the top their distances from the reference, in proportion to that of the farthest. At the bottom the ratio between the distance of the nearest and that of the farthest.</figcaption>
+  </figure>
+  <p>With few features the nearest really is near. With hundreds, all the points end up at almost the same distance: "the nearest" is only just nearer than the farthest, and stops being useful information.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>A model inspired by the brain</h2>
+  <p>The other route is to learn a boundary. The model neural networks start from is an extreme simplification of a biological neuron. The human brain contains about 86 billion of them, and simulating it remains out of reach: even for the worm <em>C. elegans</em>, which has 302 neurons and of which all the connections are known, there is still no working model. We settle for imitating the principle.</p>
+  <p>A neuron receives signals from other neurons through the <em>dendrites</em>, adds them up in the cell body giving each a different weight, and if the sum exceeds a threshold it emits a spike along the <em>axon</em>, which in turn becomes input for other neurons. The response is "all or nothing".</p>
+  <figure data-fig="allornone">
+    <figcaption>Below the threshold the neuron is silent. Above the threshold it emits spikes always of the same amplitude: a stronger stimulus does not produce a larger spike.</figcaption>
+  </figure>
+  <p>Removing all the biology leaves a scheme in four steps: inputs, weights, sum, output. Each piece corresponds to something the real neuron does. We build it one piece at a time, on a neuron with three inputs.</p>
+  <figure data-fig="build" data-opts='{"id":"l11_neuron"}'>
+    <figcaption>The blue circles are the three inputs, the white circle is the neuron, the green one the output. The yellow connections have positive weight, the red one negative weight; the thickness is the contribution of that input to the sum. Inside the neuron the number changes with each piece added: first the weighted sum, then the sum plus the bias.</figcaption>
+  </figure>
+  <p>Read again in words: each input has a weight, which represents the strength of the connection. The neuron computes the weighted sum plus a constant, the <em>bias</em>, and answers 1 if the result is positive, 0 otherwise. The result \(a\) is called the <em>activation</em>; the function \(f\) that turns it into the output is the <em>activation function</em>, here a step. Now change the inputs yourself.</p>
+  <figure data-fig="neuron">
+    <figcaption>The same neuron: three inputs you can adjust, three fixed weights (one negative, in red) and a bias. The thickness of each connection is the contribution of that input to the sum; the output turns green when the activation exceeds zero.</figcaption>
+  </figure>
+  <p>This model is the <b>perceptron</b>. Seen from machine learning it is nothing new: "weighted sum plus bias, greater than zero" is the linear classifier of lessons 7 and 8. The boundary is the line of points with activation exactly zero; the weight vector \(\Wv\) is perpendicular to it, and the bias moves it away from the origin.</p>
+  <p>Often the two classes are written +1 and −1 instead of 1 and 0. Then in place of the step we use the sign function, \(\operatorname{sgn}\), which is +1 for positive arguments and −1 otherwise:</p>
+  <div class="math-block">\[\Yy=\operatorname{sgn}(\Wv^\top\Xv+\Bi)\]</div>
+  <p>Here \(\Wv^\top\Xv\) is the weighted sum written compactly: weights and inputs collected in two vectors, multiplied component by component and added up.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Learning from mistakes</h2>
+  <p>The novelty lies in how the weights are found. For convenience the bias is absorbed into the weights: a constant input equal to 1 is added to each data point, and its weight \(\Ws_0\) acts as the bias. So there is a single vector \(\Wv\) to correct, and the <em>score</em> of a point is simply the sum of the weights times its inputs.</p>
+  <p>Then we start from any weights and repeat: we take an example, with its input \(\Xv_k\) and its class \(\Yy_k\); if it is classified correctly we do nothing; if it is classified wrongly we correct the weights. How? Let us build the correction on a point of the example in the slides.</p>
+  <figure data-fig="build" data-opts='{"id":"l11_update"}'>
+    <figcaption>The orange points are of class +1, the blue ones of class −1; the white line is the boundary and the coloured region is where +1 is predicted. The yellow arrow is the weight vector, the blue one the input of the circled point. The white arrow is the whole correction, the orange one the same correction shortened by the learning rate. The circle turns from red to green when the point ends up on the right side.</figcaption>
+  </figure>
+  <p>Read again in words: to the weights we add the input of the wrong point, turned towards the side of its class and shortened by the <em>learning rate</em> \(\Et\). For an example of class +1 with a negative score the opposite of what we saw happens: the input is added and the score grows by \(\Et\lVert\Xv_k\rVert^2\), that is learning rate times squared length of the input. In both cases the boundary rotates towards the right side. We stop when all the examples are classified correctly.</p>
+  <div class="quiz" data-quiz="11b"></div>
+  <figure data-fig="plearn">
+    <figcaption>The example worked out in the slides, in full: six points, learning rate 0.2, initial weights (0, 1, 0.5) with the bias in first place. At each step the circled point is examined, in green if it is classified correctly and in red if it is wrong; the coloured region is where +1 is predicted and the yellow arrow is the weight vector.</figcaption>
+  </figure>
+  <p>Three corrections are enough. Note that each correction can spoil the classification of other points: the algorithm does not improve at every step, and yet it gets there.</p>
+  <h3>Does it always get there?</h3>
+  <p>Yes, if the data are linearly separable (that is if there is a straight boundary that classifies them all correctly, lesson 8), and we can also say in how many mistakes at most.</p>
+  <p>Two measures are needed. The first says how spread out the data are: suppose all the points lie within a distance \(R\) of the origin. The second says how far apart the classes are: suppose there is a straight boundary that separates them keeping every point at a distance of at least \(\Gk\) from itself. This distance is the <em>margin</em>. Then the perceptron makes at most</p>
+  <div class="math-block">\[\frac{R^2}{\Gk^2}\ \text{ mistakes.}\]</div>
+  <details class="rev"><summary>The margin assumption in formulas</summary><div class="in">
+    <p>There is a vector \(\Wv^*\) of length 1 such that \(\Yy_t(\Wv^{*\top}\Xv_t)\ge\Gk\) for every point \(t\): every point lies on the right side of the boundary defined by \(\Wv^*\), at a distance of at least \(\Gk\).</p>
+  </div></details>
+  <p>After the last mistake the weights no longer change and classify the whole training set correctly. The bound does not depend on the number of data points nor on the number of features: all that counts is how far apart the classes are compared with how spread out the data are.</p>
+  <figure data-fig="pbound">
+    <figcaption>Bring the two classes closer: the margin \(\Gk\) shrinks, the bound grows, and so do the mistakes the perceptron makes before stopping. The actual mistakes always stay below the bound.</figcaption>
+  </figure>
+  <h3>Where a single neuron cannot reach</h3>
+  <p>If the data are not separable, the algorithm never stops. The classic example is the XOR function, which is 1 when exactly one of the two inputs is 1.</p>
+  <figure data-fig="xor">
+    <figcaption>The four cases of XOR: the orange points have output 1, the blue ones 0. Try all the lines you like.</figcaption>
+  </figure>
+  <p>A second example from the slides, closer to real problems. Two patterns, A and B, drawn on a strip of 16 cells that closes on itself. We want to tell A from B wherever it is along the strip, as we would like to recognize an object wherever it appears in an image.</p>
+  <figure data-fig="shiftpat">
+    <figcaption>At the top the two patterns, shifted by the chosen amount. At the bottom the average of each pattern over all 16 possible shifts.</figcaption>
+  </figure>
+  <p>The two averages are identical: each cell is ¼. Now, a linear classifier that gave a positive score to all the shifts of A would also give it to their average, because the score of an average is the average of the scores. For the same reason it would have to give a negative score to the average of the shifts of B. But it is the same vector: a contradiction. No linear classifier solves the problem.</p>
+  <p>A neuron, on its own, can only make straight cuts. For these problems we need several neurons connected together, with an intermediate layer between input and output.</p>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Your turn: be the perceptron</h2>
+  <p>The perceptron rule looks at one wrong point at a time and moves the weights towards it. Here you choose which mistake to correct, and count how many corrections are needed.</p>
+  <figure data-fig="lab_perc">
+    <figcaption>Simulated data: nine points per class, separable by a line. The white line is the boundary of the perceptron, the blue tick shows the side it classifies as +1. Tap a point with the red ring to apply the rule of the lesson, \(\Wv\leftarrow\Wv+\Et\,\Yy\,\Xv\), with the bias treated as one more weight. The two axes have the same scale.</figcaption>
+  </figure>
+  <div class="ex" data-ex="11a"></div>
+  <div class="ex" data-ex="11b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Test yourself</h2>
+  <div class="quiz" data-quiz="11"></div>
+</div></section>
+
+<section><div class="col">
+  <p>If only one thing from this lesson were to stay with you: <b>the perceptron is a linear classifier that corrects the weights only when it is wrong; if the data are separable it stops after at most \(R^2/\Gk^2\) mistakes, otherwise it cannot make it.</b></p>
+  <p>The perceptron rule works for a neuron with the step. To connect many neurons and train them all together another idea is needed: replacing the step with a differentiable function and using gradient descent. It is the subject of the next lesson.</p>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>

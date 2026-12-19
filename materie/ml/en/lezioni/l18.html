@@ -1,0 +1,138 @@
+<article class="lesson" data-n="18" id="lezione-18" data-title="How do you learn a strategy from rewards?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lesson 18</p>
+  <h1>How do you learn a strategy from rewards?</h1>
+  <p class="desc">Reinforcement learning: states, actions and rewards; the value of a situation; the Bellman equation; and Q-learning, which learns to behave well without knowing the rules of the world.</p>
+</div></section>
+
+<section><div class="col">
+  <p>A slot machine, after every pull, is the same as before. A game of chess is not: every move changes the position, and what can be done next depends on the position. In <b>reinforcement learning</b> an <em>agent</em> acts in an <em>environment</em>: at each step it observes the situation it is in, chooses an action, receives a reward and finds itself in a new situation.</p>
+  <p>Compared with supervised learning nobody indicates the right action: there is only a number, the reward. It can arrive late, many moves after the decision that earned it, and working out which move to attribute it to is the <em>credit assignment</em> problem. And the data are not independent: what the agent sees depends on what it has done.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>The model: states, actions, rewards</h2>
+  <p>The mathematical model is called a <b>Markov decision process</b>, or MDP. It has four ingredients. The <em>states</em> are the possible situations, and the <em>actions</em> the moves to choose from. Each action taken in a state gives a <em>reward</em>, a number. Finally the <em>transition</em> probabilities say where we end up: the outcome of an action may not be certain.</p>
+  <figure data-fig="student">
+    <figcaption>The example in the slides: the day of a student. The circles are the states (in yellow the one you are in), the arrows the actions with their reward; the square "In bed" ends the day. Going to the pub has a random outcome: the dashed lines show where you end up and with what probability. Can you get +6?</figcaption>
+  </figure>
+  <p>Later on we will use the initials: \(s\) for a state, \(a\) for an action, and \(r(s,a)\) for the reward of that action in that state. For the student, "Study" in "Class 3" is worth +10.</p>
+  <p>The state we arrive in is written \(s'\), and the probability of arriving there \(p(s,a,s')\). From the pub you go back to "Class 1" with probability 0.2, and to each of the other two classes with probability 0.4.</p>
+  <p>The state must contain everything needed to predict what follows. It is the <b>Markov property</b>: given the present state, the future does not depend on how we got there. For the student in the state "Class 2" it does not matter whether they went through Facebook first. Choosing what to put in the state is part of the problem.</p>
+  <figure data-fig="rat">
+    <figcaption>The example in the slides. A rat has seen two sequences of signals (light in yellow, lever in orange, bell in blue), one ending with a shock and one with cheese. Today it sees a third: what it expects depends on what it considers the "state".</figcaption>
+  </figure>
+  <p>A <b>policy</b>, written \(\pi\), is the strategy of the agent: a rule that associates an action with each state, or a probability with each action. Thanks to the Markov property it is enough to look at the present state: a policy that remembered the whole history could not do better.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>What we want to maximize</h2>
+  <p>The agent does not want the highest immediate reward, but the sum of all those to come. Simply adding them up, though, has two flaws: if the interaction never ends the sum can grow without limit, and a distant prize, which might not arrive, would count as much as a sure one now. This is why distant rewards are weighted less. The resulting number is called the <b>return</b>.</p>
+  <figure data-fig="build" data-opts='{"id":"l18_ret"}'>
+    <figcaption>The return built on the plan of the student who starts from "Class 1" and studies three times. For each move the grey bar is the reward and the yellow one the same reward after discounting; below, in orange, the weight with which it is counted.</figcaption>
+  </figure>
+  <figure data-fig="discount">
+    <figcaption>Now you try, on the same plan: −2, −2, +10. In grey the rewards, in yellow the discounted rewards; below each move the weight and the result. Lower \(\Gk\): the final reward counts less and less.</figcaption>
+  </figure>
+  <p>With \(\Gk\) close to 0 the agent is short-sighted and looks only at the next step; close to 1 it is far-sighted. The discount keeps the sum finite even if the interaction never ends, and represents the uncertainty about the future: \(\Gk\) can be read as the probability that the process continues for another step.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>The value of a state</h2>
+  <p>The return grades a sequence of moves. An agent needs a grade for <em>situations</em>: how good is it to be here? The <b>value</b> of a state under a policy, \(V^\pi(s)\), is the return we expect on average starting from that state and following that policy.</p>
+  <p>To see it we use a simpler world than the student's: a grid. The moves are up, down, right, left, with a certain outcome; against a wall or an edge you stay put. Entering a cell with a number you receive that reward and the <em>episode</em>, that is the game, ends; all the other moves give 0. There is a big prize, a small one, and a pit. The discount is 0.9.</p>
+  <figure data-fig="vpi">
+    <figcaption>The same world, two policies: in the first panel it moves at random, in the second the yellow arrows are followed. In each cell its value, on a green background if positive and red if negative. Moving at random the cells near the pit have negative value: sooner or later you fall into it. With the best policy all the cells are worth more.</figcaption>
+  </figure>
+  <p>The optimal value, \(V^*\), is that of the best policy. To compute it we exploit an observation: the best we can get from a state is the best action now, plus the best we can get from the state we arrive in. Written in symbols it is the <b>Bellman equation</b>. We build it on a single cell.</p>
+  <figure data-fig="build" data-opts='{"id":"l18_bell"}'>
+    <figcaption>The Bellman equation on the cell next to the pit, outlined in yellow. In the other cells their optimal value. The arrows are the four moves; at the side, for each, the calculation "reward + 0.9 · value of the cell of arrival". The teal outline marks the cell the move "up" leads to.</figcaption>
+  </figure>
+  <p>Read again: the value of a state is the maximum, over the actions, of the immediate reward plus the discounted value of where we arrive. In the grid the moves have a certain outcome, so the sum over the states of arrival has only one term.</p>
+  <figure data-fig="bellman">
+    <figcaption>Now you try on the other cells. In each cell the optimal value. Tap a cell: on the four sides appears how much each move is worth, that is reward plus 0.9 times the value of the cell of arrival; in yellow the best.</figcaption>
+  </figure>
+  <p>Note the cell next to the pit: moving right is worth −1, and its value stays high only because the equation takes the maximum. Knowing \(V^*\) the optimal policy is immediate: in each state we choose the action that achieves that maximum.</p>
+  <h3>Computing it: value iteration</h3>
+  <p>The equation has a problem: it defines \(V^*\) in terms of itself, because to know the value of a cell we need those of its neighbours, and vice versa. It is solved by successive attempts: we start from all values equal to zero and use the equation as an update rule, for all the states together, several times.</p>
+  <div class="math-block">\[V_{n+1}(s)=\max_a\Big(r(s,a)+\Gk\sum_{s'}p(s,a,s')\,V_n(s')\Big)\]</div>
+  <p>It is the same formula with one more counter: \(V_n\) are the values after \(n\) sweeps, and the new ones are all computed from those of the previous sweep.</p>
+  <figure data-fig="vi">
+    <figcaption>Value iteration on the grid. In each cell the current value; the arrows show the best move according to the current values. At the start the cells at the top left point to the small prize, the only one they have news of; then they change their mind.</figcaption>
+  </figure>
+  <p>An alternative, <em>policy iteration</em>, alternates two steps: it computes the value of the current policy, then improves it by choosing in each state the best action with respect to that value. Both are <em>planning</em> methods: they require knowing \(r\) and \(p\), the rules of the world.</p>
+  <div class="quiz" data-quiz="18a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Learning without knowing the rules</h2>
+  <p>Usually the rules are not known, or the states are too many to list. The agent can only try and observe. Here the value of the states is no longer enough: to choose an action we would need to know which state it leads to, that is to know the transition probabilities.</p>
+  <p>It is better then to learn directly the value of each state-action pair, the function \(Q\). Its optimal value, \(Q^*\), is the expected return when taking a certain action in a certain state and then behaving optimally: they are the numbers on the four sides in the figure from before. \(Q^*\) too satisfies a Bellman equation:</p>
+  <div class="math-block">\[Q^*(s,a)=r(s,a)+\Gk\sum_{s'}p(s,a,s')\max_{a'}Q^*(s',a')\]</div>
+  <p>It reads as before: immediate reward, plus the discounted value of where we arrive. The difference is that the maximum is now inside: it is the choice of the next move, \(a'\), in the state of arrival.</p>
+  <p>With \(Q^*\) in hand the optimal policy requires no model: in each state we choose the action with the highest value, and that maximum is exactly the optimal value of the state.</p>
+  <p><b>Q-learning</b> estimates \(Q^*\) from experience. It keeps a table with one number for each state-action pair, initially zero. At each step the agent makes a move, receives a reward and arrives in a new state. This single experience suggests a value for the move just made, and the table corrects itself a little in that direction.</p>
+  <figure data-fig="build" data-opts='{"id":"l18_q"}'>
+    <figcaption>The Q-learning rule built on one move. In the panel with the cells: the cell next to the pit and the one above, each divided into four wedges, one per move, with the value the table assigns to it at that moment (example numbers); the yellow circle is the agent. On the line beside it: the old value of the move (white), the target (teal) and the new value (yellow).</figcaption>
+  </figure>
+  <p>Read again: the new value is a mean between the old one and the <em>target</em>, and the learning rate \(\Et\) says how much the target weighs.</p>
+  <details class="rev"><summary>Where the rule comes from</summary>
+    <p>We want \(Q(s,a)\) to satisfy the equation written above. The gap is measured with a squared loss, \(\tfrac12\big(Q(s,a)-y\big)^2\), where \(y=r+\gamma\,\mathbb E\big[\max_{a'}Q^*(s',a')\big]\). A gradient descent step with respect to \(Q(s,a)\) gives \(Q(s,a)-\Et\,(Q(s,a)-y)=(1-\Et)Q(s,a)+\Et\,y\). The expected value in \(y\) is not known: it is replaced with the only sample available, the state \(s'\) just observed, and \(Q^*\) with the current estimate.</p>
+  </details>
+  <figure data-fig="qlearn">
+    <figcaption>Now the same rule, move after move: twenty-two episodes on the grid, with learning rate 0.5. Each cell is divided into four wedges, one per move, coloured according to \(Q\). The agent knows nothing: the first episodes are blind attempts. Then the green spreads backwards from the prize, one step at a time.</figcaption>
+  </figure>
+  <p>The target uses the best action in the next state, even if the agent then takes another. This is why Q-learning is <em>off-policy</em>: it learns the optimal policy while following a different one. <em>On-policy</em> methods, such as SARSA, instead use the action actually chosen. Q-learning converges to \(Q^*\) if every state-action pair is visited infinitely many times and the learning rate decreases over time, but not too fast.</p>
+  <h3>Again: exploring</h3>
+  <p>The first condition takes us back to the dilemma of the last lesson. An agent that always chooses the move with the highest value in the table reinforces its own mistakes: having found the small prize by chance, it keeps going back to it and never discovers the big one. The remedy is the same: ε-greedy, that is with probability \(\Eps\) a random move, otherwise the best according to \(Q\).</p>
+  <figure data-fig="explore">
+    <figcaption>From the start the big prize is three moves away, the small one four. Each bar is a value of \(\Eps\): in green the share of trials in which the agent learns to reach the big prize, in orange that in which it settles for the small one. Without exploration almost half the trials stay on the wrong road.</figcaption>
+  </figure>
+  <div class="quiz" data-quiz="18b"></div>
+  <h3>When the table is not enough</h3>
+  <p>A table works with twelve cells. A video game has more states than can be listed. So the table is replaced with a function \(Q_\theta(s,a)\) with parameters \(\theta\), for example a neural network, which generalizes from states seen to similar states. It is <b>deep Q-learning</b>; the network is called a <em>deep Q-network</em>, DQN.</p>
+  <p>Training a network on data it produces itself is unstable, and DQN adds two devices. The first: the transitions (state, action, reward, state of arrival) are saved in a <em>replay memory</em>, and the network is trained on mini-batches drawn at random from there. So the examples are not consecutive and correlated.</p>
+  <p>The second: the target, the same as in Q-learning, is computed with a frozen copy of the network, \(\hat Q\), updated only now and then. So it does not move at every step.</p>
+  <p>The loss is the square of the difference between target and \(Q_\theta(s,a)\); the actions are chosen with ε-greedy. This is how a network learned to play Atari video games by looking only at the pixels.</p>
+</div></section>
+
+<section class="recap"><div class="col">
+  <h2>Lessons 14 to 18 in a table</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Lesson</th><th>Concept</th><th>Idea</th><th>Formula</th></tr></thead>
+    <tbody>
+      <tr><td>14</td><td>PCA</td><td>Projecting onto the directions in which the data vary most: the eigenvectors of the covariance</td><td>\(S\,\mathbf b=\lambda\,\mathbf b\)</td></tr>
+      <tr><td>15</td><td>Hierarchical clustering</td><td>Merging the two closest groups step by step; the result is a dendrogram</td><td>none</td></tr>
+      <tr><td>15</td><td>k-means</td><td>Alternating assignment to the nearest centroid and mean; the distortion never goes up</td><td>\(J=\sum_i\lVert\Xv_i-\boldsymbol\mu_{c_i}\rVert^2\)</td></tr>
+      <tr><td>16</td><td>Autoencoder</td><td>Reconstructing the input through a bottleneck</td><td>\(\min\sum_i\lVert\Xv_i-f(g(\Xv_i))\rVert^2\)</td></tr>
+      <tr><td>16</td><td>VAE</td><td>Random code and KL penalty: a latent space to generate from</td><td>\(z=\mu+\sigma\Eps\)</td></tr>
+      <tr><td>17</td><td>Regret</td><td>How much was lost compared with the best arm</td><td>\(R_T=\sum_a\Delta_a\mathbb E[N_a(T)]\)</td></tr>
+      <tr><td>17</td><td>UCB</td><td>Playing the arm with the highest upper confidence bound</td><td>\(\hat\mu_t(a)+\sqrt{2\log T/N_t(a)}\)</td></tr>
+      <tr><td>17</td><td>Hedge</td><td>Weights that fall exponentially with the loss, random choice</td><td>\(w\leftarrow w\,e^{-\Et\ell}\)</td></tr>
+      <tr><td>18</td><td>Bellman</td><td>The value of a state is the best move plus the value of where it leads</td><td>\(V^*(s)=\max_a\big(r+\gamma\sum_{s'}p\,V^*(s')\big)\)</td></tr>
+      <tr><td>18</td><td>Q-learning</td><td>Moving \(Q(s,a)\) towards reward plus best next value</td><td>\(Q\leftarrow(1-\Et)Q+\Et(r+\gamma\max_{a'}Q')\)</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Your turn: teach the agent the way</h2>
+  <p>Q-learning does not know the rules: it updates the value of a move only after making it. Guide the agent yourself and watch the values come into being at the prize and move back, one episode at a time.</p>
+  <figure data-fig="lab_agent">
+    <figcaption>A three-by-three grid made up for the exercise: start in the bottom left corner, a +10 prize in the top right corner, a −10 trap just below the prize. The other moves are worth 0, and against the edge you stay put. Each cell is divided into four wedges, one per move, coloured according to Q. With "Let it try on its own" the agent starts again and in each cell follows the move with the highest Q.</figcaption>
+  </figure>
+  <div class="ex" data-ex="18a"></div>
+  <div class="ex" data-ex="18b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Test yourself</h2>
+  <div class="quiz" data-quiz="18"></div>
+</div></section>
+
+<section><div class="col">
+  <p>If only one thing from this lesson were to stay with you: <b>the value of a situation is the immediate reward of the best move plus the discounted value of the next situation; Q-learning learns these values from experience, one move at a time, without knowing the rules.</b></p>
+  <p>With this lesson the path of the course is complete: from the least squares line to an agent that learns by itself.</p>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>

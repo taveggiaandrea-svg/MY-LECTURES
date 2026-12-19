@@ -1,0 +1,131 @@
+<article class="lesson" data-n="5" id="lezione-5" data-title="How do you choose a model without cheating?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lesson 5</p>
+  <h1>How do you choose a model without cheating?</h1>
+  <p class="desc">Hold-out and cross-validation: how to estimate the error on new data with a single sample, and how far to trust that estimate.</p>
+</div></section>
+
+<section><div class="col">
+  <p>In lesson 4 we saw that the error on new data has the shape of a U: too little complexity is wrong through bias, too much through variance. But to draw that U we used the true function and hundreds of simulated datasets. In reality there is only one sample.</p>
+  <p>Below there are thirty points and a polynomial fitted by least squares. The only number you can compute is the error on the points themselves. Move the degree: which would you choose based on that number?</p>
+  <figure data-fig="trainonly">
+    <figcaption>The error on the data used to fit the curve goes down with every extra degree. If it were the criterion of choice, the most complex model would always win.</figcaption>
+  </figure>
+  <p>Choosing the degree of a polynomial is an example of <b>model selection</b>: deciding between several classes of models, or between several values of a <em>hyperparameter</em>, that is of a knob that the training algorithm does not adjust by itself. The degree is a hyperparameter; so was the \(\Kk\) of k-NN in lesson 1.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>The number we would like and the one we have</h2>
+  <p>We have a sample \(S\): a certain number of input-output pairs, drawn independently from a source we do not know, the distribution \(\mathcal D\). With the sample we build a model, which we write \(\Ff_S\) to remember which data it comes from. What we care about is how wrong it will be on a new point, drawn from the same source.</p>
+  <p>The number we would like is therefore the mean loss over <em>all</em> the points the source can produce. It is called the <b>true risk</b>:</p>
+  <div class="math-block">\[\cL_{\mathcal D}(\Ff)\;=\;\mathbb E_{(\Xs,\Yy)\sim\mathcal D}\big[\cl(\Yy,\Ff(\Xs))\big]\]</div>
+  <p>It reads as follows: \(\cl\) is the loss on one point, for example the square of the difference between output and prediction; \(\mathbb E\) is the mean, and the subscript says that the points are drawn from the source. But the source is unknown: this number cannot be computed.</p>
+  <p>The number we have is the same mean taken over a finite set of points. It is called the <b>empirical risk</b>, and it is the cost of lesson 2:</p>
+  <div class="math-block">\[\cL_S(\Ff)\;=\;\frac{1}{|S|}\sum_{(\Xs,\Yy)\in S}\cl(\Yy,\Ff(\Xs))\]</div>
+  <p>Here \(|S|\) is the number of points in the set. By the law of large numbers (lesson 3) this mean approaches the true risk when the points are many. But there is a hidden condition.</p>
+  <p>If we evaluate the model on the same data we built it with we get the <b>training error</b>, \(\cL_S(\Ff_S)\). Those data are used twice, once to choose the curve and once to judge it: it is like marking a test when you already know the answers.</p>
+  <figure data-fig="gap">
+    <figcaption>For each degree, the training error (grey bar) and the true error (red bar), estimated on 4000 new points that in a real situation we would not have. The distance between the two bars is the optimism of the training error.</figcaption>
+  </figure>
+  <p><b>A model must be evaluated on data it has not seen during training.</b> All the rest of the lesson is a way of getting hold of those data.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Setting data aside</h2>
+  <p>The simplest method is called <b>hold-out</b>. The sample is divided into two parts that do not overlap: a training set \(S_{tr}\), with which the model is fitted, and a test set \(S_{te}\) (also called validation set), with which it is evaluated.</p>
+  <p>The error on the test set is computed on "fresh" data, so we expect it to be close to the true risk. To choose between several models we proceed like this: all are trained on the training set, the error on the test set is computed for each, and we keep the one with the lowest error.</p>
+  <figure data-fig="holdsel">
+    <figcaption>The same thirty points: 24 for training (white) and 6 set aside (orange). In the first panel the data and, in yellow, the polynomial of the chosen degree; in the second, each bar is the error of one degree on the 6 orange points, and the lowest is highlighted.</figcaption>
+  </figure>
+  <p>Press "Shuffle" a few times. The chosen degree changes: with only 6 points, the verdict depends a lot on which points ended up in the test set. It is the price to pay for having split the data, and it goes in two opposite directions.</p>
+  <figure data-fig="splitprice">
+    <figcaption>A polynomial of degree 3 on 40 points, with 300 random splits for each proportion. The more data go to the test, the more stable the estimate (narrow orange band), but the model, trained on fewer points, really gets worse (rising red line).</figcaption>
+  </figure>
+  <p>If the test set is too small, the estimate of the error oscillates a lot. If it is too large, few data are left for training and the model gets worse. The proportions usually used are 80%-20% or 70%-30%; with very large datasets a smaller percentage is enough, because even that contains many examples.</p>
+  <p><b>Hold-out trades a little of the quality of the model for an honest estimate of its error.</b> Once the model is chosen, it can be retrained on all the data: it improves, but at that point no data set aside are left to estimate its error.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>How far can we trust the test error?</h2>
+  <p>The test error is a mean over a few points drawn at random. With another test set a slightly different number would have come out. How far can it be from the true risk?</p>
+  <p>The answer comes from a result in probability, <b>Hoeffding's inequality</b>. It concerns means: if you take the mean of many independent quantities, each confined between a minimum and a maximum value, the probability that the mean strays from its expected value by more than a fixed threshold falls exponentially with the number of quantities.</p>
+  <p>The test set is exactly this case: the quantities are the losses on the individual test points, their mean is the test error, the expected value is the true risk. Let us build the resulting band, one factor at a time.</p>
+  <figure data-fig="build" data-opts='{"id":"l05_band"}'>
+    <figcaption>The band built one factor at a time. The red line is the true risk; the grey hill shows where the test errors fall as the test set varies; the light blue band is the maximum distance guaranteed by the formula. In the top corner, the numbers of the current step.</figcaption>
+  </figure>
+  <p>Putting the three factors under a single square root gives the form in the lecture notes. If the loss has values between \(a\) and \(b\), with probability at least \(1-\delta\) we have</p>
+  <div class="math-block">\[\big|\cL_{\mathcal D}(\Ff)-\cL_{S_{te}}(\Ff)\big|\;\le\;\sqrt{\frac{(b-a)^2\log(2/\delta)}{2N_{te}}}\]</div>
+  <p>It is the <b>concentration of the test error</b>: the more test points there are, the more tightly the test error stays around the true risk.</p>
+  <details class="rev"><summary>The precise statement of Hoeffding, and how the band is obtained from it</summary><div class="in">
+    <p>If \(\Theta_1,\dots,\Theta_N\) are independent, with the same distribution, mean \(\mu\) and values in \([a,b]\), then for every \(\epsilon\gt 0\):</p>
+    <div class="math-block">\[\Pr\Big[\Big|\frac1N\sum_{i=1}^{N}\Theta_i-\mu\Big|\ge\epsilon\Big]\;\le\;2\exp\!\Big(-\frac{2N\epsilon^2}{(b-a)^2}\Big)\]</div>
+    <p>The probability of being off by more than \(\epsilon\) falls exponentially with \(N\). For the test set, each \(\Theta_i\) is the loss on one test point, the mean is the test error and \(\mu\) is the true risk. Calling \(\delta\) the right-hand side, that is the probability of error we are willing to tolerate, and solving for \(\epsilon\) gives the square root written above.</p>
+  </div></details>
+  <figure data-fig="hoeff">
+    <figcaption>Now you try. A classifier that is really wrong 20% of the time (red line), put to the test on 2000 different test sets. The grey histogram shows the test errors obtained; the light blue band is the one guaranteed by the formula. The errors falling outside are always fewer than \(\delta\).</figcaption>
+  </figure>
+  <p>The formula says three things. The width of the band falls like one over the square root of the number of test points: to halve it four times as many are needed. Asking for more confidence, that is a smaller \(\delta\), widens the band, but only slightly, because \(\delta\) sits inside a logarithm. And rearranging gives a computable upper bound for the true error: test error plus the half-width of the band.</p>
+  <div class="quiz" data-quiz="5a"></div>
+  <h3>What if there are many models to compare?</h3>
+  <p>There is a subtlety. The guarantee holds for <em>one</em> model fixed before looking at the test set. But in model selection we look at the test error of \(p\) models and keep the best: among many, some may have done well by luck.</p>
+  <p>The lecture notes prove that the choice remains good. Let us see why on just two models: the one we choose and the one we should have chosen.</p>
+  <figure data-fig="build" data-opts='{"id":"l05_sel"}'>
+    <figcaption>The guarantee built on two models. The orange dots are the test errors, the red diamonds the true risks; the orange rectangles are the bands around the test errors, the dashed white line the guaranteed ceiling for the true risk of the chosen model. The test set has 500 points and the loss is 0 or 1.</figcaption>
+  </figure>
+  <p>It is the <b>guarantee for model selection</b>, and it holds with probability at least \(1-\delta\). The price of having compared many models on the same test set is all in that \(p\) inside the logarithm.</p>
+  <figure data-fig="logp">
+    <figcaption>The penalty to pay for having compared \(p\) models on the same test set, that is the two bands, as \(p\) grows. It grows like \(\sqrt{\log p}\): going from 10 to 1000 models increases it only slightly.</figcaption>
+  </figure>
+  <details class="rev"><summary>Where the log p comes from</summary><div class="in">
+    <p>We require the Hoeffding band to hold for all \(p\) models together. For each one the probability that it fails is at most \(\delta/p\), provided we use \(\log(2p/\delta)\) in place of \(\log(2/\delta)\). The probability that it fails for at least one is at most the sum of the individual probabilities (<em>union bound</em>), that is \(p\cdot\delta/p=\delta\).</p>
+    <p>When the band, of half-width \(\epsilon\), holds for all: the true risk of \(\hat m\) exceeds its test error by at most \(\epsilon\); the test error of \(\hat m\) is by definition no higher than that of \(m^*\); and the test error of \(m^*\) exceeds its true risk by at most \(\epsilon\). Lining up the three steps gives \(2\epsilon\).</p>
+  </div></details>
+  <p><b>Choosing the model with the lowest test error is a reliable procedure, as long as the test set is large enough.</b></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Using all the data, but never at the same time</h2>
+  <p>Hold-out has a flaw: 20-30% of the data are never used for training. When data are few it is a waste that costs. <b>k-fold cross-validation</b> avoids it by using every point both for training and for validation, but never in the same round.</p>
+  <p>The sample is divided into \(k\) groups of similar size, called <em>folds</em>. Then we make one round for each fold: in each a different fold acts as the test set and all the others as the training set. The error of the model is the mean of the errors obtained in the \(k\) rounds.</p>
+  <figure data-fig="build" data-opts='{"id":"l05_cv"}'>
+    <figcaption>The cross-validation error built one piece at a time, with \(k=5\) on the thirty points of this lesson and a polynomial of degree 3. Each row is a round: the orange block is the fold set aside, the grey ones the training. The pink bars are the errors of the individual rounds, the dashed white line their mean.</figcaption>
+  </figure>
+  <figure data-fig="kfold">
+    <figcaption>The same five rounds seen on the data. In the first panel, at each round the orange points are set aside and the yellow polynomial is refitted on the others; in the second the errors of the rounds accumulate, and at the end the dashed line marks their mean.</figcaption>
+  </figure>
+  <p>To choose between several models the procedure is repeated for each and we keep the one with the lowest mean error. The advantage over hold-out can be seen by reshuffling the data.</p>
+  <figure data-fig="cvsel">
+    <figcaption>In the first panel the error estimated with a single hold-out, in the second with 5-fold: each orange line is the error estimated for the various degrees in one of twenty reshuffles of the same thirty points. The cross-validation curves are more tightly bunched, and the chosen degree changes less.</figcaption>
+  </figure>
+  <p>Averaging over \(k\) splits the estimate is less sensitive to chance; every point is used for testing exactly once; and every model is trained on almost all the data, a fraction \((k-1)/k\). The price is time: each model must be trained \(k\) times. The rounds are independent, though, so they can be run in parallel.</p>
+  <p>The extreme case is \(k=N\), one fold for each point, called <b>leave-one-out</b>: one point at a time is left out. Each training set contains all the points but one, but there are as many rounds as data points. It is convenient when data are very few (tens or hundreds) and training is cheap.</p>
+  <div class="quiz" data-quiz="5b"></div>
+  <h3>When a class is rare</h3>
+  <p>In classification it can happen that one class is much rarer than the other. Splitting at random, some fold may be left almost without it, and its error no longer says anything. <b>Stratified cross-validation</b> builds the folds so that each preserves the proportions of the classes of the whole dataset.</p>
+  <figure data-fig="strat">
+    <figcaption>Thirty examples, six of which of the rare class (orange), divided into five folds; the number at the end of each row counts the rare examples of the fold. In the first panel the random split, in which the six can end up badly distributed; in the second the stratified one, in which each fold receives almost the same number.</figcaption>
+  </figure>
+  <p><b>Cross-validation gives a more stable estimate than hold-out using all the data, and is paid for in computing time.</b></p>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Your turn: how easy is it to look good?</h2>
+  <p>If you try many models on the same test set and keep the best, its test error is no longer an honest estimate: you chose precisely the one that chance gave a hand to. Try with models that know nothing.</p>
+  <figure data-fig="lab_fake">
+    <figcaption>Simulation: each model answers at random 40 questions with two possible answers, so its true error is 50% (red line). The grey bars count how many models make a certain number of errors on the test; the yellow point marks the best. The light blue band is 50% plus or minus the \(\epsilon\) of the lesson for \(p\) models, with \(\delta=0.05\): it widens as \(p\) grows. The white circle is the same model on 40 new questions.</figcaption>
+  </figure>
+  <div class="ex" data-ex="5a"></div>
+  <div class="ex" data-ex="5b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Test yourself</h2>
+  <div class="quiz" data-quiz="5"></div>
+</div></section>
+
+<section><div class="col">
+  <p>If only one thing from this lesson were to stay with you: <b>the error that counts is the one on data never used to decide anything, and it is estimated by setting data aside: just once with hold-out, in turns with cross-validation.</b></p>
+  <p>So far complexity was adjusted in jumps: degree 2, degree 3, degree 4. In the next lesson a continuous knob appears, which leaves the model all its flexibility but makes it pay for it. Its value will be chosen precisely with today's tools.</p>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>

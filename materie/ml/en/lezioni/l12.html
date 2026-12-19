@@ -1,0 +1,140 @@
+<article class="lesson" data-n="12" id="lezione-12" data-title="How does a network of neurons learn?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lesson 12</p>
+  <h1>How does a network of neurons learn?</h1>
+  <p class="desc">The multilayer perceptron: why several layers are needed, what activation functions do, and how backpropagation computes all the derivatives at once.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Lesson 11 closed on a failure: a single neuron cannot compute XOR. But neurons can be connected. Let us put two in the middle, between the inputs and the output, and choose the weights by hand.</p>
+  <figure data-fig="xornet">
+    <figcaption>Two "hidden" neurons \(h_1\) and \(h_2\), each with its own line, and an output neuron that combines them. All three use the step. Choose an input and follow the calculation.</figcaption>
+  </figure>
+  <p>The first hidden neuron turns on if at least one input is 1; the second only if both are 1. The output turns on when the first is on and the second is not: exactly XOR. Each of the three makes a straight cut, but together they carve out a band.</p>
+  <p>There is a second way of reading the same network. The two hidden neurons turn each input \((\Xs_1,\Xs_2)\) into a new pair of numbers \((h_1,h_2)\). In these new coordinates the problem becomes easy.</p>
+  <figure data-fig="featspace">
+    <figcaption>The four XOR points, first in the coordinates of the inputs and then in those of the hidden units.</figcaption>
+  </figure>
+  <p>It is the same idea as the feature maps of lessons 4 and 9: changing coordinates until a linear classifier is enough. The difference is that there the new features were chosen by hand; here they are neurons, with weights that can be learned. <b>A network learns the features and the classifier that uses them together.</b></p>
+</div></section>
+
+<section><div class="col">
+  <h2>What a network looks like</h2>
+  <p>The units are organized in <em>layers</em>. The input layer contains the features; the output layer gives the prediction; in between are one or more <b>hidden layers</b>. The connections only go forward, from one layer to the next: this is why we speak of a <em>feed-forward</em> network. If each unit is connected to all those of the previous layer, the layer is called <em>fully connected</em>, and a network made this way is a <b>multilayer perceptron</b> (MLP).</p>
+  <figure data-fig="mlpdiag">
+    <figcaption>An MLP with three inputs and two outputs. Each line is a weight; each hidden or output unit also has a bias.</figcaption>
+  </figure>
+  <p>What does a layer compute? Each of its units takes a weighted sum of all the inputs, adds its own bias and passes the result through a function, the <em>activation function</em>, which we write \(\phi\). The weights of a layer are many: it helps to collect them in a table \(W\), with one row for each unit and one column for each input, and to put the biases in a column \(\mathbf{b}\). So the whole layer is written in one line:</p>
+  <div class="math-block">\[\phi(W\Xv+\mathbf{b})\]</div>
+  <p>It reads from the inside out: first the weighted sums of all the units, then the biases, finally the activation applied to each result. If there are \(N\) inputs and \(M\) units, the table has as many rows as there are units and as many columns as there are inputs. The whole network is the composition of its layers: the output of the first is the input of the second, and so on.</p>
+  <h3>Activation functions</h3>
+  <p>The step of lesson 11 has a flaw: it is flat everywhere, so its derivative is zero and gradient descent has nothing to hold on to. In networks it is replaced by differentiable functions. The most used are the logistic function \(\sigma(a)=1/(1+e^{-a})\) of lesson 7; the hyperbolic tangent, which has the same shape but goes from −1 to 1; and the ReLU, \(\max(0,a)\): zero for negative inputs, the identity for positive ones.</p>
+  <figure data-fig="activ">
+    <figcaption>The activation functions in the slides. On the horizontal axis the weighted sum \(a\), on the vertical axis the output of the unit.</figcaption>
+  </figure>
+  <p>The logistic function is a soft version of the step, and multiplying weights and bias by a large factor \(\beta\) it can be brought as close to the step as we like. What could be done with steps can therefore be redone with differentiable units.</p>
+  <figure data-fig="beta">
+    <figcaption>\(\sigma(\beta a)\) as \(\beta\) grows: the rise becomes steeper and steeper.</figcaption>
+  </figure>
+  <p>Only one choice is forbidden: linear activation in the hidden layers. If each layer just multiplies by its table of weights, the network multiplies the input by one table after another, \(W^{(L)}\cdots W^{(1)}\Xv\). But the product of many tables is still a single table: a hundred linear layers are worth as much as one.</p>
+  <figure data-fig="linstack">
+    <figcaption>Two networks with the same random weights, one input, two hidden layers of four units and one output. Only the activation changes.</figcaption>
+  </figure>
+  <div class="quiz" data-quiz="12a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>What it can represent</h2>
+  <p>With nonlinear activations, a great deal. The <b>universal approximation theorem</b> says that a network with a single hidden layer can approximate any continuous function on a bounded region, to any precision we like, as long as it has enough units. The form of the network is a sum of hidden units, each with its output weight:</p>
+  <div class="math-block">\[h(\Xv)=\sum_{j=1}^{k}\Ws_j^{\text{out}}\,\sigma(\Wv_j^\top\Xv+\Bi_j)\]</div>
+  <p>Inside the \(\sigma\) there is any neuron: weighted sum of the inputs plus bias. Outside, the \(k\) neurons are each multiplied by their own output weight and added up.</p>
+  <figure data-fig="univ">
+    <figcaption>Each hidden unit contributes a soft step, placed at a different point and multiplied by its output weight. Adding them up builds the curve.</figcaption>
+  </figure>
+  <p>The theorem must be read with caution. It says that a suitable network <em>exists</em>, but not how many units are needed, nor how to find the weights, nor whether a given architecture will manage. In practice it has been seen that adding layers greatly increases what a network can represent, for the same number of parameters.</p>
+  <p>The price of this power is convexity. For linear models the cost had a single minimum; for a network it does not. Compared with linear classifiers we gain in expressiveness and lose the guarantee of finding the global minimum.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>How the derivatives are computed</h2>
+  <p>A network is trained like any other model: we choose a differentiable loss, for example the squared loss \(\cl=\tfrac12(\Yy-\Yh)^2\), and go down along the gradient of the mean cost. To do so we need, for every weight of every layer, one number: how much the cost changes if I shift that weight slightly. With millions of weights, trying to shift them one at a time is unthinkable.</p>
+  <p><b>Backpropagation</b> computes all these numbers together. To understand how, let us start from the simplest network there is: three units in a row, one per layer, and a single example with input 1 and right answer 1. There are two weights, 0.4 and 1.5; we leave the bias aside for now. We begin at the end and ask what the cost depends on.</p>
+  <figure data-fig="build" data-opts='{"id":"l12_dep"}'>
+    <figcaption>The chain of dependencies, built backwards from the cost. Each box is a quantity with its value on this example: in yellow the weight, in blue the output of the previous unit, in white the weighted sum and the output of the last unit, in green the right answer, in pink the cost. The arrows say who depends on whom. In the last step the weight rises from 1.5 to 1.6: follow the push as it goes through the boxes one after another.</figcaption>
+  </figure>
+  <p>From now on we use these names. For each unit, \(a\) is the weighted sum of its inputs and \(z=\sigma(a)\) is its output: the logistic function applied to the sum. The number in brackets at the top indicates the layer: \(z^{(0)}\) is the input of the network.</p>
+  <p>The chain suggests the shortcut. The weight moves the weighted sum, the sum moves the output, the output moves the cost. If for each link I know how much it amplifies or damps a small push, I just need to multiply the three numbers. It is the chain rule.</p>
+  <figure data-fig="build" data-opts='{"id":"l12_sens"}'>
+    <figcaption>A push of 0.1 on the weight follows the chain. Above each arrow, in orange, the factor by which the push is multiplied at that stage; below each box, how much that quantity moves (the bar gives the measure; in pink when the shift is negative). In the formula each fraction is one of these sensitivities, and below it is its value. The final estimate, a cost lower by 0.0036, is close to the fall of 0.0035 obtained earlier by redoing all the sums: the agreement improves the smaller the push is.</figcaption>
+  </figure>
+  <p>The result reads like this: <b>error of the unit of arrival times output of the unit of departure</b>. The error signal \(\delta\) of a unit says how much the loss changes if its weighted sum changes, and does not depend on the weight we are looking at.</p>
+  <p>The weight of the first layer remains. Its chain is longer, but the last stretch is the same one we have just covered: there is no need to redo it, we just take the \(\delta\) of the last unit and carry it back one layer.</p>
+  <figure data-fig="build" data-opts='{"id":"l12_back"}'>
+    <figcaption>The same network drawn as three units in a row; inside each circle the weighted sum \(a\) and the output \(z\), on the connections the weights in yellow. The pink arrows go backwards: the error signal of the last unit is multiplied by the weight of the connection and by the slope of the logistic function, and becomes the error signal of the hidden unit. In teal the two derivatives obtained.</figcaption>
+  </figure>
+  <h3>With several units per layer</h3>
+  <p>In a real network each layer has many units, and indices are needed: \(l\) for the layer, \(j\) for the receiving unit, \(i\) for the sending one, which is in the previous layer. The weight that connects them is written \(\Ws_{ji}^{(l)}\). The weighted sum of a unit collects the outputs of all the units of the layer before, each with its weight:</p>
+  <div class="math-block">\[a_j^{(l)}=\sum_i \Ws_{ji}^{(l)}\,z_i^{(l-1)}\]</div>
+  <p>The inputs of the network are \(z^{(0)}=\Xv\), and the bias is absorbed into the weights with a constant input \(z_0=1\), as in lesson 11.</p>
+  <p>The <em>error signal</em> is defined as before, one per unit: \(\delta_j^{(l)}=\partial\cl/\partial a_j^{(l)}\). And the rule for the derivatives does not change, because a weight affects the loss only through the weighted sum of the unit it arrives at:</p>
+  <div class="math-block">\[\frac{\partial\cl}{\partial \Ws_{ji}^{(l)}}=\delta_j^{(l)}\,z_i^{(l-1)}\]</div>
+  <p>Only the backward step changes. A hidden unit now sends its output to all the units of the next layer, and each sends back its own error through the weight that connects them. These contributions add up, and then we multiply by the slope of the logistic function, as before:</p>
+  <div class="math-block">\[\delta_j^{(l)}=\sigma'\big(a_j^{(l)}\big)\sum_k \Ws_{kj}^{(l+1)}\,\delta_k^{(l+1)}\]</div>
+  <p>We start from the end. In the example below the output \(\Yh\) is linear, without the logistic function: the slope factor is 1 and its error signal is simply \(\delta=-(\Yy-\Yh)\), prediction minus right answer.</p>
+  <figure data-fig="backprop">
+    <figcaption>Now the same thing on a network with two inputs, two hidden units and a linear output. First the forward pass (blue), in which all the \(a\) and \(z\) are computed and stored; then the backward pass (pink), in which the \(\delta\) are computed and from these the derivatives (teal); finally a descent step, in which the yellow weights move.</figcaption>
+  </figure>
+  <details class="rev"><summary>Where the recursive formula comes from</summary>
+    <p>The loss depends on \(a_j^{(l)}\) only through the weighted sums \(a_k^{(l+1)}\) of the next layer. By the chain rule, \(\delta_j^{(l)}=\sum_k \frac{\partial\cl}{\partial a_k^{(l+1)}}\frac{\partial a_k^{(l+1)}}{\partial a_j^{(l)}}=\sum_k\delta_k^{(l+1)}\frac{\partial a_k^{(l+1)}}{\partial a_j^{(l)}}\). Since \(a_k^{(l+1)}=\sum_c \Ws_{kc}^{(l+1)}\sigma(a_c^{(l)})\), the last derivative is \(\Ws_{kj}^{(l+1)}\sigma'(a_j^{(l)})\). Substituting gives the formula.</p>
+  </details>
+  <p>One forward pass and one backward pass are enough to get all the derivatives: the cost is comparable to that of computing the output. This is what makes networks with millions of weights trainable.</p>
+  <figure data-fig="bptrain">
+    <figcaption>A network with four hidden units trained with backpropagation on an XOR-type problem: two classes arranged like a chessboard.</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="col">
+  <h2>A cost full of holes</h2>
+  <p>Gradient descent stops where the gradient is zero. Such a point is called <em>stationary</em>, and it is not necessarily a minimum.</p>
+  <figure data-fig="saddle">
+    <figcaption>The three types of stationary point of a function of two variables. At the saddle point the cost rises in one direction and falls in another.</figcaption>
+  </figure>
+  <p>With a convex cost the only stationary point is the global minimum, and in lesson 2 we saw that with a small enough step size the cost goes down at every step until it reaches it. The cost of a network instead has many local minima and saddle points, and where we arrive depends on where we start.</p>
+  <figure data-fig="inits">
+    <figcaption>Each line is one training run of the same network from different initial weights. Some go all the way down, others stop earlier.</figcaption>
+  </figure>
+  <h3>Gradients estimated on a few examples</h3>
+  <p>The exact gradient is a mean over all the data: with large datasets every single step costs too much. As in lesson 2, it is estimated on a subset drawn at random, the <b>mini-batch</b>, of \(m\) examples. With a small \(m\) each step is cheap but the estimate is noisy; with a large \(m\) it is the opposite.</p>
+  <figure data-fig="minibatch">
+    <figcaption>A regression problem with 256 data points. In yellow the cost using mini-batches of the chosen size; dashed, what we get using all the data at every step.</figcaption>
+  </figure>
+  <p>As for the step size: if it is too large the cost diverges. A rule of thumb from the slides is to find the value at which it starts to diverge and use about half of it.</p>
+  <h3>Stopping early</h3>
+  <p>A network with many parameters, trained for a long time, ends up learning the noise too. The simplest remedy is to keep an eye on the error on a validation set during training and stop when it stops going down: <b>early stopping</b>.</p>
+  <figure data-fig="earlystop">
+    <figcaption>A network with 24 hidden units trained on 14 noisy points. The training error keeps going down; the validation error reaches a minimum and then goes back up.</figcaption>
+  </figure>
+  <p>Stopping early has an effect similar to the ridge penalty of lesson 6: the weights do not have time to become large. The two things can also be combined, adding to the cost the term \(\tfrac{\Rl}{2}\lVert\Wv\rVert^2\), where \(\Rl\) controls the strength of the penalty as in lesson 6.</p>
+  <p>One detail remains: so far there was only one output. With \(K\) classes, like the ten digits of MNIST, the simplest solution is "one against all": \(K\) outputs, each trained to say yes or no for its own class. There is a better one, and it is the subject of the next lesson.</p>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Your turn: how many neurons are needed?</h2>
+  <p>Each hidden neuron draws a line in the input space, and the output layer combines the lines. How many are needed to enclose one class inside the other?</p>
+  <figure data-fig="lab_hidden">
+    <figcaption>Simulated data: 60 blue points inside a disc and 80 orange ones in a ring around it. The network has one hidden layer with tanh activation and a sigmoid output, and is trained with gradient descent on all the data for 3000 steps. Choose the number of neurons and press play: the background shows the predicted class, the white line the boundary. Then answer with the buttons at the bottom.</figcaption>
+  </figure>
+  <div class="ex" data-ex="12a"></div>
+  <div class="ex" data-ex="12b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Test yourself</h2>
+  <div class="quiz" data-quiz="12"></div>
+</div></section>
+
+<section><div class="col">
+  <p>If only one thing from this lesson were to stay with you: <b>a network is a composition of nonlinear layers that learns its own features; backpropagation computes all its derivatives with one forward pass and one backward pass, and gradient descent does the rest, with no guarantee of a global minimum.</b></p>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>

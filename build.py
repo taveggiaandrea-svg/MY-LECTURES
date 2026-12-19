@@ -54,6 +54,87 @@ def variants_of(mid):
     base = os.path.join(HERE, 'materie', mid)
     return sorted(d for d in os.listdir(base) if re.fullmatch(r'[a-z]{2}', d) and os.path.isdir(os.path.join(base, d, 'lezioni')))
 
+def js_literals(s):
+    """Posizioni (inizio, fine) dei letterali stringa di un file JavaScript: apici singoli, doppi e template interi
+    (dal backtick di apertura a quello di chiusura, con dentro le eventuali ${...}). Salta commenti ed espressioni regolari."""
+    out = []; i = 0; n = len(s); prev = ''
+    def skip_str(j, q):
+        j += 1
+        while j < n and s[j] != q:
+            if s[j] == '\\': j += 1
+            j += 1
+        return j
+    def skip_tpl(j):
+        j += 1; depth = 0
+        while j < n:
+            ch = s[j]
+            if ch == '\\': j += 2; continue
+            if depth == 0 and ch == '`': break
+            if ch == '$' and j + 1 < n and s[j + 1] == '{': depth += 1; j += 2; continue
+            if depth > 0:
+                if ch == '{': depth += 1
+                elif ch == '}': depth -= 1
+                elif ch in '\'"': j = skip_str(j, ch)
+                elif ch == '`': j = skip_tpl(j)
+            j += 1
+        return j
+    while i < n:
+        c = s[i]
+        if c == '/' and s[i + 1:i + 2] == '/':
+            j = s.find('\n', i); i = n if j < 0 else j; continue
+        if c == '/' and s[i + 1:i + 2] == '*':
+            j = s.find('*/', i + 2); i = n if j < 0 else j + 2; continue
+        if c in '\'"':
+            j = skip_str(i, c); out.append((i, j + 1)); i = j + 1; prev = 's'; continue
+        if c == '`':
+            j = skip_tpl(i); out.append((i, j + 1)); i = j + 1; prev = 's'; continue
+        if c == '/' and prev in ('', '(', ',', '=', ':', '[', '!', '&', '|', '?', '{', '}', ';', '+', '-', '*', '%', '<', '>', '~', '^', 'return'):
+            j = i + 1; cls = False
+            while j < n and (s[j] != '/' or cls):
+                if s[j] == '\\': j += 1
+                elif s[j] == '[': cls = True
+                elif s[j] == ']': cls = False
+                elif s[j] == '\n': break
+                j += 1
+            i = j + 1; prev = 'r'; continue
+        if c.isspace(): i += 1; continue
+        if c.isalnum() or c in '_$':
+            j = i
+            while j < n and (s[j].isalnum() or s[j] in '_$'): j += 1
+            prev = 'return' if s[i:j] == 'return' else 'w'; i = j; continue
+        prev = c; i += 1
+    return out
+
+def load_tr(path):
+    """Dizionario di una lingua per i file JavaScript presi dalla cartella principale (tr.txt nella cartella della lingua).
+    Blocchi separati da una riga vuota: prima riga il letterale com'è nel sorgente (apici compresi), seconda riga il letterale tradotto.
+    Una riga '#re modello<TAB>sostituzione' è una sostituzione con espressione regolare applicata a tutti i letterali non tradotti."""
+    tr, res = {}, []
+    for block in open(path, encoding='utf-8').read().split('\n\n'):
+        lines = [l for l in block.split('\n') if l != '']
+        for l in [l for l in lines if l.startswith('#re ')]:
+            pat, rep = l[4:].split('\t'); res.append((re.compile(pat), rep))
+        lines = [l for l in lines if not l.startswith('#')]
+        if len(lines) == 2:
+            tr[lines[0]] = lines[1]
+    return tr, res
+
+def translate_js(text, tr, res):
+    """Sostituisce i letterali presenti nel dizionario; restituisce il testo e l'insieme delle voci usate."""
+    out = []; last = 0; used = set()
+    for a, b in js_literals(text):
+        lit = text[a:b]; new = tr.get(lit)
+        if new is not None:
+            used.add(lit)
+        else:
+            new = lit
+            for pat, rep in res:
+                new = pat.sub(rep, new)
+        if new != lit:
+            out.append(text[last:a]); out.append(new); last = b
+    out.append(text[last:])
+    return ''.join(out), used
+
 LANGNUMS = {}  # lingua -> numeri delle lezioni presenti, per la materia in costruzione (riempito da build_subject)
 
 def lang_bar(mid, cur, langs):
@@ -110,10 +191,21 @@ def build_page(mid, meta, src, out, up, cur, langs):
             '<script src="' + up + 'assets/katex/contrib/auto-render.min.js"></script>\n'
             '<script src="app.js"></script>\n</body>\n</html>\n')
     js = [rd('shared', 'core.js'), rd('shared', 'gioco.js')]
+    # una lingua può tradurre i file JavaScript che prende dalla cartella principale con un dizionario dei letterali (tr.txt)
+    trp = os.path.join(src, 'tr.txt')
+    tr, res = load_tr(trp) if src != main and os.path.exists(trp) else ({}, [])
+    used = set()
     for f in ('macro.js', 'thumbs.js', 'shared.js', 'labs.js'):
         p = pick('js', f)
         if os.path.exists(p):
-            js.append(rf(p))
+            t = rf(p)
+            if (tr or res) and not p.startswith(src + os.sep):
+                t, u = translate_js(t, tr, res); used |= u
+            js.append(t)
+    if tr:
+        print('  %s: %d voci del dizionario usate, %d non trovate nel sorgente' % (out, len(used), len(tr) - len(used)))
+        for k in sorted(set(tr) - used)[:10]:
+            print('    non trovata:', k[:100])
     js += [rf(os.path.join(src, 'js', 'l%d.js' % n)) for n in nums if os.path.exists(os.path.join(src, 'js', 'l%d.js' % n))]
     js.append(rd('shared', 'boot.js'))
     js.append(rd('shared', 'topgrid.js'))

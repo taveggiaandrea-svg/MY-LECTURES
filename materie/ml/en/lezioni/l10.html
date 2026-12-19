@@ -1,0 +1,133 @@
+<article class="lesson" data-n="10" id="lezione-10" data-title="How do you choose the right question?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lesson 10</p>
+  <h1>How do you choose the right question?</h1>
+  <p class="desc">Entropy and decision trees: measuring uncertainty in bits, choosing the question that reduces it most, and combining many trees into a forest.</p>
+</div></section>
+
+<section><div class="col">
+  <p>The models of lessons 3 to 9 all look for weights. A <b>decision tree</b> works in another way: it classifies a data point by asking it a series of simple questions, one after another, as in the game in which you guess a character with questions answered by yes or no.</p>
+  <figure data-fig="treeidea">
+    <figcaption>Sixteen data points of two classes. The first node, the <em>root</em>, contains them all. Each question splits a node into two <em>child nodes</em>. The nodes at the bottom, which are not split any further, are the <em>leaves</em>.</figcaption>
+  </figure>
+  <p>To classify a new data point we send it down from the root to a leaf following the answers, and predict the most numerous class in that leaf. A good question, therefore, is one that produces children less mixed than the parent.</p>
+  <p>To choose between two questions we need a number that measures <em>how</em> mixed a group is. The most obvious candidate, the share of points in the minority, is not enough: a question can make the children much purer without changing that share, and it would look useless. A more sensitive measure comes from information theory.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>How much information an event carries</h2>
+  <p>"The sun will rise tomorrow" tells you nothing you did not know. "It will snow in Palermo tomorrow" tells you a lot. The more unlikely an event is, the more informative it is to learn of it.</p>
+  <p>We want to turn this idea into a number: how much information an event \(x\) carries, knowing only its probability \(P(x)\). We build it with the simplest events there are, the tosses of a coin.</p>
+  <figure data-fig="build" data-opts='{"id":"l10_bit"}'>
+    <figcaption>Three rarer and rarer events: one head, two heads in a row, three heads in a row (the yellow coins). The grey bars are the inverse of the probability; when the logarithm comes in they turn pink and measure the bits. The heights go from 2, 4, 8 to 1, 2, 3.</figcaption>
+  </figure>
+  <p>Read again in words: the <b>information content</b> of an event is the base-2 logarithm of "one over its probability", and it is measured in <b>bits</b>. A certain event carries zero bits; one that has probability ½, like the outcome of a coin, carries exactly one bit. Now you try with any probability.</p>
+  <figure data-fig="surprise">
+    <figcaption>The pink curve is the information content as a function of the probability; the yellow point is the event you choose with the slider, the white points three examples. Towards probability 1 are the almost certain events, which do not surprise; towards probability 0 the curve rises without limit.</figcaption>
+  </figure>
+  <h3>Why the logarithm, of all things</h3>
+  <p>The logarithm is not one choice among many: it can be proved that it is the only sensible one. It is enough to ask four things of a measure of information. That a certain event is worth zero. That less likely events are worth more. That the measure is continuous, that is that almost equal probabilities give almost equal values. And that the information of two independent events adds up.</p>
+  <p>The last request is the decisive one, and it is the one seen with the coins: the probabilities of independent events multiply, and the function that turns products into sums is the logarithm. Only the base is left free, which sets the unit of measure: with base 2 the unit is the bit.</p>
+  <details class="rev"><summary>The four requests in formulas</summary><div class="in">
+    <p>Call \(I(p)\) the information carried by an event of probability \(p\). The requests are: \(I(1)=0\); \(I\) decreasing in \(p\); \(I\) continuous; and, for two independent events of probability \(p\) and \(q\), \(I(pq)=I(p)+I(q)\). It follows that \(I(p)=-C\ln p\) with \(C\gt 0\). Choosing \(C=1/\ln 2\) gives \(I(p)=\log_2(1/p)\), that is the bits.</p>
+  </div></details>
+  <div class="quiz" data-quiz="10a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Entropy: the average surprise</h2>
+  <p>A single event has its information content. But usually we do not know in advance which event will occur: we have a <em>random variable</em>, that is a quantity that can take several values, each with its probability. We call it \(Y\).</p>
+  <p>At a node of a tree, \(Y\) is the class of a point taken at random. The question becomes: how much surprise should we expect <em>on average</em>? Let us build the answer on a bag of balls of two colours.</p>
+  <figure data-fig="build" data-opts='{"id":"l10_ent"}'>
+    <figcaption>Eight balls, six blue and two orange. For each colour a rectangle: the width is the surprise of that colour, the height its probability, the area its contribution to the mean. Blue surprises little but occurs often; orange surprises a lot but occurs rarely.</figcaption>
+  </figure>
+  <p>Read again in words: the <b>entropy</b> is the average surprise. Each possible value contributes its surprise, weighted by how often it occurs. By convention a value with probability zero contributes zero. An example from the slides: the next letter of an English text.</p>
+  <figure data-fig="letters">
+    <figcaption>The 26 letters and the space in an English text. Rare letters carry many bits but occur rarely; frequent ones carry few. The weighted mean, 4.1 bits, is the entropy.</figcaption>
+  </figure>
+  <p>Entropy also has a practical reading: it is the mean number of bits needed to communicate the value of \(Y\) with the most efficient possible code. But for us it matters above all as a measure of uncertainty. The simplest case is a coin that gives heads with probability \(p\) and tails with probability \(1-p\). There are two possible values, so the sum has two terms, one per face:</p>
+  <div class="math-block">\[H=p\,\log_2\frac{1}{p}+(1-p)\,\log_2\frac{1}{1-p}\]</div>
+  <p>It is the formula from before with only two values: surprise of heads times how often it comes up, plus the same for tails.</p>
+  <figure data-fig="coin">
+    <figcaption>In the first panel the pink curve is the entropy of the coin as the probability of heads varies; the yellow point is the value chosen with the slider. In the second panel forty tosses with that probability: yellow the heads (H), grey the tails (T).</figcaption>
+  </figure>
+  <p>The entropy is highest, one bit, when the two faces are equally likely: it is the situation in which we are most uncertain about the outcome. It falls to zero when the outcome is sure. <b>The flatter the distribution, the higher the entropy; the more concentrated it is on one value, the lower.</b> A node with half the points per class has entropy 1; a pure node has entropy 0. It is the number we were looking for.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>How much a question is worth</h2>
+  <p>With data in place of the true probabilities we use frequencies: the probability of a class is the share of examples that have that class. A question on the feature \(X\) splits the examples into groups, one for each answer. A good question leaves groups with little uncertainty.</p>
+  <p>To grade the question we need three things: the uncertainty before, what is left after, and the difference. We build them on six examples with two features, \(X_1\) and \(X_2\), which are true (T) or false (F), starting with the question on \(X_1\).</p>
+  <figure data-fig="build" data-opts='{"id":"l10_ig"}'>
+    <figcaption>The six squares are the answers \(Y\) of the six examples: green = T, red = F. The question \(X_1\) sends them down into two groups, four on one side and two on the other. In yellow the share of examples that ended up in each group and, at the end, the gain.</figcaption>
+  </figure>
+  <p>The weighted mean of the entropies of the groups has a name and a symbol of its own: <b>conditional entropy</b>, \(H(Y\mid X)\), the uncertainty about \(Y\) left after knowing \(X\). With this symbol the <b>information gain</b> is written in one line:</p>
+  <div class="math-block">\[IG(X)=H(Y)-H(Y\mid X)\]</div>
+  <p>Uncertainty before minus uncertainty after. Now you try, with the other question too.</p>
+  <figure data-fig="igtable">
+    <figcaption>The table contains the six examples; click on a \(Y\) to change it. The two blocks beside it show what happens when splitting on \(X_1\) or on \(X_2\): the squares are the answers \(Y\) that ended up in each group (green = T, red = F), with the entropy of the group and, below, the gain in yellow.</figcaption>
+  </figure>
+  <p>With the starting data, \(X_1\) puts four rows in a pure group and leaves all the uncertainty in a group of two: gain 0.32 bits. \(X_2\) leaves a mixed group of three: gain 0.19. We choose \(X_1\).</p>
+  <p>The information gain is never negative, and is zero only when each group has the same proportions of classes as the starting group: such a question has taught nothing.</p>
+  <div class="quiz" data-quiz="10b"></div>
+  <h3>An example with three features</h3>
+  <p>Six objects described by colour, shape and size, three of class + and three of class −. The starting entropy is 1 bit. Which question is it best to ask first?</p>
+  <figure data-fig="shapes">
+    <figcaption>The same six objects grouped according to each feature; below each group its entropy. Colour creates two pure groups out of three.</figcaption>
+  </figure>
+  <p>Shape is of no use: in both groups the classes stay half and half. Size helps, colour more. At the root we put the question on colour.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Growing a tree</h2>
+  <p>With numerical features the questions have the form "is this feature smaller than a certain threshold?". The possible thresholds are infinitely many, but the different splits are few: moving the threshold between two consecutive points does not change who is on one side and who on the other. It is enough to sort the points along that feature and try a threshold between each pair of neighbours.</p>
+  <figure data-fig="sweep">
+    <figcaption>At the top forty points seen along a single feature. At the bottom the information gain of each candidate threshold. The calculation is repeated for each feature and we keep the pair (feature, threshold) with the highest gain.</figcaption>
+  </figure>
+  <p>The tree is built from the top down. The best question is chosen for the root; the points with answer "yes" go to the left child, the others to the right one; then the same procedure is repeated on each child, using only its points.</p>
+  <p>It is a <em>greedy</em> algorithm: at each step it takes the best choice at that moment, without going back. Finding the smallest tree that classifies all the data well would require trying a number of trees that grows exponentially, so we settle for this.</p>
+  <figure data-fig="rects">
+    <figcaption>Each question cuts a region with a horizontal or vertical line: the space ends up divided into rectangles, one per leaf. Increase the depth and watch rectangles and tree grow together.</figcaption>
+  </figure>
+  <h3>When to stop</h3>
+  <p>With enough questions a tree can isolate every single point and classify any training set perfectly. It is the same problem as in lesson 4: the model also learns the noise.</p>
+  <figure data-fig="depthU">
+    <figcaption>The same data as the previous figure. The training error goes down to zero; the test error goes down, then back up.</figcaption>
+  </figure>
+  <p>This is why a stopping criterion is set: a maximum depth, or not splitting a node that is already almost pure, or not splitting if the gain is almost zero. The thresholds of these criteria are hyperparameters, to be chosen with a validation set. Alternatively the tree is grown all the way and then <em>pruned</em>, removing the splits that do not improve the validation error. In a leaf that is still mixed the majority class is predicted.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Many trees are less wrong than one</h2>
+  <p>Trees are easy to understand, to build and to use. Their flaw is variance: changing a few data points is enough for the tree to change a lot. A general remedy is <b>ensemble learning</b>: training many different models and combining the predictions, with a majority vote for classification or a mean for regression.</p>
+  <p>The reason is statistical. Imagine \(n\) uncorrelated random quantities, that is each wrong in its own way, all with the same mean and the same variance \(\sigma^2\) (the variance measures how much a quantity oscillates around its mean). Their mean still has the same expected value, but oscillates much less:</p>
+  <div class="math-block">\[\text{variance of the mean}=\frac{\sigma^2}{n}\]</div>
+  <p>The variance is divided by the number of quantities averaged: the random errors of the individual ones offset each other.</p>
+  <p>For it to work, the trees must be different from each other. A <b>random forest</b> makes them different in two ways. Each tree sees a different sample, obtained by drawing at random from the data with replacement (<em>bagging</em>). And at each split it can choose only among some features drawn at random.</p>
+  <figure data-fig="forest">
+    <figcaption>In the first panel a tree grown all the way: jagged boundary. In the second the vote of a random forest on the same data; where the colour is faint the trees disagree.</figcaption>
+  </figure>
+  <p>How many points to give each tree and how many features to consider at each split are hyperparameters, to be chosen with the cross-validation of lesson 5.</p>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Your turn: twenty questions, but three are enough</h2>
+  <p>A decision tree plays a guessing game with yes-or-no questions, and at each node chooses the one with the highest information gain. Play the same game yourself.</p>
+  <figure data-fig="lab_20q">
+    <figcaption>Eight objects made up for the game, all equally likely; one is the secret one. On each question you read how many of the remaining candidates would answer yes and the expected gain in bits, that is the entropy of that split. After each answer the excluded objects fade.</figcaption>
+  </figure>
+  <div class="ex" data-ex="10a"></div>
+  <div class="ex" data-ex="10b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Test yourself</h2>
+  <div class="quiz" data-quiz="10"></div>
+</div></section>
+
+<section><div class="col">
+  <p>If only one thing from this lesson were to stay with you: <b>a tree chooses at each node the question that most reduces the entropy of the classes; left to grow it learns the noise, and a forest of different trees averages out their errors.</b></p>
+  <p>Trees cut the space with lines parallel to the axes. The next lesson starts again from the oblique boundaries of linear classifiers to arrive, one step at a time, at neural networks: we begin with a single neuron.</p>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>

@@ -252,7 +252,11 @@ function coriandoli(node){
       if(p.sh){c.beginPath();c.arc(0,0,p.s/2,0,7);c.fill()}else c.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);c.restore()});
     if(k<1.3)requestAnimationFrame(fr);else cv.remove()})(performance.now());
 }
-const parseNum=v=>{v=String(v).trim().replace(/\s|%|€/g,'').replace('−','-');if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(v))v=v.replace(/\./g,'');v=v.replace(',','.');return v===''||isNaN(+v)?null:+v};
+// in italiano il punto separa le migliaia (1.250) e la virgola i decimali; nelle pagine inglesi il contrario (1,250 e 0.035).
+// readNum legge secondo una delle due convenzioni, parseNum secondo quella della pagina; l'esercizio accetta la risposta giusta anche se scritta nell'altra (24,5 in una pagina inglese)
+const readNum=(v,en)=>{v=String(v).trim().replace(/\s|%|€|\$/g,'').replace('−','-');if(en){if(/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(v))v=v.replace(/,/g,'')}else if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(v))v=v.replace(/\./g,'');v=v.replace(',','.');return v===''||isNaN(+v)?null:+v};
+const pageEn=()=>document.documentElement.lang==='en';
+const parseNum=v=>readNum(v,pageEn());
 const exKey=(id,s)=>{let h=5381;for(const c of s.q+'|'+s.f.map(f=>f.l+f.a).join('|'))h=(h*33^c.charCodeAt(0))>>>0;
   return 'ex|'+(location.pathname.split('/').filter(Boolean)[0]||'')+'|'+id+'|'+h.toString(36)};
 /* esercizio numerico: una o più caselle, tolleranza, suggerimento, soluzione */
@@ -266,8 +270,8 @@ function esercizio(root,s){
   const fb=el('div','fb');fb.setAttribute('aria-live','polite');root.append(grid,row,fb);
   const sol=()=>'<div class="expl"><b>'+UI.exSol+'.</b> '+s.s+'</div>';
   function go(user){
-    const v=ins.map(o=>parseNum(o.i.value));if(v.some(x=>x===null)){if(user)fb.innerHTML=UI.exEmpty;return}
-    let ok=true;ins.forEach((o,k)=>{const good=Math.abs(v[k]-o.f.a)<=(o.f.t===undefined?Math.max(1e-9,Math.abs(o.f.a)*.005):o.f.t);ok=ok&&good;
+    const v=ins.map(o=>parseNum(o.i.value)),w=ins.map(o=>readNum(o.i.value,!pageEn()));if(v.some(x=>x===null)){if(user)fb.innerHTML=UI.exEmpty;return}
+    let ok=true;ins.forEach((o,k)=>{const tol=o.f.t===undefined?Math.max(1e-9,Math.abs(o.f.a)*.005):o.f.t,good=[v[k],w[k]].some(x=>x!==null&&Math.abs(x-o.f.a)<=tol);ok=ok&&good;
       o.m.textContent=good?'✓':'✗';o.m.className='exm '+(good?'ok':'no');o.i.classList.toggle('no',!good)});
     if(ok){root.classList.add('done');fb.innerHTML='<b>'+UI.exRight+'</b>'+sol();if(user){coriandoli(root);try{localStorage.setItem(key,JSON.stringify(ins.map(o=>o.i.value)))}catch(e){}progresso()}}
     else{fb.innerHTML='<b>'+UI.exWrong+'</b> '+s.h+' ';const rv=el('button','rev',UI.reveal);rv.type='button';rv.onclick=()=>{fb.innerHTML='<b>'+UI.exWrong+'</b> '+s.h+sol();renderMath(fb)};fb.append(rv)}
@@ -416,6 +420,8 @@ function H(tag,at,par,html){const e=document.createElement(tag);if(at)for(const 
 const C={blue:'#58C4DD',yellow:'#FFFF00',pink:'#DC75CD',green:'#83C167',orange:'#FF862F',teal:'#5CD0B3',purple:'#CAA3E8',red:'#FC6255',gray:'#8c8c8c',lg:'#c9c9c9',white:'#fff'};
 /* separatore decimale secondo la lingua della pagina: virgola in italiano, punto in inglese */
 const DEC=document.documentElement.lang==='en'?'.':',',DECT=DEC===','?'{,}':'.';
+// le due facce della moneta: testa e croce, heads e tails
+const COIN=DEC===','?['T','C']:['H','T'];
 const nf=(x,d=2)=>{if(!isFinite(x))return '∞';let s=x.toFixed(d);if(parseFloat(s)===0)s=(0).toFixed(d);return s.replace('.',DEC).replace('-','−')};
 const kn=(x,d=2)=>{let s=x.toFixed(d);if(parseFloat(s)===0)s=(0).toFixed(d);return s.replace('.',DECT)};
 const big=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');
@@ -505,7 +511,7 @@ function polyFit(xs,ys,deg,a,b){const w=lstsq(xs.map(x=>cheb(x,deg,a,b)),ys);ret
 const mse=(fn,xs,ys)=>{let s=0;for(let i=0;i<xs.length;i++){const e=ys[i]-fn(xs[i]);s+=e*e}return s/xs.length};
 
 const FIG={};
-window.__ML={DEC,DECT,FIG,K,S,H,C,nf,kn,big,clamp,rng,Plot,drag,slider,buttons,btn,player,out,legend,lstsq,cheb,polyFit,mse,KOPT,MAC};
+window.__ML={DEC,DECT,COIN,FIG,K,S,H,C,nf,kn,big,clamp,rng,Plot,drag,slider,buttons,btn,player,out,legend,lstsq,cheb,polyFit,mse,KOPT,MAC};
 })();
 (function(){
 'use strict';
@@ -2913,7 +2919,7 @@ BUILD.l10_bit={
   scene(host){const sv=Svg(host,600,250,'Una, due e tre monete: probabilità, inverso della probabilità e bit'),g=S('g',null,sv),B=226,X=[110,300,490];
     return (k,fr)=>{g.textContent='';const t=ez(clamp(fr/0.5,0,1));S('line',{x1:30,x2:570,y1:B,y2:B,stroke:'#777'},g);
       X.forEach((x,i)=>{const n=i+1,inv=Math.pow(2,n);
-        for(let j=0;j<n;j++){const cx=x+(j-(n-1)/2)*36;S('circle',{cx,cy:30,r:15,fill:C.yellow,stroke:'#000'},g);const e=lab(g,cx,35.5,'T','#000',null,15);e.style.fontWeight='700'}
+        for(let j=0;j<n;j++){const cx=x+(j-(n-1)/2)*36;S('circle',{cx,cy:30,r:15,fill:C.yellow,stroke:'#000'},g);const e=lab(g,cx,35.5,window.__ML.COIN[0],'#000',null,15);e.style.fontWeight='700'}
         lab(g,x,72,'probabilità 1/'+inv,'#ddd',null,14);
         const h0=inv*12,h1=n*30,h=k===0?h0*t:k===1?h0+(h1-h0)*t:h1,pink=k>=2||k===1&&t>0.5;
         S('rect',{x:x-27,y:B-Math.max(1.5,h),width:54,height:Math.max(1.5,h),fill:pink?C.pink:C.lg,opacity:.9},g);
@@ -4509,7 +4515,7 @@ FIG.coin=function(st){
   const svg=Svg(dr,420,300,'Quaranta lanci simulati'),cells=[];for(let i=0;i<40;i++)cells.push([S('circle',{cx:50+(i%8)*46,cy:46+Math.floor(i/8)*52,r:17,stroke:'#000'},svg),S('text',{x:50+(i%8)*46,y:52+Math.floor(i/8)*52,'text-anchor':'middle',style:'font-size:15px;font-weight:700;fill:#000'},svg)]);
   const U=(function(){const r=rng(104);return Array.from({length:40},()=>r())})();cap(dl,'<b>entropia</b> al variare di p');const cr=cap(dr,''),res=out(st);res.style.minHeight='1.7em';
   function draw(){const h=ent([pv,1-pv]);dot.setAttribute('cx',p.sx(pv));dot.setAttribute('cy',p.sy(h));ln.setAttribute('x1',p.sx(pv));ln.setAttribute('x2',p.sx(pv));let nt=0;
-    cells.forEach((c,i)=>{const t=U[i]<pv;if(t)nt++;c[0].setAttribute('fill',t?C.yellow:C.lg);c[1].textContent=t?'T':'C'});cr.innerHTML=`<b>quaranta lanci</b> di questa moneta: ${nt} teste, ${40-nt} croci`;
+    cells.forEach((c,i)=>{const t=U[i]<pv;if(t)nt++;c[0].setAttribute('fill',t?C.yellow:C.lg);c[1].textContent=window.__ML.COIN[t?0:1]});cr.innerHTML=`<b>quaranta lanci</b> di questa moneta: ${nt} teste, ${40-nt} croci`;
     res.innerHTML=`Entropia: <b>${nf(h,2)} bit</b>. `+(h>0.97?'I lanci sono il più imprevedibili possibile.':h<0.3?'Quasi sempre la stessa faccia: poca sorpresa in media.':'Una faccia esce più spesso: si indovina più di una volta su due.')}
   draw();
 };
@@ -6096,8 +6102,8 @@ FIG.lab_sort=function(st){
     [L('Prevedere il prezzo di una casa da metratura e zona, avendo i prezzi di mille vendite passate','Predicting the price of a house from size and area, given the prices of a thousand past sales'),0,L('ci sono le risposte giuste (i prezzi): regressione','the right answers (the prices) are there: regression')],
     [L('Dividere i clienti in gruppi simili, senza sapere in anticipo quali gruppi esistono','Splitting customers into similar groups, without knowing in advance which groups exist'),1,L('nessuna etichetta: clustering','no labels: clustering')],
     [L('Un programma che impara gli scacchi giocando, sapendo solo se alla fine ha vinto o perso','A program that learns chess by playing, knowing only whether it won or lost at the end'),2,L('nessuno dice la mossa giusta, arriva solo una ricompensa','nobody tells the right move, only a reward arrives')],
-    [L('Riconoscere lo spam a partire da email già marcate «spam» o «non spam»','Recognising spam from emails already marked "spam" or "not spam"'),0,L('etichette note: classificazione','known labels: classification')],
-    [L('Riassumere ogni immagine in pochi numeri che ne conservano il più possibile','Summarising each image in a few numbers that keep as much of it as possible'),1,L('solo input, nessuna risposta: riduzione di dimensione','inputs only, no answers: dimensionality reduction')],
+    [L('Riconoscere lo spam a partire da email già marcate «spam» o «non spam»','Recognizing spam from emails already marked "spam" or "not spam"'),0,L('etichette note: classificazione','known labels: classification')],
+    [L('Riassumere ogni immagine in pochi numeri che ne conservano il più possibile','Summarizing each image in a few numbers that keep as much of it as possible'),1,L('solo input, nessuna risposta: riduzione di dimensione','inputs only, no answers: dimensionality reduction')],
     [L('Un robot che impara a camminare e riceve un punto per ogni metro percorso','A robot that learns to walk and gets one point for every metre covered'),2,L('prove, errori e ricompense','trial, error and rewards')]];
   const box=H('div',{class:'sortg'},st),res=out(st);let done=0;
   items.forEach(([t,k,why])=>{const r=H('div',{class:'sortr'},box),lab=H('span',{class:'sortt'},r,t),bs=H('span',{class:'row'},r);
@@ -6868,7 +6874,7 @@ EX['15b']=()=>({q:L('Cinque punti su una retta: 1, 2, 3, 8, 9. I due centroidi p
   f:[{l:L('primo centroide','first centroid'),a:2,t:.005},{l:L('secondo centroide','second centroid'),a:8.5,t:.005},{l:L('distorsione','distortion'),a:2.5,t:.01}],
   h:L('Ogni punto va al centroide più vicino; poi ogni centroide va nella media dei suoi punti.','Each point goes to the nearest centroid; then each centroid moves to the mean of its points.'),
   s:L('Assegnazione: 1, 2 e 3 sono più vicini a 2; 8 e 9 sono più vicini a 5. Aggiornamento: media di 1, 2, 3 = 2; media di 8, 9 = 8,5. Distorsione: 1 + 0 + 1 + 0,25 + 0,25 = 2,5. Un altro giro non cambierebbe nulla: l\'algoritmo si è fermato.','Assignment: 1, 2 and 3 are closer to 2; 8 and 9 are closer to 5. Update: mean of 1, 2, 3 = 2; mean of 8, 9 = 8.5. Distortion: 1 + 0 + 1 + 0.25 + 0.25 = 2.5. Another round would change nothing: the algorithm has stopped.')});
-EX['16a']=()=>({q:L('Un autoencoder riceve il dato (1; 0; 1; 1) e restituisce (0,9; 0,2; 0,7; 1,0). Quanto vale l\'errore di ricostruzione, come media degli scarti al quadrato? E se un\'immagine da 28 × 28 pixel viene riassunta in un codice di 32 numeri, di quante volte si riduce?','An autoencoder receives the data point (1, 0, 1, 1) and returns (0.9, 0.2, 0.7, 1.0). What is the reconstruction error, as the mean of the squared differences? And if a 28 × 28 pixel image is summarised in a code of 32 numbers, by what factor does it shrink?'),
+EX['16a']=()=>({q:L('Un autoencoder riceve il dato (1; 0; 1; 1) e restituisce (0,9; 0,2; 0,7; 1,0). Quanto vale l\'errore di ricostruzione, come media degli scarti al quadrato? E se un\'immagine da 28 × 28 pixel viene riassunta in un codice di 32 numeri, di quante volte si riduce?','An autoencoder receives the data point (1, 0, 1, 1) and returns (0.9, 0.2, 0.7, 1.0). What is the reconstruction error, as the mean of the squared differences? And if a 28 × 28 pixel image is summarized in a code of 32 numbers, by what factor does it shrink?'),
   f:[{l:L('errore di ricostruzione','reconstruction error'),a:.035,t:.0006},{l:L('fattore di riduzione','reduction factor'),a:24.5,t:.06}],
   h:L('Scarti: 0,1, −0,2, 0,3, 0. Un\'immagine 28 × 28 ha 784 numeri.','Differences: 0.1, −0.2, 0.3, 0. A 28 × 28 image has 784 numbers.'),
   s:L('Quadrati: 0,01, 0,04, 0,09, 0; media 0,14/4 = 0,035. Riduzione: 784/32 = 24,5 volte.','Squares: 0.01, 0.04, 0.09, 0; mean 0.14/4 = 0.035. Reduction: 784/32 = 24.5 times.')});

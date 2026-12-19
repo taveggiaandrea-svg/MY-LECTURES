@@ -1,0 +1,284 @@
+<article class="lesson" data-n="2" id="lezione-2" data-title="How do you find the bottom of a valley without seeing it?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lesson 2</p>
+  <h1>How do you find the bottom of a valley without seeing it?</h1>
+  <p class="desc">Cost functions, minima and convexity, and the idea on which almost all of modern machine learning rests: going down by following the slope.</p>
+</div></section>
+
+<section><div class="col">
+  <p>In lesson 1 we said that learning means adjusting the parameters of a model so as to minimize an objective function. Here we see what that function is and how its minimum is found.</p>
+  <p>Let us start from the poorest possible model: it predicts <em>always the same number</em> \(\Ws\), whatever the input. You have four observations: 1, 2, 3 and 4. Drag \(\Ws\): where would you put it?</p>
+  <figure data-fig="cost" data-opts='{}'>
+    <figcaption>The example in the slides. The pink segments are the errors; the table gives the sum of their squares for the integer values of \(\Ws\), and the curve shows it for all the others. Then add the fifth observation, 20, and watch where the minimum moves.</figcaption>
+  </figure>
+  <p>With four data points the cost is lowest at 2.5, their mean. With the fifth data point the minimum jumps to 6: a value larger than four observations out of five. A single anomalous point has dragged the model along with it. We will soon see that it depends on the way we decided to count the errors.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>The cost is a choice, not a given</h2>
+  <p>We have data, that is pairs of input \(\Xs_i\) and right answer \(\Yy_i\), and a model with parameters, which we collect in a vector \(\Wv\). We want a single number that says how good the predictions made with those parameters are.</p>
+  <p>It is built in two moves. For each data point we compute the <em>error</em> \(e_i\), the difference between the right answer and the prediction. Then a function, the <em>loss</em> \(\cl\), turns each error into a cost, and we take the mean of all the costs.</p>
+  <figure data-fig="build" data-opts='{"id":"cost"}'>
+    <figcaption>The cost built one piece at a time, on the example of the four data points 1, 2, 3, 4. The pink bars are the costs of the individual errors.</figcaption>
+  </figure>
+  <figure data-fig="permean">
+    <figcaption>The same calculation on another model, with a single parameter: the slope of a line. In the first panel the errors on the individual data points; in the second the cost of each and the mean, which is the number to minimize.</figcaption>
+  </figure>
+  <p>From now on \(\cL(\Wv)\) is this: the cost we pay by choosing the parameters \(\Wv\). Training a model means looking for the \(\Wv\) that makes it lowest. The scheme is called <b>Empirical Risk Minimization</b> (ERM): we minimize the mean error on the data we have, in place of the mean error on all possible data, which cannot be computed.</p>
+  <p>What shape should \(\cl\) have? Two properties are often desirable: <em>symmetry</em> around zero (positive and negative errors weigh the same) and treating "large" errors and "very large" errors in a similar way, to limit the influence of outliers. Neither is a mathematical obligation: in medicine, for example, losses are deliberately asymmetric, because the two types of error do not cost the same.</p>
+  <figure data-fig="losses">
+    <figcaption>The four cost functions shown in the slides. Drag the error: the more slowly the curve rises far from zero, the less an outlier manages to move the minimum.</figcaption>
+  </figure>
+  <p>The two most common choices are called MSE and MAE. They are built in the same way and differ in a single step.</p>
+  <figure data-fig="build" data-opts='{"id":"msemae"}'>
+    <figcaption>The two losses on the same four errors. In pink the squares, in orange the absolute values, on the same scale.</figcaption>
+  </figure>
+  <figure data-fig="cost" data-opts='{"mae":true,"five":true}'>
+    <figcaption>The same figure with the two cost curves as \(\Ws\) varies. With the outlier, the minimum of the MSE ends up at 6; that of the MAE stays at 3, in the middle of the data.</figcaption>
+  </figure>
+  <p>The MSE squares the errors: an error \(e_i=14\) costs \(14^2=196\), and on its own it is enough to dominate the sum and move the minimum. The MAE grows linearly, so it is more robust, but it has a flaw: it is not differentiable at zero. <b>Squaring is useful when large errors are really unacceptable, and harmful when the outliers are only noise or corrupted measurements.</b><sup><a href="#n2-1">1</a></sup></p>
+</div></section>
+
+<section><div class="col">
+  <h2>What are we looking for, exactly?</h2>
+  <p>Before talking about algorithms we need to clarify what kind of point we want. A <em>local</em> minimum is a point lower than all those close enough to it. A <em>global</em> minimum is lower than all of them, everywhere.</p>
+  <figure data-fig="locglob">
+    <figcaption>Drag the yellow point along the curve and widen the yellow band, its neighbourhood. In the dip on the right the point wins as long as the neighbourhood is narrow; widening it, a lower point appears.</figcaption>
+  </figure>
+  <p>The distinction matters because an algorithm that only looks around itself can stop in a local minimum without noticing that there is something better elsewhere.</p>
+  <figure data-fig="minima3">
+    <figcaption>The three cases in the slides: a single global minimum, infinitely many global minima all at the same height, several local minima of which only one is global.</figcaption>
+  </figure>
+  <p>There is however a family of functions in which a local minimum that is not also global cannot exist: <b>convex</b> functions. A function is convex if, taking any two points on its graph, the segment joining them (the <em>chord</em>) never goes below the graph. To write it we need two points, \(x\) and \(y\), and a way to denote any point between the two.</p>
+  <figure data-fig="build" data-opts='{"id":"convex"}'>
+    <figcaption>The definition built on the drawing: the yellow point slides between the two ends, the pink point follows it on the graph, the teal one on the chord.</figcaption>
+  </figure>
+  <figure data-fig="chord">
+    <figcaption>Now you try: drag the two points. In the convex function the chord never goes below the graph. In the non-convex one it is enough to find one pair of points for which it does.</figcaption>
+  </figure>
+  <p>In the formula, \(\alpha=0\) gives the point \(x\) and \(\alpha=1\) gives \(y\): sliding \(\alpha\) we travel along the whole segment. There is also a second reading, equivalent when the function is smooth: the tangent line at any point lies entirely below the graph. Knowing the slope at one point therefore gives information about the whole function.</p>
+  <figure data-fig="tangent">
+    <figcaption>The same property seen from the tangents: for a convex function, the tangent at a point stays below the graph everywhere.</figcaption>
+  </figure>
+  <p><b>For a convex function every local minimum is also global.</b> If moreover the chord always lies strictly above the graph (<em>strictly</em> convex function), the minimum point is unique.</p>
+  <details class="rev"><summary>How to recognize a convex function</summary><div class="in">
+    <p>These rules all follow from the definition, and are often enough to establish the convexity of the objective functions of machine learning (for example MSE and MAE with a linear model).</p>
+    <p>Norms are convex. If \(f\) and \(g\) are convex and \(\lambda\ge0\), so are \(f+g\) and \(\lambda f\), and so is \(\max\{f,g\}\). Finally, if \(f\) is convex so is \(x\mapsto f(Ax+b)\), for any matrix \(A\) and vector \(b\) of compatible dimensions.</p>
+
+  </div></details>
+</div></section>
+
+<section><div class="col">
+  <h2>Trying everything does not work</h2>
+  <p>How do we find the \(\Wv\) that minimizes \(\cL(\Wv)\)? The most naive approach is <b>grid search</b>: for each parameter we choose a list of values, compute the cost for all the combinations and keep the best.</p>
+  <figure data-fig="gridpts">
+    <figcaption>Ten values per parameter. Each extra parameter multiplies by ten the number of points to try.</figcaption>
+  </figure>
+  <p>It is very simple, requires no assumption about the cost, parallelizes well (each evaluation is independent) and uses no local information such as derivatives. It is worth understanding why it fails.</p>
+  <figure data-fig="grid">
+    <figcaption>With 10 values per parameter and \(d\) parameters \(10^d\) evaluations are needed: each parameter adds a zero. Already with a few parameters the number becomes impractical.</figcaption>
+  </figure>
+  <p>Modern models have from a hundred thousand to ten billion parameters. Besides the explosion of the cost there is the "resolution dilemma": a sparse grid misses the minima, a dense one is infeasible. And the effort is spent uniformly, even very far from the good regions.</p>
+  <p><b>Grid search dies with the dimension</b>; it remains in use only where the parameters are few, as in the choice of hyperparameters.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Going down by following the slope</h2>
+  <p>The alternative is to use information that grid search ignores: the local slope. Imagine being in the mountains in the fog. You cannot see the valley, but you feel under your feet which way the ground goes down. You take a step that way, and repeat.</p>
+  <p>The methods built on this idea are called <b>first-order methods</b>. To understand them we need a single mathematical object, the slope, and it helps to build it one parameter at a time.</p>
+  <h3>One parameter: the slope</h3>
+  <p>Let us go back to the model that always predicts the same number, on the data 1, 2, 3, 4. Stand at a point of the cost curve and shift the parameter \(\Ws\) very slightly. How much does \(\cL\) change?</p>
+  <figure data-fig="nudge1">
+    <figcaption>Drag the yellow point and reduce the shift. The ratio between the change in the cost and the shift settles on a number: the slope of the tangent line.</figcaption>
+  </figure>
+  <p>That number is the <b>derivative</b> of the cost, written \(d\cL/d\Ws\): the ratio between a small change in \(\cL\) and the small shift of \(\Ws\) that caused it. It says how sensitive the cost is to the parameter, and in which direction. If it is negative it pays to increase the parameter; if it is positive, to decrease it. In both cases we move the opposite way to the sign of the derivative.</p>
+  <h3>Several parameters: the gradient</h3>
+  <p>With two parameters the cost is a surface, and we draw it seen from above: each light blue curve joins the points with the same cost, like the contour lines of a topographic map. Now there are two sensitivities, one per parameter: we shift \(\Ws_1\) keeping \(\Ws_2\) fixed, and look at how the cost changes; then the other way round.</p>
+  <figure data-fig="build" data-opts='{"id":"grad"}'>
+    <figcaption>The two sensitivities, one at a time, and the arrow that brings them together.</figcaption>
+  </figure>
+  <figure data-fig="gradparts">
+    <figcaption>Now try at other points: drag the white point. The two arrows along the axes are the sensitivities to the two parameters; the gradient is the arrow that has them as components. It is always perpendicular to the contour line and points outwards, where the cost grows.</figcaption>
+  </figure>
+  <p>The symbol \(\Gr\cL(\Wv)\) is read "gradient of \(\cL\) at \(\Wv\)": the point matters, because at another point the sensitivities are different. With a million parameters the gradient has a million components, but the idea does not change: one partial derivative \(\partial\cL/\partial\Ws_j\) for each parameter.</p>
+  <h3>Which way is down</h3>
+  <p>\(\Gr\cL\) indicates the steepest ascent. To go down we need not go exactly the opposite way: any direction that forms an angle greater than 90 degrees with the gradient will do.</p>
+  <figure data-fig="descdir">
+    <figcaption>Drag the yellow arrow. All the directions in the green half lower the cost, as long as the step is small enough; the steepest is the opposite of the gradient.</figcaption>
+  </figure>
+  <p><b>The opposite of the gradient, \(-\Gr\cL\), is always a descent direction</b>, except where the gradient is zero.</p>
+  <details class="rev"><summary>Why the angle is enough</summary><div class="in">
+    <p>Let us call \(u\) the direction and \(\alpha\) the length of the step. By Taylor's theorem, for small \(\alpha\)</p>
+    <div class="math-block">\[\cL(\Wv_0+\alpha u)\;\approx\;\cL(\Wv_0)+\alpha\,\langle\Gr\cL(\Wv_0),\,u\rangle\]</div>
+    <p>The cost goes down if the dot product between gradient and direction is negative, that is if the angle between the two exceeds 90 degrees. With \(u=-\Gr\cL\) the product is \(-\lVert\Gr\cL\rVert^2\), always negative.</p>
+  </div></details>
+  <p>Beware of what is <em>not</em> guaranteed: that a step of any length goes down. The slope describes the surface only near the point where it is measured.</p>
+  <figure data-fig="steplen">
+    <figcaption>A single step in the direction opposite to the gradient, of variable length. Short steps go down; beyond a certain length you jump over the valley and climb up the other side.</figcaption>
+  </figure>
+  <div class="quiz" data-quiz="2a"></div>
+  <h3>The algorithm</h3>
+  <p>Putting the pieces together: we start from any point, compute the gradient, take a step the opposite way, and repeat. It is <b>gradient descent</b>.</p>
+  <figure data-fig="build" data-opts='{"id":"gd"}'>
+    <figcaption>A single step, built piece by piece. The dashed arrow is the step we would take without shortening it.</figcaption>
+  </figure>
+  <p>The index \(t\) counts the steps: from \(\Wv_0\) we get \(\Wv_1\), from \(\Wv_1\) we get \(\Wv_2\), and so on until the steps become negligible.</p>
+  <figure data-fig="gdsteps">
+    <figcaption>Nine steps of gradient descent. At each step: gradient, opposite direction shortened, move.</figcaption>
+  </figure>
+  <p>There are three choices to make: the starting point \(\Wv_0\); the <em>step size</em> \(\Et\), also called <em>learning rate</em>, which shortens or lengthens the step; and when to stop.</p>
+  <h3>Where we stop</h3>
+  <p>The algorithm stops by itself where \(\Gr\cL(\Wv)=0\), because there the step has length zero. Such a point is called a <b>stationary point</b>. At every local minimum the gradient is zero; but the converse does not hold.</p>
+  <figure data-fig="stat3">
+    <figcaption>At all three pink points the gradient is zero: a minimum, a maximum and a saddle, where the function rises in one direction and falls in the other.</figcaption>
+  </figure>
+  <p>Here convexity comes in useful. <b>If the cost is convex, a point with zero gradient is always a global minimum</b>: finding a stationary point is enough. If it is not, where we arrive depends on where we start.</p>
+  <figure data-fig="init">
+    <figcaption>Drag the starting point on a non-convex function. Gradient descent always goes down, but where it arrives depends on where it begins.</figcaption>
+  </figure>
+  <p>In practice we stop when the gradient is small, or based on the performance on the validation set, on a maximum number of <em>epochs</em> (an epoch is a complete pass over the dataset) or on the absence of improvements.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>How long should the step be?</h2>
+  <p>Let us take up the model that predicts a constant again. There the slope of the cost has a simple form: it is proportional to the distance of \(\Ws\) from the mean of the data, which we call \(\bar{\Yy}\). The farther we are from the mean, the steeper the curve and the longer the step.</p>
+  <p>With the cost written as in the slides the slope is exactly \(\Ws-\bar{\Yy}\), and the gradient descent rule becomes</p>
+  <div class="math-block">\[\Ws_{t+1}-\bar{\Yy}\;=\;(1-\Et)\,(\Ws_t-\bar{\Yy})\]</div>
+  <p>At each step the distance from the mean is multiplied by \(1-\Et\). Move \(\Et\) and watch the first steps.</p>
+  <figure data-fig="gd1">
+    <figcaption>Gradient descent on the data 1, 2, 3, 4 starting from zero. With \(\Et=1\) the factor is zero and we reach the mean in a single step; between 1 and 2 the factor is negative but smaller than 1 in size, and we jump over the minimum while still getting closer; beyond 2 every step moves us away.</figcaption>
+  </figure>
+  <p><b>The step size \(\Et\) decides everything: too large and the steps jump over the minimum and diverge, too small and progress is very slow.</b> It is one of the most influential hyperparameters of the whole training.</p>
+  <p>The step size can be kept <b>constant</b>: simple and often effective. The stronger the curvature of the cost, the smaller the safe step.<sup><a href="#n2-2">2</a></sup> Or it can be made to <b>decrease</b> at each step, dividing it by the number of steps taken, \(\Et_t=c/t\), or more gently by its square root, \(\Et_t=c/\sqrt t\). A third way is <b>step decay</b>: the step stays fixed for a certain number of epochs and is then multiplied by a fixed factor, typically between 0.8 and 0.9.</p>
+  <figure data-fig="sched">
+    <figcaption>The four rules compared, starting from the same value. The faster the step falls, the more cautious the last steps are.</figcaption>
+  </figure>
+  <p>In practice we often choose the largest step that does not diverge and reduce it gradually, tuning it on the validation set. There are also optimizers (AdaGrad, RMSprop, Adam) that adapt a different step for each parameter.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>When the valley is narrow</h2>
+  <p>In one dimension a well-chosen step is enough. In several dimensions a new problem arises: <b>a step that is good in one direction can be terrible in another.</b></p>
+  <p>The example in the slides uses two costs with two parameters. In the first the contour lines are only slightly squashed ellipses. In the second they are narrow and long: the cost rises steeply along one parameter and gently along the other, like a valley with almost vertical walls. The first is \(2\Ws_1^2+\Ws_2^2\), the second \(10\Ws_1^2+\Ws_2^2\): only how much \(\Ws_1\) weighs changes.</p>
+  <figure data-fig="gd2" data-opts='{}'>
+    <figcaption>Twenty steps of gradient descent. On the first function the step 0.105 is fine. On the second the same step is too large: the steps bounce between the walls and move away. Reducing it to 0.055 we converge, but along the flat direction progress is slow.</figcaption>
+  </figure>
+  <p>To understand what happens it helps to look at the two directions separately. In a valley like this gradient descent treats each direction on its own: at each step the distance from the minimum along that direction is multiplied by a fixed number, which depends on the step size and on how curved the valley is there.</p>
+  <figure data-fig="build" data-opts='{"id":"factor"}'>
+    <figcaption>A single direction, the flat one of the narrow valley, with step size 0.055.</figcaption>
+  </figure>
+  <p>Now the two directions together, with a step size you can change.</p>
+  <figure data-fig="percoord">
+    <figcaption>The narrow valley of the example, one direction per row. The arcs are the first nine steps. A step that makes good progress in the flat direction bounces or diverges in the steep one; a step that is cautious for the steep one makes the flat one very slow.</figcaption>
+  </figure>
+  <p>Let us call \(\lambda\) the curvature of the valley in one direction. For us to get closer to the minimum the factor \(1-\Et\lambda\) must lie between −1 and 1 in <em>all</em> directions: the maximum step is therefore dictated by the largest curvature, \(\Et\lt 2/\lambda_{\max}\), and in the flat directions the factor stays close to 1.</p>
+  <p>The ratio between the largest curvature and the smallest is called the <b>condition number</b>, \(\kappa=\lambda_{\max}/\lambda_{\min}\). A large value means very elongated contour lines: bouncing in the steep directions and slowness in the flat ones.<sup><a href="#n2-3">3</a></sup></p>
+  <p>The practical message of the slides: <b>normalize the input features</b> (for example with <code>StandardScaler</code> from scikit-learn). Features on very different scales produce exactly these long narrow valleys.</p>
+  <figure data-fig="normfeat">
+    <figcaption>The same regression problem with two features, before and after bringing them to the same scale. With almost circular contour lines, twenty-five steps are enough.</figcaption>
+  </figure>
+  <h3>A help: momentum</h3>
+  <p>A widely used trick is to mix the direction of the current gradient with the step just taken. The idea: if the previous update was good, it pays to continue in that direction, like a ball that gathers speed as it rolls. How much the past counts is decided by a number \(\beta\) between 0 and 1.</p>
+  <figure data-fig="build" data-opts='{"id":"mom"}'>
+    <figcaption>Momentum on a line: ordinary step, push, new point.</figcaption>
+  </figure>
+  <figure data-fig="gd2" data-opts='{"mom":true,"preset":2}'>
+    <figcaption>The narrow valley with step 0.055 and the momentum term \(\beta\). With \(\beta=0\) it is the gradient descent from before; increasing it, the steps along the flat direction add up.</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="col">
+  <h2>What if the data are millions?</h2>
+  <p>So far we have ignored how much it costs to compute the gradient. The cost is a mean over all the data, and so is its gradient: each example \(n\) "pulls" the parameters in its own direction, \(\Gr\cl_n\), and the gradient \(\Gr\cL\) is the mean of all these pushes.</p>
+  <p>With millions of data points, computing all the pushes at every step costs too much. <b>Stochastic gradient descent</b> (SGD) uses <em>just one</em>.</p>
+  <figure data-fig="build" data-opts='{"id":"sgd"}'>
+    <figcaption>From the full gradient to that of a single example. The yellow arrow changes with every draw.</figcaption>
+  </figure>
+  <p>It works because the arrow of a random example, \(\Gr\cl_{i_t}\), is <em>on average</em> the right one, \(\Gr\cL\). It is not guaranteed that every single step lowers the cost: we trade certain descent for steps that cost \(N\) times less.</p>
+  <p>The most used compromise lies in between: the <b>mini-batch</b>. We average the gradients over a small random group of \(B\) examples. With a single example it is SGD, very noisy and very cheap; with all of them it is full gradient descent.</p>
+  <figure data-fig="sgd">
+    <figcaption>The same regression problem, seen in the space of the two parameters. The full gradient goes down smoothly; with small batches the path is noisy but each step costs much less.</figcaption>
+  </figure>
+  <p>Averaging over a larger batch reduces the noise, makes training more stable and exploits GPUs, which are optimized for batch computations. <b>SGD gives up the precision of each step in order to take very many of them at low cost.</b></p>
+  <p>The noise is not only a price to pay. Especially in deep learning, it can help to get away from certain saddle points.</p>
+  <p>Moreover, among the many possible minima, it tends to favour those that generalize better. This is called <em>implicit regularization</em>: "regularizing" means limiting the freedom of the model so that it generalizes better (lesson 6), and here it happens without anyone asking. Finally we often stop before full convergence (<em>early stopping</em>), which is in turn a form of regularization.</p>
+  <p>A practical tip from the slides: instead of drawing the examples with replacement, it is better to <em>shuffle</em> the dataset and go through it. It improves performance and reduces the problems due to correlated data.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>When the slope does not exist</h2>
+  <p>Not all objective functions are differentiable everywhere. The absolute value \(|\Ws|\) has a corner at zero; the <em>hinge loss</em>, which we will meet with SVMs, has one where it goes from a sloping line to zero. At the corners there is not just one slope, and there is no gradient.</p>
+  <figure data-fig="hinge">
+    <figcaption>The hinge loss is zero from a certain point on and grows in a straight line before it. At the junction the two slopes do not coincide.</figcaption>
+  </figure>
+  <p>For convex functions there is a remedy. We saw that a smooth convex function always lies above its tangents. At a corner the tangent is not unique, but there are many lines passing through that point and staying below the graph. The slope \(g\) of each one is called a <b>subgradient</b>.</p>
+  <figure data-fig="subg">
+    <figcaption>The absolute value. Far from zero there is only one line that stays below the graph, with slope −1 or 1. At the corner all the slopes between −1 and 1 will do.</figcaption>
+  </figure>
+  <p>The set of all the subgradients at a point is called the <em>subdifferential</em>; where the function is smooth it contains only the gradient. The algorithm is the same as before, with any subgradient in place of the gradient: \(\Wv_{t+1}=\Wv_t-\Et\,g_t\). <b>It works, but converges more slowly</b>: at the corners there is no "best" direction, and the method must handle this ambiguity. When the function is smooth, gradient-based methods remain preferable.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>When not all points are allowed</h2>
+  <p>Sometimes the parameters cannot be wherever they like: they must stay inside a set of feasible points, which we call \(C\). In machine learning it happens often. They may have to be non-negative; have a limited overall length, so as not to grow too much; add up to 1, when they represent probabilities (the set is called the <em>simplex</em>); or each lie between a minimum and a maximum.</p>
+
+  <figure data-fig="csets">
+    <figcaption>The four constraints in the list, for two parameters. The simplex in two dimensions is a segment: the two weights are non-negative and add up to 1.</figcaption>
+  </figure>
+  <p>The trouble is that a descent step can lead outside the set. There are two routes: keeping the points feasible by construction, or allowing the violations and charging for them.</p>
+  <h3>First route: projecting</h3>
+  <p>The <b>projection</b> of a point \(\Wv\) onto \(C\), written \(\Pi_C(\Wv)\), is the nearest point of \(C\). For it to exist and be unique the set must be <em>convex</em>: taking any two of its points, the whole segment joining them belongs to it. All four sets in the figure are.</p>
+  <figure data-fig="proj">
+    <figcaption>Drag the point. Inside the set the projection coincides with the point; outside, it is the nearest point of the set.</figcaption>
+  </figure>
+  <p><b>Projected gradient descent</b> alternates two moves: an ordinary descent step, which can leave \(C\), and the projection \(\Pi_C\), which brings it back inside. All the points visited are feasible. It is practical only if projecting is cheap.</p>
+  <figure data-fig="pgd">
+    <figcaption>The feasible set is a disc, and the unconstrained minimum lies outside. Every descent step goes out; every projection brings it back in.</figcaption>
+  </figure>
+  <h3>Second route: penalizing</h3>
+  <p>Instead of forbidding exits we charge for them: a <em>penalty</em> is added to the cost, which is zero inside the set and grows as we move away. Then we minimize the total with no constraints.</p>
+  <figure data-fig="build" data-opts='{"id":"pen"}'>
+    <figcaption>The cost (pink), the penalty (orange) and their sum (yellow) as the severity grows.</figcaption>
+  </figure>
+  <p>A common choice for \(P(\Wv)\) is the squared distance from \(C\). As the severity \(\rho\) is raised, the minimum of the penalized problem approaches that of the constrained problem. It is convenient when projecting is expensive, or when small violations are accepted in exchange for a lower cost.</p>
+  <figure data-fig="penalty">
+    <figcaption>A case with a single parameter, which must stay between −1 and 1, while the cost would have its minimum at 3. The penalty is the squared distance from the allowed interval.</figcaption>
+  </figure>
+  <p><b>Constraints are handled by coming back in at every step or by paying a penalty for every exit.</b></p>
+</div></section>
+
+<section><div class="col">
+  <h2>And outside convexity?</h2>
+  <p>All the guarantees of this lesson hold for convex functions. The objective functions of neural networks are not convex, and the slides close precisely with the image of one of their landscapes: an expanse of peaks and dips.</p>
+  <figure data-fig="landscape">
+    <figcaption>A non-convex surface drawn for this page. The slides show the loss landscape of a real neural network, from Li et al., "Visualizing the loss landscape of neural nets".</figcaption>
+  </figure>
+  <p>There can be many local minima and saddle points there, different starting points lead to different solutions, and finding the global minimum is in general intractable. <b>The same descent methods are used anyway: without the guarantee of reaching the bottom, but with excellent results in practice.</b></p>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Your turn: go down blindfolded</h2>
+  <p>Gradient descent does not see the valley. At each point it knows only the slope under its feet, and must decide by itself how long to make the step. Put yourself in its place.</p>
+  <figure data-fig="lab_blind">
+    <figcaption>A parabola-shaped valley, with the bottom and the curvature drawn at random and hidden. The yellow dot is your position; the teal arrow shows which way is down and is longer the steeper the slope. At each step you move by \(\Et\) times the slope, as in the rule of the lesson. At the end the valley appears, with the path you took.</figcaption>
+  </figure>
+  <div class="ex" data-ex="2a"></div>
+  <div class="ex" data-ex="2b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Test yourself</h2>
+  <div class="quiz" data-quiz="2"></div>
+</div></section>
+
+<section><div class="col">
+  <p>If only one thing from this lesson were to stay with you: <b>once model and cost are fixed, learning is going down along the opposite of the gradient; how long to make the step is the choice that decides whether we get there.</b></p>
+  <p>In the next lesson we apply all this to the most important model of the course, the line. We will discover that there the minimum can be written with a formula, without taking even one step.</p>
+  <div class="notes">
+    <p id="n2-1"><sup>1</sup> The slides also show two other losses, Huber and Tukey, which behave like the square for small errors and grow more slowly (Huber) or stop growing (Tukey) for large errors. The comparison between the curves is presented as a trade-off between computational and statistical aspects.</p>
+    <p id="n2-2"><sup>2</sup> The slides state it precisely as follows: a function is \(\beta\)-smooth if its slope cannot change faster than \(\beta\) per unit of displacement. For a convex and \(\beta\)-smooth function, a step size not larger than \(1/\beta\) guarantees that the cost goes down at every step.</p>
+    <p id="n2-3"><sup>3</sup> For \(f(\Wv)=10\Ws_1^2+\Ws_2^2\) the eigenvalues of the matrix of second derivatives are 20 and 2: so \(\kappa=10\) and the convergence threshold is \(\Et\lt 2/20=0.1\). The step 0.105 exceeds it slightly, and this is why the steps along \(\Ws_1\) widen instead of narrowing.</p>
+  </div>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>

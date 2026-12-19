@@ -25,6 +25,8 @@ function H(tag,at,par,html){const e=document.createElement(tag);if(at)for(const 
 const C={blue:'#58C4DD',yellow:'#FFFF00',pink:'#DC75CD',green:'#83C167',orange:'#FF862F',teal:'#5CD0B3',purple:'#CAA3E8',red:'#FC6255',gray:'#8c8c8c',lg:'#c9c9c9',white:'#fff'};
 /* separatore decimale secondo la lingua della pagina: virgola in italiano, punto in inglese */
 const DEC=document.documentElement.lang==='en'?'.':',',DECT=DEC===','?'{,}':'.';
+// le due facce della moneta: testa e croce, heads e tails
+const COIN=DEC===','?['T','C']:['H','T'];
 const nf=(x,d=2)=>{if(!isFinite(x))return '∞';let s=x.toFixed(d);if(parseFloat(s)===0)s=(0).toFixed(d);return s.replace('.',DEC).replace('-','−')};
 const kn=(x,d=2)=>{let s=x.toFixed(d);if(parseFloat(s)===0)s=(0).toFixed(d);return s.replace('.',DECT)};
 const big=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');
@@ -114,7 +116,7 @@ function polyFit(xs,ys,deg,a,b){const w=lstsq(xs.map(x=>cheb(x,deg,a,b)),ys);ret
 const mse=(fn,xs,ys)=>{let s=0;for(let i=0;i<xs.length;i++){const e=ys[i]-fn(xs[i]);s+=e*e}return s/xs.length};
 
 const FIG={};
-window.__ML={DEC,DECT,FIG,K,S,H,C,nf,kn,big,clamp,rng,Plot,drag,slider,buttons,btn,player,out,legend,lstsq,cheb,polyFit,mse,KOPT,MAC};
+window.__ML={DEC,DECT,COIN,FIG,K,S,H,C,nf,kn,big,clamp,rng,Plot,drag,slider,buttons,btn,player,out,legend,lstsq,cheb,polyFit,mse,KOPT,MAC};
 })();
 (function(){
 'use strict';
@@ -2522,7 +2524,7 @@ BUILD.l10_bit={
   scene(host){const sv=Svg(host,600,250,'Una, due e tre monete: probabilità, inverso della probabilità e bit'),g=S('g',null,sv),B=226,X=[110,300,490];
     return (k,fr)=>{g.textContent='';const t=ez(clamp(fr/0.5,0,1));S('line',{x1:30,x2:570,y1:B,y2:B,stroke:'#777'},g);
       X.forEach((x,i)=>{const n=i+1,inv=Math.pow(2,n);
-        for(let j=0;j<n;j++){const cx=x+(j-(n-1)/2)*36;S('circle',{cx,cy:30,r:15,fill:C.yellow,stroke:'#000'},g);const e=lab(g,cx,35.5,'T','#000',null,15);e.style.fontWeight='700'}
+        for(let j=0;j<n;j++){const cx=x+(j-(n-1)/2)*36;S('circle',{cx,cy:30,r:15,fill:C.yellow,stroke:'#000'},g);const e=lab(g,cx,35.5,window.__ML.COIN[0],'#000',null,15);e.style.fontWeight='700'}
         lab(g,x,72,'probabilità 1/'+inv,'#ddd',null,14);
         const h0=inv*12,h1=n*30,h=k===0?h0*t:k===1?h0+(h1-h0)*t:h1,pink=k>=2||k===1&&t>0.5;
         S('rect',{x:x-27,y:B-Math.max(1.5,h),width:54,height:Math.max(1.5,h),fill:pink?C.pink:C.lg,opacity:.9},g);
@@ -4118,7 +4120,7 @@ FIG.coin=function(st){
   const svg=Svg(dr,420,300,'Quaranta lanci simulati'),cells=[];for(let i=0;i<40;i++)cells.push([S('circle',{cx:50+(i%8)*46,cy:46+Math.floor(i/8)*52,r:17,stroke:'#000'},svg),S('text',{x:50+(i%8)*46,y:52+Math.floor(i/8)*52,'text-anchor':'middle',style:'font-size:15px;font-weight:700;fill:#000'},svg)]);
   const U=(function(){const r=rng(104);return Array.from({length:40},()=>r())})();cap(dl,'<b>entropia</b> al variare di p');const cr=cap(dr,''),res=out(st);res.style.minHeight='1.7em';
   function draw(){const h=ent([pv,1-pv]);dot.setAttribute('cx',p.sx(pv));dot.setAttribute('cy',p.sy(h));ln.setAttribute('x1',p.sx(pv));ln.setAttribute('x2',p.sx(pv));let nt=0;
-    cells.forEach((c,i)=>{const t=U[i]<pv;if(t)nt++;c[0].setAttribute('fill',t?C.yellow:C.lg);c[1].textContent=t?'T':'C'});cr.innerHTML=`<b>quaranta lanci</b> di questa moneta: ${nt} teste, ${40-nt} croci`;
+    cells.forEach((c,i)=>{const t=U[i]<pv;if(t)nt++;c[0].setAttribute('fill',t?C.yellow:C.lg);c[1].textContent=window.__ML.COIN[t?0:1]});cr.innerHTML=`<b>quaranta lanci</b> di questa moneta: ${nt} teste, ${40-nt} croci`;
     res.innerHTML=`Entropia: <b>${nf(h,2)} bit</b>. `+(h>0.97?'I lanci sono il più imprevedibili possibile.':h<0.3?'Quasi sempre la stessa faccia: poca sorpresa in media.':'Una faccia esce più spesso: si indovina più di una volta su due.')}
   draw();
 };

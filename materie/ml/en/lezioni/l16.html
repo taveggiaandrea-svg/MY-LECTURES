@@ -1,0 +1,142 @@
+<article class="lesson" data-n="16" id="lezione-16" data-title="How does a network learn without labels?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lesson 16</p>
+  <h1>How does a network learn without labels?</h1>
+  <p class="desc">The autoencoder: a network that learns to copy its own input by passing through a bottleneck. And its probabilistic version, the VAE, which can also invent new data.</p>
+</div></section>
+
+<section><div class="col">
+  <p>A neural network learns by reducing the error between its output and a right answer. Without labels there is no right answer. The idea of the <b>autoencoder</b> is to use the input itself as the right answer: the network receives an image and must return the same image.</p>
+  <p>Put like this it seems useless: copying would be enough. But the network is built with a bottleneck in the middle. A first half, the <b>encoder</b>, turns the input \(\Xv\) into a vector with far fewer numbers, called the <em>code</em> or <em>latent</em> representation (that is hidden: nobody observes it directly). A second half, the <b>decoder</b>, must reconstruct the input starting only from the code: what it produces is the <em>reconstruction</em>, \(\tilde{\Xv}\).</p>
+  <figure data-fig="aeidea">
+    <figcaption>An autoencoder already trained on the simulated images of lesson 14 (12×12 grids of "0", "1" and "7"; it has never seen the ones you choose among). The image enters the encoder, becomes a code of eight numbers (the yellow bars) and the decoder reconstructs it from those alone.</figcaption>
+  </figure>
+  <p>Eight numbers are not enough to remember any 144 pixels. They are enough, though, if the images resemble each other, because then they can be described with a few characteristics: which digit it is, how tilted it is, how thick the stroke is. Nobody tells the network which characteristics to use: it finds them by itself, because they are the ones that allow the best reconstruction.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Training it</h2>
+  <p>Encoder and decoder are two networks like those of lesson 12, attached to each other. To train them we need, as always, a number to make small. We build it by following an image along its path.</p>
+  <figure data-fig="build" data-opts='{"id":"l16_ae"}'>
+    <figcaption>The objective of the autoencoder built one piece at a time, with the same network as the previous figure. At the top the path of an image: the data point (blue label), the code (yellow bars: one bar per number, pointing up if positive), the reconstruction (green label). In pink the loss: first that of this image, then, at the bottom, those of eight images, with the dashed line on their mean.</figcaption>
+  </figure>
+  <p>Read again in words: we look for the weights that minimize the mean distance between each data point and its reconstruction. It is a supervised problem in which the label of each data point is the data point itself, so it is solved with backpropagation and gradient descent, without changing anything.</p>
+  <figure data-fig="aetrain">
+    <figcaption>Now watch that minimum while it is being sought. The training of the autoencoder with eight numbers in the middle. At the bottom the mean reconstruction error (an epoch is a complete pass over the training data; on the axis they are not evenly spaced). With random weights noise comes out; after a few epochs the same blob for every image; then the network learns to tell them apart.</figcaption>
+  </figure>
+  <p>The blob of the first steps is the mean of all the images: it is the best possible answer for one who has not yet learned to use the code.</p>
+  <h3>Which loss</h3>
+  <p>It remains to decide how to measure the distance between two images. The simplest choice is the squared error: the sum of the squared differences, pixel by pixel. It is fine for any continuous data.</p>
+  <p>If the values lie between 0 and 1, like pixel intensities, the <em>binary cross-entropy</em> is often used: the loss of logistic regression (lesson 7), applied to each pixel \(j\) and added up over all \(d\) pixels.</p>
+  <div class="math-block">\[\cl(\Xv,\tilde{\Xv})=-\sum_{j=1}^{d}\Big[\Xs_j\log\tilde{\Xs}_j+(1-\Xs_j)\log(1-\tilde{\Xs}_j)\Big]\]</div>
+  <p>For each pixel there are two terms: the first weighs how much the true pixel is on, the second how much it is off. In logistic regression the true value was a label 0 or 1; here \(\Xs_j\) is an intermediate number. It works all the same, because the minimum stays where it should be: at the point where the reconstructed pixel equals the true one.</p>
+  <figure data-fig="bce1">
+    <figcaption>A single pixel. On the horizontal axis the reconstructed value, on the vertical axis the loss: in pink the binary cross-entropy, in grey the squared error; the dashed line marks the true value. Move the true value: the bottom of the pink curve follows it. The cross-entropy punishes reconstructions close to 0 or 1 much more than the squared error when they are wrong.</figcaption>
+  </figure>
+  <details class="rev"><summary>Why the minimum is at \(\tilde{\Xs}=\Xs\)</summary>
+    <p>For one pixel the loss is \(-\Xs\log\tilde{\Xs}-(1-\Xs)\log(1-\tilde{\Xs})\). The derivative with respect to \(\tilde{\Xs}\) is \(-\Xs/\tilde{\Xs}+(1-\Xs)/(1-\tilde{\Xs})=(\tilde{\Xs}-\Xs)/\big(\tilde{\Xs}(1-\tilde{\Xs})\big)\). It is zero only for \(\tilde{\Xs}=\Xs\), negative before and positive after: that is the minimum.</p>
+  </details>
+  <p>The loss also decides the last layer of the decoder. With values between 0 and 1 we put a sigmoid, which produces exactly numbers in that interval; with non-negative values without a ceiling a ReLU is used (lesson 12), which lets positive numbers through and takes negative ones to zero.</p>
+  <p>As in every network a penalty on the weights can then be added: the sum of the squares (L2) to keep them small, or of the absolute values (L1) to set many of them to zero. Another typical technique is tying the weights: the decoder uses the transposed matrices of the encoder, and the parameters to learn are halved.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>How narrow the bottleneck</h2>
+  <p>How many numbers to give the code, that is how narrow to make the <em>bottleneck</em>, is the most important choice. Too wide and the network can copy without understanding anything; too narrow and it loses information that is needed.</p>
+  <figure data-fig="bottleneck">
+    <figcaption>Three autoencoders with a single hidden layer, of 2, 8 and 32 numbers. With 2 the reconstructions are blurred and some digits get confused; with 32 they are almost perfect.</figcaption>
+  </figure>
+  <p>On the handwritten digits of MNIST, images of 784 pixels, the slides report the same trend: with 8 numbers some digits are reconstructed as different digits, with 16 they are recognizable, with 64 sharp.</p>
+  <p>The number that measures all this is the <b>reconstruction error</b> of a data point: the sum of the squared differences between the data point and its reconstruction. In symbols it is written \(\mathrm{RE}(\Xv)=\lVert\Xv-\tilde{\Xv}\rVert^2\), where the double bars denote the length of a vector (in the figures it is divided by the number of pixels).</p>
+  <p>With the decoder removed, the encoder alone is a method for reducing the dimension, like PCA. The difference is that PCA can only project onto straight directions, while the encoder uses nonlinear activations and can follow curved structures.</p>
+  <div class="quiz" data-quiz="16a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Two uses of the reconstruction error</h2>
+  <p>An autoencoder learns to reconstruct well only data similar to those it was trained on. This flaw becomes a tool for <b>anomaly detection</b>: a data point with an unusually high reconstruction error is probably different from all the others.</p>
+  <figure data-fig="anomaly">
+    <figcaption>The autoencoder trained on the digits is also shown a stylized shoe, as in the example in the slides. The decoder knows only digits and tries to reconstruct it with those.</figcaption>
+  </figure>
+  <p>The method works when anomalies are rare. If there were many in the training data, the network would learn to reconstruct those too.</p>
+  <p>The second use is the <b>denoising autoencoder</b>. In training the input is corrupted with noise, but the clean image is what must be reconstructed. Copying is no longer any use: to succeed the network must learn what real data look like.</p>
+  <figure data-fig="denoise">
+    <figcaption>An autoencoder trained this way, on test images. As input it receives only the top row.</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="col">
+  <h2>The limit: it cannot invent</h2>
+  <p>The decoder turns a code into an image. It comes naturally to use it to <em>generate</em>: choosing a code at random and seeing what comes out. With an ordinary autoencoder it works badly, because nobody asked it to organize the space of the codes.</p>
+  <p>The codes of the data occupy irregularly shaped islands; in between there are gaps where the decoder was never trained, and we do not know which region to draw from. The remedy is a variant, the <b>variational autoencoder</b> or VAE, which the figure compares straight away.</p>
+  <figure data-fig="vaelatent">
+    <figcaption>Two networks with a code of two numbers, so that it can be drawn: each coloured point is the code of an image, and the colour says which digit it is. Drag the white points: below each panel the image the decoder produces from that code appears. In the first panel, the autoencoder; in the second, the VAE. In the autoencoder the codes form islands of unpredictable shape, and in the gaps (where the point starts) the decoder gives uncertain shapes; in the VAE they fill a cloud around the origin (the circles have radius 1 and 2), and we know where to draw from.</figcaption>
+  </figure>
+  <p>In the VAE two things change.</p>
+  <p>The first: the encoder does not return a point but a <em>distribution</em>. For each data point, and for each coordinate of the code, it produces a mean \(\mu\) and a standard deviation \(\sigma\): they describe a Gaussian, that is a bell curve centred at the mean and as wide as the standard deviation. The code is drawn at random from that bell.</p>
+  <p>The decoder thus receives, for the same image, codes that are a little different each time, and must reconstruct it from all of them: a whole small region of the latent space ends up corresponding to that image, not a single point.</p>
+  <p>The second: a term is added to the loss that pushes each bell produced by the encoder towards the <em>standard Gaussian</em>, the one with mean zero and standard deviation one in every coordinate (it is written \(\mathcal N(0,I)\)). The penalty is built by looking at the ways in which a bell can differ from the standard one.</p>
+  <figure data-fig="build" data-opts='{"id":"l16_vae"}'>
+    <figcaption>The VAE loss built on one coordinate of the code. The yellow curve is the bell produced by the encoder for an image, with mean 1.5 and standard deviation 0.6; the dashed white one is the standard Gaussian. The orange arrow measures how far the bell is from zero, the two horizontal segments compare their widths; at the side the two pieces of the penalty and their total.</figcaption>
+  </figure>
+  <p>The second term has a name: it is the <em>Kullback-Leibler divergence</em> (KL, in symbols \(D_{\mathrm{KL}}\)), a measure of how much two distributions differ. In general it is not computed by hand; between two Gaussians it has the explicit formula we have just built. The first term preserves the information, the second brings order to the latent space.</p>
+  <figure data-fig="kl">
+    <figcaption>Now you try, on one coordinate of the code. In yellow the bell produced by the encoder, dashed in white the standard Gaussian. Move mean and standard deviation: the penalty grows both when the yellow curve moves away from zero, and when it becomes too narrow or too wide.</figcaption>
+  </figure>
+  <p>The two terms pull in opposite directions, and both are needed. With reconstruction alone the encoder would choose an almost zero standard deviation and we would be back to the ordinary autoencoder. With the KL alone all the images would have the same bell, the standard one, and the decoder could not tell them apart. Together they force the clouds of the different images to stay close to the origin, side by side, without gaps.</p>
+  <p>With the sign changed, this loss is called the ELBO (<em>evidence lower bound</em>): it is a lower bound on the logarithm of the probability the model assigns to the data, and minimizing the loss means raising it.</p>
+  <div class="quiz" data-quiz="16b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Getting the gradient through chance</h2>
+  <p>There is a technical obstacle. Backpropagation must know how much the output changes if \(\mu\) or \(\sigma\) is shifted slightly. But between them and the output there is a random draw, and "drawing a number" is not an operation that can be differentiated: there is no formula to follow backwards.</p>
+  <p>The <b>reparameterization trick</b> moves chance outside the network: the random number is drawn first, without using the parameters, and the network receives it like any data point.</p>
+  <figure data-fig="build" data-opts='{"id":"l16_rep"}'>
+    <figcaption>The trick built on the example in the slides, with mean 5 and standard deviation 2. On the first line the standard Gaussian (purple) and the noise drawn, the purple point; on the second the bell wanted by the encoder (yellow) and the code, the yellow point. The dashed line connects the noise to the code that derives from it.</figcaption>
+  </figure>
+  <p>The code has the same distribution as before, but now it is an ordinary formula of mean and standard deviation, with two well-defined sensitivities: with respect to the mean it is 1, with respect to the standard deviation it is \(\Eps\). The gradient can go through it.</p>
+  <figure data-fig="reparam">
+    <figcaption>Now you try, with the same starting numbers. On the first line the noise drawn (purple), on the second the resulting code (yellow). Change mean and standard deviation: the yellow point moves smoothly, with the noise fixed. The button draws new noise.</figcaption>
+  </figure>
+  <p>In practice the encoder does not produce the standard deviation but the logarithm of its square, \(\log\sigma^2\). The reason: a standard deviation must be positive, while that logarithm can be any number, and a network produces any numbers. To get \(\sigma\) back we halve the logarithm and apply the exponential.</p>
+  <h3>Generating</h3>
+  <p>Once the VAE is trained, the encoder can be set aside. To create a new data point we draw a code from the standard Gaussian and pass it to the decoder. It works because the loss pushed the codes of the real data to fill exactly that region.</p>
+  <figure data-fig="manifold">
+    <figcaption>The decoder of the VAE applied to a grid of codes. None of these images is in the data. Moving through the latent space one digit gradually turns into another.</figcaption>
+  </figure>
+  <p>In such an orderly space operations between codes also make sense. The example in the slides uses faces: code of a man with glasses, minus that of a man without, plus that of a woman, and the decoder returns a woman with glasses.</p>
+  <p>The price can be seen in the grid: the images of a VAE are a little blurred, because each code must be good for several nearby images. More recent generative models produce sharper images; the VAE remains the starting point for understanding them.</p>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Autoencoder</th><th>VAE</th></tr></thead>
+    <tbody>
+      <tr><th>The encoder produces</th><td>a vector \(\mathbf z\)</td><td>a distribution: \(\boldsymbol\mu\) and \(\boldsymbol\sigma\)</td></tr>
+      <tr><th>Loss</th><td>reconstruction</td><td>reconstruction + KL</td></tr>
+      <tr><th>Latent space</th><td>irregular, with gaps</td><td>continuous, around the origin</td></tr>
+      <tr><th>Generating new data</th><td>not reliable</td><td>natural: \(\mathbf z\sim\mathcal N(0,I)\)</td></tr>
+      <tr><th>Mainly used for</th><td>compressing, cleaning, finding anomalies</td><td>generating and interpolating</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Your turn: draw, and see what comes out</h2>
+  <p>An autoencoder reconstructs well only what resembles the data it was trained on. This one has seen only digits: draw something yourself and see how it gives it back to you.</p>
+  <figure data-fig="lab_draw">
+    <figcaption>A linear autoencoder with a code of 6 numbers, trained on 70 small images of digits of 5 × 7 squares: ten digits drawn for this page, plus six copies of each with two squares changed at random. With linear encoder and decoder the best solution coincides with the PCA of lesson 14, and that is how it is computed here. In the first panel your drawing, in the second the six numbers of the code, in the third the reconstruction.</figcaption>
+  </figure>
+  <div class="ex" data-ex="16a"></div>
+  <div class="ex" data-ex="16b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Test yourself</h2>
+  <div class="quiz" data-quiz="16"></div>
+</div></section>
+
+<section><div class="col">
+  <p>If only one thing from this lesson were to stay with you: <b>an autoencoder learns a compact representation because it must reconstruct the input through a bottleneck; a VAE adds chance to the code and a KL penalty, and so obtains an orderly latent space from which new data can be generated.</b></p>
+  <p>So far the data were always already collected. In the last two lessons the learner must also decide, and its decisions determine which data it will see.</p>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>

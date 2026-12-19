@@ -1,0 +1,211 @@
+<article class="lesson" data-n="3" id="lezione-3" data-title="Which line explains the data best?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lesson 3</p>
+  <h1>Which line explains the data best?</h1>
+  <p class="desc">Ordinary least squares (OLS): the closed formula, the geometry underneath and the probabilistic reason why the errors are squared.</p>
+</div></section>
+
+<section><div class="col">
+  <p>In lesson 2 we learned to minimize a cost in small steps. Now we apply it to the simplest model that really depends on the input: a line.</p>
+  <p>Each point below is a person: horizontally the years of education, vertically the annual income. Drag the two ends of the yellow line until it seems to you the one that describes the data best.</p>
+  <figure data-fig="line" data-opts='{}'>
+    <figcaption>When you think you have found the right line, ask yourself: right by which criterion? Then press the button and compare.</figcaption>
+  </figure>
+  <p>By eye you get close, but "by eye" is not a criterion. To say which line is best we need a number that ranks them. The rest of the lesson builds that number and finds its minimum.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Two assumptions to begin with</h2>
+  <p>We have \(N\) training data points, each a pair made of an input and its response, and we want a function that predicts the response from the input. To make the problem tractable we start from two simplifications, which we will remove later.</p>
+  <p>The first: <b>input and output are each a single number</b>. So each data point is a point and the problem can be drawn on a plane.</p>
+  <p>The second: <b>the linear approximation</b>. We call <em>regression function</em> the mean response corresponding to each input: it is what we would like to know. We assume it can be reasonably approximated by a line.</p>
+  <p>This second one is a modelling assumption. Real relationships are rarely linear, but a linear approximation is often enough: when the relationship is almost linear over the range of the observed data, when the features are transformed (polynomials, logarithms) to capture the nonlinearity, and when the linear model acts as a building block in more complex architectures.</p>
+  <p>With these two assumptions the <em>hypothesis class</em>, that is the set of models to choose from, is the family of lines. A line is determined by two numbers: how much the prediction rises for each extra unit of input, and its value when the input is zero.</p>
+  <div class="math-block">\[\Yh \;=\; \Mm\,\Xs+\Bi\]</div>
+  <p>The hat on \(\Yh\) is a reminder that it is a prediction, not the true response; \(\Mm\) is the slope (also called coefficient, or weight) and \(\Bi\) the <em>bias</em>, the intercept. With slope 3 and intercept 5, for input 10 the prediction is 3 · 10 + 5 = 35. <b>Each slope-intercept pair is a hypothesis; learning means choosing one.</b></p>
+  <figure data-fig="fan">
+    <figcaption>In the first panel twenty-eight possible lines on the data of the opening; in the second the same lines, each reduced to a point in the parameter plane. Choosing a line is choosing a point.</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="col">
+  <h2>One number for each line</h2>
+  <p>To say that one line is better than another we need a number that measures how well it explains the data. We use the mean squared error of the two previous lessons, and rebuild it here for a line, on four small data points: the inputs 1, 2, 3, 4 with responses 2, 2, 4, 4.</p>
+  <figure data-fig="build" data-opts='{"id":"l03_sse"}'>
+    <figcaption>The green points are the four data points, the yellow line is the model. The pink segments are the errors, the pink squares their costs; the table beside them gives the same numbers data point by data point.</figcaption>
+  </figure>
+  <figure data-fig="line" data-opts='{"squares":true}'>
+    <figcaption>Now you try, on the data of the opening. Each error is the vertical distance between the point and the line; its cost is the area of the square built on that distance. The cost of the line is the average area.</figcaption>
+  </figure>
+  <p>This mean is also called the <b>empirical risk</b>. "Risk" is the loss we expect when using a certain hypothesis; "empirical" means computed on the data we have.</p>
+  <p>What we would like to minimize is the <em>true</em> risk: the same mean of the squares, but over all the data that reality could produce, each weighted by its probability. We do not know that probability distribution. We only have a finite sample, and use the mean over the sample as an estimate: it is the Empirical Risk Minimization of lesson 2.</p>
+  <p>If the data are drawn independently from the same distribution, the law of large numbers says that the empirical risk approaches the true one as the data increase. <b>This is what gives hope that minimizing the error on the data seen leads to a hypothesis that works on those not seen.</b> When and how this really happens is the subject of lesson 4.</p>
+  <figure data-fig="lln">
+    <figcaption>Data simulated from a known distribution, so the true risk can be computed. The horizontal axis is on a logarithmic scale.</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="col">
+  <h2>The bottom of the bowl is found by hand</h2>
+  <p>We look for the slope and the intercept with the lowest cost. It helps to look at the cost as a function of those two numbers: a height above each point of the parameter plane.</p>
+  <figure data-fig="surface">
+    <figcaption>In the second panel each point of the plane is a line: the colour is its cost, from the lowest (dark) to the highest. Drag the yellow point and watch the corresponding line in the first panel. The bowl has a single bottom.</figcaption>
+  </figure>
+  <p>The cost is a strictly convex function of the two parameters, so it has a unique global minimum.<sup><a href="#n3-1">1</a></sup> And from lesson 2 we know that for a convex function it is enough to find the point where the gradient is zero.</p>
+  <p>The gradient here has two components: how much the cost changes when the intercept is shifted slightly, and how much it changes when the slope is shifted slightly. Let us compute them on the four data points from before, starting from the trial line, and then require them to be zero.</p>
+  <figure data-fig="build" data-opts='{"id":"l03_norm"}'>
+    <figcaption>The yellow line is the current one, the dashed orange one is the same line after a small push; the arrows show how much each prediction moves. The white cross is the point of the means, the teal triangle the final slope.</figcaption>
+  </figure>
+  <figure data-fig="slices">
+    <figcaption>The same two sensitivities on the data of the opening. They are two sections of the bowl: one moving only the slope, the other only the intercept. The partial derivatives are the slopes of the two tangents.</figcaption>
+  </figure>
+  <details class="rev"><summary>The steps leading to the formula for m*</summary><div class="in">
+    <p>Setting the two derivatives to zero (and removing the factor \(2/N\)):</p>
+    <div class="math-block">\[\Mm\sum_i\Xs_i^2+\Bi\sum_i\Xs_i-\sum_i\Xs_i\Yy_i=0 \qquad\quad \Mm\sum_i\Xs_i+N\Bi-\sum_i\Yy_i=0\]</div>
+    <p>From the second, \(\Bi=\bar{\Yy}-\Mm\bar{\Xs}\). Substituting into the first and using \(\sum_i\Xs_i=N\bar{\Xs}\):</p>
+    <div class="math-block">\[\Mm\Big(\sum_i\Xs_i^2-N\bar{\Xs}^2\Big)=\sum_i\Xs_i\Yy_i-N\bar{\Xs}\bar{\Yy}\]</div>
+    <p>Now it is enough to observe that \(\sum_i(\Xs_i-\bar{\Xs})^2=\sum_i\Xs_i^2-N\bar{\Xs}^2\) and that \(\sum_i(\Xs_i-\bar{\Xs})(\Yy_i-\bar{\Yy})=\sum_i\Xs_i\Yy_i-N\bar{\Xs}\bar{\Yy}\): dividing gives the formula.</p>
+  </div></details>
+  <p>The two "sensitivity equal to zero" equations are the <b>normal equations</b> of simple linear regression. For quadratic objectives like this one, setting the partial derivatives to zero is a necessary and sufficient condition for optimality: the point found is the global minimum. No descent step, no learning rate: two formulas.</p>
+  <h3>What the two formulas say</h3>
+  <p>The formula for the intercept says that the regression line always passes through the point of the means: the best line goes through the centre of the cloud.</p>
+  <figure data-fig="line" data-opts='{"ols":true,"dragPts":true}'>
+    <figcaption>Here the line is always the least squares one and it is the data that move: drag a point. The line always passes through the cross, the point of the means.</figcaption>
+  </figure>
+  <p>The one for the slope reads better if we divide top and bottom by the number of data points. On top appears the <em>covariance</em>, which measures how much input and response move away from their means together; below, the <em>variance</em> of the input, which measures how much the input scatters around its own.</p>
+  <div class="math-block">\[\Mm^*=\frac{\mathrm{Cov}(\Xs,\Yy)}{\mathrm{Var}(\Xs)}\]</div>
+  <p><b>The slope is the ratio between how much input and response vary together and how much the input varies on its own.</b> If they are positively correlated the slope is positive, if negatively it is negative, if they are uncorrelated it is zero: a horizontal line.</p>
+  <figure data-fig="covrect">
+    <figcaption>Drag the data. The green rectangles push the slope up, the red ones down; the points far from the mean have larger rectangles and so count more.</figcaption>
+  </figure>
+  <div class="quiz" data-quiz="3a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>With more than one variable the formula keeps its shape</h2>
+  <p>Let us remove the first assumption. Each data point now has several features, say \(d\): we collect them in a vector \(\Xv_i\). In place of the single slope we need a weight for each feature, and the weights too sit in a vector, \(\Wv\). The prediction is the sum of each feature times its weight:</p>
+  <div class="math-block">\[\Yh_i\;=\;\Wv^\top\Xv_i\;=\;\sum_{j=1}^{d}\Ws_j\,\Xs_{ij}\]</div>
+  <p>The notation \(\Wv^\top\Xv_i\) is just the compact way of writing that sum. With two features equal to 3 and 4 and weights 2 and 0.5, the prediction is 2 · 3 + 0.5 · 4 = 8.</p>
+  <figure data-fig="plane2">
+    <figcaption>With two features the model is a plane and the errors are the vertical distances from the plane. With more features it can no longer be drawn, but the algebra is the same.</figcaption>
+  </figure>
+  <p>And the intercept? It is absorbed with a trick: to each data point we add a fake feature that is always 1, placed first. Its weight is multiplied by 1 and added: it is the intercept. From here on we assume this has already been done.</p>
+  <p>To handle all the data together we stack them. The <b>design matrix</b> \(\Xm\) is a table with one row per data point and one column per feature; \(\Yv\) is the vector of all the responses. The predictions on all the data are then written with a single product, \(\Xm\Wv\).</p>
+  <figure data-fig="matmul">
+    <figcaption>An example with four data points and two features. Press a row of \(\Xm\): each prediction is the dot product between that row and the weights.</figcaption>
+  </figure>
+  <p>The cost too can be written compactly. Subtracting the predictions from the responses leaves the vector of errors, and the sum of the squares of its components is the square of its length, which is written with double bars:<sup><a href="#n3-3">3</a></sup></p>
+  <div class="math-block">\[\cL(\Wv)\;=\;\sum_{i=1}^{N}(\Yy_i-\Wv^\top\Xv_i)^2\;=\;\lVert\Yv-\Xm\Wv\rVert_2^2\]</div>
+  <p>Minimizing the cost means making the vector of errors as short as possible. The route is the same as before: one sensitivity for each weight, all equal to zero. Let us do it again on the four data points from before, written as a table.</p>
+  <figure data-fig="build" data-opts='{"id":"l03_mat"}'>
+    <figcaption>The two blue columns are the design matrix of the four data points: the column of 1s and the column of inputs. In yellow the predictions with the current weights, in green the responses, in pink the errors.</figcaption>
+  </figure>
+  <p>The last line holds if \(\Xm^\top\Xm\) is invertible. <b>It is the same formula as the scalar case, written for vectors</b>: it works identically with two features or with two hundred.</p>
+  <details class="rev"><summary>How the gradient is computed</summary><div class="in">
+    <p>We expand the square, using \(\lVert z\rVert_2^2=z^\top z\):</p>
+    <div class="math-block">\[\cL(\Wv)=(\Yv-\Xm\Wv)^\top(\Yv-\Xm\Wv)=\Yv^\top\Yv-2\,\Yv^\top\Xm\Wv+\Wv^\top\Xm^\top\Xm\Wv\]</div>
+    <p>Then two identities are needed: \(\nabla_{\Wv}(a^\top\Wv)=a\) for every vector \(a\), and \(\nabla_{\Wv}(\Wv^\top A\Wv)=2A\Wv\) for every symmetric matrix \(A\). Since \(\Xm^\top\Xm\) is symmetric:</p>
+    <div class="math-block">\[\Gr\cL(\Wv)=-2\Xm^\top\Yv+2\Xm^\top\Xm\Wv=2\Xm^\top(\Xm\Wv-\Yv)\]</div>
+  </div></details>
+  <p>Once the weights are found, what does the model predict on the training data? Just multiply the design matrix by the weights just found:</p>
+  <div class="math-block">\[\hat{\Yv}=\Xm\Wv^*=\Xm(\Xm^\top\Xm)^{-1}\Xm^\top\Yv=H\Yv\]</div>
+  <p>Everything in front of \(\Yv\) is a single matrix, which depends only on the features: it is called \(H\), the <em>hat matrix</em>, because it "puts the hat" on the responses, that is it turns the observed ones into the predicted ones.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Least squares is a projection</h2>
+  <p>The formula has a geometric reading. Think of the responses as a single vector in a space with one coordinate for each data point: with a thousand data points, a thousand dimensions. Each column of the design matrix is also a vector of that space.</p>
+  <p>Any prediction is obtained by combining the columns, each multiplied by its weight. All the points reachable this way form the <b>column space</b>: it has as many dimensions as there are features, usually far fewer than the data. It is a thin subspace inside a huge space.</p>
+  <p>In general the vector of responses does not lie in that subspace: there is no exact linear relationship between features and output. The best we can do is find the nearest point of the subspace.</p>
+  <figure data-fig="projy">
+    <figcaption>The smallest possible case: two data points and a single feature, so the column space is a line in the plane. Move the weight: the distance from the vector of responses is smallest exactly when the residual is perpendicular to the line.</figcaption>
+  </figure>
+  <p>That nearest point is the <b>orthogonal projection</b> of the responses onto the column space. The normal equations say exactly this: each column, multiplied by the vector of residuals, gives zero.</p>
+  <div class="math-block">\[\Xm^\top(\Yv-\hat{\Yv})\;=\;\mathbf 0\]</div>
+  <p>A zero dot product between two vectors means they are perpendicular: the vector of residuals is orthogonal to every column of the design matrix. <b>Least squares regression finds the orthogonal projection of the vector of outputs onto the space spanned by the features.</b></p>
+</div></section>
+
+<section><div class="col">
+  <h2>When the formula breaks</h2>
+  <p>Everything depends on being able to invert \(\Xm^\top\Xm\), a square matrix with one row and one column for each feature. There are three important cases in which we cannot.</p>
+  <p>The first is <b>perfect multicollinearity</b>: two or more features are perfectly correlated, and the columns of the design matrix are not linearly independent. If for example the first feature is always twice the second, what is taken off the weight of one can be given back to the other: infinitely many weight vectors give the same predictions, and the solution is not unique.</p>
+  <p>The second is <b>redundant encoding</b>, the problem announced in lesson 1. With one-hot encoding, if we include an indicator for every category <em>and</em> the intercept, the indicators add up to 1, which is exactly the intercept column.</p>
+  <p>The third is the <b>high-dimensional regime</b>: when there are more features than data points, as often happens with images or genomic data, the matrix is necessarily singular, that is not invertible.</p>
+  <figure data-fig="collin">
+    <figcaption>Two features, so two weights. With uncorrelated features the bowl has a clear bottom; the more correlated they are, the more it stretches into a channel.</figcaption>
+  </figure>
+  <p>In the figure of the projection this corresponds to a simple fact: the projection exists and is unique anyway, but there are several ways of writing it as a combination of the columns.</p>
+  <p>There are three remedies. The first is <b>ridge regularization</b>: before inverting, a small positive number \(\Rl\) is added to all the elements on the diagonal of \(\Xm^\top\Xm\). The matrix becomes positive definite, hence invertible, and the operation is equivalent to penalizing the \(\ell_2\) norm of the weights (lesson 6): it is the second slider of the figure.</p>
+  <p>The second is <b>feature selection</b>: the redundant or highly correlated ones are removed. The third is <b>dimensionality reduction</b>: the features are projected into a smaller space, for example with PCA, a technique from the unsupervised part of the course.</p>
+  <p><b>The closed formula requires the features to carry really distinct information.</b></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Formula or descent?</h2>
+  <p>Even when the formula works, computing it has a cost. Let us call \(N\) the number of data points and \(d\) that of the features. There are four steps, and two dominate.</p>
+  <p>Forming \(\Xm^\top\Xm\) requires a number of operations of the order of \(Nd^2\); inverting it, of the order of \(d^3\). With a thousand features the cube alone is a billion operations.</p>
+  <p>The other two steps weigh much less: forming \(\Xm^\top\Yv\) costs of the order of \(Nd\), the final multiplication of \(d^2\).</p>
+  <p>The alternative is the gradient descent of lesson 2: we start from any weights and take a step the opposite way to the gradient, the one in the previous box divided by \(N\) because here the mean is used. The step size \(\Et\) shortens the step.</p>
+  <div class="math-block">\[\Wv_{t+1}\;=\;\Wv_t-\frac{2\Et}{N}\,\Xm^\top(\Xm\Wv_t-\Yv)\]</div>
+  <p>Each iteration costs only of the order of \(Nd\) and requires no inversion. In return the learning rate must be tuned and many iterations may be needed.</p>
+  <figure data-fig="cost3">
+    <figcaption>Orders of magnitude of the number of operations, without constants: \(Nd^2+d^3\) for the closed formula, \(T\cdot Nd\) for \(T\) iterations of gradient descent. When \(d\) grows, the term \(d^3\) becomes prohibitive.</figcaption>
+  </figure>
+  <p>The rule of thumb in the lecture notes is this. The <b>closed formula</b> is convenient when the features are moderate in number (below a thousand is usually safe), \(\Xm^\top\Xm\) is well conditioned, the exact solution is needed and the data fit in memory.</p>
+  <p><b>Iterative methods</b> (GD or SGD) are convenient when the features are very many (more than ten thousand), the data are very many (more than a million), \(\Xm^\top\Xm\) is ill conditioned or singular, an approximate but fast solution is acceptable, or the data arrive in sequence.</p>
+
+  <p><b>The closed formula is exact but scales badly with the number of features; descent is approximate but scales.</b> Many libraries, such as scikit-learn, choose by themselves based on the size of the problem.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Why squares, of all things?</h2>
+  <p>So far the squared error has been a choice: we took it and minimized it. But there is a deeper reason, which comes from probability.</p>
+  <p>Let us change the question. Instead of "which weights give the smallest error?", let us ask: <em>which weights make the data we observed most probable?</em> The weights that answer this question are called the <b>maximum likelihood estimator</b> (MLE); the "likelihood" is the probability of the observed data, seen as a function of the weights.</p>
+  <p>To use it we must say how the data are generated. The standard assumption in regression is that the response is the linear prediction plus Gaussian noise, that is bell-shaped, independent from one data point to the next:</p>
+  <div class="math-block">\[\Yy_i=\Wv^\top\Xv_i+\Eps_i,\qquad \Eps_i\sim\mathcal N(0,\Sg^2)\]</div>
+  <p>The second expression says that the noise \(\Eps_i\) has zero mean and variance \(\Sg^2\): \(\Sg\) is the width of the bell. Adding a constant to a Gaussian only moves its centre, so each response has its own bell, centred on the prediction. Let us see what probability it assigns to the four data points from before.</p>
+  <figure data-fig="build" data-opts='{"id":"l03_mle"}'>
+    <figcaption>On each data point the bell centred on the line is drawn in purple, vertically. The white bar is the density at the height of the point: the farther the point is from the line, the shorter it is. Beside it, the same numbers and the two pieces of the logarithm.</figcaption>
+  </figure>
+  <figure data-fig="line" data-opts='{"lik":true}'>
+    <figcaption>Now you try, on the data of the opening. Drag the line: the log-likelihood is highest exactly where the sum of squares is lowest, whatever the width \(\Sg\) of the bell.</figcaption>
+  </figure>
+  <p>Moving to the logarithm is not just a convenience. Sums are easier to differentiate than products, and above all we avoid multiplying tiny numbers: with many data points the product of the densities becomes so small that a computer can no longer represent it.</p>
+  <figure data-fig="logsum">
+    <figcaption>Standard Gaussian noise. The curve is the base-10 logarithm of the product of the first \(N\) densities: it falls in a straight line, and around \(10^{-323}\) the product can no longer be represented.</figcaption>
+  </figure>
+  <p>To sum up: the weights that maximize the log-likelihood are the same that minimize the sum of squares. The notation \(\arg\max\) denotes the weights at which the maximum is reached, and \(\arg\min\) those of the minimum.</p>
+  <div class="math-block">\[\arg\max_{\Wv}\ \log p(\Yv\mid\Xm,\Wv)\;=\;\arg\min_{\Wv}\ \sum_{i=1}^{N}(\Yy_i-\Wv^\top\Xv_i)^2\]</div>
+  <p><b>Linear regression with squared error is the maximum likelihood estimate when the noise is Gaussian.</b> Squaring is what the Gaussian bell imposes.</p>
+  <p>Changing the assumption about the noise changes the loss. Laplace noise (a peaked distribution, with heavier tails than the Gaussian) leads to the \(\ell_1\) loss, that is the MAE of lesson 2. Heavy-tailed distributions motivate robust losses, which give less weight to outliers.<sup><a href="#n3-2">2</a></sup></p>
+  <figure data-fig="noise2loss">
+    <figcaption>In the first panel two assumptions about the noise. In the second the minus logarithm of each density, up to constants: it is the loss that follows from it.</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Your turn: how much does a single point count?</h2>
+  <p>Least squares squares the errors: a point far from the line weighs much more than many points close to it. Here you feel it under your fingers.</p>
+  <figure data-fig="lab_pull">
+    <figcaption>Eight white points made up for the exercise and a pink point to drag. The yellow line is the least squares line on all nine points, recomputed at every movement; the dashed grey one is the line without the pink point. The pink segment is the error of the dragged point, the green star is the target.</figcaption>
+  </figure>
+  <div class="ex" data-ex="3a"></div>
+  <div class="ex" data-ex="3b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Test yourself</h2>
+  <div class="quiz" data-quiz="3"></div>
+</div></section>
+
+<section><div class="col">
+  <p>If only one thing from this lesson were to stay with you: <b>the least squares line is three things at once: the minimum of a convex bowl, the orthogonal projection of the outputs onto the space of the features, and the most likely estimate if the noise is Gaussian.</b></p>
+  <p>A line, though, can only be a line. In the next lesson we give it a way to bend, and discover that a more powerful model is not always less wrong.</p>
+  <div class="notes">
+    <p id="n3-1"><sup>1</sup> The lecture notes leave the question to the reader ("do you see why?"). The answer lies in the rules of lesson 2: each term \((\Mm\Xs_i+\Bi-\Yy_i)^2\) is the convex function \(z^2\) composed with an affine function of the parameters, and a sum of convex functions is convex. The convexity is strict when the \(\Xs_i\) are not all equal; if they were, the denominator of \(\Mm^*\) would be zero.</p>
+    <p id="n3-2"><sup>2</sup> The lecture notes also hint at a link with information theory, which will come back later: the negative log-likelihood can be read as a <em>cross-entropy</em> between the distribution of the observed data and that of the model, and minimizing it is equivalent to minimizing the Kullback-Leibler divergence between the two.</p>
+    <p id="n3-3"><sup>3</sup> Here the cost is the sum of the squares, without dividing by \(N\) as in the section on the line: the minimum point is the same, because dividing by a positive constant does not move it.</p>
+  </div>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>

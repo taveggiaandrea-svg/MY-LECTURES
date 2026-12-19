@@ -1,0 +1,257 @@
+<article class="lesson" data-n="1" id="lezione-1" data-title="What does it mean for a machine to learn?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lesson 1</p>
+  <h1>What does it mean for a machine to learn?</h1>
+  <p class="desc">Data, models and errors: the minimal vocabulary of the course, and a first algorithm that decides by looking at the neighbours.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Below there are two hundred points, each with a label: orange or blue. The white point is new and has no label.</p>
+  <p>Drag it around. In each position, what colour would you say it is?</p>
+  <figure data-fig="knn" data-opts='{"k":1}'>
+    <figcaption>The white point takes the colour of the nearest labelled point. Nobody wrote the rule that separates the two regions: it was obtained from the examples.</figcaption>
+  </figure>
+  <p>You probably answered by looking at who was around, and the figure does the same. Keep two things in mind that we will come back to at the end: in the regions where the colours mix the answer changes with every small shift, and among the blue points there is now and then an isolated orange one that brings its own little island with it.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Learning means improving with experience</h2>
+  <p>The most quoted definition is by Arthur Samuel, who in 1959 was working on a program able to improve by itself at draughts: machine learning is the field of study that gives a computer the ability to learn <em>without being explicitly programmed</em>.</p>
+  <p>"Learning", though, is still vague: how do we check whether it has happened? In 1997 Tom Mitchell, author of a widely used textbook on the subject, makes it verifiable. Three things are needed: a <b>task</b> to perform, an <b>experience</b> to draw on and a <b>performance measure</b>, that is a number saying how well the task is performed.</p>
+  <p>A program <b>learns</b> if, as it accumulates experience, that number improves. Without the measure there would be no way of telling: it is what turns "it seems better" into a statement that can be checked.</p>
+  <p>In the opening figure the task is to give the point a colour, the experience is the two hundred points already coloured, the measure is the fraction of colours guessed right.</p>
+  <figure data-fig="tradml">
+    <figcaption>The program here is a rule with a threshold. In traditional programming you write the threshold: drag it. In machine learning the data go in with their labels and the threshold comes out: drag an example and the rule rewrites itself.</figcaption>
+  </figure>
+  <p><b>The product of machine learning is a function, that is a model, obtained from the data instead of written by hand.</b></p>
+  <p>How much of the program to leave to the data is in turn a choice, and it has changed over time. The slides compare two ways of building a system that recognizes what is in an image.</p>
+  <figure data-fig="pipes">
+    <figcaption>In the first scheme a person decides which characteristics of the image matter and only the last block is learned. In the second all the blocks have parameters adjusted by the data. In yellow what is learned.</figcaption>
+  </figure>
+  <p>What "convex" means, and why it makes so much difference, is the subject of lesson 2.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Three ingredients: data, model, algorithm</h2>
+  <p>The process is automatic, but it always has three components: the <b>data</b>, the <b>mathematical model</b> (a family of functions with parameters to adjust) and the <b>learning algorithm</b>, which adjusts the parameters using the data. This phase is called <em>training</em>, and the data it uses are the <em>training data</em>.</p>
+  <p>To "adjust" we need to know towards what. So we define an objective function that encodes what we care about, and the question becomes an optimization problem: the answer lies at its minimum (or maximum). How that minimum is found is the subject of lesson 2.</p>
+  <h3>Data are vectors</h3>
+  <p>We assume that the data can be read by a computer and represented in numerical form: a table in which each row is an example and each column a characteristic. Often some translation is needed. The slides show this table:</p>
+  <figure>
+    <div class="scroll"><table>
+      <thead><tr><th>Name</th><th>Gender</th><th>Degree</th><th>Postcode</th><th>Age</th><th>Annual salary</th></tr></thead>
+      <tbody>
+        <tr><td>Aditya</td><td>M</td><td>MSc</td><td>W21BG</td><td>36</td><td>89563</td></tr>
+        <tr><td>Bob</td><td>M</td><td>PhD</td><td>EC1A1BA</td><td>47</td><td>123543</td></tr>
+        <tr><td>Chloé</td><td>F</td><td>BEcon</td><td>SW1A1BH</td><td>26</td><td>23989</td></tr>
+      </tbody>
+    </table></div>
+    <div class="scroll"><table>
+      <thead><tr><th>Gender ID</th><th>Degree</th><th>Latitude</th><th>Longitude</th><th>Age</th><th>Salary (thousands)</th></tr></thead>
+      <tbody>
+        <tr><td>−1</td><td>2</td><td>51.5073</td><td>0.1290</td><td>36</td><td>89.563</td></tr>
+        <tr><td>−1</td><td>3</td><td>51.5074</td><td>0.1275</td><td>47</td><td>123.543</td></tr>
+        <tr><td>+1</td><td>1</td><td>51.5071</td><td>0.1278</td><td>26</td><td>23.989</td></tr>
+      </tbody>
+    </table></div>
+    <figcaption>The first three rows of the example in the slides. The name disappears, the gender becomes ±1, the degree a number, the postcode two coordinates. Each person is now a vector of six numbers.</figcaption>
+  </figure>
+  <p><b>Which characteristics to keep and how to translate them depends on domain knowledge</b>: it is a choice of whoever builds the model, not of the algorithm.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>With the answers, without answers, with rewards</h2>
+  <p>Take an electrocardiogram trace. To teach a program to recognize anomalies, the machine learning approach is to ask cardiologists to <em>label</em> many traces, and let the algorithm adjust the model until its predictions agree with the labels.</p>
+  <figure data-fig="ecg">
+    <figcaption>Schematic traces, drawn for this page: they are not real electrocardiograms. The three labels are those of the example in the slides.</figcaption>
+  </figure>
+  <p>Each training data point is therefore a pair (input, output): the trace and the heart condition read from it. This is <b>supervised learning</b>: the algorithm is "supervised" by the expert and tries to imitate them. The real aim, though, is another: to make accurate predictions on unlabelled traces, that is to <em>generalize</em> beyond the training data.</p>
+  <p>In the symbols we will use throughout the course: we call \(\Xs\) the input and \(\Yy\) the desired output. The <em>training set</em> is a list of pairs of this kind, and behind it there is an unknown function \(\Ff\) that produces the output from each input. The task is to find a good approximation of it, one that also works on the <em>test data</em>: those not used for training.<sup><a href="#n1-2">2</a></sup></p>
+  <p>The names change from one book to another. The inputs are also called <em>features</em>, <em>predictors</em>, <em>attributes</em>; the outputs also <em>targets</em>, <em>responses</em>, <em>labels</em>.</p>
+  <p>The name of the problem depends instead on the type of output. If it is discrete, that is a category, we speak of <b>classification</b>. If it is continuous, of <b>regression</b>. If it is the probability of an event, of <b>probability estimation</b>.</p>
+
+  <figure data-fig="outtypes">
+    <figcaption>The same type of input, three types of output. In yellow the model: a step between two categories, a curve, a probability rising from 0 to 1.</figcaption>
+  </figure>
+  <p>The classic example of classification is the Iris dataset: 150 iris flowers, 50 for each of three species (versicolor, virginica, setosa). The features are four measurements in centimetres (length and width of the sepal and of the petal), the target is the species.</p>
+  <figure data-fig="iris">
+    <figcaption>A stylized flower drawn from the four measurements, for the four rows shown in the slides. The slides use photographs of the flowers; here the drawing is rebuilt from the numbers.</figcaption>
+  </figure>
+  <figure>
+    <div class="scroll"><table>
+      <thead><tr><th style="color:var(--blue)">Sepal.Length</th><th style="color:var(--blue)">Sepal.Width</th><th style="color:var(--blue)">Petal.Length</th><th style="color:var(--blue)">Petal.Width</th><th style="color:var(--green)">Species</th></tr></thead>
+      <tbody>
+        <tr><td>4.3</td><td>3.0</td><td>1.1</td><td>0.1</td><td>setosa</td></tr>
+        <tr><td>5.0</td><td>3.3</td><td>1.4</td><td>0.2</td><td>setosa</td></tr>
+        <tr><td>7.7</td><td>3.8</td><td>6.7</td><td>2.2</td><td>virginica</td></tr>
+        <tr><td>5.5</td><td>2.5</td><td>4.0</td><td>1.3</td><td>versicolor</td></tr>
+      </tbody>
+    </table></div>
+    <figcaption>Four rows of the dataset, as in the slides: four columns of features (in blue, the inputs) and one of targets (in green, the output). The underlying assumption is that the target can be explained by a combination of the features.</figcaption>
+  </figure>
+  <div class="quiz" data-quiz="1a"></div>
+  <h3>The other two ways</h3>
+  <p>In <b>unsupervised learning</b> there are no outputs. The goal is to learn a more efficient representation of the inputs: to compress them, or to group them (<em>clustering</em>).</p>
+  <p>The slides give a tiny example of compression: a table with four columns X, Y, W, Z in which W is always 1, and so is useless, and the remaining points actually lie on a two-dimensional plane. Two of the techniques the slides mention we will meet in the second part of the course: k-means, for grouping, and Principal Component Analysis, for compressing.</p>
+  <figure data-fig="plane3d">
+    <figcaption>The ten rows of the example in the slides, without the W column. In all of them Z = 15 − X − Y: it is the equation of the plane on which the points lie.</figcaption>
+  </figure>
+  <p>In <b>reinforcement learning</b> nobody says which the right move was: you try, and you receive a reward or not. Each data point records four things: the situation you were in, the action chosen, the situation you ended up in and the reward received.</p>
+  <p>The goal is an optimal <em>policy</em>: a rule that in each situation chooses the action that pays most in the long run.<sup><a href="#n1-3">3</a></sup></p>
+  <figure data-fig="rlgrid">
+    <figcaption>A minimal example: a grid with a goal worth +1. At each step the agent records where it started from, what it did, where it arrived and what it received.</figcaption>
+  </figure>
+  <p><b>The difference between the three families is what comes with each data point: the right answer, nothing, or a reward.</b> The next lessons all stay in the first.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>What if a data point is not a number?</h2>
+  <p>Features and targets can be of four types: <b>numerical</b> (any real number, such as a height), <b>integer</b> (a count), <b>categorical</b> (one item chosen from a finite list, such as the species of a flower) and <b>binary</b> (0 or 1).</p>
+  <p>Most algorithms can only handle numerical features. There are exceptions (decision trees use integers and categories without problems), but usually we must choose an <em>encoding</em>, that is a way of turning categories into numbers.</p>
+  <h3>Why numbering them is not enough</h3>
+  <p>The first idea that comes to mind is the simplest: if the categories are "a", "b" and "c", we write 1, 2 and 3. Let us try it on a made-up case, in which the mean response is 5 for "a", 1 for "b" and 4 for "c", and use a linear model: one that multiplies the input number by a weight and adds a constant.</p>
+  <figure data-fig="enc2">
+    <figcaption>The same data with two encodings. In the first panel, with the numbers 1, 2, 3, the model can only draw a line and gets all three categories wrong. In the second, with one position per category, each category has its own level.</figcaption>
+  </figure>
+  <p>With the integers we told the model two things that are not true: that the categories have an order ("c" is worth more than "b", which is worth more than "a") and that they are equally spaced. A linear model takes those numbers seriously, and cannot give "b" a lower value than both the others.</p>
+  <p><b>A category is not a quantity: numbering it invents an order that is not in the data.</b></p>
+  <h3>One position per category</h3>
+  <p>The remedy is to expand the feature: one position for each category. With three mutually exclusive categories the feature becomes a vector of three numbers, all zero except a 1 in the position of the right category: "b" becomes (0, 1, 0).</p>
+  <p>Each position answers a question ("is it a?", "is it b?", "is it c?") and is treated as a feature in its own right, with its own weight. It is <b>one-hot</b> encoding.</p>
+  <figure data-fig="encode">
+    <figcaption>The same category in the two encodings of the slides. In one-hot exactly one element is 1; in dummy encoding there is one position fewer and one category, the reference one, becomes the vector of all zeros.</figcaption>
+  </figure>
+  <h3>Why a second one exists, then</h3>
+  <p>One-hot has a hidden flaw. Its positions always add up to 1, and almost all linear models already have a constant term, the intercept. The two things say the same information twice.</p>
+  <p>Let us go back to the example. The model predicts intercept plus weight of the category. With intercept 0 and weights 5, 1, 4 the predictions are right. But they are also right with intercept 4 and weights 1, −3, 0. And with any other intercept, as long as the same number is taken off the three weights.</p>
+  <figure data-fig="redund">
+    <figcaption>Move the intercept: the weights adapt and the predictions do not change. There are infinitely many equally good solutions.</figcaption>
+  </figure>
+  <p>When there are infinitely many solutions the algorithm has no way of choosing one, and the methods that solve a system, such as linear regression, get stuck: it is the case of the "singular matrix" that we will meet again in lesson 3.</p>
+  <p><b>Dummy</b> encoding removes one position: with three categories two are left, and the excluded category acts as the reference. Now there is only one solution, and it reads well: the intercept is the value of the reference category, and each weight is the difference from it.</p>
+  <p><b>One-hot is the natural encoding; dummy is the same thing without the duplicate that sends linear models into crisis.</b></p>
+  <p>From here on, unless stated otherwise, the features are numerical.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>There is an error that no model can remove</h2>
+  <p>Before asking how a good model is built it helps to know how good it can become. The answer is: not perfect, and for a reason that does not depend on the model.</p>
+  <p>To see it we need two objects. The first is a description of how the data come about: a true rule, plus something the features do not see. The second is our estimate of that rule. Let us build them one at a time, and then measure how wrong the estimate is.</p>
+  <figure data-fig="build" data-opts='{"id":"l01_irr"}'>
+    <figcaption>The white curve is the true rule, the green points the data, the purple segments the noise on each data point. The yellow line is the estimate. At input 7 the pink segment is the distance between estimate and true rule; the purple dots are the responses that could occur for that input.</figcaption>
+  </figure>
+  <p>There are two assumptions about the noise: it has zero mean and is independent of the features. The "expected squared error" is the mean of the squared error over all the data that could occur, not only over those we have.</p>
+  <p>The first piece is <em>reducible</em>: it depends on how close the estimate is to the true rule, and with a better model it goes down. <b>The second is irreducible: even knowing the true rule exactly, the variance of the noise remains.</b></p>
+  <figure data-fig="errsplit">
+    <figcaption>Now you try. The purple segments are the noise: the distance between each data point and the true curve. The pink segment is the distance between the true curve and the estimate, at the chosen point.</figcaption>
+  </figure>
+  <h3>How an estimate is built</h3>
+  <p>Looking for the estimate among all possible functions is hopeless: there are too many. So we restrict the search to a simple family. The simplest is the <b>linear model</b>: each feature is multiplied by its own weight, and the results are added to a constant.</p>
+  <div class="math-block">\[\Yy \;\approx\; \Be_0+\sum_{i=1}^{p}\Be_i\,\Xs_i\]</div>
+  <p>Here \(p\) is the number of features, \(\Be_0\) the constant and the other \(\Be_i\) the weights. With two features, for example, only three numbers are left to choose: this is the gain. They are estimated by fitting the model to the training data.</p>
+  <p>The slides apply it to simulated data in which income depends on years of education and seniority. The linear model is a plane: predicted income equal to a constant, plus a weight times the years of education, plus a weight times the seniority. On the same data a more flexible model produces a wavy surface that passes closer to the points.</p>
+  <figure data-fig="surf2">
+    <figcaption>Simulated data, as in the slides. The pink segments are the errors on the training data: with the flexible model they are shorter. Whether it is also better on new data is another matter.</figcaption>
+  </figure>
+  <p>Which of the two is better? There are many regression algorithms, and choosing involves trade-offs:</p>
+  <p>The first is <b>accuracy versus interpretability</b>: linear models are easy to read, more complex ones often are not. The second is <b>good fit versus too much or too little fit</b> (<em>over-fit</em> and <em>under-fit</em>: we define them two sections from here): how do we tell when the fit is right? The third is <b>parsimony versus black box</b>: a simple model, with few variables, is often preferred to one that uses them all.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>How do we measure whether a model is good?</h2>
+  <p>We must measure how well the predictions agree with the observed data, and we need a single number. The first thing to do is choose a <b>loss function</b> (or error function): the rule that turns the errors into that number.</p>
+  <p>For regression the standard example is the <b>mean squared error</b>, MSE for short. On each data point we take the difference between the right answer and the prediction, square it so that being off above or below weighs the same, and take the mean over all \(n\) data points:</p>
+  <div class="math-block">\[\cL_{\text{MSE}} \;=\; \frac1n\sum_{i=1}^{n}\big(\Yy_i-\Fh(\Xs_i)\big)^2\]</div>
+  <p>If a model is off by 1 on three data points and by 3 on the fourth, the MSE is (1 + 1 + 1 + 9) / 4 = 3. Lesson 2 rebuilds this formula one piece at a time.</p>
+  <p>But the mean over which data? The aim is a model that generalizes to examples never seen. So we need a set of <em>test</em> observations, <b>not</b> used for training: the same mean is computed on those, and we choose the model for which it is lowest.</p>
+  <p>In the figure below the white curve is the true rule, the points are noisy training data and the yellow curve is the model. Increase the flexibility and watch what happens to the two errors.</p>
+  <figure data-fig="flex">
+    <figcaption>In the first panel the model on the training data. In the second the training MSE (grey) and test MSE (red) for each level of flexibility: the first always goes down, the second goes down and then back up. The dashed line is the variance of the noise, the irreducible error.</figcaption>
+  </figure>
+  <p><b>The training error does not say how good the model is: it always goes down, even when the model is learning the noise.</b> The test error instead has a minimum, and never stays below the irreducible error.<sup><a href="#n1-4">4</a></sup></p>
+  <p>For classification the difference between answer and prediction makes no sense: "setosa minus virginica" is not a number. So we count how many times the prediction is wrong. The typical loss is the <em>error rate</em>, the fraction of wrong classifications:</p>
+  <div class="math-block">\[\frac1n\sum_{i=1}^{n}\mathbb 1\big[\Yy_i\neq\Yh_i\big]\]</div>
+  <p>The symbol \(\mathbb 1[\cdot]\) is 1 when what is inside the brackets is true and 0 otherwise: here it is 1 on every data point for which the predicted category differs from the right one. With 3 mistakes on 20 data points the error rate is 0.15. Here too what counts is the performance on test observations not used in training.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Three sets, three errors</h2>
+  <p>In practice we proceed as follows. We start from labelled data and set aside a subset, the <b>validation set</b>: roughly 20%. The remaining 80% is the <b>training set</b>.</p>
+  <figure>
+    <div class="split" role="img" aria-label="Split of the labelled data: 80% training, 20% validation, plus a test set of new data">
+      <div style="flex:8;background:#c9c9c9">Training · 80%</div>
+      <div style="flex:2;background:#FF862F">Validation · 20%</div>
+      <div style="flex:2.4;background:#FC6255;margin-left:.6rem">Test · new data</div>
+    </div>
+    <figcaption>The labelled data are split into training and validation. The test set is made of new data, on which the final assessment takes place.</figcaption>
+  </figure>
+  <p>With the training set the weights of the model are learned; the validation set is <b>not</b> used for training. Usually we do not train just one model: we try several algorithms, or the same algorithm with different <em>hyperparameters</em> (the knobs the algorithm does not adjust by itself), or both.</p>
+  <p>Then all the trained models are evaluated on the validation set and we choose the one with the lowest validation error. Only at the end is the chosen model tried on a test set of <b>new</b> data: it is the final assessment, and typically the labels of those data are not available.</p>
+  <p>Three different errors come out. The <b>training error</b> is the fraction of the training set classified wrongly. The <b>validation error</b> is the fraction of the validation set classified wrongly, and is used to choose model and hyperparameters. The <b>test error</b> is the one on the test set, and it is the one you are judged by.</p>
+  <p>When the validation or test error gets worse, the possible causes have a name. To understand them we first need a third term: <b>outliers</b> are points with atypical labels, for example a rich borrower who defaulted anyway.</p>
+  <p>We have <b>overfitting</b> when the model becomes too sensitive to outliers or to other spurious patterns: it also learns what is in the data by chance. The more outliers there are, the more the risk grows. We have <b>underfitting</b> in the opposite case: the model is not flexible enough to capture the patterns that are really there.</p>
+  <figure data-fig="tript">
+    <figcaption>Three classifiers trained on the same two hundred points as the opening. The first is never wrong on training, but on test it is wrong more often than the second; the third is wrong a lot on both.</figcaption>
+  </figure>
+  <p><b>Overfitting and underfitting are both enemies of generalization</b>: lesson 4 is devoted to understanding where they come from.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Back to the neighbours</h2>
+  <p>The algorithm of the opening figure has a name: <b>nearest neighbour</b>. The basic idea: if a new point is close to a training point, its answer should resemble that of that point.</p>
+  <p>The simplest version, 1-NN, looks for the nearest training point and copies its label. You have already seen its flaw in the opening: a single point with an atypical label brings an island with it. The remedy is to let several neighbours vote; their number is written \(\Kk\). Let us build the two rules on eighteen points.</p>
+  <figure data-fig="build" data-opts='{"id":"l01_knn"}'>
+    <figcaption>The white point is the one to classify, the others are the training points with their colour. The segments are the distances; the dashed circle of the last step encloses the three nearest points.</figcaption>
+  </figure>
+  <p>The general recipe, <b>k-NN</b>, is therefore this: we compute the distances from all the training points, keep the \(\Kk\) nearest and let them decide. In classification by majority vote; in regression, where the answer is a number, with the mean of their answers.</p>
+  <figure data-fig="knn" data-opts='{"k":1,"regions":true,"errors":true}'>
+    <figcaption>Now you try. The same figure as the opening, with the decision regions coloured and the error on training and test for each \(\Kk\). With \(\Kk=1\) the training error is zero and the boundary is jagged; with a very large \(\Kk\) the boundary becomes too rigid.</figcaption>
+  </figure>
+  <p>Move \(\Kk\) and watch the chart of the errors. With a single neighbour every training point is the nearest to itself: the accuracy on training is perfect, but generalization is poor. It is overfitting. With very many neighbours even very distant points vote and the boundary ignores the shape of the data. It is underfitting. <b>The best \(\Kk\) lies in between, and it is found with the validation set, not with the training set.</b></p>
+  <h3>How k is chosen, in practice</h3>
+  <p>Not by looking at the training set: there \(\Kk=1\) always wins, since it is never wrong. We need the recipe of the previous section.</p>
+  <p>Of the 200 labelled points 40 are set aside: they are the validation set. With the other 160 the classifier is built, once for each value of \(\Kk\). Then each one is made to classify the 40 points set aside, whose true colour we know, and we count how many it gets wrong.</p>
+  <figure data-fig="valbars">
+    <figcaption>Each orange bar is a value of \(\Kk\): its height says how many of the 40 validation points it got wrong. We choose the lowest bar. The red bar is that same classifier, put to the test on the test points.</figcaption>
+  </figure>
+  <p>The red bar is often a little higher than the chosen one. The reason is that among many values of \(\Kk\) we took the one for which the 40 points went best, partly through skill and partly through luck. On the test points the luck does not repeat.</p>
+  <p><b>This is why the final verdict is given on data that took part in no choice.</b> Press "Shuffle": with only 40 validation points, the winning \(\Kk\) changes from one split to another.</p>
+  <p>The slides add three remarks. k-NN is a <em>non-parametric</em> method: it does not summarize the data in a fixed number of parameters, it keeps them all and consults them at every prediction. Looking at the decision boundaries, as you have just done, helps to understand how a classifier behaves.</p>
+  <p>The third is the most practical: <b>feature normalization</b> is important. The distance adds up different features, and a feature measured on a much larger scale than the others would end up deciding on its own who is close.</p>
+
+  <figure data-fig="scale">
+    <figcaption>Sixteen people described by age and salary. Drag the white point: with the original units the salary decides everything.</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Your turn: recognize the problem, then do k-NN yourself</h2>
+  <p>Before closing, two things to do with your hands. Recognizing the type of problem is the first step of every project: the question is always what the learner receives.</p>
+  <figure data-fig="lab_sort">
+    <figcaption>Six problems made up for the exercise. For each one choose the type of learning; when it is right, the reason appears below.</figcaption>
+  </figure>
+  <p>Then the classifier of the opening. k-NN prepares nothing in advance: for each new point it measures the distances from all the data and lets the nearest ones vote. Do it yourself.</p>
+  <figure data-fig="lab_knn">
+    <figcaption>Simulated data: 13 points per class and a white point to classify. Tap the three points nearest to it; after the check a dashed circle appears that reaches the third neighbour. The distances in the drawing are the true ones, because the two axes have the same scale.</figcaption>
+  </figure>
+  <div class="ex" data-ex="1a"></div>
+  <div class="ex" data-ex="1b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Test yourself</h2>
+  <div class="quiz" data-quiz="1"></div>
+</div></section>
+
+<section><div class="col">
+  <p>If only one thing from this lesson were to stay with you: <b>a model is judged on the data it has not seen. The training error always goes down with flexibility; the test error goes down and then back up.</b></p>
+  <p>One practical question remains open. We said that learning means minimizing an objective function: but how, concretely, do we find the minimum of a function with thousands of parameters?</p>
+  <div class="notes">
+    <p id="n1-1"><sup>1</sup> In the slides the two schemes are called "Good Old Fashion AI" and "Deep Learning".</p>
+    <p id="n1-2"><sup>2</sup> The slides denote the targets by \(t_i\); here \(\Yy_i\) is used for consistency with the following lessons.</p>
+    <p id="n1-3"><sup>3</sup> In the slides each data point is the quadruple \(\langle x, a, x', r\rangle\) (situation, action, new situation, reward) and the optimal policy is written \(\pi^*(x)=\arg\max_a Q^*(x,a)\), where \(Q^*\) is a function to be estimated. The problems mentioned are Markov Decision Process, Partially Observable MDP and Stochastic Games; the techniques, Q-learning and policy-gradient methods.</p>
+    <p id="n1-4"><sup>4</sup> On a single finite test set the error can happen to fall slightly below \(\mathrm{Var}(\Eps)\) by chance; on average it does not.</p>
+  </div>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>

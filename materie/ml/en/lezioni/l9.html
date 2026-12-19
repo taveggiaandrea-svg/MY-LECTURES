@@ -1,0 +1,167 @@
+<article class="lesson" data-n="9" id="lezione-9" data-title="How do you separate what a line cannot separate?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lesson 9</p>
+  <h1>How do you separate what a line cannot separate?</h1>
+  <p class="desc">The dual form and kernels: getting curved boundaries by working in spaces with very many dimensions, without ever computing their coordinates.</p>
+</div></section>
+
+<section><div class="col">
+  <p>One class is at the centre, the other all around it. No line separates them, and no soft margin can fix that. But watch what happens when a third feature is added, computed from the first two: \(\Xs_1^2+\Xs_2^2\), the squared distance from the centre.</p>
+  <figure data-fig="ring">
+    <figcaption>Each point rises to a height equal to \(\Xs_1^2+\Xs_2^2\). The central points stay low, the outer ones rise: in three-dimensional space a plane separates them.</figcaption>
+  </figure>
+  <p>It is the idea of the basis functions of lesson 4: a <b>feature map</b> \(\Ph\) turns each input \(\Xv\) into a vector \(\Ph(\Xv)\) with more coordinates, and the model stays linear in that new space. A flat boundary up there corresponds to a curved boundary in the starting space.</p>
+  <h3>The calculation soon becomes unsustainable</h3>
+  <p>Usually we do not know in advance which feature is needed, so we add them all: the squares, the pairwise products, the cubes and so on.</p>
+  <figure data-fig="kdim">
+    <figcaption>How many features are needed to have all the products up to a certain degree, starting from \(d\) features. The vertical axis is logarithmic.</figcaption>
+  </figure>
+  <p>Computing and storing millions of coordinates for each data point is too expensive. In this lesson we see how to get the same result without ever building \(\Ph(\Xv)\). The first step is to look at the SVM from another angle.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>The SVM seen from the data</h2>
+  <p>The problem of lesson 8 looks for a weight vector, with one coordinate per feature. With a huge feature map, the unknowns become millions. There is however an equivalent formulation, called the <b>dual</b>, which looks for a number \(\Al_i\) for each data point: as many unknowns as there are data points, not as there are features.</p>
+  <p>We do not derive it. We give it, on the scale used in the course notes, only to see what it looks like:</p>
+  <div class="math-block">\[\max_{\boldsymbol{\Al}}\ \sum_{i=1}^{N}\Al_i-\frac{1}{2\Rl N^2}\sum_{i=1}^{N}\sum_{j=1}^{N}\Al_i\Al_j\,\Yy_i\Yy_j\,(\Xv_i^\top\Xv_j)\qquad\text{with}\quad 0\le\Al_i\le\frac{1}{\Rl N},\quad \sum_{i=1}^{N}\Al_i\Yy_i=0\]</div>
+  <p>There is no need to read all of it. Look at two things: each coefficient lies between zero and a maximum ceiling, and the data enter only in the last factor, the dot product between two points. We come back to this shortly.</p>
+  <p>Once the coefficients are found, how do we get back to the boundary? The weights are rebuilt by adding up the data, each multiplied by its coefficient and by its label:</p>
+  <div class="math-block">\[\Wv^*=\frac{1}{\Rl N}\sum_{i=1}^{N}\Al_i^*\,\Yy_i\,\Xv_i\]</div>
+  <p>So the coefficient says how much its data point weighs in the solution. And in the solution many coefficients are exactly zero: the data points with a positive coefficient are precisely the support vectors of lesson 8.</p>
+  <figure data-fig="svtypes">
+    <figcaption>The soft-margin SVM of lesson 8, with each point marked according to its coefficient. No ring: coefficient zero, the point does not count. Yellow ring: on the edge of the street, coefficient between zero and the ceiling. Pink ring: inside the street or on the wrong side, coefficient at the ceiling.</figcaption>
+  </figure>
+  <p>The points with no ring could be removed without changing anything. Those on the edge fix the position and direction of the boundary. Those with the coefficient at the ceiling are the points that violate the margin: the ceiling is there precisely to prevent a single outlier from weighing as much as it likes.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>The same happens with ridge</h2>
+  <p>The dual form is not a peculiarity of SVMs. Let us take the ridge regression of lesson 6, mean squared error plus penalty on the weights, written as \(\tfrac1N\lVert\Yv-\Xm\Wv\rVert^2+\Rl\lVert\Wv\rVert^2\). Its solution can be written in two equivalent ways, where \(I_d\) and \(I_N\) are identity matrices as large as the number of features and the number of data points:</p>
+  <div class="math-block">\[\Wv^*=(\Xm^\top\Xm+\Rl N I_d)^{-1}\Xm^\top\Yv\;=\;\Xm^\top\underbrace{(\Xm\Xm^\top+\Rl N I_N)^{-1}\Yv}_{\boldsymbol{\Al}^*}\]</div>
+  <p>The first way is that of lesson 6. In the second, the weights are the data matrix (transposed) times a vector with one number per data point. Written out:</p>
+  <div class="math-block">\[\Wv^*=\Xm^\top\boldsymbol{\Al}^*=\sum_{i=1}^{N}\Al_i^*\,\Xv_i\]</div>
+  <p>Again a sum of the data, each with its own coefficient: as in the SVM.</p>
+  <details class="rev"><summary>Why the two formulas coincide</summary>
+    <p>For any two matrices \(P\) and \(Q\) of compatible dimensions we have \(P(QP+I)=PQP+P=(PQ+I)P\). If the two matrices in brackets are invertible, multiplying on the left by \((PQ+I)^{-1}\) and on the right by \((QP+I)^{-1}\) gives \((PQ+I)^{-1}P=P(QP+I)^{-1}\). Choosing \(P=\Xm^\top\) and \(Q=\tfrac{1}{\Rl N}\Xm\) we arrive at \((\Xm^\top\Xm+\Rl N I_d)^{-1}\Xm^\top=\Xm^\top(\Xm\Xm^\top+\Rl N I_N)^{-1}\).</p>
+  </details>
+  <h3>Why the weights are a combination of the data</h3>
+  <p>Let us take the simplest case: a single data point with two features. The prediction, weights times features, depends only on the part of the weights that points in the direction of the data point. Any perpendicular component does not change the prediction, but lengthens the weight vector and makes it pay more penalty. So it never pays.</p>
+  <figure data-fig="span">
+    <figcaption>The plane of the weights. All the weights on the pink line give the exact prediction for the data point \(\Xv\) (blue arrow). The hollow point is one of these; the shortest lies along \(\Xv\). The ridge solution (yellow point) is always a multiple of \(\Xv\).</figcaption>
+  </figure>
+  <p>With many data points the same holds: the solution lies in the space spanned by the data, that is among the vectors obtained by adding up the data with coefficients. The <b>representer theorem</b> says that this holds for any problem of the form "mean loss plus penalty on the squared length of the weights", whatever the loss: there is always an optimal solution that is a combination of the data.</p>
+  <h3>When it pays</h3>
+  <p>The two formulas cost differently. The first inverts a matrix as large as the number of features \(d\), the second one as large as the number of data points \(N\).</p>
+  <figure data-fig="dualcost">
+    <figcaption>Number of operations, in order of magnitude, of the two formulas: \(d^3+Nd^2\) for the one in the weights, \(N^3+dN^2\) for the one in the data.</figcaption>
+  </figure>
+  <p>With few features and many data points the form in the weights is cheaper. With very many features and few data points the one in the data is cheaper: its cost hardly depends on the number of features. And that is exactly the situation a feature map puts us in.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>The kernel trick</h2>
+  <p>The dual form is cheap even with very many features. One obstacle remains: to use it, it still seems necessary to build the features of each data point. To see that this is not so, let us follow what is really needed to make a prediction on a new point, with three data points and their coefficients.</p>
+  <figure data-fig="build" data-opts='{"id":"l9_dots"}'>
+    <figcaption>The prediction rewritten in three moves. In blue the three data points and the new point, in yellow the coefficients and the weights, in white the dot products of each data point with the new point, in orange the same numbers passed through a kernel.</figcaption>
+  </figure>
+  <p>The same holds for finding the coefficients: in the dual formulas of ridge and of the SVM the data enter only through the dot products between pairs of points. With a feature map \(\Ph\), therefore, all that is needed is one number for each pair: the dot product between their features.</p>
+  <p>A <b>kernel function</b> is a function of two points that returns that number directly, without going through the features:</p>
+  <div class="math-block">\[\Ka(\Xv,\Xv')=\Ph(\Xv)^\top\Ph(\Xv')\]</div>
+  <p>That such a shortcut exists is not obvious. An example: with three features, take the square of the dot product. Expanding the square we discover that it is the dot product of two vectors with six coordinates, the squares and the pairwise products of the starting features:</p>
+  <div class="math-block">\[\Ka(\Xv,\Xv')=(\Xv^\top\Xv')^2\qquad\Longleftrightarrow\qquad\Ph(\Xv)=\big[\Xs_1^2,\ \Xs_2^2,\ \Xs_3^2,\ \sqrt2\,\Xs_1\Xs_2,\ \sqrt2\,\Xs_1\Xs_3,\ \sqrt2\,\Xs_2\Xs_3\big]\]</div>
+  <figure data-fig="ktrick">
+    <figcaption>Two routes to the same number. In the first panel the six features of each vector are built and their dot product is taken. In the second a dot product with three terms and a square. Press the button to change vectors: the two yellow numbers always coincide.</figcaption>
+  </figure>
+  <p>Here the saving is small, six coordinates against three. But as the degree and the number of features are raised the long way grows as in the figure at the beginning, while the shortcut stays a dot product and a power. <b>We work in a huge space while paying the price of the small one.</b></p>
+  <div class="quiz" data-quiz="9a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Three kernels to know</h2>
+  <p>The <b>linear kernel</b> is the usual dot product: no transformation. The <b>polynomial kernel</b> raises it to a power \(p\), and corresponds to all the products of degree \(p\) between the features:</p>
+  <div class="math-block">\[\text{linear:}\ \ \Ka(\Xv,\Xv')=\Xv^\top\Xv'\qquad\qquad\text{polynomial:}\ \ \Ka(\Xv,\Xv')=(\Xv^\top\Xv')^p\]</div>
+  <p>The third is the most used, the <b>RBF kernel</b>, or Gaussian kernel. It does not come from a list of features but from a different idea: measuring directly how similar two points are.</p>
+  <figure data-fig="build" data-opts='{"id":"l9_rbf"}'>
+    <figcaption>The RBF kernel built in three moves, as a function of the distance between the two points: first the squared distance (blue), then with the sign changed and multiplied by \(\Gk\) (pink), finally the exponential (yellow). The white dots are the three distances of the example: 0, 1 and 3. At the end, dashed, the bells for two other values of \(\Gk\).</figcaption>
+  </figure>
+  <p>The kernel can therefore be read as a measure of similarity. Computing it for every pair of data points and writing the results in a table, with one row and one column for each data point, gives the <b>kernel matrix</b> \(K\). It is the only thing the algorithm sees of the data.</p>
+  <figure data-fig="gram">
+    <figcaption>In the first panel twelve points in two groups, in the second their RBF kernel matrix: the lighter a cell, the more similar the two corresponding points are considered. With a large \(\Gk\) each point resembles only itself; with a small \(\Gk\) everyone resembles everyone.</figcaption>
+  </figure>
+  <p>Replacing the dot product with a kernel inside the dual SVM gives the <em>kernel SVM</em>. To classify a new point the weights are no longer needed: the support vectors are enough.</p>
+  <figure data-fig="build" data-opts='{"id":"l9_score"}'>
+    <figcaption>The score of a new point (white) with three support vectors: an orange one of class +1 and two blue ones of class −1. The dashed lines are the distances. The bars are the votes: to the right for class +1, to the left for class −1. The white bar at the bottom is the final score.</figcaption>
+  </figure>
+  <figure data-fig="ktrio">
+    <figcaption>The same data, the same algorithm, three kernels. The colour of the background is the predicted class. With the linear kernel the boundary is a line and cannot work; with the other two it becomes a closed curve.</figcaption>
+  </figure>
+  <h3>What γ does</h3>
+  <p>With the RBF kernel each support vector "votes" for its class in its surroundings, and \(\Gk\) decides how wide the surroundings are.</p>
+  <figure data-fig="rbfsvm">
+    <figcaption>Two half-moon classes. With a large \(\Gk\) each point affects only its immediate neighbours and the boundary becomes jagged around the individual data points: overfitting. With a small \(\Gk\) the boundary becomes almost a line: underfitting.</figcaption>
+  </figure>
+  <p>\(\Gk\) and \(\Rl\) are two hyperparameters, and are chosen together with cross-validation (lesson 5).</p>
+  <h3>Regression too</h3>
+  <p>The same swap works for ridge. In the dual formula the matrix of dot products between the data gives way to the kernel matrix, and in the prediction each dot product with the new point gives way to a kernel:</p>
+  <div class="math-block">\[\boldsymbol{\Al}^*=(K+\Rl N I_N)^{-1}\Yv\qquad\qquad \Yh(\Xs)=\sum_{i=1}^{N}\Al_i^*\,\Ka(\Xs_i,\Xs)\]</div>
+  <p>With the RBF kernel the prediction is a sum of "bells" centred on the data, each as high as its coefficient.</p>
+  <figure data-fig="kridge">
+    <figcaption>Ridge with RBF kernel on nine points. Each blue curve is the contribution of one data point, a bell multiplied by its coefficient; the yellow curve is their sum, that is the prediction.</figcaption>
+  </figure>
+  <details class="rev"><summary>Optional: the space of the RBF kernel has infinitely many dimensions</summary>
+    <p>With a single feature, \(\Ka(\Xs,\Xs')=e^{-\Gk(\Xs-\Xs')^2}=e^{-\Gk \Xs^2}\,e^{-\Gk \Xs'^2}\,e^{2\Gk \Xs\Xs'}\). Expanding the last factor with the series \(e^{u}=\sum_{k\ge0}u^k/k!\) gives \(\sum_{k\ge0}\frac{(2\Gk)^k}{k!}\Xs^k\Xs'^k\). So \(\Ka(\Xs,\Xs')=\Ph(\Xs)^\top\Ph(\Xs')\) with \(\Ph(\Xs)=e^{-\Gk \Xs^2}\big[1,\ \sqrt{2\Gk/1!}\,\Xs,\ \sqrt{(2\Gk)^2/2!}\,\Xs^2,\ \dots\big]\): a vector with infinitely many coordinates. Yet the kernel is computed with a single exponential.</p>
+  </details>
+</div></section>
+
+<section><div class="col">
+  <h2>Not every function is a kernel</h2>
+  <p>New kernels are built from known ones: the sum of two kernels with non-negative coefficients is a kernel, and so is their product. But any function of two points will not do: there must exist a feature map of which it is the dot product.</p>
+  <p>The <b>Mercer conditions</b> let us check this without finding the feature map. The first: the function must be symmetric, that is swapping the two points does not change the value. The second: for any set of points, and any choice of a number \(c_i\) for each point, we must have</p>
+  <div class="math-block">\[\sum_{i=1}^{N}\sum_{j=1}^{N}c_i\,c_j\,\Ka(\Xv_i,\Xv_j)\ \ge\ 0\]</div>
+  <p>A kernel matrix with this property is called <em>positive semidefinite</em>. The reason is geometric. If the kernel really is a dot product, that sum is the squared length of a vector: the one obtained by adding up the features of the points, each multiplied by its \(c_i\). And a squared length cannot be negative.</p>
+  <figure data-fig="mercer">
+    <figcaption>For three candidate functions, the value of the sum above for three hundred random choices of the numbers \(c_i\), on seven points taken at random. One negative value is enough to rule the candidate out.</figcaption>
+  </figure>
+  <p>There is also a practical consequence: if the kernel matrix is positive semidefinite, the matrix \(K+\Rl N I_N\) of the ridge formula can always be inverted, and the dual problem has a solution.</p>
+</div></section>
+
+<section class="recap"><div class="col">
+  <h2>Lessons 5 to 9 in a table</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Lesson</th><th>Concept</th><th>Idea</th><th>Formula</th></tr></thead>
+    <tbody>
+      <tr><td>5</td><td>Hold-out and Hoeffding</td><td>The error on data set aside estimates the true error, with an uncertainty that falls like \(1/\sqrt{N_{te}}\)</td><td>\(\sqrt{\log(2/\delta)/(2N_{te})}\)</td></tr>
+      <tr><td>5</td><td>Cross-validation</td><td>Each data point acts as test once; we average over \(\Kk\) rounds</td><td>\(\tfrac1{\Kk}\sum_{j}\text{err}_j\)</td></tr>
+      <tr><td>6</td><td>Ridge</td><td>Penalty on the squares: all the weights shrink, unique solution</td><td>\(\cL(\Wv)+\Rl\lVert\Wv\rVert_2^2\)</td></tr>
+      <tr><td>6</td><td>Lasso</td><td>Penalty on the absolute values: many weights become zero</td><td>\(\cL(\Wv)+\Rl\lVert\Wv\rVert_1\)</td></tr>
+      <tr><td>7</td><td>Logistic regression</td><td>Linear score, sigmoid, log loss; the boundary is a line</td><td>\(P(\Yy=1\mid\Xv)=\sigma(\Wv^\top\Xv)\)</td></tr>
+      <tr><td>7</td><td>Evaluation</td><td>Two types of error: recall, precision, ROC curve, F1</td><td>\(\frac{TP}{TP+FN},\ \frac{TP}{TP+FP}\)</td></tr>
+      <tr><td>8</td><td>SVM</td><td>The boundary with the widest street; slack for those who violate it</td><td>\(\tfrac{\Rl}{2}\lVert\Wv\rVert^2+\tfrac1N\sum_i\Sl_i\)</td></tr>
+      <tr><td>8</td><td>Hinge loss</td><td>Zero beyond the margin, linear before it</td><td>\(\max\{0,1-\Yy\,\Wv^\top\Xv\}\)</td></tr>
+      <tr><td>9</td><td>Dual form</td><td>The weights are a combination of the data; only dot products are needed</td><td>\(\Wv^*=\sum_i\Al_i\Xv_i\)</td></tr>
+      <tr><td>9</td><td>Kernel</td><td>Dot product in a large space, computed in the small one</td><td>\(\Ka(\Xv,\Xv')=\Ph(\Xv)^\top\Ph(\Xv')\)</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Your turn: to each dataset its kernel</h2>
+  <p>The kernel decides which shapes the boundary can take. One that is too poor does not separate the data; one that is too rich always separates them, but risks chasing the noise. The right choice is the simplest one that is enough.</p>
+  <figure data-fig="lab_kernel">
+    <figcaption>Three simulated datasets: two clouds, a disc inside a ring, two half-moons. For each one choose the kernel; the classifier is the kernel ridge regression seen in the lesson, and we look at the sign of the prediction. The colour of the background is the predicted class, the white line the boundary, the red rings the points that are wrong. The kernels are in order of flexibility: linear, polynomial of degree 2, RBF with \(\Gk=2\).</figcaption>
+  </figure>
+  <div class="ex" data-ex="9a"></div>
+  <div class="ex" data-ex="9b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Test yourself</h2>
+  <div class="quiz" data-quiz="9"></div>
+</div></section>
+
+<section><div class="col">
+  <p>If only one thing from this lesson were to stay with you: <b>many linear models can be rewritten using only dot products between the data; replacing the dot product with a kernel gives curved boundaries without ever building the new features.</b></p>
+  <p>This lesson closes the block on linear models and their extensions. The course continues with a completely different family: decision trees, which split the data with a series of questions, and entropy, which is used to choose which questions to ask.</p>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>

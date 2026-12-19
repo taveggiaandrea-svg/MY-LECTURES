@@ -252,7 +252,11 @@ function coriandoli(node){
       if(p.sh){c.beginPath();c.arc(0,0,p.s/2,0,7);c.fill()}else c.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);c.restore()});
     if(k<1.3)requestAnimationFrame(fr);else cv.remove()})(performance.now());
 }
-const parseNum=v=>{v=String(v).trim().replace(/\s|%|€/g,'').replace('−','-');if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(v))v=v.replace(/\./g,'');v=v.replace(',','.');return v===''||isNaN(+v)?null:+v};
+// in italiano il punto separa le migliaia (1.250) e la virgola i decimali; nelle pagine inglesi il contrario (1,250 e 0.035).
+// readNum legge secondo una delle due convenzioni, parseNum secondo quella della pagina; l'esercizio accetta la risposta giusta anche se scritta nell'altra (24,5 in una pagina inglese)
+const readNum=(v,en)=>{v=String(v).trim().replace(/\s|%|€|\$/g,'').replace('−','-');if(en){if(/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(v))v=v.replace(/,/g,'')}else if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(v))v=v.replace(/\./g,'');v=v.replace(',','.');return v===''||isNaN(+v)?null:+v};
+const pageEn=()=>document.documentElement.lang==='en';
+const parseNum=v=>readNum(v,pageEn());
 const exKey=(id,s)=>{let h=5381;for(const c of s.q+'|'+s.f.map(f=>f.l+f.a).join('|'))h=(h*33^c.charCodeAt(0))>>>0;
   return 'ex|'+(location.pathname.split('/').filter(Boolean)[0]||'')+'|'+id+'|'+h.toString(36)};
 /* esercizio numerico: una o più caselle, tolleranza, suggerimento, soluzione */
@@ -266,8 +270,8 @@ function esercizio(root,s){
   const fb=el('div','fb');fb.setAttribute('aria-live','polite');root.append(grid,row,fb);
   const sol=()=>'<div class="expl"><b>'+UI.exSol+'.</b> '+s.s+'</div>';
   function go(user){
-    const v=ins.map(o=>parseNum(o.i.value));if(v.some(x=>x===null)){if(user)fb.innerHTML=UI.exEmpty;return}
-    let ok=true;ins.forEach((o,k)=>{const good=Math.abs(v[k]-o.f.a)<=(o.f.t===undefined?Math.max(1e-9,Math.abs(o.f.a)*.005):o.f.t);ok=ok&&good;
+    const v=ins.map(o=>parseNum(o.i.value)),w=ins.map(o=>readNum(o.i.value,!pageEn()));if(v.some(x=>x===null)){if(user)fb.innerHTML=UI.exEmpty;return}
+    let ok=true;ins.forEach((o,k)=>{const tol=o.f.t===undefined?Math.max(1e-9,Math.abs(o.f.a)*.005):o.f.t,good=[v[k],w[k]].some(x=>x!==null&&Math.abs(x-o.f.a)<=tol);ok=ok&&good;
       o.m.textContent=good?'✓':'✗';o.m.className='exm '+(good?'ok':'no');o.i.classList.toggle('no',!good)});
     if(ok){root.classList.add('done');fb.innerHTML='<b>'+UI.exRight+'</b>'+sol();if(user){coriandoli(root);try{localStorage.setItem(key,JSON.stringify(ins.map(o=>o.i.value)))}catch(e){}progresso()}}
     else{fb.innerHTML='<b>'+UI.exWrong+'</b> '+s.h+' ';const rv=el('button','rev',UI.reveal);rv.type='button';rv.onclick=()=>{fb.innerHTML='<b>'+UI.exWrong+'</b> '+s.h+sol();renderMath(fb)};fb.append(rv)}

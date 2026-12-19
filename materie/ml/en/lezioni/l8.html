@@ -1,0 +1,107 @@
+<article class="lesson" data-n="8" id="lezione-8" data-title="Among all the lines that separate, which one to choose?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lesson 8</p>
+  <h1>Among all the lines that separate, which one to choose?</h1>
+  <p class="desc">Support Vector Machines: looking for the boundary that passes as far as possible from the data, and what to do when a perfect boundary does not exist.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Lesson 7 closed with a problem: if two classes are separable, there are infinitely many lines that separate them without errors. On the training data they are all equally perfect. Are they on new data too?</p>
+  <figure data-fig="manylines">
+    <figcaption>Rotate and shift the boundary. The yellow band is the widest "street" that can be drawn around the boundary without touching any point.</figcaption>
+  </figure>
+  <p>A boundary that grazes the points of one class leaves little room for the unexpected: a new data point that is only slightly different is enough to end up on the wrong side. A boundary that passes in the middle, far from both classes, is more cautious. <b>Support Vector Machines (SVMs) choose the boundary with the widest street.</b></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Measuring the distance from the boundary</h2>
+  <p>To make the idea of a street precise we need a number that says, for each point, how far it is from the boundary and whether it is on the right side. First two conventions. The classes are now called +1 and −1 instead of 1 and 0: we will soon see why this helps. And the intercept is written \(\Bi\), kept separate from the weights \(\Wv\).</p>
+  <p>We start from the score of lesson 7: weights times features, plus the intercept. On the boundary it is zero, on one side it is positive and on the other negative. On its own, though, it is not enough, and the number we are looking for is built in three moves.</p>
+  <figure data-fig="build" data-opts='{"id":"l8_margin"}'>
+    <figcaption>The margin built on two points: A (orange, class +1) and B (blue, class −1). The white line is the boundary, the yellow arrow is the direction of the weights, the pink segments are the distances from the boundary. At the end the yellow band is the street, twice as wide as the smallest margin.</figcaption>
+  </figure>
+  <p>This is what the labels +1 and −1 are for: a single formula for both classes. The <b>margin</b> of a point is its distance from the boundary, positive if it is on the right side. The <b>margin of the classifier</b> is the smallest of the margins of the points, that is the distance of the nearest point: half the width of the street.</p>
+  <figure data-fig="distance">
+    <figcaption>Now you try. Drag the white point: the pink segment is its distance from the boundary, positive on the side the yellow arrow of the weights points towards, negative on the other. Then move the slider: multiplying weights and intercept by the same number changes the score, but not the boundary nor the distance.</figcaption>
+  </figure>
+  <h3>Why a wide margin protects</h3>
+  <p>Suppose every data point is measured with a small error: the true point can be anywhere within a distance \(r\) of the observed one.</p>
+  <figure data-fig="noise">
+    <figcaption>The same data with two different boundaries: in the first panel a boundary that passes close to the points, in the second the one with the widest margin. Each circle is the region where the true point could be. In red the circles that cross the boundary.</figcaption>
+  </figure>
+  <p>As long as \(r\) is smaller than the margin, no circle touches the boundary and the classification stays right. <b>The margin is the amount of noise the classifier can bear without making mistakes.</b></p>
+</div></section>
+
+<section><div class="col">
+  <h2>The problem to solve</h2>
+  <p>We want the weights that maximize the margin. Written like this the problem is awkward: weights and intercept can be multiplied by any number without moving the boundary, so there are infinitely many equivalent solutions. It helps to use this freedom to fix a scale, and then see what the margin becomes on that scale.</p>
+  <figure data-fig="build" data-opts='{"id":"l8_hard"}'>
+    <figcaption>The SVM problem built on ten points, with a vertical boundary already oriented in the best way. The yellow band is the street; its dashed edges are the points with score +1 and −1. As the weights shorten the street widens, until it touches the nearest points (yellow ring).</figcaption>
+  </figure>
+  <p>It is the <b>hard-margin SVM</b>. Read again in words: among all the boundaries that leave every point on the right side and outside the street, take the one with the shortest weights, that is with the widest street. On this scale the margin is 1 divided by the length of the weights \(\lVert\Wv\rVert\), and the street is twice as wide. The problem is convex, so it has a single minimum (lesson 2).</p>
+  <figure data-fig="rescale">
+    <figcaption>Now you try, on the data of the beginning. The direction of the boundary is already the best one. Reduce the length of the weights: the street widens, until some point ends up inside it and violates its constraint (white border).</figcaption>
+  </figure>
+  <div class="quiz" data-quiz="8a"></div>
+  <h3>Only the points on the edge count</h3>
+  <p>In the solution, some points lie exactly on the edge of the street: they are the ones preventing it from widening further. They are called <b>support vectors</b>.</p>
+  <figure data-fig="sv">
+    <figcaption>Drag the points. The support vectors have the yellow ring. Move a point far from the street: the boundary does not move. Move a support vector: it changes at once.</figcaption>
+  </figure>
+  <p><b>The solution depends only on the support vectors.</b> All the other points could be deleted from the dataset without changing anything. It is a sharp difference from logistic regression, where every point contributes to the gradient.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>When one point ruins everything</h2>
+  <p>The hard margin has two serious flaws. It works only if the data are separable, and a single outlier is enough to upset the boundary.</p>
+  <figure data-fig="outlier">
+    <figcaption>Move the orange point marked with the ring towards the blue cloud. First the street narrows and rotates to make room for it; then no line separates the classes any more and the problem has no solution.</figcaption>
+  </figure>
+  <p>A boundary that changes so much for a single data point is a boundary that does not generalize. It is better to accept some violations in exchange for a wider street.</p>
+  <h3>The soft margin</h3>
+  <p>To allow violations we must first measure them. We give each point a variable \(\Sl_i\), called <em>slack</em>, never negative: it says by how much that point misses its constraint. The point is no longer asked to reach 1, but 1 minus its slack.</p>
+  <p>The violations must not be free, though, otherwise it would be enough to give everyone a huge slack. They are paid for: the mean of the slacks is added to the function to minimize. It is the <b>soft-margin SVM</b>:</p>
+  <div class="math-block">\[\min_{\Wv,\Bi,\boldsymbol{\Sl}}\ \frac{\Rl}{2}\lVert\Wv\rVert^2+\frac1N\sum_{i=1}^{N}\Sl_i\qquad\text{with}\quad \Yy_i\,(\Wv^\top\Xv_i+\Bi)\ge 1-\Sl_i,\quad \Sl_i\ge 0\]</div>
+  <p>The first term wants short weights, that is a wide street; the second wants few violations. The hyperparameter \(\Rl\) decides the trade-off. With a large \(\Rl\) the wide street counts more, even at the cost of many violations. With a small \(\Rl\) the violations count more and we get closer to the hard margin.</p>
+  <figure data-fig="soft">
+    <figcaption>Two overlapping classes. The pink segments are the slacks: how much each point is short of the edge of the street on its side.</figcaption>
+  </figure>
+  <p>Many textbooks and libraries use in place of \(\Rl\) the parameter \(C=1/(\Rl N)\), which multiplies the sum of the slacks: a large \(C\) means few violations tolerated.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>The SVM is a loss plus a penalty</h2>
+  <p>The slacks are extra unknowns, but they can be eliminated. Since they are paid for, in the solution each one is the bare minimum: zero if the point satisfies the constraint, otherwise exactly what it is short of. So the slack is computed directly from the point, and the constraints disappear.</p>
+  <p>To do the calculation we need a single number per point: the label times the score, which we call \(m\). It is positive on the right side and is 1 on the edge of the street.</p>
+  <figure data-fig="build" data-opts='{"id":"l8_hinge"}'>
+    <figcaption>Four points arranged according to their \(m\), one per row. The white line is the boundary (\(m=0\)), the dashed yellow one the edge of the street (\(m=1\)), the yellow band the street plus the wrong side. The pink segments are what is missing to reach the edge; the dashed grey ones, of those already beyond it, disappear.</figcaption>
+  </figure>
+  <p>It is the structure of lesson 6: a mean loss plus a ridge penalty on the weights. The loss is called the <b>hinge loss</b>: zero for those beyond the edge, and for the others how much is missing to get there.</p>
+  <figure data-fig="hingecmp">
+    <figcaption>Three losses as a function of \(m\). The 0-1 loss only counts the errors. The hinge is zero beyond the edge of the street and grows in a straight line before it. The log loss of logistic regression, rewritten with labels +1 and −1, has a similar shape but never reaches zero.</figcaption>
+  </figure>
+  <p>The hinge is a convex version of the 0-1 loss, so it can be minimized. It has a corner at \(m=1\), where it is not differentiable: the subgradient of lesson 2 is used. And the flat stretch beyond the edge explains the support vectors: the points well beyond the margin have zero loss and zero gradient, so they do not affect the solution.</p>
+  <p>SVMs work well even with many features, and the boundary depends on a few points. In return they do not give back a probability but only a score, and require \(\Rl\) to be chosen with the cross-validation of lesson 5.</p>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Your turn: who holds up the street?</h2>
+  <p>The boundary of the SVM depends only on the support vectors, the few points that touch the edge of the street. Can you recognize them by eye, before seeing the street?</p>
+  <figure data-fig="lab_sv">
+    <figcaption>Simulated data: six points per class, always separable. Tap the points you think are support vectors and press "Check": the maximum-margin boundary (white), the edges of the street (dashed yellow) and, with the yellow ring, the true support vectors appear. The two axes have the same scale.</figcaption>
+  </figure>
+  <div class="ex" data-ex="8a"></div>
+  <div class="ex" data-ex="8b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Test yourself</h2>
+  <div class="quiz" data-quiz="8"></div>
+</div></section>
+
+<section><div class="col">
+  <p>If only one thing from this lesson were to stay with you: <b>an SVM looks for the boundary with the widest margin; when the data are not separable, it lets some points violate the margin while paying a hinge loss.</b></p>
+  <p>The boundary, though, is still a line. If one class is inside and the other all around it, no line will do, however soft the margin. The next lesson shows how to get curved boundaries without changing the algorithm.</p>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>

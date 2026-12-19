@@ -1,0 +1,115 @@
+<article class="lesson" data-n="17" id="lezione-17" data-title="How do you choose when you do not know which choice is good?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lesson 17</p>
+  <h1>How do you choose when you do not know which choice is good?</h1>
+  <p class="desc">Multi-armed bandits: learning while deciding. Regret, the dilemma between exploring and exploiting, the UCB algorithm, and what changes if the environment is an adversary.</p>
+</div></section>
+
+<section><div class="col">
+  <p>A doctor has three treatments for the same illness and does not know which works best. The patients arrive one at a time. For each one the doctor must choose a treatment, and sees only whether <em>that one</em> worked: of the other two nothing will ever be known. The aim is to cure as many patients as possible, not to discover the best treatment at the end of the study. It is the problem posed by Thompson in 1933.</p>
+  <p>The toy version uses slot machines, known as "one-armed bandits": hence the name <b>multi-armed bandit</b>. There are several machines, called <em>arms</em> (their number is written \(K\)), each with its own win probability that we do not know.</p>
+  <figure data-fig="slots">
+    <figcaption>Thirty pulls, three machines with different and hidden win probabilities. Below each machine a dot per pull (green if it won) and the observed mean; at the end the true probabilities appear. Try to win as much as possible.</figcaption>
+  </figure>
+  <p>Playing, you feel the tension at once. Every pull on a machine tried little gives information, but risks being wasted: it is <b>exploration</b>. Every pull on the machine that looks best so far collects, but if the estimate is wrong we will never find out: it is <b>exploitation</b> (<em>exploiting</em> what is already known).</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Measuring how much was lost</h2>
+  <p>To say whether a strategy is good we need a number. Let us fix the rules first. The game lasts a certain number of rounds. At each round the learner chooses an arm and receives a reward between 0 and 1, drawn at random from a distribution that depends only on the arm.</p>
+  <p>The mean of that distribution is the true value of the arm: how much each of its pulls pays on average. Counting the wins is not enough to judge a strategy, because they depend on how generous the machines are. It is better to measure how much was <em>lost</em> compared with someone who had always played the best arm: it is the <b>regret</b>.</p>
+  <figure data-fig="build" data-opts='{"id":"l17_regret"}'>
+    <figcaption>The regret built on thirty pulls. Each bar is a pull, as high as the mean of the machine played and coloured by machine (blue the best, orange the second, green the third). The dashed white line is what each pull of the best machine pays on average. The pink areas are what is missing to get there: their area is the regret.</figcaption>
+  </figure>
+  <p>The two expressions say the same thing. The first compares the totals; the second shows that regret accumulates only by pulling the wrong arms, each weighted by its <em>gap</em>: in the example, 0.2 · 10 + 0.4 · 5 = 4. A regret that grows in proportion to the number of rounds \(T\) means that we keep making mistakes at the same rate. The goal is a <em>sublinear</em> regret: divided by \(T\) it must tend to zero, that is the mean error per round must vanish.</p>
+  <h3>Two naive strategies</h3>
+  <p>The first is exploration only: playing all the arms in turn. Each arm receives the same share of pulls, the number of rounds divided by the number of arms, and the regret is that share times the sum of the gaps. With the three machines from before and thirty rounds: ten pulls each, and 10 · (0 + 0.2 + 0.4) = 6. Doubling the rounds doubles the regret too: it is linear. Everything is learned and never used.</p>
+  <p>The second is exploitation only, and is called <em>follow the leader</em>: for each arm we keep the mean of the observed rewards, which we write \(\hat\mu\), and, after trying each arm once, we always play the one with the highest mean. It seems reasonable, but it can get stuck.</p>
+  <p>Let us take two machines: machine 1 pays 1 or 0 with probability ½, machine 2 always pays ¼. The best is machine 1. But if its first pull gives 0, its observed mean is 0, less than ¼, and it will never be played again: the wrong estimate has no way of correcting itself.</p>
+  <figure data-fig="ftl">
+    <figcaption>The example of the two machines, sixty rounds. On the vertical axis the cumulative regret. Each yellow line is one game of follow the leader; the blue line is uniform exploration, for comparison. The flat ones found the right machine; the others did not, and do not notice.</figcaption>
+  </figure>
+  <p>It happens in about half the games, so the expected regret of follow the leader is linear too. A compromise is needed.</p>
+  <div class="quiz" data-quiz="17a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>First explore, then exploit</h2>
+  <p>The simplest compromise separates the two phases. <b>Explore-then-commit</b> plays each arm a fixed number of times, which we call \(T_0\), then chooses the one with the highest observed mean and never changes it. It all lies in deciding \(T_0\).</p>
+  <figure data-fig="etc">
+    <figcaption>Two machines with win probabilities 0.5 and 0.7, a thousand rounds. On the horizontal axis the trial pulls per machine; in blue the regret due to exploration, in orange that due to a wrong final choice, in yellow their sum. Few trial pulls cost little but often lead to choosing the wrong machine; many trial pulls make the choice safe but waste rounds.</figcaption>
+  </figure>
+  <p>The minimum depends on the gap, which we do not know. There is however a choice that does not require it, and uses only the number of rounds \(T\) and the number of arms \(K\):</p>
+  <div class="math-block">\[T_0=\Big(\frac{T}{K}\Big)^{2/3}(\log T)^{1/3}\]</div>
+  <p>The trial pulls grow with the length of the game, but less than in proportion: with a thousand rounds and two machines they are about 120 each. With this choice one proves a regret of the order of \(K^{1/3}T^{2/3}\), up to a logarithmic factor: sublinear, but far from the best possible. It is known in fact that no algorithm can guarantee less than about \(\sqrt{KT}\) on all problems.</p>
+  <p>A variant mixes the two phases instead of separating them. <b>ε-greedy</b> at each round plays a random arm with probability \(\Eps\), and otherwise the one with the highest observed mean. It never gets stuck, but if \(\Eps\) stays constant it keeps wasting a fixed fraction of the rounds even when it already knows the answer: the regret is linear again, with a slope proportional to \(\Eps\).</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Optimism as a rule</h2>
+  <p>Both methods explore blindly: they treat an arm tried a hundred times and one tried twice in the same way. The <b>UCB</b> algorithm (<em>upper confidence bound</em>) explores where it is needed.</p>
+  <p>For each arm it keeps not only the observed mean but a <em>confidence interval</em>: a band around the mean inside which the true value almost certainly lies. The band narrows as the arm is played. Then UCB plays the arm whose upper end is highest.</p>
+  <figure data-fig="build" data-opts='{"id":"l17_ucb"}'>
+    <figcaption>The UCB index built on two machines, in a game of a hundred rounds. The white points are the observed means, the coloured bands the confidence intervals (cut at zero at the bottom), the yellow ticks the upper ends with their value. The yellow box shows the machine UCB plays.</figcaption>
+  </figure>
+  <p>The two terms each have a role: the observed mean is exploitation, the margin is exploration. It is the principle of <em>optimism in the face of uncertainty</em>: behaving as if each arm were worth the most that is compatible with what has been seen.</p>
+  <p>An arm can have a high upper bound for two reasons: because its mean is high, and then playing it pays; or because it has been tried little, and then playing it narrows the interval and the optimism corrects itself.</p>
+  <figure data-fig="ucb">
+    <figcaption>Now watch it play: UCB on three machines with win probabilities 0.3, 0.5 and 0.7 (the dashed yellow lines, hidden from the player). The white points are the observed means, the bands the confidence intervals. The yellow box shows the machine played at each round. The intervals go well beyond 1 at the start: with a single observation almost nothing is known.</figcaption>
+  </figure>
+  <p>A bad arm stops being played when its interval falls below that of the best one, and this requires a number of pulls that grows only like \(\log T\). The regret of UCB is of the order of \(\sqrt{KT\log T}\), almost the lower bound.</p>
+  <figure data-fig="etcucb">
+    <figcaption>Two machines, a thousand rounds, expected regret as the gap \(\Delta\) varies (here the rewards are Gaussian, as in the chart in the slides). Each choice of trial pulls for explore-then-commit is good for certain gaps and bad for others. UCB has nothing to tune and is never far from the best.</figcaption>
+  </figure>
+  <figure data-fig="compare">
+    <figcaption>The three strategies over time. ε-greedy rises in a straight line; explore-then-commit pays everything at the start and then stops (going on, ε-greedy would overtake it); UCB slows down more and more.</figcaption>
+  </figure>
+  <div class="quiz" data-quiz="17b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>If the environment plays against us</h2>
+  <p>So far each arm had a fixed mean. In online advertising or in markets this is not guaranteed: what pays today may not pay tomorrow, perhaps precisely in reaction to our choices. In the <b>adversarial</b> model nothing is assumed: at each round the environment freely decides a loss between 0 and 1 for each arm (we reason in losses: the loss is 1 minus the reward). The regret is measured against the best fixed arm, chosen with hindsight.</p>
+  <p>Let us begin with the easiest case, the <em>experts problem</em>: after each round the losses of all the arms are seen, not only of the one chosen. Even so, any deterministic strategy fails: the adversary can work out in advance which arm we will choose and put the loss there.</p>
+  <figure data-fig="advdet">
+    <figcaption>Follow the leader on two machines against an adversary that knows its rule. On the vertical axis the cumulative loss: in red that of the learner, in blue and in green those of the two machines.</figcaption>
+  </figure>
+  <p>The only defence is not to be predictable: choosing at random, with probabilities the adversary knows but whose outcome it cannot guess. The <b>Hedge</b> algorithm keeps a weight for each arm, initially 1, and plays each arm with probability proportional to its weight: the weight divided by the sum of all the weights. After seeing the losses, it reduces each weight the more the arm has lost.</p>
+  <figure data-fig="build" data-opts='{"id":"l17_hedge"}'>
+    <figcaption>One round of Hedge on two machines. The bars are the weights (the dashed outline marks the initial weight, 1); above each the loss decided by the adversary, beside it the factor by which the weight is multiplied. The strip at the bottom shows the probabilities with which the two machines are played: blue machine 1, green machine 2.</figcaption>
+  </figure>
+  <p>The learning rate \(\Et\) decides how quickly we trust what we have seen.</p>
+  <figure data-fig="hedge">
+    <figcaption>Now try tuning \(\Et\) yourself. Two machines, forty rounds. The yellow curve is the probability with which Hedge plays machine 1; below, in red, the losses decided by the adversary. In the first twenty the adversary alternates the losses to fool whoever follows the leader; in the last twenty machine 1 never loses. With a large \(\Et\) Hedge falls into the trap; with a small \(\Et\) it does not, but then it learns too slowly.</figcaption>
+  </figure>
+  <p>The theory indicates \(\Et=\sqrt{\log K/T}\), which guarantees a regret at most of the order of \(\sqrt{T\log K}\) against any adversary.</p>
+  <h3>With only the arm played: EXP3</h3>
+  <p>In the bandit problem only the loss of the chosen arm is seen, and the rule of Hedge asks for those of all of them. <b>EXP3</b> replaces them with an estimate: for the arm played it uses the observed loss divided by the probability with which it was played; for all the others it uses zero. Then it updates the weights like Hedge.</p>
+  <p>The division makes up for the fact that arms played rarely are observed rarely. An arm with loss 0.5 played with probability 0.2 gets the estimate 0.5 / 0.2 = 2.5 one time in five and 0 the other four: on average 0.2 · 2.5 = 0.5, the true value.</p>
+  <figure data-fig="ipw">
+    <figcaption>An arm with loss always 0.5 (the dashed pink line). The grey lines are the estimates in the rounds in which it is played, the yellow curve their mean so far. The more rarely it is played, the rarer and higher the estimates; their mean stays around the true value, but oscillates more.</figcaption>
+  </figure>
+  <p>A noisy estimate that is right on average is enough to still have sublinear regret. Compared with the machine learning seen so far three things therefore change: we decide while we learn, with no separation between training and test; we use chance so as not to be predictable; and we work with partial information.</p>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Your turn: challenge an algorithm</h2>
+  <p>You have seen three strategies: exploring and then settling on one machine, exploring at random now and then, being optimistic. Now play against one of them, with the same machines and the same luck.</p>
+  <figure data-fig="lab_duel">
+    <figcaption>Three machines with win probabilities 0.3, 0.5 and 0.7, in hidden order. At each of your pulls the opponent makes its own. For fairness, the outcome of the nth pull of each machine is drawn in advance and is the same for both of you. Below each machine your pulls (green if it won) and how many the opponent has made. UCB uses the index of the lesson, with \(T=40\).</figcaption>
+  </figure>
+  <div class="ex" data-ex="17a"></div>
+  <div class="ex" data-ex="17b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Test yourself</h2>
+  <div class="quiz" data-quiz="17"></div>
+</div></section>
+
+<section><div class="col">
+  <p>If only one thing from this lesson were to stay with you: <b>whoever learns by deciding must divide the pulls between trying and collecting; UCB does it by playing the arm with the highest upper confidence bound, and gets a regret that grows much more slowly than the number of rounds.</b></p>
+  <p>A slot machine is always in the same situation. In the last lesson the actions also change the state we are in.</p>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>
