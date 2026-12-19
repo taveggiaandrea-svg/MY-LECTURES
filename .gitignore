@@ -4,3 +4,7 @@ __pycache__/
 site/.thumb.js
 .dev.vars
 .wrangler/
+
+# file di lavoro dei video delle lezioni (voce, scene filmate, modello della voce)
+video/.work
+video/.work/

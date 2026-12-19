@@ -1,0 +1,254 @@
+"""Video delle lezioni di Machine Learning: copione -> voce -> ripresa delle scene -> montaggio (vedi README, «Video delle lezioni»).
+   python3 video/render.py script N | tts N | stills N [scena ...] | still N scena t1 t2 ... | film N [scena ...] [--force] | join N
+   Le scene si filmano sulla pagina vera del sito (site/ml/en), quindi prima va lanciato build.py.
+   I file di lavoro (voce, scene, video montati) stanno in video/.work/, fuori da git."""
+import asyncio, sys, json, os, hashlib, subprocess, time, threading, http.server, functools, base64, re, shutil
+import numpy as np, soundfile as sf
+ROOT = os.path.dirname(os.path.abspath(__file__)); SITE = os.path.join(os.path.dirname(ROOT), 'site'); PORT = 8802
+WORK = os.environ.get('VIDEO_WORK', os.path.join(ROOT, '.work'))  # voce, modello della voce, caratteri, scene filmate
+VOICE = 'af_heart'; LANG = 'en-us'; SPEED = 0.96; SR = 24000; FPS = 30
+BUDGET = int(os.environ.get('BUDGET', 520))  # secondi per comando: poi ci si ferma e si riprende al comando successivo
+T0 = time.time()
+
+def serve():
+    class Q(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+    http.server.ThreadingHTTPServer(('127.0.0.1', PORT), functools.partial(Q, directory=SITE)).serve_forever()
+
+def wav_path(text):
+    h = hashlib.sha1(('%s|%s|%s' % (VOICE, SPEED, text)).encode()).hexdigest()[:16]
+    return '%s/tts/cache/%s.wav' % (WORK, h)
+
+def spoken(text):
+    """il testo della battuta è anche il sottotitolo; qui lo si rende pronunciabile"""
+    t = re.sub(r'<[^>]+>', '', text)
+    t = re.sub(r'\[([^|\]]*)\|([^\]]*)\]', r'\2', t)  # [scritto|detto]
+    for a, b in [('f̂', 'f hat'), ('ŷ', 'y hat'), ('ε', 'epsilon'), ('σ', 'sigma'), ('k-NN', 'k nearest neighbours'), ('MSE', 'M S E'), (' = ', ' equals '), ('%', ' percent')]:
+        t = t.replace(a, b)
+    return t
+
+def beat_dur(text):
+    p = wav_path(text)
+    if os.path.exists(p):
+        return sf.info(p).duration
+    return len(spoken(text).split()) / 2.55 + 0.35  # stima, finché la voce non c'è
+
+def font_css():
+    """i caratteri del sito (Figtree, Source Serif 4): la pagina li prende da Google Fonts, qui non raggiungibile"""
+    base = WORK + '/fonts/node_modules/@fontsource-variable'; css = ''  # npm install @fontsource-variable/figtree @fontsource-variable/source-serif-4
+    for fam, style, wt, path in [('Figtree', 'normal', '300 900', '/figtree/files/figtree-latin-wght-normal.woff2'),
+                                 ('Source Serif 4', 'normal', '200 900', '/source-serif-4/files/source-serif-4-latin-wght-normal.woff2'),
+                                 ('Source Serif 4', 'italic', '200 900', '/source-serif-4/files/source-serif-4-latin-wght-italic.woff2')]:
+        b64 = base64.b64encode(open(base + path, 'rb').read()).decode()
+        css += "@font-face{font-family:'%s';font-style:%s;font-weight:%s;font-display:block;src:url(data:font/woff2;base64,%s) format('woff2')}\n" % (fam, style, wt, b64)
+    return css
+
+async def open_stage(p, n):
+    b = await p.chromium.launch(args=['--disable-gpu', '--font-render-hinting=none'])
+    ctx = await b.new_context(viewport={'width': 960, 'height': 540}, device_scale_factor=2)
+    pg = await ctx.new_page()
+    await pg.route('**/*', lambda r: r.continue_() if r.request.url.startswith('http://127.0.0.1') else r.abort())
+    pg.on('console', lambda m: print('  [console]', m.text[:400]) if m.type == 'error' and 'ERR_FAILED' not in m.text else None)
+    pg.on('pageerror', lambda e: print('  [pageerror]', str(e)[:400]))
+    await pg.goto('http://127.0.0.1:%d/ml/en/#lezione-0' % PORT)
+    await pg.wait_for_timeout(900)
+    await pg.add_style_tag(content=font_css())
+    await pg.evaluate('''Promise.all(['300 20px Figtree','400 20px Figtree','600 20px Figtree','20px "Source Serif 4"','italic 20px "Source Serif 4"'].map(f=>document.fonts.load(f)))''')
+    await pg.evaluate('document.fonts.ready')
+    for f in ('stage.js', 'run.js', 'vfigs.js'):
+        await pg.add_script_tag(path='%s/%s' % (ROOT, f))
+    await pg.wait_for_function('window.V&&V.ready')
+    await pg.evaluate('V.clock.install()')
+    cdp = await ctx.new_cdp_session(pg)
+    return b, pg, cdp
+
+async def load_script(pg, n):
+    await pg.add_script_tag(path='%s/lezioni/l%s.js' % (ROOT, n))
+    return await pg.evaluate('V.script()')
+
+async def shot(cdp):
+    r = await cdp.send('Page.captureScreenshot', {'format': 'jpeg', 'quality': 92, 'optimizeForSpeed': True, 'captureBeyondViewport': False,
+                                                 'clip': {'x': 0, 'y': 0, 'width': 960, 'height': 540, 'scale': 2}})
+    return base64.b64decode(r['data'])
+
+def out_dir(n):
+    d = '%s/out/l%s' % (WORK, n); os.makedirs(d, exist_ok=True); return d
+
+async def cmd_script(n):
+    from playwright.async_api import async_playwright
+    async with async_playwright() as p:
+        b, pg, cdp = await open_stage(p, n); sc = await load_script(pg, n); await b.close()
+    json.dump(sc, open('%s/script.json' % out_dir(n), 'w'), ensure_ascii=False, indent=1)
+    words = 0; tot = 0
+    for s in sc['scenes']:
+        w = sum(len(spoken(t).split()) for t in s['beats']); d = sum(beat_dur(t) for t in s['beats']); words += w; tot += d
+        print('%-14s %-44s battute %2d parole %4d  ~%5.1fs' % (s['id'], (s['sec'] or '')[:44], len(s['beats']), w, d))
+    print('scene', len(sc['scenes']), 'parole', words, 'voce ~%.1f min' % (tot / 60))
+    return sc
+
+def cmd_tts(n):
+    sc = json.load(open('%s/script.json' % out_dir(n)))
+    os.makedirs(WORK + '/tts/cache', exist_ok=True)
+    todo = [t for s in sc['scenes'] for t in s['beats'] if not os.path.exists(wav_path(t))]
+    todo = list(dict.fromkeys(todo))
+    print('battute da sintetizzare:', len(todo))
+    if not todo: return
+    from kokoro_onnx import Kokoro
+    # modello e voci di Kokoro (pip install kokoro-onnx soundfile): https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0
+    k = Kokoro(WORK + '/tts/kokoro-v1.0.onnx', WORK + '/tts/voices-v1.0.bin'); done = 0
+    for t in todo:
+        if time.time() - T0 > BUDGET: break
+        a, sr = k.create(spoken(t), voice=VOICE, speed=SPEED, lang=LANG)
+        a = np.asarray(a, dtype=np.float32)
+        # via il silenzio in testa e in coda: le pause le decide il montaggio
+        idx = np.where(np.abs(a) > 0.012)[0]
+        if len(idx): a = a[max(0, idx[0] - int(.03 * sr)):min(len(a), idx[-1] + int(.12 * sr))]
+        sf.write(wav_path(t) + '.tmp.wav', a, sr); os.replace(wav_path(t) + '.tmp.wav', wav_path(t)); done += 1
+    print('fatte', done, 'restano', len(todo) - done)
+
+async def run_scene(pg, cdp, n, i, s, times=None, film=None):
+    """times: istanti di cui salvare un fotogramma; film: percorso del file video"""
+    await load_script(pg, n)
+    durs = [beat_dur(t) for t in s['beats']]
+    info = await pg.evaluate('V.start(%d,%s)' % (i, json.dumps(durs)))
+    await pg.wait_for_timeout(120)
+    await pg.evaluate('V.fit()')
+    N = info['frames']; ff = None; last = None; nd = 0
+    if film:
+        ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'image2pipe', '-framerate', str(FPS), '-c:v', 'mjpeg', '-i', '-',
+                               '-c:v', 'libx264', '-preset', 'medium', '-crf', '22', '-tune', 'animation', '-g', '240', '-keyint_min', '30', '-pix_fmt', 'yuv420p',
+                               '-color_range', 'tv', '-vf', 'scale=in_range=full:out_range=tv', '-r', str(FPS), film + '.tmp.mp4'], stdin=subprocess.PIPE)
+    want = sorted(set(min(N - 1, int(round(t * FPS))) for t in (times or [])))
+    stills = []
+    for f in range(N):
+        dirty = await pg.evaluate('V.frame(%d)' % f)
+        if film:
+            if dirty or last is None: last = await shot(cdp); nd += 1
+            ff.stdin.write(last)
+        if f in want:
+            name = '%s/stills/%s_%06.2f.jpg' % (out_dir(n), s['id'], f / FPS); os.makedirs(os.path.dirname(name), exist_ok=True)
+            open(name, 'wb').write(await shot(cdp)); stills.append(name)
+        if not film and want and f >= want[-1]: break
+    if film:
+        ff.stdin.close(); rc = ff.wait()
+        if rc != 0: raise RuntimeError('ffmpeg ' + str(rc))
+        os.replace(film + '.tmp.mp4', film)
+        json.dump(info, open(film[:-4] + '.json', 'w'))
+    return info, stills, nd
+
+async def cmd_still(n, sid, times):
+    from playwright.async_api import async_playwright
+    async with async_playwright() as p:
+        b, pg, cdp = await open_stage(p, n); sc = await load_script(pg, n)
+        ids = [s['id'] for s in sc['scenes']]; i = ids.index(sid)
+        info, stills, _ = await run_scene(pg, cdp, n, i, sc['scenes'][i], times=times)
+        print(sid, 'durata %.1fs' % info['total'], 'battute', info['beats']); print(json.dumps(info['info'], ensure_ascii=False)[:500]); print('\n'.join(stills))
+        await b.close()
+
+async def cmd_stills(n, only):
+    """un fotogramma alla fine di ogni battuta, per controllare la regia prima di filmare"""
+    from playwright.async_api import async_playwright
+    async with async_playwright() as p:
+        b, pg, cdp = await open_stage(p, n); sc = await load_script(pg, n)
+        for i, s in enumerate(sc['scenes']):
+            if only and s['id'] not in only: continue
+            if time.time() - T0 > BUDGET: print('tempo finito a', s['id']); break
+            await load_script(pg, n)
+            durs = [beat_dur(t) for t in s['beats']]
+            info = await pg.evaluate('V.start(%d,%s)' % (i, json.dumps(durs)))
+            await pg.wait_for_timeout(100); await pg.evaluate('V.fit()')
+            want = {min(info['frames'] - 1, int((b0 + bd - 0.04) * FPS)): k for k, (b0, ad, bd) in enumerate(info['beats'])}
+            d = '%s/stills' % out_dir(n); os.makedirs(d, exist_ok=True)
+            for f in range(max(want) + 1):
+                await pg.evaluate('V.frame(%d)' % f)
+                if f in want: open('%s/%02d_%s_b%d.jpg' % (d, i, s['id'], want[f]), 'wb').write(await shot(cdp))
+            print('%-12s %5.1fs  s=%s w=%s h=%s' % (s['id'], info['total'], info['info']['s'], info['info']['w'], info['info']['h']), flush=True)
+        await b.close()
+
+async def cmd_film(n, only, force):
+    from playwright.async_api import async_playwright
+    sc = json.load(open('%s/script.json' % out_dir(n)))
+    async with async_playwright() as p:
+        b, pg, cdp = await open_stage(p, n); live = await load_script(pg, n)
+        assert [s['id'] for s in live['scenes']] == [s['id'] for s in sc['scenes']], 'script.json non aggiornato: rilancia script'
+        for i, s in enumerate(live['scenes']):
+            out = '%s/%02d_%s.mp4' % (out_dir(n), i, s['id'])
+            if only and s['id'] not in only: continue
+            if os.path.exists(out) and not force and not only: continue
+            if time.time() - T0 > BUDGET: print('tempo finito: rilancia per le scene che restano'); break
+            miss = [t for t in s['beats'] if not os.path.exists(wav_path(t))]
+            if miss: print('manca la voce per', s['id']); continue
+            t1 = time.time(); info, _, nd = await run_scene(pg, cdp, n, i, s, film=out)
+            print('%-14s %5.1fs  fotogrammi %5d (ripresi %5d)  in %4.0fs  %5.1f MB' % (s['id'], info['total'], info['frames'], nd, time.time() - t1, os.path.getsize(out) / 1e6), flush=True)
+        await b.close()
+    left = [s['id'] for i, s in enumerate(sc['scenes']) if not os.path.exists('%s/%02d_%s.mp4' % (out_dir(n), i, s['id']))]
+    print('scene ancora da filmare:', left)
+
+def vtt_time(t):
+    return '%02d:%02d:%06.3f' % (t // 3600, t % 3600 // 60, t % 60)
+
+def split_cues(text, t0, dur):
+    """una battuta lunga diventa più sottotitoli, in proporzione ai caratteri"""
+    text = re.sub(r'<[^>]+>', '', text); text = re.sub(r'\[([^|\]]*)\|([^\]]*)\]', r'\1', text); words = text.split(); cues = []; cur = []
+    for w in words:
+        cur.append(w)
+        if len(' '.join(cur)) > 70 and (w[-1] in '.,:;?!' or len(' '.join(cur)) > 92): cues.append(' '.join(cur)); cur = []
+    if cur:
+        if cues and len(' '.join(cur)) < 22: cues[-1] += ' ' + ' '.join(cur)
+        else: cues.append(' '.join(cur))
+    tot = sum(len(c) for c in cues); out = []; t = t0
+    for c in cues:
+        d = dur * len(c) / tot; out.append((t, t + d, c)); t += d
+    return out
+
+def cmd_join(n):
+    """monta le scene: un file intero (per guardarlo fuori dal sito) e un file per capitolo, con i sottotitoli, per il sito"""
+    d = out_dir(n); sc = json.load(open(d + '/script.json')); t = 0.0; audio = []; cues = []; chapters = []
+    run = lambda *a: subprocess.run(['ffmpeg', '-v', 'error', '-y'] + list(a), check=True)
+    for i, s in enumerate(sc['scenes']):
+        f = '%s/%02d_%s.mp4' % (d, i, s['id']); info = json.load(open(f[:-4] + '.json'))
+        nfr = info['frames']; a = np.zeros(int(round(nfr / FPS * SR)), dtype=np.float32)
+        for text, (b0, ad, bd) in zip(s['beats'], info['beats']):
+            w, sr = sf.read(wav_path(text), dtype='float32'); k = int(round(b0 * SR)); w = w[:max(0, len(a) - k)]; a[k:k + len(w)] += w
+            cues += split_cues(text, t + b0, ad)
+        if s['chapter'] or i == 0:
+            chapters.append({'title': s['sec'] or sc['meta']['title'], 't': t, 'files': []})
+        chapters[-1]['files'].append(f)
+        audio.append(a); t += nfr / FPS
+    full = np.concatenate(audio); sf.write(d + '/voice.wav', full, SR)
+    # livello della voce uguale in tutto il video: si normalizza una volta sola, poi si taglia per capitolo
+    run('-i', d + '/voice.wav', '-af', 'highpass=f=60,loudnorm=I=-17:TP=-1.5:LRA=11', '-ar', '48000', '-ac', '1', d + '/voice_norm.wav')
+    norm, nsr = sf.read(d + '/voice_norm.wav', dtype='float32')
+    for c, nx in zip(chapters, chapters[1:] + [{'t': t}]): c['dur'] = nx['t'] - c['t']
+    site = d + '/site'; shutil.rmtree(site, ignore_errors=True); os.makedirs(site)
+    parts = []
+    for k, c in enumerate(chapters):
+        open(d + '/list.txt', 'w').write(''.join("file '%s'\n" % f for f in c['files']))
+        run('-f', 'concat', '-safe', '0', '-i', d + '/list.txt', '-c', 'copy', d + '/chap.mp4')
+        a0 = int(round(c['t'] * nsr)); sf.write(d + '/chap.wav', norm[a0:a0 + int(round(c['dur'] * nsr))], nsr)
+        name = 'c%02d.mp4' % k
+        run('-i', d + '/chap.mp4', '-i', d + '/chap.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '96k', '-ac', '1', '-movflags', '+faststart', site + '/' + name)
+        vtt = 'WEBVTT\n\n' + ''.join('%s --> %s\n%s\n\n' % (vtt_time(a - c['t']), vtt_time(b - c['t']), x) for a, b, x in cues if c['t'] - 1e-6 <= a < c['t'] + c['dur'])
+        open(site + '/' + name[:-4] + '.vtt', 'w', encoding='utf-8').write(vtt)
+        parts.append(site + '/' + name)
+    # il file intero: gli stessi capitoli uno dopo l'altro, senza ricodificare
+    open(d + '/list.txt', 'w').write(''.join("file '%s'\n" % f for f in parts))
+    whole = '%s/Lesson %s.mp4' % (d, n)
+    run('-f', 'concat', '-safe', '0', '-i', d + '/list.txt', '-c', 'copy', '-movflags', '+faststart', whole)
+    open('%s/Lesson %s.vtt' % (d, n), 'w', encoding='utf-8').write('WEBVTT\n\n' + ''.join('%s --> %s\n%s\n\n' % (vtt_time(a), vtt_time(b), x) for a, b, x in cues))
+    run('-ss', '21', '-i', whole, '-frames:v', '1', '-vf', 'scale=1280:720', '-q:v', '3', site + '/poster.jpg')  # la figura di apertura: il titolo è già scritto nella pagina, sopra il video
+    cfg = {'id': 'ml-%s' % n, 'dir': 'video/l%s/' % n, 'title': sc['meta']['title'], 'lang': 'en',
+           'ch': [[c['title'], 'c%02d.mp4' % k, round(c['dur'], 2)] for k, c in enumerate(chapters)]}
+    json.dump(cfg, open(d + '/site.json', 'w'), ensure_ascii=False)
+    print('durata %d:%02d' % (t // 60, t % 60), ' capitoli', len(chapters), ' file intero %.1f MB' % (os.path.getsize(whole) / 1e6))
+    for k, c in enumerate(chapters): print('  %6.1f  %6.1fs  %5.1f MB  %s' % (c['t'], c['dur'], os.path.getsize(parts[k]) / 1e6, c['title']))
+
+if __name__ == '__main__':
+    cmd = sys.argv[1]; n = sys.argv[2]; rest = sys.argv[3:]
+    if cmd in ('script', 'still', 'stills', 'film'): threading.Thread(target=serve, daemon=True).start()
+    if cmd == 'script': asyncio.run(cmd_script(n))
+    elif cmd == 'tts': cmd_tts(n)
+    elif cmd == 'still': asyncio.run(cmd_still(n, rest[0], [float(x) for x in rest[1:]]))
+    elif cmd == 'stills': asyncio.run(cmd_stills(n, rest))
+    elif cmd == 'film': asyncio.run(cmd_film(n, [x for x in rest if not x.startswith('--')], '--force' in rest))
+    elif cmd == 'join': cmd_join(n)

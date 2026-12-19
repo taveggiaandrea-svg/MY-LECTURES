@@ -13,6 +13,7 @@ shared/style.css     foglio di stile comune (non duplicarlo nelle materie)
 shared/core.js       colori, macro KaTeX, funzioni di base, quiz (le risposte verificate restano salvate nel browser), player, componenti (piani, alberi, matrici), mappe mentali dei riepiloghi (`MAPPA[N]` nel js della lezione, `<div class="w" data-mappa="N"></div>` nella sezione `recap`)
 shared/boot.js       riquadri neri, tema, navigazione fra le lezioni, montaggio pigro, assistente «Chiedi all'AI» (Gemini in streaming, lezione aperta + mappa del corso + estratti delle altre lezioni), barra di scorrimento come mappa della lezione (quiz in azzurro velato, sezioni `recap` in ambra velato), barra disegnata dal sito al posto di quella del browser (clic o tocco = salto esatto al punto, cursore trascinabile), indice iniziale di ogni lezione generato dai titoli h2 (UI.toc), percentuale di avanzamento a decine accanto al cursore, calcolata solo sul testo da studiare (esclusi quiz e navigazione)
 shared/home.js       tema della pagina iniziale
+shared/video.js      video della lezione in cima alla pagina: più file (uno per capitolo) suonati come un video solo, con capitoli, sottotitoli, velocità, schermo intero e ripresa dal punto lasciato (vedi «Video delle lezioni»)
 shared/topgrid.js    griglia animata nella barra superiore (una griglia che subisce lente trasformazioni lineari), in tutte le pagine
 materie/<id>/
   materia.json       titolo, breve, descrizione, fonte, ordine nella pagina iniziale, numero della miniatura, lingua (facoltativa, "it" se manca), nome_lingua per il selettore (facoltativo, per esempio "IT"), archiviata (facoltativo: con `true` il corso resta online ma nella pagina iniziale va in fondo, nel blocco richiudibile «Corsi archiviati»; per riattivarlo basta togliere il campo)
@@ -23,10 +24,12 @@ materie/<id>/
   js/thumbs.js       miniature: THUMB[n] = SVG 108x72
   js/lN.js           INIT[N]=function(){...} per le figure; QZ['Na']=()=>[...] per i quiz
   js/shared.js       (facoltativo) componenti della materia usati da più lezioni, caricati dopo thumbs.js
+  video/lN/          (facoltativo) video della lezione N: cNN.mp4 e cNN.vtt, uno per capitolo, e poster.jpg; build.py li copia in site/<id>/video/
   style.css          (facoltativo) stile proprio della materia, caricato dopo shared/style.css: solo ciò che manca, mai una copia
   <xx>/              (facoltativa) un'altra lingua della materia, con codice di due lettere (per esempio en/): lezioni/, js/lN.js, js/macro.js, top.html, foot.html e un materia.json con i soli campi che cambiano (titolo, lingua, nome_lingua); i file che mancano (miniature, shared.js, style.css) si prendono dalla cartella principale; un `tr.txt` facoltativo traduce i testi dei file JavaScript presi dalla cartella principale (vedi «Materie in più lingue»)
 shared/domande.js    pagina «Domande all'AI» (site/domande/): legge l'archivio delle domande all'assistente
-build.py             costruisce site/ (pagina iniziale, una pagina per materia, pagina delle domande)
+build.py             costruisce site/ (pagina iniziale, una pagina per materia, pagina delle domande) e copia i video delle lezioni
+video/               strumenti per produrre i video delle lezioni (palco, regia, copioni, montaggio); i file di lavoro stanno in video/.work/, fuori da git
 worker/index.js      password del sito e archivio /api/domande (Durable Object con SQLite)
 test.py              test in browser di tutto il sito
 site/                il sito pubblicato: si genera con build.py, non si modifica a mano
@@ -76,6 +79,20 @@ Le figure di ML non stanno in `js/lN.js` ma nel motore `materie/ml/js/shared.js`
 - **due esercizi «Calcola tu» per lezione** (`EX['1a']` ... `EX['18b']`), con i numeri degli esempi della lezione quando ci sono.
 
 Nell'HTML stanno in una sezione propria, subito prima di «Mettiti alla prova», che comincia con `<section><div class="col"><!-- sfida -->` e ha un titolo «Ora tocca a te: ...». Tutti i dati delle sfide sono simulati e ogni didascalia lo dice. I testi di `labs.js` sono scritti nelle due lingue nello stesso file, con `L('italiano','english')`, che sceglie in base a `<html lang>`: una correzione al codice vale così per entrambe le pagine.
+
+### Video delle lezioni (dicembre 2026)
+
+Una lezione di Machine Learning può avere in cima un video in stile 3Blue1Brown che spiega tutta la lezione con le stesse figure della pagina, pilotate in automatico, più qualche animazione nuova. Per ora c'è quello della lezione 1 (21 minuti, voce e testi in inglese; nella pagina italiana compare con la nota «in inglese»).
+
+**Nella pagina.** Subito dopo la sezione `hero`, come primo elemento della prima sezione: `<div class="lvid" data-video='{...}'></div>`. Il JSON ha `id` (chiave con cui il browser ricorda il punto raggiunto), `dir` (cartella dei file, relativa alla pagina: `video/l1/` nella pagina italiana, `../video/l1/` in quella inglese), `title`, `lang` e `ch`, l'elenco dei capitoli `[titolo, file, durata in secondi]`; lo scrive `render.py join` in `site.json`. `shared/video.js` costruisce il lettore: una barra unica per tutti i capitoli, i capitoli cliccabili, sottotitoli, velocità, schermo intero. Nulla viene scaricato finché non si preme play.
+
+**I file.** In `materie/ml/video/lN/`: un `cNN.mp4` (1920×1080, H.264, voce AAC) e un `cNN.vtt` (sottotitoli) per capitolo, più `poster.jpg`. Il video è diviso per capitoli perché Cloudflare accetta file statici fino a 25 MiB: `build.py` si ferma se un file li supera.
+
+**Come si produce** (cartella `video/`). Le scene si filmano sulla pagina vera del sito (`site/ml/en`, quindi prima va lanciato `build.py`): `stage.js` nasconde la pagina e monta una figura alla volta in un riquadro 960×540 ripreso a 1920×1080, con un orologio virtuale che avanza di un trentesimo di secondo a fotogramma. Il copione e la regia della lezione N stanno in `video/lezioni/lN.js`: una lista di scene; ogni scena monta una figura della pagina (`fig`, con le stesse opzioni di `data-opts`) oppure una figura del palco (`title`, `text`, `cards`, `formula` in `vfigs.js`, o una scritta apposta nel file della lezione) e ha delle battute `B('frase narrata', azione)`. La frase è insieme voce e sottotitolo: `[scritto|detto]` separa ciò che si legge da ciò che si pronuncia, `^` marca un momento dentro la frase a cui agganciare un'azione. Le azioni pilotano la figura: `slide` (cursori), `play` (animazioni con il player), `press` (pulsanti), `dragPath` (trascinamenti), `fade`, `capOn` (didascalia in basso).
+
+I passi, dalla cartella principale: `python3 video/render.py script N` (controlla il copione e conta le parole), `tts N` (la voce: Kokoro, voce inglese `af_heart`), `stills N` (un fotogramma alla fine di ogni battuta, da guardare prima di filmare), `film N` (un file per scena), `join N` (montaggio: file intero, capitoli, sottotitoli, `site.json`). Poi si copia `video/.work/out/lN/site/` in `materie/ml/video/lN/` e si mette il `data-video` nelle due pagine. Servono Playwright con Chromium, ffmpeg, `pip install kokoro-onnx soundfile` con i due file del modello in `video/.work/tts/` (indirizzo nel codice), e i caratteri del sito in `video/.work/fonts/` (`npm install @fontsource-variable/figtree @fontsource-variable/source-serif-4`).
+
+Il video non segue da solo le modifiche alla lezione: se cambia una figura o un passaggio, va rifilmata la scena (`film N scena --force`) e rifatto `join`.
 
 ### Quiz e assistente
 

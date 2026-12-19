@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.943
+Lesson one. What does it actually mean for a machine to learn?
+
+00:00:07.100 --> 00:00:11.110
+Here are two hundred points. Each one has a label: orange, or blue.
+
+00:00:11.610 --> 00:00:16.692
+The white point is new, and has no label. Wherever I put it, what colour would you give it?
+
+00:00:18.610 --> 00:00:23.062
+You probably looked at who was nearby. That is exactly what this figure does:
+
+00:00:23.062 --> 00:00:26.705
+the white point takes the colour of the nearest labelled point.
+
+00:00:27.205 --> 00:00:32.429
+Nobody wrote down the rule that separates the two regions. It came out of the examples.
+
+00:00:32.929 --> 00:00:38.815
+Keep two details in mind for later. Where the colours mix, the answer flips with every small shift.
+
+00:00:41.429 --> 00:00:47.354
+And here and there, a single orange point sits among the blue ones, carrying a little island of its own.
+

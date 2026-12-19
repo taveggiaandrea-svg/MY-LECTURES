@@ -1,0 +1,71 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.873
+The most quoted definition is Arthur Samuel's, from 1959: machine learning is the field of study
+
+00:00:06.873 --> 00:00:12.035
+that gives a computer the ability to learn without being explicitly programmed.
+
+00:00:12.535 --> 00:00:16.073
+But learning is a vague word. How would we check that it has happened?
+
+00:00:17.667 --> 00:00:23.619
+In 1997, Tom Mitchell made it checkable. You need three things. A task to perform.
+
+00:00:24.119 --> 00:00:25.670
+An experience to draw on.
+
+00:00:26.170 --> 00:00:30.087
+And a performance measure: a number that says how well the task is done.
+
+00:00:30.587 --> 00:00:35.022
+A program learns if, as experience accumulates, that number improves.
+
+00:00:38.087 --> 00:00:43.552
+In our opening figure, the task is to colour the white point, the experience is the two hundred
+
+00:00:43.552 --> 00:00:47.809
+coloured points, and the measure is the fraction of colours guessed right.
+
+00:00:49.400 --> 00:00:55.019
+What changes, compared with ordinary programming? Take the simplest possible program:
+
+00:00:55.019 --> 00:00:58.853
+a rule with a threshold. Above it, blue. Below it, orange.
+
+00:00:59.353 --> 00:01:02.660
+In traditional programming, you write the threshold yourself.
+
+00:01:07.353 --> 00:01:12.307
+In machine learning, the direction is reversed: the examples go in, with their labels,
+
+00:01:12.307 --> 00:01:13.920
+and the threshold comes out.
+
+00:01:14.420 --> 00:01:17.275
+Move the examples, and the rule rewrites itself.
+
+00:01:24.420 --> 00:01:30.721
+The product of machine learning is a function, called a model, obtained from data instead of written by hand.
+
+00:01:32.333 --> 00:01:37.286
+How much to leave to the data is itself a choice, and it has changed over time.
+
+00:01:37.286 --> 00:01:40.608
+Picture a system that recognizes what is in an image.
+
+00:01:41.108 --> 00:01:46.239
+In the older approach, a person decides which characteristics of the image matter.
+
+00:01:46.239 --> 00:01:49.555
+Only the last block, in yellow, is learned from data.
+
+00:01:50.055 --> 00:01:56.284
+In deep learning, every block has its own parameters, and all of them are learned from the data, end to end.
+
+00:01:58.055 --> 00:02:03.084
+The first kind of problem is usually convex: it has a single bottom to find.
+
+00:02:03.084 --> 00:02:07.385
+The second is not. Why that matters is the subject of lesson two.
+

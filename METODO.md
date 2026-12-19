@@ -306,6 +306,18 @@ Restano le regole di fondo:
 
 Il testo resta leggibile e contrastato, i riquadri delle figure restano neri, e niente diventa decorazione che non serve.
 
+## 12 ter. Il video della lezione (richiesta di dicembre 2026)
+
+In cima a una lezione può stare un video che la spiega per intero, nello stesso stile. Regole seguite per quello della lezione 1 di Machine Learning (gli strumenti sono in `video/`, i passi nel README):
+
+- il copione segue le sezioni della pagina, una per capitolo, e tocca tutti gli argomenti; frasi brevi, dette a voce, una idea per battuta;
+- sullo schermo c'è una cosa alla volta: una figura della pagina, pilotata come farebbe chi la usa (cursori, play, trascinamenti), oppure una formula che si costruisce pezzo per pezzo mentre la voce dice perché serve ogni pezzo;
+- poco testo scritto: una riga di didascalia quando fissa un termine, mai il paragrafo che la voce sta già dicendo;
+- animazioni lente e senza scatti, con una pausa dopo ogni battuta;
+- prima di filmare si guarda un fotogramma alla fine di ogni battuta, a grandezza piena, e alla fine uno per scena dal video montato.
+
+---
+
 ## 13. Che cosa evitare
 
 Elementi tipici delle pagine generate automaticamente: etichette in maiuscolo monospaziato, schede con bordo e angoli arrotondati attorno a ogni blocco, barre colorate sul lato delle definizioni, «pillole», emoji come segnaposto, font come Inter o IBM Plex, tavolozze grigio-blu smorzate, didascalie in corsivo, gradienti decorativi, animazioni che non spiegano nulla.

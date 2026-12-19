@@ -1,0 +1,95 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.178
+Before asking how to build a good model, it helps to know how good a model can possibly get.
+
+00:00:06.178 --> 00:00:10.301
+Not perfect. And for a reason that has nothing to do with the model.
+
+00:00:10.801 --> 00:00:15.509
+Suppose the features told the whole story. Then a function f, the true rule,
+
+00:00:15.509 --> 00:00:21.208
+would turn each input x into the response y, and the data would all lie on this white curve.
+
+00:00:21.708 --> 00:00:27.735
+Real data don't. Each response is the true rule, plus something the features cannot see:
+
+00:00:27.735 --> 00:00:32.804
+noise, ε. We assume it has zero mean, and does not depend on the features.
+
+00:00:33.304 --> 00:00:38.896
+Now our side. We don't know f. We have an estimate, f̂, and our prediction is ŷ.
+
+00:00:39.396 --> 00:00:45.141
+How wrong is that prediction? One piece is the gap between the estimate and the true rule, squared.
+
+00:00:45.641 --> 00:00:51.268
+But even with the estimate exactly on the true rule, the responses would still scatter around
+
+00:00:51.268 --> 00:00:54.656
+it. That adds a second piece: the variance of the noise.
+
+00:00:55.157 --> 00:01:00.588
+Together they make the expected squared error: the average over all the data that could occur,
+
+00:01:00.588 --> 00:01:02.090
+not only the data we have.
+
+00:01:02.590 --> 00:01:08.996
+Two pieces. The first is reducible: a better model brings it down. The second is irreducible:
+
+00:01:08.996 --> 00:01:11.614
+it stays, even with the perfect model.
+
+00:01:13.200 --> 00:01:18.588
+Here are the two pieces, one input at a time. The pink segment is the reducible part.
+
+00:01:18.588 --> 00:01:20.490
+The purple ones are the noise.
+
+00:01:20.990 --> 00:01:26.671
+Move along the inputs: the pink part changes from point to point. The purple part does not.
+
+00:01:30.990 --> 00:01:34.147
+Turn the noise up, and the floor rises for every model.
+
+00:01:36.490 --> 00:01:40.115
+Turn it down to zero, and only the reducible part is left.
+
+00:01:43.600 --> 00:01:48.558
+So how is an estimate built? Searching among all possible functions is hopeless:
+
+00:01:48.558 --> 00:01:52.649
+there are far too many. We restrict the search to a simple family.
+
+00:01:53.149 --> 00:01:56.356
+The simplest is the linear model. Start from a constant.
+
+00:01:56.857 --> 00:02:00.751
+Then multiply each feature by its own weight, and add everything up.
+
+00:02:01.250 --> 00:02:05.671
+With two features, only three numbers are left to choose. That is the gain.
+
+00:02:07.267 --> 00:02:13.064
+Here is simulated data, where income depends on years of education and on seniority.
+
+00:02:13.064 --> 00:02:14.997
+The linear model is a plane.
+
+00:02:15.497 --> 00:02:20.151
+A more flexible model gives a wavy surface that passes closer to the points.
+
+00:02:20.151 --> 00:02:24.070
+Its errors on the training data, the pink segments, are shorter.
+
+00:02:24.570 --> 00:02:27.535
+Is it better? On new data, that is a different matter.
+
+00:02:28.035 --> 00:02:33.385
+Choosing a model always involves trade-offs. Accuracy against interpretability.
+
+00:02:33.385 --> 00:02:39.278
+A good fit against fitting too much, or too little. A simple model against a black box.
+

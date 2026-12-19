@@ -207,6 +207,7 @@ def build_page(mid, meta, src, out, up, cur, langs):
         for k in sorted(set(tr) - used)[:10]:
             print('    non trovata:', k[:100])
     js += [rf(os.path.join(src, 'js', 'l%d.js' % n)) for n in nums if os.path.exists(os.path.join(src, 'js', 'l%d.js' % n))]
+    js.append(rd('shared', 'video.js'))  # dopo macro.js della materia: usa i testi dell'interfaccia nella lingua della pagina
     js.append(rd('shared', 'boot.js'))
     js.append(rd('shared', 'topgrid.js'))
     write(os.path.join(SITE, out, 'index.html'), page)
@@ -301,6 +302,25 @@ def build_questions():
             '<script>' + rd('shared', 'home.js') + rd('shared', 'domande.js') + rd('shared', 'topgrid.js') + '</script>\n</body>\n</html>\n')
     write(os.path.join(SITE, 'domande', 'index.html'), page)
 
+def copy_videos(mid):
+    """I video delle lezioni (materie/<id>/video/) vanno in site/<id>/video/ così come sono: si copia solo ciò che è cambiato
+    e si toglie ciò che non c'è più. Ogni file deve stare sotto i 25 MiB che Cloudflare accetta per un file statico."""
+    src = os.path.join(HERE, 'materie', mid, 'video'); dst = os.path.join(SITE, mid, 'video')
+    if not os.path.isdir(src):
+        if os.path.isdir(dst): shutil.rmtree(dst)
+        return
+    keep = set()
+    for root, _, files in os.walk(src):
+        for f in files:
+            a = os.path.join(root, f); rel = os.path.relpath(a, src); b = os.path.join(dst, rel); keep.add(rel)
+            if os.path.getsize(a) > 25 * 1024 * 1024:
+                raise SystemExit('video troppo grande per Cloudflare (oltre 25 MiB): ' + a)
+            if not os.path.exists(b) or os.path.getsize(b) != os.path.getsize(a) or os.path.getmtime(b) < os.path.getmtime(a):
+                os.makedirs(os.path.dirname(b), exist_ok=True); shutil.copyfile(a, b)
+    for root, _, files in os.walk(dst):
+        for f in files:
+            if os.path.relpath(os.path.join(root, f), dst) not in keep: os.remove(os.path.join(root, f))
+
 def main():
     katex_assets()
     write(os.path.join(SITE, 'assets', 'style.css'), rd('shared', 'style.css'))
@@ -314,6 +334,7 @@ def main():
     subjects = []
     for mid in mids:
         meta, nums, titles = build_subject(mid)
+        copy_videos(mid)
         subjects.append((mid, meta, nums, titles))
         print('materia', mid, len(nums), 'lezioni')
     subjects.sort(key=lambda s: s[1].get('ordine', 99))

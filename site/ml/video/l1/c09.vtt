@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:07.085
+If one thing from this lesson stays with you, let it be this: a model is judged on the data it has not seen.
+
+00:00:07.585 --> 00:00:12.871
+The training error always goes down as flexibility grows. The test error goes down,
+
+00:00:12.871 --> 00:00:14.336
+and then comes back up.
+
+00:00:15.933 --> 00:00:21.074
+Below this video, on the page, it's your turn. Sort six problems by kind of learning,
+
+00:00:21.074 --> 00:00:25.549
+find the nearest neighbours by hand, and test yourself with the questions.
+
+00:00:27.133 --> 00:00:33.582
+One practical question is still open. We said that learning means minimizing an objective function.
+
+00:00:33.582 --> 00:00:39.314
+But how, concretely, do you find the minimum of a function with thousands of parameters?
+
+00:00:39.314 --> 00:00:40.877
+That is the next lesson.
+

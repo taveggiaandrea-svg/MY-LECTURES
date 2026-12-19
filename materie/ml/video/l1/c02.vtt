@@ -1,0 +1,50 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.831
+The process always has the same three ingredients. First, the data.
+
+00:00:05.331 --> 00:00:10.121
+Second, a model: a family of functions, with parameters still to be chosen.
+
+00:00:10.121 --> 00:00:15.932
+Here, the family is every straight line through this point, and the parameter is the slope.
+
+00:00:16.432 --> 00:00:20.911
+Third, a learning algorithm, which adjusts the parameters using the data.
+
+00:00:20.911 --> 00:00:22.752
+This phase is called training.
+
+00:00:23.252 --> 00:00:28.919
+Adjust them towards what? We define an objective function that encodes what we care about.
+
+00:00:28.919 --> 00:00:32.319
+Here: how far the line is from the points, on average.
+
+00:00:32.819 --> 00:00:37.807
+Learning becomes an optimization problem: the answer sits at the bottom of this curve.
+
+00:00:41.933 --> 00:00:46.651
+One assumption sits under all of this: the data can be written as numbers.
+
+00:00:46.651 --> 00:00:51.177
+Think of a table: each row is an example, each column a characteristic.
+
+00:00:51.677 --> 00:00:57.667
+Often that takes some translation. In this table from the slides, the name carries no information
+
+00:00:57.667 --> 00:00:59.272
+for the model, so it goes.
+
+00:00:59.771 --> 00:01:03.695
+Gender becomes plus or minus one. The degree becomes a number.
+
+00:01:04.195 --> 00:01:11.029
+The postcode becomes two coordinates, latitude and longitude. And the salary is rescaled to thousands.
+
+00:01:11.529 --> 00:01:14.725
+Each person is now a vector: a list of six numbers.
+
+00:01:15.225 --> 00:01:22.379
+Which columns to keep, and how to translate them, is a choice made by whoever builds the model, not by the algorithm.
+

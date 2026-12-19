@@ -5,7 +5,8 @@ Object.assign(UI,{check:'Check',pickFirst:'Pick an answer first.',right:'Correct
   askSlow:'no reply in time, trying the next model.',
   askFmt:'Write formulas in LaTeX between \\( \\) or \\[ \\], never with dollar signs.'});
 Object.assign(UI,{exTag:'Work it out',exCheck:'Check',exEmpty:'Type a number in each box.',exRight:'Correct!',exWrong:'Not yet.',exSol:'Solution',
-  progQuiz:'quizzes solved',progEx:'exercises',progAll:'Lesson completed!'});
+  progQuiz:'quizzes solved',progEx:'exercises',progAll:'Lesson completed!',
+  vTitle:'Lesson video',vLang:{en:'in English',it:'in Italian'},vCC:'Captions',vSpeed:'Speed',vFull:'Full screen',vChapters:'Chapters'});
 {const mc=(n,x)=>R`\htmlClass{k-${n}}{${x}}`;
 Object.assign(MAC,{
   '\\Ws':mc('yellow','w'),'\\Wv':mc('yellow',String.raw`\mathbf{w}`),'\\Mm':mc('yellow','m'),'\\Bi':mc('yellow','b'),'\\Be':mc('yellow',String.raw`\beta`),

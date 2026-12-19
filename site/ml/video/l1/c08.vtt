@@ -1,0 +1,119 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.034
+The algorithm of the opening figure has a name: nearest neighbour. If a new point is close to
+
+00:00:06.034 --> 00:00:09.832
+a training point, its answer should resemble that point's answer.
+
+00:00:10.332 --> 00:00:15.466
+First we need to know how far away each point is. The distance between the new point,
+
+00:00:15.466 --> 00:00:20.238
+x star, and training point number i, is the length of the segment joining them.
+
+00:00:20.738 --> 00:00:26.670
+Among all those distances, we take the smallest. The index of the nearest point is called i star.
+
+00:00:27.170 --> 00:00:30.235
+And we copy its label. That is the nearest neighbour rule.
+
+00:00:30.735 --> 00:00:35.495
+You already saw its flaw: a single atypical point brings an island with it.
+
+00:00:35.495 --> 00:00:40.002
+The remedy is to let several neighbours vote. Their number is called k.
+
+00:00:40.502 --> 00:00:46.030
+That is the general recipe, k nearest neighbours. In classification, the neighbours vote.
+
+00:00:46.030 --> 00:00:49.073
+In regression, we take the mean of their answers.
+
+00:00:50.667 --> 00:00:55.015
+Here is the opening figure again, with the decision regions coloured in.
+
+00:00:55.015 --> 00:01:00.029
+On the right, the error on training points and on test points, for each value of k.
+
+00:01:00.529 --> 00:01:06.767
+With k = 1, every training point is its own nearest neighbour, so the training error is zero.
+
+00:01:06.767 --> 00:01:13.206
+But the boundary is jagged and full of islands, and the test error is high. This is overfitting.
+
+00:01:13.706 --> 00:01:18.489
+Let more neighbours vote, and the islands disappear. The boundary gets smoother,
+
+00:01:18.489 --> 00:01:19.984
+and the test error drops.
+
+00:01:23.706 --> 00:01:30.026
+Go too far, and even very distant points get a vote. The boundary ignores the shape of the data,
+
+00:01:30.026 --> 00:01:32.858
+and both errors rise. This is underfitting.
+
+00:01:33.706 --> 00:01:39.620
+The best k lies in between. And it has to be found with the validation set, not the training set.
+
+00:01:41.800 --> 00:01:47.318
+How is k chosen in practice? Not on the training set: there, k = 1 always wins,
+
+00:01:47.318 --> 00:01:49.134
+because it is never wrong.
+
+00:01:49.634 --> 00:01:54.600
+Of the two hundred labelled points, forty are set aside for validation.
+
+00:01:54.600 --> 00:01:59.426
+With the other 160, we build the classifier once for each value of k.
+
+00:01:59.925 --> 00:02:04.942
+Each orange bar says how many of the forty validation points that k gets wrong.
+
+00:02:04.942 --> 00:02:06.530
+We choose the lowest bar.
+
+00:02:07.031 --> 00:02:12.284
+The red bar is that same classifier on the test points. It is often a little higher.
+
+00:02:12.284 --> 00:02:17.912
+Why? Because we picked the k for which those forty points went best: partly through skill,
+
+00:02:17.912 --> 00:02:22.289
+partly through luck. And on the test points, the luck does not repeat.
+
+00:02:22.789 --> 00:02:29.176
+Shuffle the split, and with only forty validation points, the winning k changes from one split to the next.
+
+00:02:31.789 --> 00:02:36.807
+That is why the final verdict is given on data that took part in no choice at all.
+
+00:02:38.400 --> 00:02:44.325
+Three last remarks from the slides. First: k nearest neighbours is a non-parametric method.
+
+00:02:44.325 --> 00:02:49.728
+It does not summarize the data in a fixed number of parameters. It keeps all of it,
+
+00:02:49.728 --> 00:02:52.072
+and consults it at every prediction.
+
+00:02:52.572 --> 00:02:59.416
+Second: looking at the decision boundary, as we just did, is a good way to understand how a classifier behaves.
+
+00:03:01.000 --> 00:03:05.976
+And third, the most practical: normalize your features. Here are sixteen people,
+
+00:03:05.976 --> 00:03:11.326
+described by age and salary. The distance adds up the differences in the two features.
+
+00:03:11.826 --> 00:03:16.607
+With salary in euros and age in years, one year weighs as much as one euro.
+
+00:03:16.607 --> 00:03:23.682
+So salary decides everything: the nearest neighbour, in red, is simply the person with the most similar salary.
+
+00:03:24.182 --> 00:03:30.282
+After normalizing, so that the two features are on comparable scales, the nearest becomes the green one.
+

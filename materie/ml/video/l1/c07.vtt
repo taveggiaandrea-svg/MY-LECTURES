@@ -1,0 +1,53 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.533
+In practice it goes like this. We start from labelled data, and set aside roughly twenty percent
+
+00:00:06.533 --> 00:00:11.230
+of it: the validation set. The remaining eighty percent is the training set.
+
+00:00:11.730 --> 00:00:16.666
+With the training set, we learn the weights. And usually not of one model only:
+
+00:00:16.666 --> 00:00:21.664
+we try several algorithms, or the same algorithm with different hyperparameters,
+
+00:00:21.664 --> 00:00:24.975
+the settings the algorithm does not adjust by itself.
+
+00:00:25.475 --> 00:00:32.423
+Every trained model is then evaluated on the validation set, and we pick the one with the lowest validation error.
+
+00:00:32.923 --> 00:00:38.607
+Only at the end, the chosen model is tried on a test set of new data: the final assessment.
+
+00:00:39.107 --> 00:00:43.727
+So there are three errors. Training error. Validation error, used to choose.
+
+00:00:43.727 --> 00:00:46.280
+And test error: the one you are judged by.
+
+00:00:47.867 --> 00:00:52.678
+When validation or test error gets worse, the causes have names. First,
+
+00:00:52.678 --> 00:00:59.048
+one word: outliers are points with atypical labels, like a rich borrower who defaulted anyway.
+
+00:00:59.548 --> 00:01:05.315
+Overfitting: the model is too sensitive to outliers, and to other patterns that are only there
+
+00:01:05.315 --> 00:01:11.451
+by chance. It is never wrong on the training data, yet on test data it does worse than the next one.
+
+00:01:11.951 --> 00:01:14.843
+This one captures the shape, and ignores the noise.
+
+00:01:15.343 --> 00:01:21.406
+Underfitting is the opposite: the model is not flexible enough to capture the patterns that really
+
+00:01:21.406 --> 00:01:23.758
+are there. It is wrong a lot, on both.
+
+00:01:24.257 --> 00:01:29.953
+Both are enemies of generalization. Where they come from is the subject of lesson four.
+
