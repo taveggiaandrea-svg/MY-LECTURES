@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.661
+The U describes the classical regime, with fewer parameters than data. Very large models can show
+
+00:00:06.661 --> 00:00:11.409
+a double descent: past the point where there are as many parameters as data,
+
+00:00:11.409 --> 00:00:16.220
+the test error can go down again. We will come back to it with deep learning.
+
+00:00:16.720 --> 00:00:22.806
+And a second caution: the decomposition holds for the squared loss. For other losses it takes
+
+00:00:22.806 --> 00:00:28.957
+a different form. The U-shaped curve is the rule of the classical regime, not a universal law.
+
+00:00:30.567 --> 00:00:35.409
+Four lessons, in four lines. A model is judged on data it has not seen.
+
+00:00:35.409 --> 00:00:41.957
+Learning is minimizing a cost, one step at a time. For a line, the minimum has a closed formula.
+
+00:00:41.957 --> 00:00:48.233
+And the expected error is the sum of three pieces, two of which move in opposite directions.
+

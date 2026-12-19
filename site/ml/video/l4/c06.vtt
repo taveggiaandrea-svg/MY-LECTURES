@@ -1,0 +1,80 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.885
+The experiment can be turned into an exact calculation. Call S the training set,
+
+00:00:05.885 --> 00:00:12.426
+and f̂ S the model trained on it: each thin curve is one of them. And call f bar the average model:
+
+00:00:12.426 --> 00:00:18.042
+the mean of the models trained on infinitely many datasets. Watch it come into being.
+
+00:00:19.633 --> 00:00:24.773
+Fix an input, and ask how wrong a prediction is on a new data point: the squared error.
+
+00:00:25.273 --> 00:00:29.858
+It depends on the dataset we happened to get, and on which new point arrives.
+
+00:00:29.858 --> 00:00:31.287
+So we average over both.
+
+00:00:31.787 --> 00:00:37.557
+First culprit: the new data points jitter around the truth. Even a perfect model would be wrong.
+
+00:00:37.557 --> 00:00:39.600
+That is the variance of the noise.
+
+00:00:40.101 --> 00:00:44.549
+Second culprit: even averaging all the models, we do not reach the truth.
+
+00:00:44.549 --> 00:00:49.484
+The squared distance between the truth and the average model is the squared bias.
+
+00:00:49.984 --> 00:00:54.487
+Third culprit: the individual models do not coincide with their average.
+
+00:00:54.487 --> 00:00:57.801
+The mean of their squared deviations is the variance.
+
+00:00:58.300 --> 00:01:01.303
+The expected error at a point is the sum of the three.
+
+00:01:04.400 --> 00:01:09.005
+On the parabola experiment: the dots are the predictions of eighty models,
+
+00:01:09.005 --> 00:01:14.918
+each trained on a different dataset. The distance between their mean and the truth is the bias.
+
+00:01:14.918 --> 00:01:16.785
+Their scatter is the variance.
+
+00:01:17.285 --> 00:01:21.504
+Lower the degree: the scatter shrinks, and the mean moves away from the truth.
+
+00:01:27.400 --> 00:01:32.999
+Averaging over all the inputs gives the expected risk, and it splits in the same way.
+
+00:01:32.999 --> 00:01:38.268
+This is the bias-variance decomposition theorem, for the squared loss. The bias:
+
+00:01:38.268 --> 00:01:44.724
+the systematic error of a narrow hypothesis class. Not to be confused with the intercept of lesson
+
+00:01:44.724 --> 00:01:47.029
+three, which goes by the same word.
+
+00:01:47.529 --> 00:01:52.812
+The variance: how much the learned model oscillates as the training set changes.
+
+00:01:52.812 --> 00:01:57.632
+It grows as the class becomes more expressive. And the irreducible error:
+
+00:01:57.632 --> 00:02:01.396
+the variance of the noise, which no algorithm can remove.
+
+00:02:03.000 --> 00:02:08.848
+Here are the three pieces in the parabola experiment, for each degree. The purple piece is the
+
+00:02:08.848 --> 00:02:12.208
+same for all. What changes is how the rest is divided.
+

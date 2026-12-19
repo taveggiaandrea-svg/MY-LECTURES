@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.385
+Compute the three pieces for each degree, and add them up. The sum, the expected test error,
+
+00:00:06.385 --> 00:00:08.209
+in red, has the shape of a U.
+
+00:00:08.709 --> 00:00:13.888
+At first, more complexity reduces the bias faster than it increases the variance.
+
+00:00:13.888 --> 00:00:20.027
+Then the two balance: there the error is lowest. Beyond that, the bias has nothing left to gain,
+
+00:00:20.027 --> 00:00:21.817
+and the variance takes over.
+
+00:00:22.317 --> 00:00:27.917
+With more data, the variance falls at every degree, and the right arm of the U flattens:
+
+00:00:27.917 --> 00:00:30.080
+complex models cost less and less.
+
+00:00:34.400 --> 00:00:41.213
+So with few data a simple model is better, and with many data a complex one can capture more structure.
+
+00:00:41.213 --> 00:00:47.365
+That is why deep learning, with its extremely complex models, became practical only when huge
+
+00:00:47.365 --> 00:00:49.085
+datasets became available.
+

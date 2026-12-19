@@ -8571,8 +8571,11 @@
 'dato'
 'data point'
 
-'migliore'
-'best'
+'modello|scelto'
+'chosen|model'
+
+'modello|migliore'
+'best|model'
 
 'equilibrio'
 'balance'

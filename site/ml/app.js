@@ -2535,7 +2535,7 @@ BUILD.l05_sel={
     return (k,fr,fin)=>{g.textContent='';const t=ez(clamp(fr/0.55,0,1));
       S('circle',{cx:96,cy:20,r:6,fill:C.orange},g);lab(g,108,25,'errore di test (lo vediamo)',C.orange,'start',14);S('circle',{cx:330,cy:20,r:6,fill:C.red},g);lab(g,342,25,'rischio vero (non lo vediamo)',C.red,'start',14);
       S('line',{x1:X(0.1),x2:X(0.42),y1:AY,y2:AY,stroke:'#777'},g);[0.1,0.2,0.3,0.4].forEach(v=>{S('line',{x1:X(v),x2:X(v),y1:AY,y2:AY+5,stroke:'#777'},g);lab(g,X(v),AY+22,nf(v,1),'#999',null,13)});lab(g,X(0.26),AY+40,'errore','#999',null,13);
-      lab(g,16,Y1-4,'modello','#ddd','start',14);lab(g,16,Y1+14,'scelto','#ddd','start',14);lab(g,16,Y2-4,'modello','#ddd','start',14);lab(g,16,Y2+14,'migliore','#ddd','start',14);
+      [['modello|scelto',Y1],['modello|migliore',Y2]].forEach(r=>r[0].split('|').forEach((w,i)=>lab(g,16,r[1]-4+18*i,w,'#ddd','start',14)));
       const eps=k<3?0.0607:k===3?0.0607+(0.0774-0.0607)*t:0.0774,ba=k===2?t:k>2?1:0;
       if(ba>0)[[0.22,Y1],[0.25,Y2]].forEach(q=>{S('rect',{x:X(q[0]-eps*ba),y:q[1]-11,width:(X(q[0]+eps*ba)-X(q[0]-eps*ba)),height:22,fill:'rgba(255,134,47,.22)',stroke:C.orange,'stroke-opacity':.6},g)});
       /* test */

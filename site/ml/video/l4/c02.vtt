@@ -1,0 +1,92 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:07.042
+Which basis functions to use is a modelling decision. The lecture notes present three families.
+
+00:00:07.042 --> 00:00:11.925
+The first: polynomials. The powers of the input, up to a maximum degree.
+
+00:00:12.425 --> 00:00:18.694
+They are universal approximators: any continuous function on a closed interval can be approximated
+
+00:00:18.694 --> 00:00:24.195
+as closely as we like by a polynomial of high enough degree. They are easy to compute,
+
+00:00:24.195 --> 00:00:27.969
+and they form a natural hierarchy of increasing complexity.
+
+00:00:28.468 --> 00:00:33.361
+Their flaws: they are global, so changing one weight moves the curve everywhere.
+
+00:00:33.361 --> 00:00:38.744
+High degrees oscillate between the data points, and high powers cause numerical trouble.
+
+00:00:40.333 --> 00:00:46.234
+And with several variables, all the mixed products must be included. With two variables and degree
+
+00:00:46.234 --> 00:00:51.954
+two there are already six features. As variables and degree grow, the number of terms explodes.
+
+00:00:53.567 --> 00:00:59.447
+The second family: piecewise linear. Divide the input into regions, and fit a different line in
+
+00:00:59.447 --> 00:01:06.566
+each. With one breakpoint, four basis functions are enough: each is switched on only on one side of the breakpoint.
+
+00:01:07.066 --> 00:01:12.400
+Slope and intercept can change at the breakpoint. The advantages are local control,
+
+00:01:12.400 --> 00:01:18.570
+the ability to capture abrupt changes, and interpretability. The difficulty is choosing how many
+
+00:01:18.570 --> 00:01:23.905
+breakpoints, and where. Regression splines and regression trees build on this idea.
+
+00:01:25.500 --> 00:01:31.604
+The third family: radial basis functions. A function that lights up only near a chosen point,
+
+00:01:31.604 --> 00:01:35.280
+its centre. It depends on the deviation from the centre.
+
+00:01:35.780 --> 00:01:38.273
+Squared, so that either side counts the same.
+
+00:01:41.780 --> 00:01:44.775
+Divided by a unit of measure: the bandwidth, sigma.
+
+00:01:47.780 --> 00:01:52.244
+And passed through an exponential with a minus sign: one at the centre,
+
+00:01:52.244 --> 00:01:55.074
+fading as we move away. This is the Gaussian.
+
+00:01:55.574 --> 00:01:57.698
+Halve the bandwidth, and the bell narrows.
+
+00:02:03.667 --> 00:02:09.997
+Five Gaussians with evenly spaced centres. The bandwidth decides how much each overlaps its neighbours.
+
+00:02:14.667 --> 00:02:19.794
+Radial functions are local, like the piecewise ones, but smooth. With enough centres,
+
+00:02:19.794 --> 00:02:24.318
+they approximate any continuous function. There are three things to choose:
+
+00:02:24.318 --> 00:02:27.576
+how many, where to put the centres, and the bandwidth.
+
+00:02:29.167 --> 00:02:34.461
+Now the three families on the same data. The thin curves are the basis functions,
+
+00:02:34.461 --> 00:02:38.448
+each multiplied by its weight. The yellow curve is their sum.
+
+00:02:38.948 --> 00:02:39.983
+Piecewise linear.
+
+00:02:44.948 --> 00:02:49.619
+And radial. All three have a knob that controls their complexity: the degree,
+
+00:02:49.619 --> 00:02:54.594
+the number of pieces, the number and width of the Gaussians. How should it be set?
+

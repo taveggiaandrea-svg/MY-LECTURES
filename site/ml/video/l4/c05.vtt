@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.758
+Make it systematic. Draw many datasets from the same distribution, fit the same type of model
+
+00:00:06.758 --> 00:00:12.321
+to each, and overlay the results. With degree one the lines are almost all the same,
+
+00:00:12.321 --> 00:00:16.625
+but their mean is far from the parabola: high bias, low variance.
+
+00:00:17.125 --> 00:00:23.337
+With degree five, the mean traces the parabola almost perfectly, but the individual curves each
+
+00:00:23.337 --> 00:00:29.419
+go their own way: low bias, high variance. And in practice, we have only one of those curves.
+
+00:00:29.919 --> 00:00:36.572
+As complexity increases, the bias falls and the variance rises. This is the bias-variance trade-off.
+

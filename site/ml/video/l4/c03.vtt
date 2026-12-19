@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.426
+A model that is too simple misses important patterns. This is underfitting:
+
+00:00:05.426 --> 00:00:12.504
+the hypothesis space is too narrow for the true structure. It shows as a high error on both training and test.
+
+00:00:13.004 --> 00:00:19.385
+A model that is too complex fits the noise. This is overfitting: the hypothesis space is large
+
+00:00:19.385 --> 00:00:25.291
+enough to capture patterns that do not generalize. Low training error, high test error.
+
+00:00:25.791 --> 00:00:31.270
+In between, the right complexity. The diagnosis is made by comparing the two errors.
+
+00:00:32.867 --> 00:00:38.345
+Overfitting appears in four situations. A model too complex for the amount of data:
+
+00:00:38.345 --> 00:00:43.560
+with few data, there is no way to tell apart the many hypotheses that fit them.
+
+00:00:43.560 --> 00:00:49.830
+Noisy data. An input with many dimensions, where some feature will correlate with the labels by
+
+00:00:49.830 --> 00:00:53.923
+pure chance. And iterative training that goes on for too long.
+
+00:00:54.423 --> 00:00:58.809
+Underfitting, instead, comes from a class of models that is too simple,
+
+00:00:58.809 --> 00:01:02.454
+from missing features, or from too strong a regularization.
+

@@ -1,0 +1,47 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.517
+First: how can a linear regression draw a curve? By transforming the input before giving it to
+
+00:00:06.517 --> 00:00:11.489
+the model. Each new feature computed from the input is called a basis function.
+
+00:00:11.489 --> 00:00:14.259
+Here there are three: one, x, and x squared.
+
+00:00:14.759 --> 00:00:17.269
+Each one gets a weight, as in lesson three.
+
+00:00:20.759 --> 00:00:25.489
+And the contributions are added up. The yellow curve is the sum of the three blue ones.
+
+00:00:25.989 --> 00:00:32.224
+The result is a parabola. The model is nonlinear in the input, but it is still linear in the weights.
+
+00:00:32.224 --> 00:00:34.508
+And least squares requires only that.
+
+00:00:36.100 --> 00:00:41.957
+The same trick, seen from the side of the data. Plotted against x, the points call for a curve.
+
+00:00:41.957 --> 00:00:47.752
+Plotted against the new feature, x squared, they line up. It is the same model in both panels,
+
+00:00:47.752 --> 00:00:49.355
+with the same two weights.
+
+00:00:50.967 --> 00:00:55.311
+Collect the basis functions in a vector, phi of x, called the feature map.
+
+00:00:55.311 --> 00:00:58.540
+The prediction is again a dot product with the weights.
+
+00:00:59.040 --> 00:01:05.144
+So the whole machinery of lesson three works unchanged, with a table of transformed features in
+
+00:01:05.144 --> 00:01:10.670
+place of the design matrix. Staying linear in the parameters keeps the closed formula.
+
+00:01:10.670 --> 00:01:14.526
+Becoming nonlinear in the inputs gives the expressive power.
+

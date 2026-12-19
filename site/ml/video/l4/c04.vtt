@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.604
+Back to the opening figure, with more controls. The data are the true function,
+
+00:00:05.604 --> 00:00:11.368
+here a parabola, plus noise: a random number with zero mean, different for each data point.
+
+00:00:11.867 --> 00:00:18.684
+Take a line, and give it more and more data. It stays wrong: the parabola lies outside its hypothesis
+
+00:00:18.684 --> 00:00:24.488
+class. We say it has high bias: it makes systematic errors, and data do not cure them.
+
+00:00:24.988 --> 00:00:30.957
+Now degree five, with few data. It contains the parabola, but it fits the random fluctuations
+
+00:00:30.957 --> 00:00:35.386
+of this particular sample: every new dataset gives a different curve.
+
+00:00:36.988 --> 00:00:41.679
+Give it more data, and it settles down. Underfitting is a flaw of the model.
+
+00:00:41.679 --> 00:00:46.617
+Overfitting is a consequence of having few data for the complexity of the model.
+

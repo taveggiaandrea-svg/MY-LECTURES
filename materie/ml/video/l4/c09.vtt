@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.852
+If one thing from this lesson stays with you: a model is wrong for two opposite reasons.
+
+00:00:05.852 --> 00:00:10.865
+Because it is too rigid for the truth. Or because it is too sensitive to the sample.
+
+00:00:10.865 --> 00:00:15.043
+Increasing the complexity cures the first, and makes the second worse.
+
+00:00:16.633 --> 00:00:21.860
+On the page, below this video: choose the degree looking only at the training error,
+
+00:00:21.860 --> 00:00:25.967
+then check it on data never seen. Then the exercises and the quiz.
+
+00:00:27.567 --> 00:00:32.398
+One practical question remains. In reality we do not know the true function,
+
+00:00:32.398 --> 00:00:38.565
+and we cannot draw a hundred datasets. So how do we choose the right degree with a single sample?
+
+00:00:38.565 --> 00:00:40.918
+That is lesson five: model selection.
+
