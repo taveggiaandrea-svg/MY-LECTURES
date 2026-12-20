@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.339
+If one thing from this lesson stays with you: whoever learns by deciding must divide the pulls
+
+00:00:06.339 --> 00:00:12.140
+between trying and collecting. UCB does it by playing the arm with the highest upper confidence
+
+00:00:12.140 --> 00:00:16.963
+bound, and gets a regret that grows much more slowly than the number of rounds.
+
+00:00:18.567 --> 00:00:24.631
+On the page, below this video: challenge one of these algorithms, with the same machines and the
+
+00:00:24.631 --> 00:00:27.347
+same luck. Then the exercises and the quiz.
+
+00:00:29.667 --> 00:00:37.131
+A slot machine is always in the same situation. In the last lesson, the actions also change the state we are in.
+

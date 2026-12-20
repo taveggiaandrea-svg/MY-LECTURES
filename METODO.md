@@ -308,12 +308,14 @@ Il testo resta leggibile e contrastato, i riquadri delle figure restano neri, e 
 
 ## 12 ter. Il video della lezione (richiesta di dicembre 2026)
 
-In cima a una lezione può stare un video che la spiega per intero, nello stesso stile. Regole seguite per quelli delle lezioni da 1 a 10 di Machine Learning (gli strumenti sono in `video/`, i passi nel README):
+In cima a una lezione può stare un video che la spiega per intero, nello stesso stile. Regole seguite per quelli di Machine Learning, lezioni da 0 a 18 (gli strumenti sono in `video/`, i passi nel README):
 
 - il copione segue le sezioni della pagina, una per capitolo, e tocca tutti gli argomenti; frasi brevi, dette a voce, una idea per battuta;
 - sullo schermo c'è una cosa alla volta: una figura della pagina, pilotata come farebbe chi la usa (cursori, play, trascinamenti), oppure una formula che si costruisce pezzo per pezzo mentre la voce dice perché serve ogni pezzo;
 - poco testo scritto: una riga di didascalia quando fissa un termine, mai il paragrafo che la voce sta già dicendo;
 - animazioni lente e senza scatti, con una pausa dopo ogni battuta;
+- ogni scena ha qualcosa sullo schermo fin dalla prima battuta: mai la voce su un riquadro vuoto;
+- i numeri che la voce cita sono quelli che si leggono sulla figura in quel momento: cursori e animazioni si fermano sui valori di cui si parla;
 - prima di filmare si guarda un fotogramma alla fine di ogni battuta, a grandezza piena, e alla fine uno per scena dal video montato.
 
 ---

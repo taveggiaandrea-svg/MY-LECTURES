@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.804
+The agent does not want the highest immediate reward, but the sum of all those to come.
+
+00:00:05.804 --> 00:00:11.726
+Simply adding them up has two flaws: if the interaction never ends, the sum can grow without limit,
+
+00:00:11.726 --> 00:00:16.690
+and a distant prize, which might not arrive, would count as much as a sure one now.
+
+00:00:16.690 --> 00:00:21.954
+So distant rewards are weighted less. The student decides to study three times in a row:
+
+00:00:21.954 --> 00:00:25.782
+minus two, minus two, plus ten. The first reward counts in full.
+
+00:00:26.282 --> 00:00:30.930
+The next one counts a little less: it is multiplied by the discount factor,
+
+00:00:30.930 --> 00:00:33.223
+gamma, a number between zero and one.
+
+00:00:33.723 --> 00:00:36.949
+The one that arrives two moves later is discounted twice.
+
+00:00:39.723 --> 00:00:44.018
+The sum of the discounted rewards is the return: here, four point three.
+
+00:00:46.723 --> 00:00:51.301
+Compactly: the reward received after t steps weighs gamma to the power t.
+
+00:00:54.833 --> 00:01:01.601
+Lower gamma: the final reward counts less and less. With gamma close to zero the agent is short-sighted,
+
+00:01:01.601 --> 00:01:08.108
+and looks only at the next step. Close to one, it is far-sighted. The discount keeps the sum finite,
+
+00:01:08.108 --> 00:01:11.231
+and represents the uncertainty about the future.
+

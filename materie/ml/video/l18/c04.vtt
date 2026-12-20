@@ -1,0 +1,107 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.441
+Usually the rules are not known, or the states are too many to list. The agent can only try,
+
+00:00:06.441 --> 00:00:12.535
+and observe. Then the value of the states is no longer enough: to choose an action we would need
+
+00:00:12.535 --> 00:00:17.931
+to know where it leads. Better to learn directly the value of each state-action pair,
+
+00:00:17.931 --> 00:00:23.264
+the function Q: the expected return when taking a certain action in a certain state,
+
+00:00:23.264 --> 00:00:28.216
+and then behaving optimally. It satisfies a Bellman equation too. And with it,
+
+00:00:28.216 --> 00:00:33.993
+the optimal policy needs no model: in each state, choose the action with the highest value.
+
+00:00:35.600 --> 00:00:41.657
+Q-learning estimates it from experience. It keeps a table with one number for each state-action
+
+00:00:41.657 --> 00:00:47.395
+pair, initially zero. At any moment of training, the agent is in the cell next to the pit,
+
+00:00:47.395 --> 00:00:52.368
+and is about to go up. The table says that this move is worth zero point four.
+
+00:00:52.868 --> 00:00:59.071
+The move is made: reward zero, and the agent is in a new cell. This single experience suggests
+
+00:00:59.071 --> 00:01:05.208
+a target: the reward just received, plus the discount times the value of the best move in the
+
+00:01:05.208 --> 00:01:07.716
+state of arrival, read from the table.
+
+00:01:08.216 --> 00:01:13.486
+The target comes from a single experience, and from estimates that are still uncertain.
+
+00:01:13.486 --> 00:01:18.029
+So we move towards it only by a fraction: the learning rate. With one half:
+
+00:01:18.029 --> 00:01:20.815
+half of the old value, and half of the target.
+
+00:01:21.315 --> 00:01:27.389
+One number in the table changes. All the others stay as they are. One move, one number updated.
+
+00:01:30.400 --> 00:01:36.777
+The same rule, move after move: twenty-two episodes on the grid. Each cell is divided into four
+
+00:01:36.777 --> 00:01:42.483
+wedges, one per move. The agent knows nothing: the first episodes are blind attempts.
+
+00:01:42.483 --> 00:01:47.047
+Then the green spreads backwards from the prize, one step at a time.
+
+00:01:49.400 --> 00:01:54.936
+The target uses the best action in the next state, even if the agent then takes another.
+
+00:01:54.936 --> 00:02:01.605
+That is why Q-learning is called off-policy: it learns the optimal policy while following a different one.
+
+00:02:03.200 --> 00:02:09.175
+And here is the dilemma of the last lesson again. An agent that always chooses the move with the
+
+00:02:09.175 --> 00:02:15.088
+highest value in the table reinforces its own mistakes: having found the small prize by chance,
+
+00:02:15.088 --> 00:02:20.254
+it keeps going back to it, and never discovers the big one. The remedy is the same:
+
+00:02:20.254 --> 00:02:25.420
+epsilon-greedy. Without exploration, almost half the trials stay on the wrong road.
+
+00:02:27.033 --> 00:02:32.296
+A table works with twelve cells. A video game has more states than can be listed.
+
+00:02:32.296 --> 00:02:38.339
+So the table is replaced with a neural network, which generalizes from states seen to similar
+
+00:02:38.339 --> 00:02:44.122
+states: it is deep Q-learning. Training a network on data it produces itself is unstable,
+
+00:02:44.122 --> 00:02:50.035
+so two devices are added: a replay memory, from which past transitions are drawn at random,
+
+00:02:50.035 --> 00:02:56.143
+and a frozen copy of the network, to compute the target. This is how a network learned to play
+
+00:02:56.143 --> 00:02:59.326
+Atari video games, by looking only at the pixels.
+
+00:03:00.933 --> 00:03:07.157
+Lessons fourteen to eighteen, in five lines. PCA projects onto the directions in which the data
+
+00:03:07.157 --> 00:03:13.642
+vary most. Clustering finds the groups. An autoencoder reconstructs the input through a bottleneck.
+
+00:03:13.642 --> 00:03:19.865
+UCB plays the arm with the highest upper confidence bound. And the value of a state is the best
+
+00:03:19.865 --> 00:03:22.420
+move, plus the value of where it leads.
+

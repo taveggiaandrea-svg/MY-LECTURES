@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.875
+The simplest compromise separates the two phases. Explore-then-commit plays each arm a fixed number
+
+00:00:06.875 --> 00:00:12.200
+of times, then chooses the one with the highest observed mean, and never changes it.
+
+00:00:12.200 --> 00:00:16.890
+Few trial pulls cost little, but often lead to choosing the wrong machine.
+
+00:00:16.890 --> 00:00:19.679
+Many make the choice safe, but waste rounds.
+
+00:00:20.179 --> 00:00:25.886
+The best number depends on the gap, which we do not know. There is a choice that uses only the
+
+00:00:25.886 --> 00:00:30.864
+number of rounds and of arms: here, about one hundred and twenty trial pulls each.
+
+00:00:30.864 --> 00:00:35.660
+It gives a regret that grows like the number of rounds to the power two thirds:
+
+00:00:35.660 --> 00:00:38.210
+sublinear, but far from the best possible.
+
+00:00:39.800 --> 00:00:45.858
+A variant mixes the two phases. Epsilon-greedy, at each round, plays a random arm with a small
+
+00:00:45.858 --> 00:00:50.691
+probability, epsilon, and otherwise the one with the highest observed mean.
+
+00:00:50.691 --> 00:00:56.943
+It never gets stuck. But with a constant epsilon it keeps wasting a fixed fraction of the rounds,
+
+00:00:56.943 --> 00:01:01.196
+even when it already knows the answer: the regret is linear again.
+

@@ -1,0 +1,50 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.639
+A machine learning system has three components: the data, the mathematical model,
+
+00:00:05.639 --> 00:00:11.859
+and the learning algorithm, which automatically adjusts the parameters of the model, using the data.
+
+00:00:13.467 --> 00:00:19.819
+The trick that holds everything together is always the same: the question is turned into an optimization
+
+00:00:19.819 --> 00:00:24.217
+problem. We define an objective function that measures how wrong we are,
+
+00:00:24.217 --> 00:00:27.760
+and the answer is the point where that function is lowest.
+
+00:00:29.367 --> 00:00:34.730
+Here is the path at work, on a tiny problem. The filled points are the training data,
+
+00:00:34.730 --> 00:00:40.660
+those used to adjust the model. The hollow points are the test data, set aside to check how it
+
+00:00:40.660 --> 00:00:45.708
+copes with data it has never seen. The model is a line, and it starts out wrong.
+
+00:00:46.208 --> 00:00:51.386
+At each round, the model makes its predictions, the cost measures how wrong they are,
+
+00:00:51.386 --> 00:00:56.259
+the pink segments, and the optimization corrects the two parameters of the line.
+
+00:00:56.259 --> 00:01:01.803
+In the second panel, the cost on the training data and on the test data, round after round.
+
+00:01:04.300 --> 00:01:08.586
+In that loop there are five ingredients: the data, the model, the cost,
+
+00:01:08.586 --> 00:01:14.502
+the optimization, and the check on new data, that is, generalization. The first four lessons build
+
+00:01:14.502 --> 00:01:19.875
+them one at a time. Then the models change: logistic regression, support vector machines,
+
+00:01:19.875 --> 00:01:24.885
+trees, neural networks. But the steps stay the same: choose a model, choose a cost,
+
+00:01:24.885 --> 00:01:27.843
+minimize it, and check that it works on new data.
+

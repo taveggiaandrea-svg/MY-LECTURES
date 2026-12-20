@@ -56,6 +56,7 @@
 </div></section>
 
 <section><div class="col">
+  <div class="lvid" data-video='{"id":"ml-0","dir":"../video/l0/","title":"How is this course organized?","lang":"en","ch":[["Introduction","c00.mp4",47.27],["Every lesson follows the same path","c01.mp4",88.83],["What to expect","c02.mp4",24.47],["How to read the page","c03.mp4",65.0]]}'></div>
   <h2>One course, three ways of learning</h2>
   <p>The course syllabus is divided into three parts, and the difference between one part and the next lies in <em>what the machine is given to learn from</em>.</p>
   <p>In the first part, <b>supervised learning</b>, the machine receives examples that are already solved: each data point comes with the right answer, and the goal is to predict the answer on data never seen before. It is the longest part, and it also includes the question "how do I know whether the model is good?".</p>
@@ -2681,6 +2682,7 @@
 </div></section>
 
 <section><div class="col">
+  <div class="lvid" data-video='{"id":"ml-17","dir":"../video/l17/","title":"How do you choose when you do not know which choice is good?","lang":"en","ch":[["Introduction","c00.mp4",59.43],["Measuring how much was lost","c01.mp4",111.97],["First explore, then exploit","c02.mp4",62.2],["Optimism as a rule","c03.mp4",99.57],["If the environment plays against us","c04.mp4",141.73],["What to take away","c05.mp4",39.23]]}'></div>
   <p>A doctor has three treatments for the same illness and does not know which works best. The patients arrive one at a time. For each one the doctor must choose a treatment, and sees only whether <em>that one</em> worked: of the other two nothing will ever be known. The aim is to cure as many patients as possible, not to discover the best treatment at the end of the study. It is the problem posed by Thompson in 1933.</p>
   <p>The toy version uses slot machines, known as "one-armed bandits": hence the name <b>multi-armed bandit</b>. There are several machines, called <em>arms</em> (their number is written \(K\)), each with its own win probability that we do not know.</p>
   <figure data-fig="slots">
@@ -2797,6 +2799,7 @@
 </div></section>
 
 <section><div class="col">
+  <div class="lvid" data-video='{"id":"ml-18","dir":"../video/l18/","title":"How do you learn a strategy from rewards?","lang":"en","ch":[["Introduction","c00.mp4",49.27],["The model: states, actions, rewards","c01.mp4",61.97],["What we want to maximize","c02.mp4",72.23],["The value of a state","c03.mp4",124.87],["Learning without knowing the rules","c04.mp4",203.43],["What to take away","c05.mp4",40.57]]}'></div>
   <p>A slot machine, after every pull, is the same as before. A game of chess is not: every move changes the position, and what can be done next depends on the position. In <b>reinforcement learning</b> an <em>agent</em> acts in an <em>environment</em>: at each step it observes the situation it is in, chooses an action, receives a reward and finds itself in a new situation.</p>
   <p>Compared with supervised learning nobody indicates the right action: there is only a number, the reward. It can arrive late, many moves after the decision that earned it, and working out which move to attribute it to is the <em>credit assignment</em> problem. And the data are not independent: what the agent sees depends on what it has done.</p>
 </div></section>

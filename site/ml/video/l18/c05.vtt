@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.513
+If one thing from this lesson stays with you: the value of a situation is the immediate reward
+
+00:00:06.513 --> 00:00:12.616
+of the best move, plus the discounted value of the next situation. Q-learning learns these values
+
+00:00:12.616 --> 00:00:16.579
+from experience, one move at a time, without knowing the rules.
+
+00:00:18.167 --> 00:00:24.214
+On the page, below this video: guide the agent yourself, and watch the values come into being
+
+00:00:24.214 --> 00:00:29.677
+at the prize, and move back, one episode at a time. Then the exercises and the quiz.
+
+00:00:31.267 --> 00:00:36.081
+With this lesson, the path of the course is complete: from the least squares line,
+
+00:00:36.081 --> 00:00:38.078
+to an agent that learns by itself.
+

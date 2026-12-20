@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.904
+Lesson seventeen. How do you choose, when you do not know which choice is good?
+
+00:00:07.100 --> 00:00:12.231
+A doctor has three treatments for the same illness, and does not know which works best.
+
+00:00:12.231 --> 00:00:17.126
+The patients arrive one at a time. For each one the doctor must choose a treatment,
+
+00:00:17.126 --> 00:00:22.080
+and sees only whether that one worked: of the other two, nothing will ever be known.
+
+00:00:22.080 --> 00:00:28.450
+The aim is to cure as many patients as possible, not to discover the best treatment at the end of the study.
+
+00:00:28.950 --> 00:00:33.648
+The toy version uses slot machines, the one-armed bandits: hence the name,
+
+00:00:33.648 --> 00:00:41.075
+multi-armed bandit. There are several machines, called arms, each with its own win probability, which we do not know.
+
+00:00:41.575 --> 00:00:47.486
+Playing, you feel the tension at once. Every pull on a machine tried little gives information,
+
+00:00:47.486 --> 00:00:53.837
+but risks being wasted: it is exploration. Every pull on the machine that looks best so far collects,
+
+00:00:53.837 --> 00:00:58.427
+but if the estimate is wrong, we will never find out: it is exploitation.
+

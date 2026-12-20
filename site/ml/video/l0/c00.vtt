@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.366
+Before you start. How is this course organized?
+
+00:00:07.100 --> 00:00:12.927
+The course is divided into three parts, and the difference between one part and the next lies
+
+00:00:12.927 --> 00:00:19.005
+in what the machine is given to learn from. In supervised learning, the machine receives examples
+
+00:00:19.005 --> 00:00:25.021
+that are already solved: each data point comes with the right answer, and the goal is to predict
+
+00:00:25.021 --> 00:00:31.036
+the answer on data never seen before. It is the longest part. In unsupervised learning there are
+
+00:00:31.036 --> 00:00:36.362
+no answers: only the data, and we look for a more efficient way of representing them,
+
+00:00:36.362 --> 00:00:41.876
+for example by compressing or grouping them. In reinforcement learning the machine acts,
+
+00:00:41.876 --> 00:00:46.262
+observes a reward, and must learn which action pays in each situation.
+

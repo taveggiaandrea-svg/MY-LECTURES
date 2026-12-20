@@ -1,0 +1,77 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.377
+So far each arm had a fixed mean. In online advertising, or in markets,
+
+00:00:05.377 --> 00:00:11.701
+this is not guaranteed: what pays today may not pay tomorrow, perhaps precisely in reaction to
+
+00:00:11.701 --> 00:00:18.025
+our choices. In the adversarial model nothing is assumed: at each round the environment freely
+
+00:00:18.025 --> 00:00:21.456
+decides a loss, between zero and one, for each arm.
+
+00:00:21.956 --> 00:00:27.768
+Even if we see the losses of all the arms after each round, any deterministic strategy fails:
+
+00:00:27.768 --> 00:00:33.206
+the adversary can work out in advance which arm we will choose, and put the loss there.
+
+00:00:33.206 --> 00:00:37.268
+Here, follow the leader against an adversary that knows its rule.
+
+00:00:38.867 --> 00:00:44.866
+The only defence is not to be predictable: choose at random. The Hedge algorithm keeps a weight
+
+00:00:44.866 --> 00:00:50.677
+for each arm, initially one, and plays each arm with probability proportional to its weight.
+
+00:00:51.177 --> 00:00:56.373
+The losses of the round arrive: machine one lost one, machine two lost zero.
+
+00:00:56.373 --> 00:01:02.185
+Whoever lost must count less: its weight is multiplied by e raised to minus the loss.
+
+00:01:02.685 --> 00:01:07.896
+The reaction is tuned with a learning rate, which multiplies the loss: a lighter punishment.
+
+00:01:09.685 --> 00:01:14.813
+At the next round, machine one will be played with probability thirty-eight percent,
+
+00:01:14.813 --> 00:01:20.309
+machine two with sixty-two. Neither is ruled out: the adversary cannot predict the choice.
+
+00:01:21.900 --> 00:01:27.589
+The learning rate decides how quickly we trust what we have seen. In the first twenty rounds,
+
+00:01:27.589 --> 00:01:31.993
+the adversary alternates the losses, to fool whoever follows the leader.
+
+00:01:31.993 --> 00:01:36.397
+In the last twenty, machine one never loses. With a large learning rate,
+
+00:01:36.397 --> 00:01:41.719
+Hedge falls into the trap. With a small one it does not, but then it learns too slowly.
+
+00:01:43.333 --> 00:01:49.576
+In the bandit problem, only the loss of the chosen arm is seen. The EXP3 algorithm replaces the
+
+00:01:49.576 --> 00:01:55.951
+missing losses with an estimate: for the arm played, the observed loss divided by the probability
+
+00:01:55.951 --> 00:02:01.931
+with which it was played. For all the others, zero. Then it updates the weights like Hedge.
+
+00:02:02.431 --> 00:02:07.400
+The division makes up for the fact that arms played rarely are observed rarely.
+
+00:02:07.400 --> 00:02:13.250
+The more rarely an arm is played, the rarer and higher its estimates: their mean stays around
+
+00:02:13.250 --> 00:02:19.352
+the true value, but oscillates more. A noisy estimate that is right on average is enough to still
+
+00:02:19.352 --> 00:02:20.735
+have sublinear regret.
+

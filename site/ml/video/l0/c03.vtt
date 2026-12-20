@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.947
+In the formulas and in the figures, each type of quantity always has the same colour,
+
+00:00:05.947 --> 00:00:10.540
+so you can tell at a glance what is a data point and what is a parameter.
+
+00:00:10.540 --> 00:00:15.006
+Yellow for the parameters the machine adjusts. Blue for the input data.
+
+00:00:15.006 --> 00:00:20.354
+Green for the answers, the true ones and the predicted ones. Pink for cost and error.
+
+00:00:20.354 --> 00:00:24.820
+Orange for the choices you make, the hyperparameters. Purple for noise.
+
+00:00:24.820 --> 00:00:30.042
+Teal for the gradient. And in the charts, the error on the test data is always red,
+
+00:00:30.042 --> 00:00:33.187
+and the error on the training data is always grey.
+
+00:00:34.800 --> 00:00:40.082
+Every lesson has a title in the form of a question, and opens with something to touch.
+
+00:00:40.082 --> 00:00:45.057
+The figures in the black boxes can be manipulated: you drag points, move sliders,
+
+00:00:45.057 --> 00:00:49.540
+press buttons. Below each figure, a line says in words what is happening.
+
+00:00:49.540 --> 00:00:55.621
+The fold-out boxes hide the longer derivations. And along the text, and at the end of every lesson,
+
+00:00:55.621 --> 00:00:57.893
+there are questions to test yourself.
+
+00:00:59.500 --> 00:01:02.916
+Now, the first lesson: what does it mean for a machine to learn?
+

@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.976
+The mathematical model is called a Markov decision process. It has four ingredients.
+
+00:00:05.976 --> 00:00:11.160
+The states are the possible situations, and the actions the moves to choose from.
+
+00:00:11.160 --> 00:00:17.368
+Each action taken in a state gives a reward, a number. And the transition probabilities say where
+
+00:00:17.368 --> 00:00:20.888
+we end up: the outcome of an action may not be certain.
+
+00:00:22.500 --> 00:00:27.950
+The state must contain everything needed to predict what follows. It is the Markov property:
+
+00:00:27.950 --> 00:00:32.214
+given the present state, the future does not depend on how we got there.
+
+00:00:32.214 --> 00:00:38.019
+Choosing what to put in the state is part of the problem. A rat has seen two sequences of signals,
+
+00:00:38.019 --> 00:00:43.646
+one ending with a shock, and one with cheese. Today it sees a third: what it expects depends on
+
+00:00:43.646 --> 00:00:45.305
+what it considers the state.
+
+00:00:46.900 --> 00:00:52.423
+A policy is the strategy of the agent: a rule that associates an action with each state.
+
+00:00:52.423 --> 00:00:57.005
+Thanks to the Markov property, it is enough to look at the present state:
+
+00:00:57.005 --> 00:01:00.959
+a policy that remembered the whole history could not do better.
+

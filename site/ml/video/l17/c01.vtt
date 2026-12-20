@@ -1,0 +1,68 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.703
+To say whether a strategy is good, we need a number. Counting the wins is not enough,
+
+00:00:05.703 --> 00:00:11.586
+because they depend on how generous the machines are. Better to measure how much was lost compared
+
+00:00:11.586 --> 00:00:17.229
+with someone who had always played the best arm. Thirty rounds, three machines with means zero
+
+00:00:17.229 --> 00:00:22.152
+point seven, zero point five and zero point three. Someone who knew would collect,
+
+00:00:22.152 --> 00:00:23.533
+on average, twenty-one.
+
+00:00:24.033 --> 00:00:28.860
+We instead pulled the first fifteen times, the second ten, and the third five:
+
+00:00:28.860 --> 00:00:30.221
+on average, seventeen.
+
+00:00:31.033 --> 00:00:33.072
+The difference is the regret: four.
+
+00:00:37.033 --> 00:00:41.870
+Where do those four points come from? Each pull of an arm loses on average its gap:
+
+00:00:41.870 --> 00:00:44.376
+the distance from the mean of the best one.
+
+00:00:44.876 --> 00:00:49.630
+So it is enough to count the pulls of each arm: gap times pulls, added up.
+
+00:00:49.630 --> 00:00:52.843
+Regret accumulates only by pulling the wrong arms.
+
+00:00:54.433 --> 00:01:00.529
+A regret that grows in proportion to the number of rounds means that we keep making mistakes at
+
+00:01:00.529 --> 00:01:05.598
+the same rate. The goal is a sublinear regret: divided by the number of rounds,
+
+00:01:05.598 --> 00:01:09.383
+it must tend to zero. The mean error per round must vanish.
+
+00:01:10.967 --> 00:01:16.189
+Two naive strategies. The first is exploration only: play all the arms in turn.
+
+00:01:16.189 --> 00:01:22.336
+Everything is learned, and never used: the regret is linear. The second is exploitation only,
+
+00:01:22.336 --> 00:01:29.740
+and is called follow the leader: after trying each arm once, always play the one with the highest observed mean.
+
+00:01:30.240 --> 00:01:35.628
+It can get stuck. Two machines: the first pays one or zero with probability one half,
+
+00:01:35.628 --> 00:01:41.334
+the second always pays a quarter. The best is the first. But if its first pull gives zero,
+
+00:01:41.334 --> 00:01:46.533
+its observed mean is zero, less than a quarter, and it will never be played again.
+
+00:01:46.533 --> 00:01:50.971
+It happens in about half the games: the expected regret is linear too.
+

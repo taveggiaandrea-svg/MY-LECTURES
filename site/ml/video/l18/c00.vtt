@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.944
+Lesson eighteen. How do you learn a strategy from rewards?
+
+00:00:07.100 --> 00:00:12.338
+A slot machine, after every pull, is the same as before. A game of chess is not:
+
+00:00:12.338 --> 00:00:17.772
+every move changes the position, and what can be done next depends on the position.
+
+00:00:17.772 --> 00:00:24.122
+In reinforcement learning an agent acts in an environment: at each step it observes the situation
+
+00:00:24.122 --> 00:00:29.622
+it is in, chooses an action, receives a reward, and finds itself in a new situation.
+
+00:00:30.122 --> 00:00:35.699
+Nobody indicates the right action: there is only a number, the reward. It can arrive late,
+
+00:00:35.699 --> 00:00:41.523
+many moves after the decision that earned it: working out which move to attribute it to is the
+
+00:00:41.523 --> 00:00:48.277
+credit assignment problem. And the data are not independent: what the agent sees depends on what it has done.
+

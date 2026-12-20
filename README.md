@@ -82,7 +82,7 @@ Nell'HTML stanno in una sezione propria, subito prima di «Mettiti alla prova»,
 
 ### Video delle lezioni (dicembre 2026)
 
-Una lezione di Machine Learning può avere in cima un video in stile 3Blue1Brown che spiega tutta la lezione con le stesse figure della pagina, pilotate in automatico, più qualche animazione nuova. Per ora lo hanno le lezioni da 1 a 16 (da 6 a 21 minuti l'uno, voce e testi in inglese; nella pagina italiana compare con la nota «in inglese»).
+Una lezione di Machine Learning può avere in cima un video in stile 3Blue1Brown che spiega tutta la lezione con le stesse figure della pagina, pilotate in automatico, più qualche animazione nuova. Lo hanno tutte le lezioni, dalla 0 alla 18 (da 4 a 21 minuti l'uno, voce e testi in inglese; nella pagina italiana compare con la nota «in inglese»).
 
 **Nella pagina.** Subito dopo la sezione `hero`, come primo elemento della prima sezione: `<div class="lvid" data-video='{...}'></div>`. Il JSON ha `id` (chiave con cui il browser ricorda il punto raggiunto), `dir` (cartella dei file, relativa alla pagina: `video/l1/` nella pagina italiana, `../video/l1/` in quella inglese), `title`, `lang` e `ch`, l'elenco dei capitoli `[titolo, file, durata in secondi]`; lo scrive `render.py join` in `site.json`. `shared/video.js` costruisce il lettore: una barra unica per tutti i capitoli, i capitoli cliccabili, sottotitoli, velocità, schermo intero. Nulla viene scaricato finché non si preme play. I file statici di Cloudflare da soli non rispondono alle richieste parziali (Range), che Safari pretende per i video e che servono per cominciare subito e saltare da un punto all'altro: ci pensa `worker/index.js` (funzione `parziale`, solo per audio e video, dopo il controllo della password). Il lettore lo verifica comunque alla prima riproduzione: se la risposta parziale non arriva, scarica ogni capitolo per intero (pochi MB) prima di suonarlo e intanto prepara il successivo.
 
@@ -93,6 +93,8 @@ Una lezione di Machine Learning può avere in cima un video in stile 3Blue1Brown
 I passi, dalla cartella principale: `python3 video/render.py script N` (controlla il copione e conta le parole), `tts N` (la voce: Kokoro, voce inglese `af_heart`), `stills N` (un fotogramma alla fine di ogni battuta, da guardare prima di filmare), `film N` (un file per scena), `join N` (montaggio: file intero, capitoli, sottotitoli, `site.json`), `publish N` (copia i capitoli in `materie/ml/video/lN/` e mette o aggiorna il riquadro `lvid` nelle due pagine della lezione). Poi, come sempre, `build.py`, `test.py shots` e il commit. Servono Playwright con Chromium, ffmpeg, `pip install kokoro-onnx soundfile` con i due file del modello in `video/.work/tts/` (indirizzo nel codice), e i caratteri del sito in `video/.work/fonts/` (`npm install @fontsource-variable/figtree @fontsource-variable/source-serif-4`).
 
 Il video non segue da solo le modifiche alla lezione: se cambia una figura o un passaggio, va rifilmata la scena (`film N scena --force`) e rifatto `join`.
+
+Due avvertenze. Se si cambia una frase del copione dopo `tts`, vanno rilanciati `script N` e `tts N` prima di `film N`: altrimenti la scena resta senza voce e non viene filmata (il comando lo segnala con «manca la voce per …»). Nel video della lezione 0 l'etichetta in alto a sinistra è «Before you start», come nella pagina, al posto di «Lesson 0»: la ridefinisce `video/lezioni/l0.js`.
 
 ### Quiz e assistente
 

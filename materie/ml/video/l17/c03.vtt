@@ -1,0 +1,56 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.960
+Both methods explore blindly: they treat an arm tried a hundred times and one tried twice in the
+
+00:00:06.960 --> 00:00:11.929
+same way. The UCB algorithm explores where it is needed. Take two machines:
+
+00:00:11.929 --> 00:00:17.892
+A has been tried fifty times, B only two. A looks better, but on B we have only two pulls.
+
+00:00:18.392 --> 00:00:23.613
+How far can we trust a mean computed on a few pulls? An uncertainty margin says so,
+
+00:00:23.613 --> 00:00:28.205
+which narrows with the number of pulls of the arm: a confidence interval,
+
+00:00:28.205 --> 00:00:31.350
+inside which the true value almost certainly lies.
+
+00:00:31.851 --> 00:00:37.474
+Which end should we believe? The top one: it is optimism in the face of uncertainty.
+
+00:00:37.474 --> 00:00:42.829
+The index of B is higher. We play B, precisely because little is known about it.
+
+00:00:43.329 --> 00:00:48.930
+And if B does not keep its promise? Every pull narrows its band. After forty pulls,
+
+00:00:48.930 --> 00:00:55.206
+its index has fallen below that of A, and we go back to A. The optimism has corrected itself.
+
+00:00:56.800 --> 00:01:01.795
+Watch it play, on three machines. An arm can have a high upper bound for two reasons.
+
+00:01:01.795 --> 00:01:06.967
+Because its mean is high, and then playing it pays. Or because it has been tried little,
+
+00:01:06.967 --> 00:01:12.491
+and then playing it narrows the interval. A bad arm stops being played when its interval falls
+
+00:01:12.491 --> 00:01:18.074
+below that of the best one, and this takes a number of pulls that grows only like the logarithm
+
+00:01:18.074 --> 00:01:19.484
+of the number of rounds.
+
+00:01:21.100 --> 00:01:25.940
+The three strategies over time. Epsilon-greedy rises in a straight line.
+
+00:01:25.940 --> 00:01:32.327
+Explore-then-commit pays everything at the start, and then stops. UCB slows down more and more:
+
+00:01:32.327 --> 00:01:38.579
+its regret is almost the lowest that any algorithm can guarantee, and it has nothing to tune.
+
