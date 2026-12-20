@@ -1,0 +1,98 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.119
+Three kernels to know. The linear kernel is the usual dot product: no transformation.
+
+00:00:06.119 --> 00:00:12.222
+The polynomial kernel raises it to a power, and corresponds to all the products of that degree
+
+00:00:12.222 --> 00:00:16.832
+between the features. The third is the most used: the RBF, or Gaussian,
+
+00:00:16.832 --> 00:00:22.416
+kernel. It comes from a different idea: measuring directly how similar two points are.
+
+00:00:24.000 --> 00:00:26.717
+Start from the squared distance between the two points.
+
+00:00:30.000 --> 00:00:34.678
+But that is large for distant points, and a similarity needs the opposite.
+
+00:00:34.678 --> 00:00:40.620
+A minus sign reverses the order, and the parameter gamma decides how much the distance weighs.
+
+00:00:41.120 --> 00:00:46.644
+Then the exponential brings everything between zero and one: one for two equal points,
+
+00:00:46.644 --> 00:00:49.213
+falling towards zero as they move apart.
+
+00:00:49.713 --> 00:00:55.679
+It is a bell around each point. With a large gamma the bell is narrow: only very close points
+
+00:00:55.679 --> 00:00:58.437
+are similar. With a small gamma it is wide.
+
+00:01:00.033 --> 00:01:05.199
+Compute the kernel for every pair of data points, and write the results in a table:
+
+00:01:05.199 --> 00:01:09.618
+the kernel matrix. It is the only thing the algorithm sees of the data.
+
+00:01:09.618 --> 00:01:14.100
+The lighter a cell, the more similar the two points. With a large gamma,
+
+00:01:14.100 --> 00:01:19.203
+each point resembles only itself. With a small gamma, everyone resembles everyone.
+
+00:01:20.800 --> 00:01:26.471
+Replace the dot product with a kernel inside the dual SVM, and you get the kernel SVM.
+
+00:01:26.471 --> 00:01:32.405
+To classify a new point, the weights are no longer needed: the support vectors are enough.
+
+00:01:32.405 --> 00:01:36.427
+The kernel says how similar the new point is to each of them.
+
+00:01:36.927 --> 00:01:42.447
+Each support vector pulls the new point towards its own class: the label gives the vote its sign.
+
+00:01:43.927 --> 00:01:49.787
+Each vote is multiplied by the coefficient of its data point, the one found by solving the dual.
+
+00:01:50.927 --> 00:01:53.646
+The votes are added up, together with the intercept.
+
+00:01:56.927 --> 00:02:02.454
+That is the score of the new point. Here it is positive, so the predicted class is plus one:
+
+00:02:02.454 --> 00:02:06.058
+the nearest support vector won, even though it weighed less.
+
+00:02:07.667 --> 00:02:13.648
+The same data, the same algorithm, three kernels. With the linear kernel the boundary is a line,
+
+00:02:13.648 --> 00:02:17.573
+and cannot work. With the other two, it becomes a closed curve.
+
+00:02:19.167 --> 00:02:24.226
+With the RBF kernel, each support vector votes for its class in its surroundings,
+
+00:02:24.226 --> 00:02:30.223
+and gamma decides how wide the surroundings are. With a large gamma, the boundary becomes jagged
+
+00:02:30.223 --> 00:02:36.033
+around the individual data points: overfitting. With a small gamma, it becomes almost a line:
+
+00:02:36.033 --> 00:02:41.905
+underfitting. Gamma and lambda are two hyperparameters, chosen together with cross-validation.
+
+00:02:43.500 --> 00:02:49.629
+The same swap works for regression. In the dual formula of ridge, the dot products give way to
+
+00:02:49.629 --> 00:02:55.693
+the kernel matrix. With the RBF kernel, the prediction is a sum of bells centred on the data,
+
+00:02:55.693 --> 00:02:57.779
+each as high as its coefficient.
+

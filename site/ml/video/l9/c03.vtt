@@ -1,0 +1,59 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.523
+One obstacle remains: to use the dual, it still seems necessary to build the features of each
+
+00:00:06.523 --> 00:00:11.173
+data point. Follow what is really needed for a prediction on a new point.
+
+00:00:11.173 --> 00:00:14.485
+With the weights, as always: weights times features.
+
+00:00:14.985 --> 00:00:18.372
+But the weights are a sum of the data, each with its coefficient.
+
+00:00:20.985 --> 00:00:25.723
+So the weights need not be computed at all: bring the new point inside the sum.
+
+00:00:25.723 --> 00:00:30.102
+What is left, for each data point, is its dot product with the new point.
+
+00:00:30.603 --> 00:00:36.327
+With a feature map, we would need dot products between vectors with millions of coordinates.
+
+00:00:36.327 --> 00:00:41.243
+A kernel function computes them directly from the original points. For example,
+
+00:00:41.243 --> 00:00:45.598
+the square of the dot product: it is another model, in a larger space.
+
+00:00:47.200 --> 00:00:51.858
+A kernel function is a function of two points that returns that number directly:
+
+00:00:51.858 --> 00:00:56.224
+the dot product between their features, without going through the features.
+
+00:00:56.724 --> 00:01:01.567
+That such a shortcut exists is not obvious. An example: with three features,
+
+00:01:01.567 --> 00:01:07.620
+take the square of the dot product. Expanding the square, it turns out to be the dot product of
+
+00:01:07.620 --> 00:01:12.272
+two vectors with six coordinates: the squares, and the pairwise products.
+
+00:01:13.867 --> 00:01:19.095
+Two routes to the same number. On the left, build the six features of each vector,
+
+00:01:19.095 --> 00:01:23.749
+and take their dot product. On the right, a dot product with three terms,
+
+00:01:23.749 --> 00:01:27.958
+and a square. Change the vectors: the two numbers always coincide.
+
+00:01:28.458 --> 00:01:34.265
+As degree and features grow, the long way explodes, while the shortcut stays a dot product and
+
+00:01:34.265 --> 00:01:38.467
+a power. We work in a huge space, paying the price of the small one.
+

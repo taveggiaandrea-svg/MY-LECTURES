@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.028
+Lesson nine. How do you separate what a line cannot separate?
+
+00:00:07.100 --> 00:00:12.093
+One class is at the centre, the other all around it. No line separates them,
+
+00:00:12.093 --> 00:00:14.195
+and no soft margin can fix that.
+
+00:00:14.695 --> 00:00:20.424
+But add a third feature, computed from the first two: the squared distance from the centre.
+
+00:00:20.424 --> 00:00:25.587
+Each point rises to that height. The central points stay low, the outer ones rise:
+
+00:00:25.587 --> 00:00:28.357
+in three dimensions, a plane separates them.
+
+00:00:28.857 --> 00:00:33.586
+It is the idea of the basis functions of lesson four. A feature map, phi,
+
+00:00:33.586 --> 00:00:39.998
+turns each input into a vector with more coordinates, and the model stays linear in that new space.
+
+00:00:39.998 --> 00:00:44.403
+A flat boundary up there is a curved boundary in the starting space.
+
+00:00:46.000 --> 00:00:50.807
+Usually we do not know in advance which feature is needed, so we add them all:
+
+00:00:50.807 --> 00:00:55.984
+the squares, the pairwise products, the cubes, and so on. And their number explodes.
+
+00:00:55.984 --> 00:01:01.099
+Computing and storing millions of coordinates for each data point is too expensive.
+
+00:01:01.099 --> 00:01:05.105
+In this lesson we get the same result without ever building them.
+

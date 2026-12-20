@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.132
+If one thing from this lesson stays with you: many linear models can be rewritten using only dot
+
+00:00:06.132 --> 00:00:11.665
+products between the data. Replace the dot product with a kernel, and you get curved boundaries,
+
+00:00:11.665 --> 00:00:13.912
+without ever building the new features.
+
+00:00:15.500 --> 00:00:21.833
+On the page, below this video: three datasets, three kernels. Choose for each the simplest kernel
+
+00:00:21.833 --> 00:00:24.967
+that is enough. Then the exercises and the quiz.
+
+00:00:26.600 --> 00:00:32.282
+This lesson closes the block on linear models and their extensions. The course continues with
+
+00:00:32.282 --> 00:00:38.087
+a completely different family: decision trees, which split the data with a series of questions,
+
+00:00:38.087 --> 00:00:41.753
+and entropy, which is used to choose which questions to ask.
+

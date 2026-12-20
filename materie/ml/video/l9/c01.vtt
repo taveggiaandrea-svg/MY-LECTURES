@@ -1,0 +1,47 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.903
+The problem of lesson eight looks for a weight vector, with one coordinate per feature.
+
+00:00:05.903 --> 00:00:11.633
+With a huge feature map, the unknowns become millions. But there is an equivalent formulation,
+
+00:00:11.633 --> 00:00:17.485
+called the dual, which looks for a number, alpha, for each data point: as many unknowns as there
+
+00:00:17.485 --> 00:00:20.106
+are data points, not as there are features.
+
+00:00:20.606 --> 00:00:26.006
+We do not derive it. Here it is, only to see what it looks like. Look at two things.
+
+00:00:26.006 --> 00:00:31.984
+Each coefficient lies between zero and a ceiling. And the data enter only in the last factor:
+
+00:00:31.984 --> 00:00:35.970
+the dot product between two points. We will come back to this.
+
+00:00:37.567 --> 00:00:42.634
+Once the coefficients are found, the weights are rebuilt by adding up the data,
+
+00:00:42.634 --> 00:00:48.663
+each multiplied by its coefficient and by its label. So the coefficient says how much its data
+
+00:00:48.663 --> 00:00:55.141
+point weighs in the solution. And many coefficients are exactly zero: the data points with a positive
+
+00:00:55.141 --> 00:00:59.118
+coefficient are precisely the support vectors of lesson eight.
+
+00:01:00.733 --> 00:01:05.860
+Here each point is marked according to its coefficient. No ring: coefficient zero,
+
+00:01:05.860 --> 00:01:10.612
+the point does not count. Yellow ring: on the edge of the street. Pink ring:
+
+00:01:10.612 --> 00:01:15.427
+inside the street, or on the wrong side, with the coefficient at the ceiling.
+
+00:01:15.427 --> 00:01:21.241
+The ceiling is there precisely to prevent a single outlier from weighing as much as it likes.
+

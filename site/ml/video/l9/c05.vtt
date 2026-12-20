@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.395
+New kernels can be built from known ones: sums and products of kernels are kernels.
+
+00:00:05.395 --> 00:00:10.768
+But not any function of two points will do: there must exist a feature map of which it is the
+
+00:00:10.768 --> 00:00:14.928
+dot product. The Mercer conditions let us check without finding the map.
+
+00:00:14.928 --> 00:00:20.359
+The function must be symmetric. And for any set of points, and any choice of a number for each
+
+00:00:20.359 --> 00:00:22.612
+point, this sum must never be negative.
+
+00:00:23.112 --> 00:00:29.106
+The reason is geometric: if the kernel really is a dot product, that sum is the squared length
+
+00:00:29.106 --> 00:00:34.017
+of a vector, and a squared length cannot be negative. Here, three candidates,
+
+00:00:34.017 --> 00:00:39.692
+tried on random points and numbers. One negative value is enough to rule a candidate out.
+
+00:00:41.300 --> 00:00:47.197
+Lessons five to nine, in five lines. The error on data set aside estimates the true error.
+
+00:00:47.197 --> 00:00:52.176
+A penalty on the weights shrinks them, or sets them to zero. A linear score,
+
+00:00:52.176 --> 00:00:57.221
+through the sigmoid, gives a probability. An SVM looks for the widest street.
+
+00:00:57.221 --> 00:01:02.069
+And a kernel is a dot product in a large space, computed in the small one.
+
