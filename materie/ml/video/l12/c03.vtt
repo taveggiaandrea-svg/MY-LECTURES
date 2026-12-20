@@ -1,0 +1,140 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.122
+A network is trained like any other model: choose a differentiable loss,
+
+00:00:05.122 --> 00:00:10.272
+and go down along the gradient. For that we need, for every weight of every layer,
+
+00:00:10.272 --> 00:00:16.238
+one number: how much the cost changes if that weight shifts slightly. With millions of weights,
+
+00:00:16.238 --> 00:00:22.267
+shifting them one at a time is unthinkable. Backpropagation computes all these numbers together.
+
+00:00:22.267 --> 00:00:27.040
+Start from the simplest network there is: three units in a row, two weights,
+
+00:00:27.040 --> 00:00:32.253
+one example. The network answers zero point seven one, and the right answer is one.
+
+00:00:32.253 --> 00:00:34.639
+The squared loss measures the mistake.
+
+00:00:35.139 --> 00:00:40.304
+To lower the cost we must move the output. And the output is the logistic function,
+
+00:00:40.304 --> 00:00:44.163
+applied to a single number: the weighted sum of the last unit.
+
+00:00:44.663 --> 00:00:48.095
+That sum is the weight, times the output of the previous unit.
+
+00:00:50.663 --> 00:00:56.278
+Try raising the weight from one point five to one point six, and recompute everything.
+
+00:00:56.278 --> 00:01:01.566
+The push travels down the chain: the sum rises, the output rises, the cost falls.
+
+00:01:01.566 --> 00:01:06.919
+But redoing all the sums for every weight would cost too much. We need a shortcut.
+
+00:01:08.533 --> 00:01:13.354
+The chain suggests it. The weight moves the sum, the sum moves the output,
+
+00:01:13.354 --> 00:01:19.608
+the output moves the cost. If for each link we know how much it amplifies or damps a small push,
+
+00:01:19.608 --> 00:01:23.321
+we just multiply the three numbers. It is the chain rule.
+
+00:01:23.821 --> 00:01:29.989
+First stop: the sum is weight times the output of the previous unit, so a push on the weight arrives
+
+00:01:29.989 --> 00:01:31.592
+multiplied by that output.
+
+00:01:32.092 --> 00:01:37.197
+Second stop: it depends on how steep the logistic function is at that point.
+
+00:01:37.197 --> 00:01:40.152
+Its slope is output, times one minus output.
+
+00:01:40.651 --> 00:01:45.504
+Third stop: the loss is half a square, so its slope is the distance itself:
+
+00:01:45.504 --> 00:01:50.550
+output minus right answer. It is negative: raising the output lowers the cost.
+
+00:01:51.051 --> 00:01:56.159
+The two factors that do not concern the weight can be computed once and for all.
+
+00:01:56.159 --> 00:02:00.947
+Their product is the error signal of the unit, delta. So the derivative is:
+
+00:02:00.947 --> 00:02:05.288
+error of the unit of arrival, times output of the unit of departure.
+
+00:02:06.900 --> 00:02:12.770
+The weight of the first layer remains. Its chain is longer, but the last stretch is the one we
+
+00:02:12.770 --> 00:02:18.953
+have just covered: no need to redo it. The output of the hidden unit enters the last sum multiplied
+
+00:02:18.953 --> 00:02:23.886
+by the second weight, and from there on the road is already built: it is delta.
+
+00:02:24.386 --> 00:02:29.159
+Between the sum of the hidden unit and its output there is the logistic function:
+
+00:02:29.159 --> 00:02:30.455
+multiply by its slope.
+
+00:02:31.386 --> 00:02:36.656
+What we have computed is the error signal of the hidden unit. It was obtained from that of the
+
+00:02:36.656 --> 00:02:38.898
+next layer: the error travels backwards.
+
+00:02:39.397 --> 00:02:44.483
+And the derivative follows the same rule as before: error of the unit of arrival,
+
+00:02:44.483 --> 00:02:50.763
+times output of the unit of departure. With another layer in front, the same step would be repeated.
+
+00:02:52.367 --> 00:02:58.415
+In a real network each layer has many units, and indices are needed, but the rule for the derivatives
+
+00:02:58.415 --> 00:03:04.165
+does not change. Only the backward step changes: a hidden unit sends its output to all the units
+
+00:03:04.165 --> 00:03:09.675
+of the next layer, and each sends back its own error, through the weight that connects them.
+
+00:03:09.675 --> 00:03:13.927
+The contributions add up, and then we multiply by the slope, as before.
+
+00:03:15.533 --> 00:03:20.683
+The same thing on a network with two inputs, two hidden units, and a linear output.
+
+00:03:20.683 --> 00:03:25.770
+First the forward pass, in blue: all the sums and outputs are computed and stored.
+
+00:03:25.770 --> 00:03:30.920
+Then the backward pass, in pink: the error signals, and from these the derivatives,
+
+00:03:30.920 --> 00:03:34.456
+in teal. Finally a descent step: the yellow weights move.
+
+00:03:35.533 --> 00:03:40.165
+One forward pass and one backward pass are enough to get all the derivatives:
+
+00:03:40.165 --> 00:03:47.322
+the cost is comparable to that of computing the output. That is what makes networks with millions of weights trainable.
+
+00:03:48.933 --> 00:03:54.525
+A network with four hidden units, trained with backpropagation on an XOR-type problem:
+
+00:03:54.525 --> 00:03:57.060
+two classes arranged like a chessboard.
+

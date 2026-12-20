@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.793
+If one thing from this lesson stays with you: a network is a composition of nonlinear layers that
+
+00:00:06.793 --> 00:00:12.859
+learns its own features. Backpropagation computes all its derivatives with one forward pass and
+
+00:00:12.859 --> 00:00:18.797
+one backward pass. And gradient descent does the rest, with no guarantee of a global minimum.
+
+00:00:20.400 --> 00:00:26.367
+On the page, below this video: each hidden neuron draws a line, and the output combines them.
+
+00:00:26.367 --> 00:00:32.206
+How many are needed to enclose one class inside the other? Then the exercises and the quiz.
+
+00:00:33.800 --> 00:00:38.403
+One detail remains: so far there was a single output. With many classes,
+
+00:00:38.403 --> 00:00:43.837
+like the ten digits, each output could be trained to say yes or no for its own class.
+
+00:00:43.837 --> 00:00:47.928
+There is a better way, and it is the subject of the next lesson.
+

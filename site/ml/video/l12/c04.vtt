@@ -1,0 +1,53 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.108
+Gradient descent stops where the gradient is zero. Such a point is called stationary,
+
+00:00:06.108 --> 00:00:11.034
+and it is not necessarily a minimum: it can be a maximum, or a saddle point,
+
+00:00:11.034 --> 00:00:16.153
+where the cost rises in one direction and falls in another. With a convex cost,
+
+00:00:16.153 --> 00:00:20.755
+the only stationary point is the global minimum. The cost of a network,
+
+00:00:20.755 --> 00:00:23.930
+instead, has many local minima and saddle points.
+
+00:00:25.533 --> 00:00:31.517
+So where we arrive depends on where we start. Each line is one training run of the same network,
+
+00:00:31.517 --> 00:00:36.378
+from different initial weights. Some go all the way down. Others stop earlier.
+
+00:00:37.967 --> 00:00:44.286
+The exact gradient is a mean over all the data: with large datasets, every step costs too much.
+
+00:00:44.286 --> 00:00:49.475
+As in lesson two, it is estimated on a subset drawn at random, the mini-batch.
+
+00:00:49.475 --> 00:00:55.861
+With few examples, each step is cheap, but the estimate is noisy. With many, it is the opposite.
+
+00:00:56.361 --> 00:01:02.638
+As for the step size: if it is too large, the cost diverges. A rule of thumb is to find the value
+
+00:01:02.638 --> 00:01:06.262
+at which it starts to diverge, and use about half of it.
+
+00:01:07.867 --> 00:01:13.376
+A network with many parameters, trained for a long time, ends up learning the noise too.
+
+00:01:13.376 --> 00:01:18.260
+The simplest remedy is to watch the error on a validation set during training,
+
+00:01:18.260 --> 00:01:21.391
+and stop when it stops going down: early stopping.
+
+00:01:21.891 --> 00:01:26.392
+Stopping early has an effect similar to the ridge penalty of lesson six:
+
+00:01:26.392 --> 00:01:31.081
+the weights do not have time to become large. The two can also be combined.
+

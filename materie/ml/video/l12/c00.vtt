@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.601
+Lesson twelve. How does a network of neurons learn?
+
+00:00:07.100 --> 00:00:13.607
+Lesson eleven closed on a failure: a single neuron cannot compute XOR. But neurons can be connected.
+
+00:00:13.607 --> 00:00:19.399
+Put two in the middle, between the inputs and the output, and choose the weights by hand.
+
+00:00:19.899 --> 00:00:24.688
+The first hidden neuron turns on if at least one input is one. The second,
+
+00:00:24.688 --> 00:00:30.254
+only if both are one. The output turns on when the first is on, and the second is not:
+
+00:00:30.254 --> 00:00:35.949
+exactly XOR. Each of the three makes a straight cut, but together they carve out a band.
+
+00:00:37.533 --> 00:00:43.481
+There is a second way of reading the same network. The two hidden neurons turn each input into
+
+00:00:43.481 --> 00:00:49.301
+a new pair of numbers. In these new coordinates, the problem becomes easy: a line is enough.
+
+00:00:49.801 --> 00:00:55.888
+It is the idea of the feature maps of lessons four and nine. But there the new features were chosen
+
+00:00:55.888 --> 00:01:01.791
+by hand. Here they are neurons, with weights that can be learned. A network learns the features,
+
+00:01:01.791 --> 00:01:04.496
+and the classifier that uses them, together.
+

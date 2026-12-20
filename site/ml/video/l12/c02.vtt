@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.545
+With nonlinear activations, a great deal. The universal approximation theorem says that a network
+
+00:00:06.545 --> 00:00:11.878
+with a single hidden layer can approximate any continuous function on a bounded region,
+
+00:00:11.878 --> 00:00:17.455
+to any precision, as long as it has enough units. Each hidden unit contributes a soft step,
+
+00:00:17.455 --> 00:00:23.462
+placed at a different point, and multiplied by its output weight. Adding them up builds the curve.
+
+00:00:23.962 --> 00:00:28.662
+The theorem must be read with caution. It says that a suitable network exists,
+
+00:00:28.662 --> 00:00:33.242
+but not how many units are needed, nor how to find the weights. In practice,
+
+00:00:33.242 --> 00:00:39.027
+adding layers greatly increases what a network can represent, for the same number of parameters.
+
+00:00:39.027 --> 00:00:44.692
+And the price of this power is convexity: we gain in expressiveness, and lose the guarantee of
+
+00:00:44.692 --> 00:00:46.319
+finding the global minimum.
+

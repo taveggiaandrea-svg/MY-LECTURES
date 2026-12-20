@@ -1,0 +1,71 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.352
+The units are organized in layers. The input layer contains the features.
+
+00:00:05.352 --> 00:00:10.560
+The output layer gives the prediction. In between are one or more hidden layers.
+
+00:00:10.560 --> 00:00:16.744
+The connections only go forward: it is a feed-forward network. And if each unit is connected to
+
+00:00:16.744 --> 00:00:20.845
+all those of the previous layer, it is a multilayer perceptron.
+
+00:00:22.433 --> 00:00:27.363
+What does a layer compute? Each unit takes a weighted sum of all the inputs,
+
+00:00:27.363 --> 00:00:32.876
+adds its own bias, and passes the result through a function: the activation function.
+
+00:00:32.876 --> 00:00:38.194
+Collect the weights in a table, W, with one row per unit and one column per input,
+
+00:00:38.194 --> 00:00:41.826
+and the biases in a column. The whole layer is one line.
+
+00:00:42.326 --> 00:00:47.936
+And the whole network is the composition of its layers: the output of the first is the input of
+
+00:00:47.936 --> 00:00:49.235
+the second, and so on.
+
+00:00:50.833 --> 00:00:56.405
+The step of lesson eleven has a flaw: it is flat everywhere, so its derivative is zero,
+
+00:00:56.405 --> 00:01:03.002
+and gradient descent has nothing to hold on to. In networks it is replaced by differentiable functions.
+
+00:01:03.002 --> 00:01:08.126
+The most used are the logistic function of lesson seven; the hyperbolic tangent,
+
+00:01:08.126 --> 00:01:13.698
+with the same shape, but from minus one to one; and the ReLU: zero for negative inputs,
+
+00:01:13.698 --> 00:01:15.683
+the identity for positive ones.
+
+00:01:17.300 --> 00:01:23.300
+The logistic function is a soft version of the step. Multiply weights and bias by a large factor,
+
+00:01:23.300 --> 00:01:30.598
+and it gets as close to the step as we like. So what could be done with steps can be redone with differentiable units.
+
+00:01:32.200 --> 00:01:36.765
+Only one choice is forbidden: a linear activation in the hidden layers.
+
+00:01:36.765 --> 00:01:42.808
+If each layer just multiplies by its table of weights, the network multiplies the input by one
+
+00:01:42.808 --> 00:01:47.695
+table after another. But the product of many tables is still a single table:
+
+00:01:47.695 --> 00:01:50.845
+a hundred linear layers are worth as much as one.
+
+00:01:51.345 --> 00:01:56.004
+Two networks with the same random weights: only the activation changes.
+
+00:01:56.004 --> 00:01:58.300
+The linear one always draws a line.
+
