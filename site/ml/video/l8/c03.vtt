@@ -1,0 +1,53 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.609
+The hard margin has two serious flaws. It works only if the data are separable,
+
+00:00:05.609 --> 00:00:11.568
+and a single outlier is enough to upset the boundary. Move the ringed orange point towards the
+
+00:00:11.568 --> 00:00:17.464
+blue cloud. First the street narrows, and rotates to make room for it. Then no line separates
+
+00:00:17.464 --> 00:00:20.888
+the classes any more, and the problem has no solution.
+
+00:00:21.388 --> 00:00:26.373
+A boundary that changes so much for a single data point does not generalize.
+
+00:00:26.373 --> 00:00:31.031
+It is better to accept some violations, in exchange for a wider street.
+
+00:00:32.633 --> 00:00:37.540
+To allow violations, we must first measure them. Give each point a variable,
+
+00:00:37.540 --> 00:00:42.899
+called slack, never negative: it says by how much that point misses its constraint.
+
+00:00:42.899 --> 00:00:47.225
+The point is no longer asked to reach one, but one minus its slack.
+
+00:00:47.725 --> 00:00:54.271
+Violations must not be free, so they are paid for: the mean of the slacks is added to the function
+
+00:00:54.271 --> 00:00:59.079
+to minimize. The other term wants short weights, that is, a wide street.
+
+00:00:59.079 --> 00:01:00.949
+This is the soft-margin SVM.
+
+00:01:02.533 --> 00:01:07.867
+The hyperparameter lambda decides the trade-off. The pink segments are the slacks.
+
+00:01:07.867 --> 00:01:13.460
+With a large lambda, the wide street counts more, even at the cost of many violations.
+
+00:01:13.460 --> 00:01:18.988
+With a small lambda, the violations count more, and we get closer to the hard margin.
+
+00:01:19.488 --> 00:01:26.091
+Many textbooks and libraries use, in place of lambda, the parameter C, which multiplies the sum
+
+00:01:26.091 --> 00:01:29.983
+of the slacks: a large C means few violations tolerated.
+

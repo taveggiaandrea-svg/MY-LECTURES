@@ -1,0 +1,68 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.709
+We want the weights that maximize the margin. Written like this, the problem is awkward:
+
+00:00:05.709 --> 00:00:10.470
+weights and intercept can be multiplied by any number without moving the boundary,
+
+00:00:10.470 --> 00:00:15.290
+so there are infinitely many equivalent solutions. Use that freedom to fix a scale:
+
+00:00:15.290 --> 00:00:19.644
+the one in which the edges of the street have score plus one and minus one.
+
+00:00:19.644 --> 00:00:24.289
+The constraint asks every point to be on the right side, and outside the street:
+
+00:00:24.289 --> 00:00:26.147
+label times score, at least one.
+
+00:00:26.647 --> 00:00:31.340
+On this scale, the width of the street depends only on the length of the weights:
+
+00:00:31.340 --> 00:00:36.265
+each edge is one over that length away from the boundary. Short weights, wide street.
+
+00:00:36.765 --> 00:00:42.391
+We want the widest street. So we look for the shortest weights that satisfy all the constraints.
+
+00:00:42.391 --> 00:00:45.555
+The street widens until it touches the nearest points.
+
+00:00:46.054 --> 00:00:51.111
+One last touch, for ease of calculation: the square, and a factor one half.
+
+00:00:51.111 --> 00:00:56.304
+They do not change the winner, and the problem becomes easy to differentiate.
+
+00:00:56.304 --> 00:01:01.024
+This is the hard-margin SVM. It is convex, so it has a single minimum.
+
+00:01:02.633 --> 00:01:07.219
+On the data of the opening, with the boundary already in the best direction:
+
+00:01:07.219 --> 00:01:12.528
+reduce the length of the weights. The street widens, until some point ends up inside it,
+
+00:01:12.528 --> 00:01:14.217
+and violates its constraint.
+
+00:01:15.833 --> 00:01:21.501
+In the solution, some points lie exactly on the edge of the street: they are the ones preventing
+
+00:01:21.501 --> 00:01:26.461
+it from widening further. They are called support vectors, and have the yellow ring.
+
+00:01:26.461 --> 00:01:30.062
+Move a point far from the street: the boundary does not move.
+
+00:01:30.562 --> 00:01:36.261
+Move a support vector: it changes at once. The solution depends only on the support vectors.
+
+00:01:36.261 --> 00:01:42.084
+All the other points could be deleted without changing anything. It is a sharp difference from
+
+00:01:42.084 --> 00:01:46.234
+logistic regression, where every point contributes to the gradient.
+

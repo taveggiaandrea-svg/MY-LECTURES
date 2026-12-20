@@ -1,0 +1,71 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.392
+To make the idea of a street precise, we need a number that says, for each point,
+
+00:00:05.392 --> 00:00:10.836
+how far it is from the boundary, and whether it is on the right side. Two conventions first:
+
+00:00:10.836 --> 00:00:15.687
+the classes are now called plus one and minus one, and the intercept is written b.
+
+00:00:15.687 --> 00:00:20.479
+Start from the score of lesson seven: weights times features, plus the intercept.
+
+00:00:20.479 --> 00:00:24.621
+Positive on the side the weights point towards, negative on the other.
+
+00:00:25.121 --> 00:00:30.873
+But the score is not a distance: doubling weights and intercept leaves the boundary where it is,
+
+00:00:30.873 --> 00:00:36.565
+and doubles the score. So divide by the length of the weights. Now the number no longer depends
+
+00:00:36.565 --> 00:00:38.962
+on the scale: it is the signed distance.
+
+00:00:39.462 --> 00:00:44.753
+B is on the right side, yet its distance is negative. To say: on the right side,
+
+00:00:44.753 --> 00:00:49.714
+with a single number, multiply by the label. Positive means the right side,
+
+00:00:49.714 --> 00:00:54.675
+whatever the class. That is what the labels plus one and minus one are for.
+
+00:00:55.176 --> 00:01:00.050
+It is the margin of the point. The smallest of all is the margin of the classifier:
+
+00:01:00.050 --> 00:01:03.809
+the distance of the nearest point, half the width of the street.
+
+00:01:05.400 --> 00:01:11.371
+Drag a point: the pink segment is its distance from the boundary. Positive on the side the yellow
+
+00:01:11.371 --> 00:01:14.080
+arrow points towards, negative on the other.
+
+00:01:15.400 --> 00:01:19.948
+Now multiply weights and intercept by the same number: the score changes,
+
+00:01:19.948 --> 00:01:22.378
+but not the boundary, nor the distance.
+
+00:01:24.500 --> 00:01:30.109
+Why does a wide margin protect? Suppose every data point is measured with a small error:
+
+00:01:30.109 --> 00:01:34.634
+the true point can be anywhere within a distance r of the observed one.
+
+00:01:34.634 --> 00:01:41.135
+On the left, a boundary that passes close to the points. On the right, the one with the widest margin.
+
+00:01:41.635 --> 00:01:47.490
+Increase the error. As long as r is smaller than the margin, no circle touches the boundary,
+
+00:01:47.490 --> 00:01:53.409
+and the classification stays right. The margin is the amount of noise the classifier can bear
+
+00:01:53.409 --> 00:01:54.937
+without making mistakes.
+

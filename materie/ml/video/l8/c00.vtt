@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.350
+Lesson eight. Among all the lines that separate, which one to choose?
+
+00:00:07.100 --> 00:00:13.086
+Lesson seven closed with a problem. If two classes are separable, there are infinitely many lines
+
+00:00:13.086 --> 00:00:18.332
+that separate them without errors. On the training data they are all equally perfect.
+
+00:00:18.332 --> 00:00:19.875
+Are they on new data too?
+
+00:00:20.375 --> 00:00:26.129
+Rotate and shift the boundary. The yellow band is the widest street that can be drawn around it
+
+00:00:26.129 --> 00:00:27.764
+without touching any point.
+
+00:00:31.375 --> 00:00:36.696
+A boundary that grazes the points of one class leaves little room for the unexpected:
+
+00:00:36.696 --> 00:00:41.391
+a new data point that is only slightly different ends up on the wrong side.
+
+00:00:41.391 --> 00:00:46.274
+A boundary that passes in the middle, far from both classes, is more cautious.
+
+00:00:46.274 --> 00:00:50.468
+Support vector machines choose the boundary with the widest street.
+

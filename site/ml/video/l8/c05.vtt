@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.928
+If one thing from this lesson stays with you: an SVM looks for the boundary with the widest margin.
+
+00:00:06.928 --> 00:00:11.531
+When the data are not separable, it lets some points violate the margin,
+
+00:00:11.531 --> 00:00:13.193
+while paying a hinge loss.
+
+00:00:14.800 --> 00:00:19.684
+On the page, below this video: can you recognize the support vectors by eye,
+
+00:00:19.684 --> 00:00:23.412
+before seeing the street? Then the exercises and the quiz.
+
+00:00:25.000 --> 00:00:30.719
+The boundary, though, is still a line. If one class is inside, and the other all around it,
+
+00:00:30.719 --> 00:00:36.563
+no line will do, however soft the margin. The next lesson shows how to get curved boundaries,
+
+00:00:36.563 --> 00:00:38.511
+without changing the algorithm.
+

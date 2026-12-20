@@ -1,0 +1,59 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.733
+The slacks are extra unknowns, but they can be eliminated. Since they are paid for,
+
+00:00:05.733 --> 00:00:11.547
+in the solution each one is the bare minimum. To compute it we need a single number per point:
+
+00:00:11.547 --> 00:00:16.309
+the label times the score, which we call m. It is positive on the right side,
+
+00:00:16.309 --> 00:00:18.783
+and it is one on the edge of the street.
+
+00:00:19.283 --> 00:00:24.517
+The constraint asked to reach at least one. How much is each point short? One minus m.
+
+00:00:26.283 --> 00:00:31.418
+But whoever is already beyond the edge must not get a reward: its slack is zero,
+
+00:00:31.418 --> 00:00:36.938
+not negative. So take the larger of zero and that number. It is called the hinge loss.
+
+00:00:37.438 --> 00:00:41.709
+To take all the points into account, we use the mean, as for every loss.
+
+00:00:43.438 --> 00:00:48.599
+And the wide street is the penalty on the weights. It is the structure of lesson six:
+
+00:00:48.599 --> 00:00:50.664
+a mean loss, plus a ridge penalty.
+
+00:00:52.267 --> 00:00:57.207
+Three losses, as a function of m. The zero-one loss only counts the errors.
+
+00:00:57.207 --> 00:01:03.005
+The hinge is zero beyond the edge of the street, and grows in a straight line before it.
+
+00:01:03.005 --> 00:01:08.275
+The log loss of logistic regression has a similar shape, but never reaches zero.
+
+00:01:08.775 --> 00:01:13.591
+The hinge is a convex version of the zero-one loss, so it can be minimized.
+
+00:01:13.591 --> 00:01:18.664
+It has a corner at m equal to one, where the subgradient of lesson two is used.
+
+00:01:18.664 --> 00:01:24.764
+And its flat stretch explains the support vectors: points well beyond the margin have zero loss
+
+00:01:24.764 --> 00:01:28.232
+and zero gradient, so they do not affect the solution.
+
+00:01:28.732 --> 00:01:34.132
+SVMs work well even with many features, and the boundary depends on a few points.
+
+00:01:34.132 --> 00:01:41.465
+In return, they do not give back a probability, only a score. And lambda must be chosen with cross-validation.
+
