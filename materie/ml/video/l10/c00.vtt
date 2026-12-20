@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.307
+Lesson ten. How do you choose the right question?
+
+00:00:07.100 --> 00:00:13.059
+The models of lessons three to nine all look for weights. A decision tree works in another way:
+
+00:00:13.059 --> 00:00:18.579
+it classifies a data point by asking it a series of simple questions, one after another,
+
+00:00:18.579 --> 00:00:22.844
+as in the game where you guess a character with yes or no questions.
+
+00:00:23.344 --> 00:00:28.378
+Sixteen data points of two classes. The first node, the root, contains them all.
+
+00:00:28.378 --> 00:00:33.034
+Each question splits a node into two child nodes. The nodes at the bottom,
+
+00:00:33.034 --> 00:00:36.054
+which are not split any further, are the leaves.
+
+00:00:36.554 --> 00:00:41.959
+To classify a new data point, send it down from the root to a leaf, following the answers,
+
+00:00:41.959 --> 00:00:47.845
+and predict the most numerous class in that leaf. So a good question is one that produces children
+
+00:00:47.845 --> 00:00:53.670
+less mixed than the parent. To choose between questions, we need a number that measures how mixed
+
+00:00:53.670 --> 00:00:56.373
+a group is. It comes from information theory.
+

@@ -1,0 +1,53 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.258
+With numerical features, the questions have the form: is this feature smaller than a threshold?
+
+00:00:06.258 --> 00:00:12.094
+The thresholds are infinitely many, but the different splits are few: moving the threshold between
+
+00:00:12.094 --> 00:00:17.871
+two consecutive points changes nothing. So sort the points, and try a threshold between each pair
+
+00:00:17.871 --> 00:00:22.635
+of neighbours. Repeat for each feature, and keep the pair with the highest gain.
+
+00:00:24.233 --> 00:00:28.917
+The tree is built from the top down. Choose the best question for the root.
+
+00:00:28.917 --> 00:00:33.476
+The points with answer yes go to the left child, the others to the right.
+
+00:00:33.476 --> 00:00:39.409
+Then repeat on each child, using only its points. Each question cuts a region with a horizontal
+
+00:00:39.409 --> 00:00:44.030
+or vertical line: the space ends up divided into rectangles, one per leaf.
+
+00:00:44.530 --> 00:00:49.480
+It is a greedy algorithm: at each step it takes the best choice at that moment,
+
+00:00:49.480 --> 00:00:55.496
+without going back. Finding the smallest tree that classifies the data well would require trying
+
+00:00:55.496 --> 00:00:58.879
+an exponential number of trees, so we settle for this.
+
+00:01:00.467 --> 00:01:07.190
+With enough questions, a tree can isolate every single point, and classify any training set perfectly.
+
+00:01:07.190 --> 00:01:13.452
+It is the problem of lesson four: the model also learns the noise. The training error goes down
+
+00:01:13.452 --> 00:01:16.616
+to zero. The test error goes down, then back up.
+
+00:01:17.116 --> 00:01:23.304
+So a stopping criterion is set: a maximum depth, or not splitting a node that is already almost
+
+00:01:23.304 --> 00:01:28.775
+pure, or not splitting if the gain is almost zero. Or the tree is grown all the way,
+
+00:01:28.775 --> 00:01:34.247
+and then pruned. These thresholds are hyperparameters, chosen with a validation set.
+

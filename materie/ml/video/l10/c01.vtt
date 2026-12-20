@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.779
+The sun will rise tomorrow: that tells you nothing you did not know. It will snow in Palermo tomorrow:
+
+00:00:06.779 --> 00:00:12.352
+that tells you a lot. The more unlikely an event, the more informative it is to learn of it.
+
+00:00:12.352 --> 00:00:17.198
+Build the number with coin tosses: one head, two heads in a row, three in a row.
+
+00:00:17.198 --> 00:00:21.741
+The simplest candidate is the inverse of the probability: two, four, eight.
+
+00:00:22.241 --> 00:00:28.619
+But three coins should say three times as much as one, not four times. Probabilities multiply;
+
+00:00:28.619 --> 00:00:33.707
+information should add up. The base-two logarithm turns products into sums:
+
+00:00:33.707 --> 00:00:36.828
+two, four and eight become one, two and three.
+
+00:00:37.329 --> 00:00:42.842
+It is the information content of the event, measured in bits: here, one bit for each coin.
+
+00:00:45.433 --> 00:00:50.910
+For any probability: towards one are the almost certain events, which do not surprise.
+
+00:00:50.910 --> 00:00:53.712
+Towards zero, the curve rises without limit.
+
+00:00:54.433 --> 00:00:59.827
+The logarithm is not one choice among many. Ask that a certain event is worth zero,
+
+00:00:59.827 --> 00:01:04.440
+that less likely events are worth more, that the measure is continuous,
+
+00:01:04.440 --> 00:01:10.223
+and that the information of independent events adds up: only the logarithm does all four.
+
+00:01:10.223 --> 00:01:13.277
+The base sets the unit: with base two, the bit.
+

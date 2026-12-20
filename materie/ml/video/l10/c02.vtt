@@ -1,0 +1,56 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.263
+A single event has its information content. But usually we do not know in advance which event
+
+00:00:06.263 --> 00:00:11.438
+will occur. At a node of a tree, the unknown is the class of a point taken at random.
+
+00:00:11.438 --> 00:00:17.101
+How much surprise should we expect, on average? Take a bag with six blue balls and two orange
+
+00:00:17.101 --> 00:00:21.424
+ones. Blue has probability three quarters, and carries little surprise.
+
+00:00:21.424 --> 00:00:23.251
+Orange, one quarter: two bits.
+
+00:00:23.751 --> 00:00:31.039
+But orange comes out only one time in four. So each surprise is multiplied by the probability with which it occurs.
+
+00:00:31.539 --> 00:00:35.093
+And the contributions of all the possible values are added up.
+
+00:00:37.539 --> 00:00:42.104
+It is the entropy: the average surprise. Here, zero point eight one bits.
+
+00:00:42.104 --> 00:00:46.857
+With four balls per colour it would be one bit. With eight blue balls, zero.
+
+00:00:48.467 --> 00:00:53.292
+An example: the next letter of an English text. Rare letters carry many bits,
+
+00:00:53.292 --> 00:00:58.431
+but occur rarely. Frequent ones carry few. The weighted mean, four point one bits,
+
+00:00:58.431 --> 00:01:04.448
+is the entropy. It is also the mean number of bits needed to communicate the value with the most
+
+00:01:04.448 --> 00:01:05.952
+efficient possible code.
+
+00:01:07.567 --> 00:01:13.089
+The simplest case: a coin that gives heads with probability p. The entropy is highest,
+
+00:01:13.089 --> 00:01:19.575
+one bit, when the two faces are equally likely: that is when we are most uncertain about the outcome.
+
+00:01:19.575 --> 00:01:22.273
+It falls to zero when the outcome is sure.
+
+00:01:22.773 --> 00:01:28.140
+So a node with half the points per class has entropy one. A pure node has entropy zero.
+
+00:01:28.140 --> 00:01:30.423
+It is the number we were looking for.
+

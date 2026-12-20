@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.502
+Trees are easy to understand, to build, and to use. Their flaw is variance:
+
+00:00:05.502 --> 00:00:11.711
+changing a few data points is enough for the tree to change a lot. A general remedy is ensemble
+
+00:00:11.711 --> 00:00:18.378
+learning: train many different models, and combine their predictions, with a majority vote, or a mean.
+
+00:00:19.967 --> 00:00:25.706
+The reason is statistical. Take n uncorrelated quantities, each wrong in its own way,
+
+00:00:25.706 --> 00:00:31.514
+with the same variance. Their mean oscillates much less: the variance is divided by n.
+
+00:00:31.514 --> 00:00:33.945
+The random errors offset each other.
+
+00:00:35.533 --> 00:00:41.325
+For it to work, the trees must be different from each other. A random forest makes them different
+
+00:00:41.325 --> 00:00:45.983
+in two ways. Each tree sees a different sample, drawn at random from the data,
+
+00:00:45.983 --> 00:00:52.491
+with replacement: this is bagging. And at each split it can choose only among some features, drawn at random.
+
+00:00:52.991 --> 00:00:57.951
+On the left, a single tree grown all the way: a jagged boundary. On the right,
+
+00:00:57.951 --> 00:01:04.754
+the vote of the forest. Add trees: the boundary smooths out. Where the colour is faint, the trees disagree.
+

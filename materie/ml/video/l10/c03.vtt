@@ -1,0 +1,56 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:07.252
+With data, in place of probabilities we use frequencies. A question splits the examples into groups,
+
+00:00:07.252 --> 00:00:12.507
+one for each answer, and a good question leaves groups with little uncertainty.
+
+00:00:12.507 --> 00:00:17.230
+Six examples: five with answer true, one false. Before asking anything,
+
+00:00:17.230 --> 00:00:19.891
+the entropy is zero point six five bits.
+
+00:00:20.392 --> 00:00:26.091
+Ask the question X one: the examples split into two groups. The group of four is pure:
+
+00:00:26.091 --> 00:00:29.669
+zero bits. The group of two is half and half: one bit.
+
+00:00:30.168 --> 00:00:36.734
+The first group is twice as large as the second. So each group is weighted by its share of examples:
+
+00:00:36.734 --> 00:00:42.119
+on average, zero point three three bits are left. This is the conditional entropy.
+
+00:00:42.619 --> 00:00:47.683
+And the difference between before and after is the information gain of the question:
+
+00:00:47.683 --> 00:00:49.250
+zero point three two bits.
+
+00:00:51.733 --> 00:00:56.589
+The other question, X two, leaves a mixed group of three: its gain is lower,
+
+00:00:56.589 --> 00:01:01.701
+zero point one nine. So we choose X one. The information gain is never negative,
+
+00:01:01.701 --> 00:01:07.707
+and it is zero only when each group has the same proportions of classes as the starting group:
+
+00:01:07.707 --> 00:01:09.943
+such a question has taught nothing.
+
+00:01:11.533 --> 00:01:16.744
+An example with three features. Six objects, described by colour, shape and size:
+
+00:01:16.744 --> 00:01:22.791
+three of class plus, three of class minus. Shape is of no use: in both groups the classes stay
+
+00:01:22.791 --> 00:01:27.938
+half and half. Size helps. Colour more: it creates two pure groups out of three.
+
+00:01:27.938 --> 00:01:30.511
+At the root goes the question on colour.
+

@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.289
+If one thing from this lesson stays with you: a tree chooses, at each node,
+
+00:00:05.289 --> 00:00:09.790
+the question that most reduces the entropy of the classes. Left to grow,
+
+00:00:09.790 --> 00:00:14.729
+it learns the noise. And a forest of different trees averages out their errors.
+
+00:00:16.333 --> 00:00:22.377
+On the page, below this video: twenty questions, but three are enough. Guess the secret object,
+
+00:00:22.377 --> 00:00:27.912
+choosing each time the question with the highest gain. Then the exercises and the quiz.
+
+00:00:29.500 --> 00:00:36.043
+Trees cut the space with lines parallel to the axes. The next lesson starts again from the oblique
+
+00:00:36.043 --> 00:00:41.652
+boundaries of linear classifiers, to arrive, one step at a time, at neural networks.
+
+00:00:41.652 --> 00:00:43.655
+We begin with a single neuron.
+
