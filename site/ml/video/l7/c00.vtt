@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.604
+Lesson seven. How do you predict a yes, or a no?
+
+00:00:07.100 --> 00:00:12.075
+A bank wants to know which customers will not repay their credit card debt.
+
+00:00:12.075 --> 00:00:19.239
+For each customer it knows the balance to pay, and the income. The answer is a yes or a no: default, or not.
+
+00:00:19.739 --> 00:00:25.569
+When the answer is a category, and not a number, the problem is called classification.
+
+00:00:25.569 --> 00:00:30.517
+With two categories, called classes, by convention we write y equals one,
+
+00:00:30.517 --> 00:00:33.364
+here: defaults, and y equals zero: repays.
+
+00:00:33.863 --> 00:00:38.720
+The defaulters, in orange, are almost all on the right: the balance says a lot,
+
+00:00:38.720 --> 00:00:43.330
+the income almost nothing. The simplest rule is a threshold on the balance.
+
+00:00:43.330 --> 00:00:49.355
+No threshold is perfect, because the two clouds overlap. But some are much less wrong than others.
+

@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.957
+The laziest idea: treat zero and one as any numbers, fit a line by least squares,
+
+00:00:05.957 --> 00:00:12.042
+and predict one where the line exceeds one half. The dashed line is the resulting threshold.
+
+00:00:12.542 --> 00:00:17.761
+Now add defaulting customers with a very high balance, which nobody would get wrong.
+
+00:00:17.761 --> 00:00:21.116
+The threshold moves, and other customers become wrong.
+
+00:00:21.616 --> 00:00:26.215
+There are two problems. The line leaves the interval between zero and one,
+
+00:00:26.215 --> 00:00:32.057
+so its value cannot be read as a probability. And, more serious: the squared loss punishes the
+
+00:00:32.057 --> 00:00:39.018
+line even when it predicts three for a customer whose answer is one. It punishes predictions that are too right.
+

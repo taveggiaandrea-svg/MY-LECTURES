@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.469
+If one thing from this lesson stays with you: logistic regression passes a linear score through
+
+00:00:06.469 --> 00:00:11.596
+the sigmoid, to get a probability. It finds the weights by minimizing the log loss.
+
+00:00:11.596 --> 00:00:13.635
+And the boundary is still a line.
+
+00:00:15.233 --> 00:00:21.468
+On the page, below this video: for a bank, accepting a customer who will not pay costs much more
+
+00:00:21.468 --> 00:00:27.898
+than turning away a good one. Find the threshold that costs least. Then the exercises and the quiz.
+
+00:00:29.500 --> 00:00:34.771
+When the data are separable, though, there are infinitely many lines that make no mistakes.
+
+00:00:34.771 --> 00:00:39.115
+Logistic regression prefers none of them. The next lesson starts from here:
+
+00:00:39.115 --> 00:00:40.910
+which one is it best to choose?
+

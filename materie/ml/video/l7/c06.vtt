@@ -1,0 +1,80 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.817
+To go down along the log loss we need its gradient. The weight does not act on the cost directly:
+
+00:00:06.817 --> 00:00:11.689
+it changes the score, which changes the probability, which changes the cost.
+
+00:00:11.689 --> 00:00:16.688
+Follow the push along this chain, for one customer and one weight. First link:
+
+00:00:16.688 --> 00:00:19.765
+the score changes x times as much as the weight.
+
+00:00:20.265 --> 00:00:26.234
+Second link: the sensitivity of the probability to the score is the slope of the sigmoid,
+
+00:00:26.234 --> 00:00:30.459
+p times one minus p. Large halfway up, almost zero at the ends.
+
+00:00:30.958 --> 00:00:37.111
+Third link: the slope of the log loss. For a customer with answer one, it is minus one over p.
+
+00:00:37.958 --> 00:00:42.063
+Three sensitivities in a row: they are multiplied, link after link.
+
+00:00:43.958 --> 00:00:49.915
+And in the product, one term appears both above and below. It cancels, and what is left is:
+
+00:00:49.915 --> 00:00:52.337
+prediction minus answer, times input.
+
+00:00:52.837 --> 00:00:58.811
+Add up over the customers, and repeat for every weight: this is the gradient of the log loss.
+
+00:00:58.811 --> 00:01:03.564
+It has the same structure as least squares. If the model is already right,
+
+00:01:03.564 --> 00:01:07.996
+that customer no longer pushes. If it is badly wrong, it pushes hard.
+
+00:01:09.600 --> 00:01:14.650
+The log loss is convex, so every minimum is global. But unlike least squares,
+
+00:01:14.650 --> 00:01:20.422
+setting the gradient to zero does not give a closed formula. So we use gradient descent.
+
+00:01:20.422 --> 00:01:25.735
+On the left the sigmoid at each step. On the right the mean log loss, going down.
+
+00:01:27.333 --> 00:01:31.747
+There is a curious case. If the classes are linearly separable, that is,
+
+00:01:31.747 --> 00:01:37.755
+some boundary gets no point wrong, the minimum does not exist. Every time the weights are doubled,
+
+00:01:37.755 --> 00:01:42.965
+the sigmoid becomes steeper, and the log loss goes down again, without ever stopping.
+
+00:01:43.465 --> 00:01:49.868
+Huge weights mean predictions that are always extremely confident, even one step from the boundary.
+
+00:01:49.868 --> 00:01:54.719
+It is overfitting. The remedy is that of lesson six: add the ridge penalty,
+
+00:01:54.719 --> 00:02:00.281
+which makes large weights pay. In orange, the same descent with the penalty: it stops.
+
+00:02:01.867 --> 00:02:07.073
+With more than two classes, each gets its own weight vector, and so its own score.
+
+00:02:07.073 --> 00:02:12.978
+We need as many probabilities, all positive, and adding up to one. The idea of the sigmoid is
+
+00:02:12.978 --> 00:02:18.883
+repeated: the exponential makes each score positive, and dividing by the total brings the sum
+
+00:02:18.883 --> 00:02:23.836
+back to one. It is the softmax. Only the differences between the scores count.
+

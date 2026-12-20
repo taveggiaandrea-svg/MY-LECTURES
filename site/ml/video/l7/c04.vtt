@@ -1,0 +1,83 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.836
+We already have a number for each customer: the linear score. But it can be minus seven,
+
+00:00:05.836 --> 00:00:11.370
+or three hundred, while a probability must lie between zero and one. Clipping it will not do:
+
+00:00:11.370 --> 00:00:16.309
+flat stretches would appear, and where the cost is flat, the gradient says nothing.
+
+00:00:16.309 --> 00:00:21.069
+We need a smooth curve that always rises. Follow two scores: one, and minus one.
+
+00:00:21.569 --> 00:00:26.668
+First move: get rid of negative numbers. The exponential is always positive.
+
+00:00:26.668 --> 00:00:30.894
+We apply it to minus z, so that high scores give small numbers.
+
+00:00:31.394 --> 00:00:36.648
+A number greater than one has a merit: its reciprocal lies between zero and one.
+
+00:00:36.648 --> 00:00:39.734
+So add one, and the whole curve lies above one.
+
+00:00:40.234 --> 00:00:46.175
+Last move: flip it. Take the reciprocal. The whole curve has entered the band between zero and
+
+00:00:46.175 --> 00:00:49.083
+one, and high scores give values close to one.
+
+00:00:49.583 --> 00:00:55.395
+This function is the sigmoid. At zero it is exactly one half. And it is symmetric:
+
+00:00:55.395 --> 00:00:59.081
+the values at z and at minus z always add up to one.
+
+00:00:59.581 --> 00:01:05.695
+What do we put inside it? The linear score of the customer. With weight four and intercept minus
+
+00:01:05.695 --> 00:01:11.872
+six, a balance of two gives a score of two: the probability of default is zero point eight eight.
+
+00:01:11.872 --> 00:01:17.604
+This model is called logistic regression. Despite the name, it is a classification method.
+
+00:01:19.200 --> 00:01:24.564
+With a single feature there are two parameters. The weight decides how steep the rise is.
+
+00:01:24.564 --> 00:01:28.903
+The intercept, where it happens. Fit it by hand to the bank's customers:
+
+00:01:28.903 --> 00:01:35.051
+the number below measures how much the curve disagrees with the data. We will soon see how it is made.
+
+00:01:36.667 --> 00:01:41.415
+In the end we still need a class, not a probability. Choose a threshold,
+
+00:01:41.415 --> 00:01:46.493
+t, and predict one when the probability exceeds it. The sigmoid always rises,
+
+00:01:46.493 --> 00:01:51.175
+so that is the same as asking the score to exceed another fixed number.
+
+00:01:51.175 --> 00:01:53.286
+It is again a linear classifier.
+
+00:01:54.900 --> 00:01:59.698
+The colour is the predicted probability: blue near zero, orange near one.
+
+00:01:59.698 --> 00:02:05.744
+The white line is the boundary. Change the threshold: the boundary moves parallel to itself,
+
+00:02:05.744 --> 00:02:07.256
+but it is still a line.
+
+00:02:07.756 --> 00:02:12.999
+Multiply all the weights by the same number: the boundary at one half does not move.
+
+00:02:12.999 --> 00:02:15.059
+Only the transition gets sharper.
+

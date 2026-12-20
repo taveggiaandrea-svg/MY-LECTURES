@@ -1,0 +1,71 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.923
+A binary classifier can be wrong in two different ways. Crossing the prediction with reality gives
+
+00:00:06.923 --> 00:00:12.729
+four cells: the confusion matrix. True positives and true negatives are the right answers.
+
+00:00:12.729 --> 00:00:19.245
+A false positive is a false alarm: predicted one, but it was zero. A false negative is a missed case.
+
+00:00:19.745 --> 00:00:25.534
+From the four cells come the most used measures. Accuracy: how many predictions are right,
+
+00:00:25.534 --> 00:00:30.359
+in all. Recall: of all the true defaulters, how many did I find. Precision:
+
+00:00:30.359 --> 00:00:33.575
+of all the alarms raised, how many were justified.
+
+00:00:34.075 --> 00:00:40.661
+Lower the threshold: more defaulters are found, so recall rises. But more false alarms are raised,
+
+00:00:40.661 --> 00:00:47.315
+and precision falls. No threshold is right in absolute terms: it depends on which error costs more.
+
+00:00:48.900 --> 00:00:55.124
+To judge the model without committing to one threshold, try them all. For each threshold mark
+
+00:00:55.124 --> 00:01:01.080
+a point. Across, the false positive rate: the share of good customers flagged by mistake.
+
+00:01:01.080 --> 00:01:04.694
+Up, the recall. The resulting curve is called the ROC.
+
+00:01:05.194 --> 00:01:11.574
+A perfect model passes through the top left corner. One that guesses at random lies on the diagonal.
+
+00:01:11.574 --> 00:01:17.125
+The area under the curve, the AUC, sums it up in one number: one for the perfect model,
+
+00:01:17.125 --> 00:01:23.122
+one half for random guessing. It is the probability that a positive taken at random receives a
+
+00:01:23.122 --> 00:01:25.993
+higher score than a negative taken at random.
+
+00:01:27.600 --> 00:01:33.478
+One last trap. Out of a thousand customers, ten default. A model that always answers:
+
+00:01:33.478 --> 00:01:39.701
+repays, has an accuracy of ninety-nine percent, and is of no use. With unbalanced classes,
+
+00:01:39.701 --> 00:01:43.573
+accuracy is misleading: recall and precision are needed.
+
+00:01:44.073 --> 00:01:49.710
+To compare models with one number, they are combined in the F one: their harmonic mean,
+
+00:01:49.710 --> 00:01:54.633
+which is high only if both are. Here is a model that flags thirty customers,
+
+00:01:54.633 --> 00:02:00.205
+eight of whom really default. Precision zero point two seven, recall zero point eight:
+
+00:02:00.205 --> 00:02:02.084
+the F one is zero point four.
+
+00:02:02.583 --> 00:02:06.166
+A variant, F beta, lets us say which of the two counts more.
+

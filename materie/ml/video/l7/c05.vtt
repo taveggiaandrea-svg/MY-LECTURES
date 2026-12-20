@@ -1,0 +1,53 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.716
+We need a smooth cost that says how much a choice of weights disagrees with the data.
+
+00:00:05.716 --> 00:00:11.313
+We use the maximum likelihood principle of lesson three: the best weights are those that make
+
+00:00:11.313 --> 00:00:16.910
+the observed data most probable. Take four customers, and for each the probability of default
+
+00:00:16.910 --> 00:00:21.364
+stated by the model. How much probability had it given to the true answer?
+
+00:00:21.364 --> 00:00:25.697
+If the customer defaults, p itself. If the customer repays, one minus p.
+
+00:00:26.197 --> 00:00:32.746
+The two cases can be written as one, using the answer as a switch: one of the two terms always switches off.
+
+00:00:33.247 --> 00:00:39.224
+A good model gets all the customers right together, so we multiply. But with a thousand customers
+
+00:00:39.224 --> 00:00:45.139
+the product would be a tiny number. So we move to the logarithm, which turns products into sums,
+
+00:00:45.139 --> 00:00:47.604
+without changing which weights are best.
+
+00:00:48.104 --> 00:00:54.087
+The contributions of the customers are added up. The best weights are those that bring this number highest.
+
+00:00:55.104 --> 00:01:01.124
+We are used to minimizing, so change the sign: here is the log loss. Each customer pays minus
+
+00:01:01.124 --> 00:01:07.273
+the logarithm of the probability given to their true answer. The one confidently misjudged pays
+
+00:01:07.273 --> 00:01:09.797
+more than the other three put together.
+
+00:01:11.400 --> 00:01:17.008
+Look closely at the cost of one defaulting customer. If the model is confident and right,
+
+00:01:17.008 --> 00:01:22.931
+the cost is almost zero, and it never grows for being too right: the flaw of linear regression
+
+00:01:22.931 --> 00:01:27.719
+has gone. If it is confident and wrong, the cost explodes. The squared loss,
+
+00:01:27.719 --> 00:01:31.815
+in grey, charges at most one for the most serious possible error.
+

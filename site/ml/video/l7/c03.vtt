@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.783
+So let us measure directly what we care about. The zero-one loss is one if the prediction is wrong,
+
+00:00:06.783 --> 00:00:13.216
+and zero if it is right. The total cost is the number of errors. Try to minimize it over the threshold.
+
+00:00:13.716 --> 00:00:18.529
+The curve is a staircase: flat almost everywhere. The gradient is zero,
+
+00:00:18.529 --> 00:00:25.038
+and does not say which way to go. Gradient descent is blind here, and in more dimensions finding
+
+00:00:25.038 --> 00:00:30.190
+the exact minimum is an intractable problem. We need a smooth cost function.
+
+00:00:31.800 --> 00:00:37.377
+Before looking for it, ask what the best possible is. Imagine knowing, for each customer,
+
+00:00:37.377 --> 00:00:43.330
+the probability that the answer is one, given their features. Then the rule that is least wrong
+
+00:00:43.330 --> 00:00:48.218
+is obvious: choose the most probable class. It is called the Bayes classifier.
+
+00:00:48.718 --> 00:00:56.034
+It predicts one where that probability exceeds one half. The light area at the top is the errors that remain anyway.
+
+00:00:57.718 --> 00:01:02.326
+In reality we do not know this probability. But the figure suggests the way:
+
+00:01:02.326 --> 00:01:08.692
+instead of predicting the class directly, estimate the probability, and then compare it with a threshold.
+

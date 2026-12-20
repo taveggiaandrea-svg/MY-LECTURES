@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.277
+A classifier divides the feature space into two regions, one per class.
+
+00:00:05.277 --> 00:00:09.953
+The line that separates them is the decision boundary. If it is a line,
+
+00:00:09.953 --> 00:00:14.103
+or a plane in more dimensions, the classifier is called linear.
+
+00:00:15.700 --> 00:00:20.062
+To write it, the ingredients of regression are enough: a weight vector,
+
+00:00:20.062 --> 00:00:26.145
+and an intercept. With these, we compute a score for each customer: the features times the weights,
+
+00:00:26.145 --> 00:00:29.217
+plus the intercept. Then we look only at its sign.
+
+00:00:29.717 --> 00:00:35.625
+With a single weight four and intercept minus six, a customer with balance two has a score of
+
+00:00:35.625 --> 00:00:38.103
+two: positive, so predicted to default.
+
+00:00:39.700 --> 00:00:44.588
+The white line is the boundary. The coloured region is where one is predicted.
+
+00:00:44.588 --> 00:00:49.287
+The yellow arrow is the weight vector: it is perpendicular to the boundary,
+
+00:00:49.287 --> 00:00:55.491
+and points towards that region. Rotating it rotates the boundary. Changing the intercept shifts it.
+
+00:00:55.991 --> 00:00:59.618
+The usual question remains: how are the weights found from the data?
+
