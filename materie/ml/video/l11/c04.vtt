@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.988
+If the data are not separable, the algorithm never stops. The classic example is the XOR function,
+
+00:00:06.988 --> 00:00:12.398
+which is one when exactly one of the two inputs is one. Try all the lines you like:
+
+00:00:12.398 --> 00:00:17.091
+none puts the orange points on one side, and the blue ones on the other.
+
+00:00:18.700 --> 00:00:24.548
+A second example, closer to real problems. Two patterns, A and B, drawn on a strip of sixteen
+
+00:00:24.548 --> 00:00:29.893
+cells that closes on itself. We want to tell A from B wherever it is along the strip,
+
+00:00:29.893 --> 00:00:34.421
+as we would like to recognize an object wherever it appears in an image.
+
+00:00:34.921 --> 00:00:39.851
+Average each pattern over all sixteen shifts: the two averages are identical.
+
+00:00:39.851 --> 00:00:46.126
+But the score of an average is the average of the scores. A linear classifier that gave a positive
+
+00:00:46.126 --> 00:00:52.209
+score to every shift of A would give it to their average too, and a negative one to the average
+
+00:00:52.209 --> 00:00:55.090
+of B. It is the same vector: a contradiction.
+
+00:00:55.590 --> 00:01:01.459
+A neuron, on its own, can only make straight cuts. For these problems we need several neurons
+
+00:01:01.459 --> 00:01:06.002
+connected together, with an intermediate layer between input and output.
+

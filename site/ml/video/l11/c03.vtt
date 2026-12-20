@@ -1,0 +1,71 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.174
+The novelty lies in how the weights are found. First, the bias is absorbed into the weights:
+
+00:00:06.174 --> 00:00:11.687
+a constant input equal to one is added to each data point, and its weight acts as the bias.
+
+00:00:11.687 --> 00:00:17.200
+Then start from any weights, and take one example at a time. If it is classified correctly,
+
+00:00:17.200 --> 00:00:22.894
+do nothing. If it is wrong, correct the weights. How? The circled point is of class minus one,
+
+00:00:22.894 --> 00:00:25.560
+but its score is one: it should be negative.
+
+00:00:26.060 --> 00:00:31.891
+The score is the sum of the weights times the inputs of the point. Add the input itself to the
+
+00:00:31.891 --> 00:00:37.784
+weights, and the score goes up. Subtract it, and it goes down. The class chooses the direction:
+
+00:00:37.784 --> 00:00:40.079
+here it is minus one, so we subtract.
+
+00:00:40.579 --> 00:00:44.994
+How long should the step be? The learning rate decides: with zero point two,
+
+00:00:44.994 --> 00:00:47.259
+the correction is shortened to a fifth.
+
+00:00:47.758 --> 00:00:52.659
+With the new weights, the score of the point drops from one to minus zero point eight,
+
+00:00:52.659 --> 00:00:55.395
+and the boundary rotates towards the right side.
+
+00:00:57.000 --> 00:01:02.849
+The whole example: six points, learning rate zero point two. At each step the circled point is
+
+00:01:02.849 --> 00:01:08.823
+examined: green if it is classified correctly, red if it is wrong. Three corrections are enough.
+
+00:01:08.823 --> 00:01:13.490
+And note that each correction can spoil the classification of other points:
+
+00:01:13.490 --> 00:01:17.722
+the algorithm does not improve at every step, and yet it gets there.
+
+00:01:19.333 --> 00:01:25.231
+Does it always get there? Yes, if the data are linearly separable. And we can say in how many
+
+00:01:25.231 --> 00:01:29.734
+mistakes at most. Two measures are needed. How spread out the data are:
+
+00:01:29.734 --> 00:01:36.520
+all the points lie within a distance R of the origin. And how far apart the classes are: the margin, gamma.
+
+00:01:37.020 --> 00:01:42.718
+The perceptron makes at most R squared over gamma squared mistakes. The bound depends neither
+
+00:01:42.718 --> 00:01:46.393
+on the number of data points, nor on the number of features.
+
+00:01:48.000 --> 00:01:53.712
+Bring the two classes closer: the margin shrinks, the bound grows, and so do the mistakes the
+
+00:01:53.712 --> 00:01:58.748
+perceptron makes before stopping. The actual mistakes always stay below the bound.
+

@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.575
+If one thing from this lesson stays with you: the perceptron is a linear classifier that corrects
+
+00:00:06.575 --> 00:00:12.366
+the weights only when it is wrong. If the data are separable, it stops after at most R squared
+
+00:00:12.366 --> 00:00:15.939
+over gamma squared mistakes. Otherwise, it cannot make it.
+
+00:00:17.533 --> 00:00:22.635
+On the page, below this video: be the perceptron. Choose which mistake to correct,
+
+00:00:22.635 --> 00:00:27.300
+and count how many corrections are needed. Then the exercises and the quiz.
+
+00:00:28.900 --> 00:00:34.831
+The perceptron rule works for a neuron with the step. To connect many neurons and train them all
+
+00:00:34.831 --> 00:00:39.898
+together, another idea is needed: replace the step with a differentiable function,
+
+00:00:39.898 --> 00:00:42.987
+and use gradient descent. That is the next lesson.
+

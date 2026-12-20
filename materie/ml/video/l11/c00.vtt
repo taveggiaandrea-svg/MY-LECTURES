@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.217
+Lesson eleven. What can a single neuron do?
+
+00:00:07.100 --> 00:00:12.920
+Lemons and oranges, described by two numbers: width and height. To decide what a new fruit is,
+
+00:00:12.920 --> 00:00:18.183
+there are two routes. The first is to draw a boundary, as in lessons seven and eight.
+
+00:00:18.183 --> 00:00:24.932
+The second builds no boundary: it looks among the fruits already known for those most similar to the new one.
+
+00:00:25.432 --> 00:00:30.697
+It is the k nearest neighbours method of lesson one. It has no parameters to learn:
+
+00:00:30.697 --> 00:00:36.851
+training it only means storing the data. To classify a point, find the k nearest training points,
+
+00:00:36.851 --> 00:00:39.642
+and take the most frequent class among them.
+
+00:00:40.142 --> 00:00:45.648
+With k equal to one, the plane is divided into cells, one for each training point:
+
+00:00:45.648 --> 00:00:51.019
+a Voronoi diagram. The boundary is very flexible, but a single wrong data point,
+
+00:00:51.019 --> 00:00:55.854
+like this atypical lemon among the oranges, creates an island of errors.
+
+00:00:55.854 --> 00:01:00.151
+Let several neighbours vote, and the atypical point is outvoted.
+

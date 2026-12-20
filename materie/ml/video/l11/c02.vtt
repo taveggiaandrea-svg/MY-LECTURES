@@ -1,0 +1,62 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.665
+The other route is to learn a boundary. The model that neural networks start from is an extreme
+
+00:00:06.665 --> 00:00:12.027
+simplification of a biological neuron. A neuron receives signals from other neurons,
+
+00:00:12.027 --> 00:00:17.198
+adds them up, giving each a different weight, and if the sum exceeds a threshold,
+
+00:00:17.198 --> 00:00:20.773
+it emits a spike, which becomes input for other neurons.
+
+00:00:21.273 --> 00:00:26.000
+The response is all or nothing. Below the threshold the neuron is silent.
+
+00:00:26.000 --> 00:00:32.800
+Above it, the spikes always have the same amplitude: a stronger stimulus does not produce a larger spike.
+
+00:00:34.400 --> 00:00:40.954
+Remove all the biology, and a scheme in four steps is left. Build it on a neuron with three inputs.
+
+00:00:40.954 --> 00:00:45.787
+The signals are numbers: here one, zero point five, and zero point eight.
+
+00:00:46.287 --> 00:00:50.743
+Not all connections count the same, and some hold back instead of pushing.
+
+00:00:50.743 --> 00:00:56.344
+Each input is multiplied by its weight, which can be negative, and the products are added up.
+
+00:00:56.844 --> 00:01:01.617
+How large must the sum be for the neuron to fire? Add a constant, the bias,
+
+00:01:01.617 --> 00:01:04.036
+which acts as an adjustable threshold.
+
+00:01:04.536 --> 00:01:10.129
+Call the number obtained the activation, and apply a step to it: one if it is positive,
+
+00:01:10.129 --> 00:01:13.665
+zero otherwise. Here it is positive: the output is one.
+
+00:01:15.267 --> 00:01:21.663
+Change the inputs. The thickness of each connection is the contribution of that input to the sum.
+
+00:01:21.663 --> 00:01:25.686
+The output turns green only when the activation exceeds zero.
+
+00:01:27.367 --> 00:01:32.131
+This model is the perceptron. Seen from machine learning, it is nothing new:
+
+00:01:32.131 --> 00:01:38.087
+weighted sum plus bias, greater than zero, is the linear classifier of lessons seven and eight.
+
+00:01:38.087 --> 00:01:44.419
+The boundary is the line where the activation is exactly zero, and the weight vector is perpendicular
+
+00:01:44.419 --> 00:01:50.124
+to it. With the classes written plus one and minus one, the step becomes the sign function.
+

@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.362
+K is a hyperparameter. Too small, and the model chases the noise. Too large,
+
+00:00:05.362 --> 00:00:11.252
+and it ends up consulting distant points, which have nothing to do with the point to classify.
+
+00:00:11.252 --> 00:00:16.954
+The training error is lowest with k equal to one, because every point is its own neighbour.
+
+00:00:16.954 --> 00:00:22.970
+The validation error has its minimum elsewhere: the right value is chosen with a validation set,
+
+00:00:22.970 --> 00:00:24.536
+or with cross-validation.
+
+00:00:26.133 --> 00:00:30.736
+With many data, k nearest neighbours works surprisingly well. On MNIST,
+
+00:00:30.736 --> 00:00:35.534
+sixty thousand images of handwritten digits, it beats a linear classifier,
+
+00:00:35.534 --> 00:00:42.859
+and comes close to much more elaborate methods, just by changing how the distance between two images is measured.
+
+00:00:44.467 --> 00:00:49.439
+It has three limits. It is sensitive to wrong labels. It is slow at prediction time:
+
+00:00:49.439 --> 00:00:55.418
+for each new point, the distance from all the data must be computed. And it suffers when the features
+
+00:00:55.418 --> 00:00:59.977
+are many. With few features, the nearest point really is near. With hundreds,
+
+00:00:59.977 --> 00:01:05.956
+all the points end up at almost the same distance: the nearest is only just nearer than the farthest,
+
+00:01:05.956 --> 00:01:08.028
+and stops being useful information.
+
