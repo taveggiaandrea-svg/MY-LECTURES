@@ -1,0 +1,62 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.190
+Encoder and decoder are two networks like those of lesson twelve, attached to each other.
+
+00:00:06.190 --> 00:00:11.027
+To train them we need a number to make small. Follow an image along its path.
+
+00:00:11.027 --> 00:00:16.052
+We start from a data point, and nothing else: a grid of twelve by twelve pixels.
+
+00:00:16.552 --> 00:00:22.456
+The encoder, g, turns the one hundred and forty-four numbers into the code: here, eight numbers.
+
+00:00:23.552 --> 00:00:28.420
+The decoder, f, receives only the eight numbers, and produces the reconstruction.
+
+00:00:30.552 --> 00:00:35.646
+Did it come out well? A loss compares the data point with its reconstruction,
+
+00:00:35.646 --> 00:00:38.755
+pixel by pixel. Zero would mean a perfect copy.
+
+00:00:39.255 --> 00:00:44.971
+A single image is not enough to judge the network: take the mean of the loss over all the data.
+
+00:00:46.255 --> 00:00:51.603
+And look for the weights of the two networks that make that mean as small as possible.
+
+00:00:51.603 --> 00:00:57.200
+It is a supervised problem in which the label of each data point is the data point itself:
+
+00:00:57.200 --> 00:01:01.180
+backpropagation and gradient descent, without changing anything.
+
+00:01:02.767 --> 00:01:07.811
+Watch that minimum while it is being sought. With random weights, noise comes out.
+
+00:01:07.811 --> 00:01:12.608
+After a few epochs, the same blob for every image: the mean of all the images,
+
+00:01:12.608 --> 00:01:17.099
+the best possible answer for one who has not yet learned to use the code.
+
+00:01:17.099 --> 00:01:19.744
+Then the network learns to tell them apart.
+
+00:01:21.333 --> 00:01:27.071
+How do we measure the distance between two images? The simplest choice is the squared error,
+
+00:01:27.071 --> 00:01:31.998
+pixel by pixel. If the values lie between zero and one, like pixel intensities,
+
+00:01:31.998 --> 00:01:36.488
+the binary cross-entropy is often used: the loss of logistic regression,
+
+00:01:36.488 --> 00:01:41.727
+applied to each pixel. Move the true value: the bottom of the pink curve follows it.
+
+00:01:41.727 --> 00:01:45.967
+And it punishes confident mistakes much more than the squared error.
+

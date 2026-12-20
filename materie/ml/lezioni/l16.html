@@ -6,6 +6,7 @@
 </div></section>
 
 <section><div class="col">
+  <div class="lvid" data-video='{"id":"ml-16","dir":"video/l16/","title":"How does a network learn without labels?","lang":"en","ch":[["Introduction","c00.mp4",63.43],["Training it","c01.mp4",106.97],["How narrow the bottleneck","c02.mp4",39.17],["Two uses of the reconstruction error","c03.mp4",41.4],["The limit: it cannot invent","c04.mp4",142.0],["Getting the gradient through chance","c05.mp4",64.17],["Generating","c06.mp4",37.23],["What to take away","c07.mp4",44.4]]}'></div>
   <p>Una rete neurale impara riducendo l'errore fra la sua uscita e una risposta giusta. Senza etichette la risposta giusta non c'è. L'idea dell'<b>autoencoder</b> è usare come risposta giusta l'input stesso: la rete riceve un'immagine e deve restituire la stessa immagine.</p>
   <p>Detto così sembra inutile: basterebbe copiare. Ma la rete è costruita con una strettoia nel mezzo. Una prima metà, l'<b>encoder</b>, trasforma l'input \(\Xv\) in un vettore con molti meno numeri, detto <em>codice</em> o rappresentazione <em>latente</em> (cioè nascosta: nessuno la osserva direttamente). Una seconda metà, il <b>decoder</b>, deve ricostruire l'input partendo solo dal codice: quello che produce è la <em>ricostruzione</em>, \(\tilde{\Xv}\).</p>
   <figure data-fig="aeidea">

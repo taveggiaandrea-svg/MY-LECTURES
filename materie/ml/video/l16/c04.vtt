@@ -1,0 +1,83 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.750
+The decoder turns a code into an image. It comes naturally to use it to generate:
+
+00:00:05.750 --> 00:00:11.663
+choose a code at random, and see what comes out. With an ordinary autoencoder it works badly,
+
+00:00:11.663 --> 00:00:18.020
+because nobody asked it to organize the space of the codes. The codes of the data occupy irregularly
+
+00:00:18.020 --> 00:00:23.043
+shaped islands. In between there are gaps, where the decoder was never trained.
+
+00:00:23.543 --> 00:00:29.702
+The remedy is a variant: the variational autoencoder, or VAE. Its codes fill a cloud around the
+
+00:00:29.702 --> 00:00:32.230
+origin, and we know where to draw from.
+
+00:00:35.633 --> 00:00:40.169
+In the VAE, two things change. The first: the encoder does not return a point,
+
+00:00:40.169 --> 00:00:45.750
+but a distribution. For each coordinate of the code it produces a mean and a standard deviation,
+
+00:00:45.750 --> 00:00:51.216
+which describe a bell, and the code is drawn at random from that bell. So a whole small region
+
+00:00:51.216 --> 00:00:56.856
+of the latent space ends up corresponding to each image. The second: a term is added to the loss,
+
+00:00:56.856 --> 00:01:02.437
+which pushes each bell towards the standard Gaussian, with mean zero and standard deviation one.
+
+00:01:04.033 --> 00:01:09.662
+Build the loss on one coordinate of the code. The decoder asks for the reconstruction error,
+
+00:01:09.662 --> 00:01:15.291
+as before. On its own, though, it would push the encoder to narrow the bell down to a point:
+
+00:01:15.291 --> 00:01:18.044
+we would be back to the ordinary autoencoder.
+
+00:01:18.544 --> 00:01:23.896
+So we need a penalty that keeps the bells close to the standard one. First possible flaw:
+
+00:01:23.896 --> 00:01:26.962
+being far from zero. We pay the square of the mean.
+
+00:01:27.462 --> 00:01:34.263
+Second possible flaw: being too narrow, or too wide. A term that is zero when the standard deviation
+
+00:01:34.263 --> 00:01:36.439
+is one, and grows on both sides.
+
+00:01:36.939 --> 00:01:42.804
+Half the sum of the two is the Kullback-Leibler divergence between the yellow bell and the standard
+
+00:01:42.804 --> 00:01:45.884
+one: a measure of how much two distributions differ.
+
+00:01:46.384 --> 00:01:52.195
+The penalties of all the coordinates are added up, and the total is added to the reconstruction
+
+00:01:52.195 --> 00:01:54.213
+error: it is the loss of the VAE.
+
+00:01:55.800 --> 00:02:01.712
+Move mean and standard deviation: the penalty grows when the yellow curve moves away from zero,
+
+00:02:01.712 --> 00:02:07.811
+and when it becomes too narrow or too wide. The two terms of the loss pull in opposite directions,
+
+00:02:07.811 --> 00:02:13.723
+and both are needed. The first preserves the information. The second brings order to the latent
+
+00:02:13.723 --> 00:02:19.324
+space: together they force the clouds of the different images to stay close to the origin,
+
+00:02:19.324 --> 00:02:21.004
+side by side, without gaps.
+

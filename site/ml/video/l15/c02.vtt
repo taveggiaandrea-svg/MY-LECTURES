@@ -1,0 +1,59 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:07.071
+The first algorithm does not even ask how many groups are wanted. Agglomerative hierarchical clustering
+
+00:00:07.071 --> 00:00:13.102
+starts with each data point in a group of its own. Then it repeats: find the two closest groups,
+
+00:00:13.102 --> 00:00:18.567
+merge them into one, and recompute the distances. It stops when a single group is left.
+
+00:00:19.067 --> 00:00:25.465
+It remains to decide what the distance between two groups is. Single linkage uses the two closest
+
+00:00:25.465 --> 00:00:30.412
+points, one per group. Complete linkage, the two farthest. Average linkage,
+
+00:00:30.412 --> 00:00:35.425
+the average over all pairs. Single linkage tends to create long thin groups.
+
+00:00:35.425 --> 00:00:39.713
+Complete linkage, compact ones. Average linkage is the most used.
+
+00:00:41.300 --> 00:00:46.984
+The history of the merges is drawn as a tree, the dendrogram: the leaves are the data points,
+
+00:00:46.984 --> 00:00:52.913
+and each merge is a horizontal bridge, placed at the height of the distance at which it happened.
+
+00:00:52.913 --> 00:00:59.208
+Fourteen points, average linkage: at each step the dashed line shows the two groups about to be joined.
+
+00:01:00.800 --> 00:01:06.755
+An example to do by hand: four points, with the Manhattan distance. The first merge is always
+
+00:01:06.755 --> 00:01:12.262
+A with B, at distance two. From there the three criteria diverge. With single linkage,
+
+00:01:12.262 --> 00:01:17.577
+C is three away from the pair, and joins it. With complete linkage it is five away,
+
+00:01:17.577 --> 00:01:22.060
+and joins D first. With average linkage it is four away, level with D.
+
+00:01:23.667 --> 00:01:29.357
+The dendrogram contains all the possible groupings, from one group per data point to a single
+
+00:01:29.357 --> 00:01:34.252
+group. To get one, cut the tree at a certain height: each cut branch is a group.
+
+00:01:34.252 --> 00:01:39.698
+Where the bridges are very high compared with those below, the groups are well separated.
+
+00:01:40.198 --> 00:01:44.585
+The method has two flaws. It must compare all the pairs of data points,
+
+00:01:44.585 --> 00:01:51.569
+so its cost grows at least like the square of their number. And it never retraces its steps: a wrong merge stays.
+

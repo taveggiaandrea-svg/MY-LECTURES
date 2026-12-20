@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.236
+An autoencoder learns to reconstruct well only data similar to those it was trained on.
+
+00:00:06.236 --> 00:00:12.585
+This flaw becomes a tool for anomaly detection: a data point with an unusually high reconstruction
+
+00:00:12.585 --> 00:00:18.739
+error is probably different from all the others. Show a stylized shoe to the network trained on
+
+00:00:18.739 --> 00:00:23.533
+digits: the decoder knows only digits, and tries to rebuild it with those.
+
+00:00:25.133 --> 00:00:31.193
+The second use is the denoising autoencoder. In training, the input is corrupted with noise,
+
+00:00:31.193 --> 00:00:36.463
+but the clean image is what must be reconstructed. Copying is no longer any use:
+
+00:00:36.463 --> 00:00:40.415
+to succeed, the network must learn what real data look like.
+

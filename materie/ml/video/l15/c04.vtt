@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.351
+If one thing from this lesson stays with you: clustering depends on the chosen distance.
+
+00:00:06.351 --> 00:00:12.234
+The hierarchical method merges the closest groups step by step, and produces a dendrogram.
+
+00:00:12.234 --> 00:00:17.135
+K-means alternates assignment and mean, and always goes down in distortion,
+
+00:00:17.135 --> 00:00:19.423
+but only as far as a local minimum.
+
+00:00:21.033 --> 00:00:26.883
+On the page, below this video: place the starting centroids yourself. First look for the good
+
+00:00:26.883 --> 00:00:32.354
+start, then for the one that sends k-means off course. Then the exercises and the quiz.
+
+00:00:33.967 --> 00:00:38.799
+PCA and clustering compress the data with simple tools. In the next lesson,
+
+00:00:38.799 --> 00:00:41.827
+the compression is learned by a neural network.
+

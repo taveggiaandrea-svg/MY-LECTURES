@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.985
+How narrow to make the bottleneck is the most important choice. Too wide,
+
+00:00:04.985 --> 00:00:10.571
+and the network can copy without understanding anything. Too narrow, and it loses information
+
+00:00:10.571 --> 00:00:15.917
+that is needed. Three autoencoders, with two, eight and thirty-two numbers in the middle:
+
+00:00:15.917 --> 00:00:20.241
+with two, the reconstructions are blurred, and some digits get confused.
+
+00:00:20.241 --> 00:00:22.704
+With thirty-two, they are almost perfect.
+
+00:00:23.204 --> 00:00:28.795
+With the decoder removed, the encoder alone is a method for reducing the dimension,
+
+00:00:28.795 --> 00:00:35.059
+like PCA. But PCA can only project onto straight directions, while the encoder uses nonlinear
+
+00:00:35.059 --> 00:00:38.158
+activations, and can follow curved structures.
+

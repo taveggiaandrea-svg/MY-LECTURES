@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.945
+Lesson sixteen. How does a network learn without labels?
+
+00:00:07.100 --> 00:00:12.558
+A neural network learns by reducing the error between its output and a right answer.
+
+00:00:12.558 --> 00:00:18.795
+Without labels, there is no right answer. The idea of the autoencoder is to use the input itself
+
+00:00:18.795 --> 00:00:24.188
+as the right answer: the network receives an image, and must return the same image.
+
+00:00:24.688 --> 00:00:30.851
+Put like this, it seems useless: copying would be enough. But the network is built with a bottleneck
+
+00:00:30.851 --> 00:00:36.706
+in the middle. A first half, the encoder, turns the input into a vector with far fewer numbers:
+
+00:00:36.706 --> 00:00:42.437
+the code. A second half, the decoder, must reconstruct the input starting only from the code.
+
+00:00:42.937 --> 00:00:47.704
+Eight numbers are not enough to remember any one hundred and forty-four pixels.
+
+00:00:47.704 --> 00:00:53.496
+They are enough if the images resemble each other, because then they can be described with a few
+
+00:00:53.496 --> 00:00:59.168
+characteristics: which digit it is, how tilted, how thick the stroke. Nobody tells the network
+
+00:00:59.168 --> 00:01:02.426
+which characteristics to use: it finds them by itself.
+

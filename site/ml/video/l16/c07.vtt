@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:07.216
+If one thing from this lesson stays with you: an autoencoder learns a compact representation because
+
+00:00:07.216 --> 00:00:12.640
+it must reconstruct the input through a bottleneck. A VAE adds chance to the code,
+
+00:00:12.640 --> 00:00:18.925
+and a KL penalty, and so obtains an orderly latent space, from which new data can be generated.
+
+00:00:20.533 --> 00:00:26.604
+On the page, below this video: this autoencoder has seen only digits. Draw something yourself,
+
+00:00:26.604 --> 00:00:31.060
+and see how it gives it back to you. Then the exercises and the quiz.
+
+00:00:32.667 --> 00:00:38.551
+So far, the data were always already collected. In the last two lessons the learner must also
+
+00:00:38.551 --> 00:00:42.284
+decide, and its decisions determine which data it will see.
+

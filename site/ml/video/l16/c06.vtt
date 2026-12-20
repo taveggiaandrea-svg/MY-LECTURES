@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.821
+Once the VAE is trained, the encoder can be set aside. To create a new data point,
+
+00:00:05.821 --> 00:00:11.870
+draw a code from the standard Gaussian, and pass it to the decoder. Here the decoder is applied
+
+00:00:11.870 --> 00:00:17.537
+to a grid of codes: none of these images is in the data. Moving through the latent space,
+
+00:00:17.537 --> 00:00:20.020
+one digit gradually turns into another.
+
+00:00:20.520 --> 00:00:25.400
+The price can be seen in the grid: the images of a VAE are a little blurred,
+
+00:00:25.400 --> 00:00:31.499
+because each code must be good for several nearby images. More recent generative models produce
+
+00:00:31.499 --> 00:00:36.250
+sharper images. The VAE remains the starting point for understanding them.
+

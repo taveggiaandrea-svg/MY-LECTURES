@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.776
+Lesson fifteen. How do you find the groups without labels?
+
+00:00:07.100 --> 00:00:12.846
+Dividing customers into segments, the pixels of a photo into regions, genes into families with
+
+00:00:12.846 --> 00:00:17.369
+similar behaviour. In all these cases nobody tells us what the groups are:
+
+00:00:17.369 --> 00:00:22.197
+they must be found. Clustering organizes the data into groups, called clusters,
+
+00:00:22.197 --> 00:00:27.943
+so that the members of a group resemble each other, and differ from the members of the others.
+
+00:00:28.443 --> 00:00:34.231
+It is an ill-defined problem, and it is best to say so at once. There is no such thing as the
+
+00:00:34.231 --> 00:00:38.898
+right grouping: it depends on what is meant by similar, and on the purpose.
+
+00:00:38.898 --> 00:00:43.504
+Two ingredients are needed: a measure of distance between two data points,
+
+00:00:43.504 --> 00:00:46.553
+and an algorithm that uses it to form the groups.
+

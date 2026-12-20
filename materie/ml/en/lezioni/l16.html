@@ -6,6 +6,7 @@
 </div></section>
 
 <section><div class="col">
+  <div class="lvid" data-video='{"id":"ml-16","dir":"../video/l16/","title":"How does a network learn without labels?","lang":"en","ch":[["Introduction","c00.mp4",63.43],["Training it","c01.mp4",106.97],["How narrow the bottleneck","c02.mp4",39.17],["Two uses of the reconstruction error","c03.mp4",41.4],["The limit: it cannot invent","c04.mp4",142.0],["Getting the gradient through chance","c05.mp4",64.17],["Generating","c06.mp4",37.23],["What to take away","c07.mp4",44.4]]}'></div>
   <p>A neural network learns by reducing the error between its output and a right answer. Without labels there is no right answer. The idea of the <b>autoencoder</b> is to use the input itself as the right answer: the network receives an image and must return the same image.</p>
   <p>Put like this it seems useless: copying would be enough. But the network is built with a bottleneck in the middle. A first half, the <b>encoder</b>, turns the input \(\Xv\) into a vector with far fewer numbers, called the <em>code</em> or <em>latent</em> representation (that is hidden: nobody observes it directly). A second half, the <b>decoder</b>, must reconstruct the input starting only from the code: what it produces is the <em>reconstruction</em>, \(\tilde{\Xv}\).</p>
   <figure data-fig="aeidea">

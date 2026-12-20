@@ -1,0 +1,62 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.305
+To say that two data points are similar, we need a number that measures how different they are:
+
+00:00:06.305 --> 00:00:11.050
+a distance. It is never negative, it is zero only between an object and itself,
+
+00:00:11.050 --> 00:00:16.635
+and it is symmetric. For data made of numbers there is a whole family. Take two points of the
+
+00:00:16.635 --> 00:00:21.379
+plane: they differ by four on the first coordinate, and by three on the second.
+
+00:00:21.879 --> 00:00:27.737
+The simplest way to get one number: add up the differences. Seven. It is the route of someone
+
+00:00:27.737 --> 00:00:33.406
+who can move only along the axes, as between the blocks of a city: the Manhattan distance.
+
+00:00:33.906 --> 00:00:38.985
+As the crow flies, the route is shorter. By Pythagoras: each difference squared,
+
+00:00:38.985 --> 00:00:44.953
+then the sum, then the square root. Five: the Euclidean distance. With any exponent p in place
+
+00:00:44.953 --> 00:00:47.112
+of the two, we get a whole family.
+
+00:00:47.612 --> 00:00:52.247
+As p is raised, the largest difference weighs more and more. In the limit,
+
+00:00:52.247 --> 00:00:55.442
+only that one counts: it is the Chebyshev distance.
+
+00:00:55.941 --> 00:01:02.144
+The family is called the Minkowski distance. The exponent decides how much large differences count,
+
+00:01:02.144 --> 00:01:03.711
+compared with small ones.
+
+00:01:05.300 --> 00:01:10.007
+The same pair of points has different distances, depending on the metric.
+
+00:01:10.007 --> 00:01:15.940
+The yellow line is the circle of the chosen metric: the set of points as far from A as B is.
+
+00:01:15.940 --> 00:01:20.454
+A diamond with exponent one, a circle with two, a square in the limit.
+
+00:01:22.067 --> 00:01:27.438
+For very long vectors made almost entirely of zeros, like those representing texts,
+
+00:01:27.438 --> 00:01:33.781
+what often matters is the direction of the vector, not its length. Then cosine similarity is used:
+
+00:01:33.781 --> 00:01:39.412
+the dot product of the two vectors, divided by their lengths. There is no general rule:
+
+00:01:39.412 --> 00:01:42.907
+the right distance must be chosen knowing the problem.
+
