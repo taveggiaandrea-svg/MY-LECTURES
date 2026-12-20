@@ -2190,6 +2190,7 @@
 </div></section>
 
 <section><div class="col">
+  <div class="lvid" data-video='{"id":"ml-13","dir":"../video/l13/","title":"How does a network choose among many classes?","lang":"en","ch":[["Introduction","c00.mp4",47.23],["The softmax","c01.mp4",59.77],["The target and the loss","c02.mp4",89.83],["The derivative that counts","c03.mp4",156.43],["What to take away","c04.mp4",38.3]]}'></div>
   <p>A network that recognizes handwritten digits must choose among ten classes. Its last layer produces ten numbers, one per class: we call them <em>scores</em>, and they can be any real number. Lesson 12 suggested "one against all": passing each score through a sigmoid and reading it as the probability of that class. Let us see why that is not enough.</p>
   <p>Let us take three classes with scores 2.5, 2.0 and −1. The three sigmoids give 0.92, 0.88 and 0.27. The classes do not talk to each other: two both declare themselves "almost certain", and the sum is 2.07. But the classes are mutually exclusive, a digit is a 3 or an 8: the probabilities must add up to 1.</p>
   <p>We need a rule that looks at all the scores together and returns positive numbers adding up to 1. We build it in two moves.</p>
@@ -2301,6 +2302,7 @@
 </div></section>
 
 <section><div class="col">
+  <div class="lvid" data-video='{"id":"ml-14","dir":"../video/l14/","title":"How do you sum up a thousand numbers in two?","lang":"en","ch":[["Introduction","c00.mp4",58.73],["When the right direction is not an axis","c01.mp4",56.83],["Code and reconstruction","c02.mp4",80.07],["The best direction is an eigenvector","c03.mp4",178.9],["The recipe","c04.mp4",33.97],["With images","c05.mp4",73.07],["What to take away","c06.mp4",42.83]]}'></div>
   <p>From here on there are no more labels: it is <em>unsupervised learning</em>. There are only the data, and the question is how to describe them more compactly. An image of 28 × 28 pixels is a point in a space with 784 dimensions: hard to analyse, to visualize, even to store. But real data are redundant: many coordinates can be obtained, more or less, from the others. The simplest case has only two coordinates.</p>
   <figure data-fig="drop">
     <figcaption>An almost flat cloud of points. We try to describe each point with a single coordinate instead of two: first keeping \(\Xs_1\), then keeping \(\Xs_2\).</figcaption>

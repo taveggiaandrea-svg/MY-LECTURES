@@ -6,6 +6,7 @@
 </div></section>
 
 <section><div class="col">
+  <div class="lvid" data-video='{"id":"ml-13","dir":"../video/l13/","title":"How does a network choose among many classes?","lang":"en","ch":[["Introduction","c00.mp4",47.23],["The softmax","c01.mp4",59.77],["The target and the loss","c02.mp4",89.83],["The derivative that counts","c03.mp4",156.43],["What to take away","c04.mp4",38.3]]}'></div>
   <p>A network that recognizes handwritten digits must choose among ten classes. Its last layer produces ten numbers, one per class: we call them <em>scores</em>, and they can be any real number. Lesson 12 suggested "one against all": passing each score through a sigmoid and reading it as the probability of that class. Let us see why that is not enough.</p>
   <p>Let us take three classes with scores 2.5, 2.0 and −1. The three sigmoids give 0.92, 0.88 and 0.27. The classes do not talk to each other: two both declare themselves "almost certain", and the sum is 2.07. But the classes are mutually exclusive, a digit is a 3 or an 8: the probabilities must add up to 1.</p>
   <p>We need a rule that looks at all the scores together and returns positive numbers adding up to 1. We build it in two moves.</p>

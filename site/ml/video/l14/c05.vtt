@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.871
+Now data with many dimensions: one hundred and eighty small images, imitating a zero,
+
+00:00:05.871 --> 00:00:11.700
+a one and a seven, drawn with variable position, thickness and tilt. Each image is a vector of
+
+00:00:11.700 --> 00:00:17.468
+one hundred and forty-four numbers. So is each principal component: it can be looked at as an
+
+00:00:17.468 --> 00:00:22.243
+image, which says which pixels to increase, in orange, and which to decrease,
+
+00:00:22.243 --> 00:00:24.599
+in blue, to move along that direction.
+
+00:00:26.200 --> 00:00:31.732
+How many components are needed? The eigenvalues say so: the variance each one captures.
+
+00:00:31.732 --> 00:00:35.801
+The first components count a lot. The last ones, almost nothing.
+
+00:00:37.400 --> 00:00:42.279
+To reconstruct an image, start from the mean image, and add each component,
+
+00:00:42.279 --> 00:00:49.109
+multiplied by the corresponding number of the code. With a few numbers the digit is already recognizable.
+
+00:00:49.109 --> 00:00:50.605
+The details come later.
+
+00:00:51.105 --> 00:00:57.017
+Reducing the dimensions is useful for visualizing the data, for speeding up other algorithms,
+
+00:00:57.017 --> 00:01:02.293
+and for removing noise, which usually lives in the components with little variance.
+
+00:01:02.293 --> 00:01:08.015
+A limit: the encoder and decoder of PCA are linear. Replace them with two neural networks,
+
+00:01:08.015 --> 00:01:12.083
+and you get an autoencoder, which we will see in lesson sixteen.
+

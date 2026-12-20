@@ -1,0 +1,47 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.760
+Once a line is chosen, how do we go from a data point to its summary, and back?
+
+00:00:05.760 --> 00:00:11.964
+Build the two operations on a single data point: the point five, five, which needs two numbers.
+
+00:00:12.464 --> 00:00:17.701
+Choose a line through the origin, and indicate its direction with a vector of length one.
+
+00:00:19.464 --> 00:00:24.097
+How far must we advance along the line to draw level with the data point?
+
+00:00:24.097 --> 00:00:29.618
+Multiply the coordinates pairwise, and add up: seven. It is the code of the data point.
+
+00:00:29.618 --> 00:00:31.204
+Only this number is kept.
+
+00:00:31.704 --> 00:00:37.972
+Whoever receives only the seven takes seven steps along the direction, and lands on the reconstruction:
+
+00:00:37.972 --> 00:00:40.832
+the projection of the data point onto the line.
+
+00:00:41.332 --> 00:00:47.881
+How much was lost? The residual has length one. Code and residual are the legs of a right triangle
+
+00:00:47.881 --> 00:00:53.561
+that has the data point as hypotenuse: the larger the code, the smaller the residual.
+
+00:00:55.167 --> 00:01:01.218
+With several directions, the same calculation is repeated for each. Choose directions of length
+
+00:01:01.218 --> 00:01:05.868
+one, perpendicular to each other, so that none repeats what another says,
+
+00:01:05.868 --> 00:01:11.856
+and place them side by side as the columns of a matrix, B. The code becomes a list of numbers,
+
+00:01:11.856 --> 00:01:16.888
+one per direction: B transpose compresses, and acts as the encoder. To go back,
+
+00:01:16.888 --> 00:01:19.054
+B decompresses: it is the decoder.
+

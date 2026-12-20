@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.724
+In practice, PCA is done in four steps. Subtract the mean. Standardize.
+
+00:00:05.724 --> 00:00:12.652
+Compute the eigenvalues and eigenvectors of the covariance matrix. And project the data onto the
+
+00:00:12.652 --> 00:00:15.683
+eigenvectors with the largest eigenvalues.
+
+00:00:16.183 --> 00:00:20.679
+Standardizing means dividing each coordinate by its standard deviation,
+
+00:00:20.679 --> 00:00:25.429
+so that all have variance one. It is needed because PCA looks at variances:
+
+00:00:25.429 --> 00:00:31.508
+without it, a coordinate measured in millimetres would weigh a thousand times more than the same
+
+00:00:31.508 --> 00:00:32.965
+one measured in metres.
+

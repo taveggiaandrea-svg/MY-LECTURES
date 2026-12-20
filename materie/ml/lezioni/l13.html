@@ -6,6 +6,7 @@
 </div></section>
 
 <section><div class="col">
+  <div class="lvid" data-video='{"id":"ml-13","dir":"video/l13/","title":"How does a network choose among many classes?","lang":"en","ch":[["Introduction","c00.mp4",47.23],["The softmax","c01.mp4",59.77],["The target and the loss","c02.mp4",89.83],["The derivative that counts","c03.mp4",156.43],["What to take away","c04.mp4",38.3]]}'></div>
   <p>Una rete che riconosce le cifre scritte a mano deve scegliere fra dieci classi. Il suo ultimo strato produce dieci numeri, uno per classe: li chiamiamo <em>punteggi</em>, e possono essere qualsiasi numero reale. La lezione 12 suggeriva «uno contro tutti»: passare ogni punteggio in una sigmoide e leggerlo come la probabilità di quella classe. Vediamo perché non basta.</p>
   <p>Prendiamo tre classi con punteggi 2,5, 2,0 e −1. Le tre sigmoidi danno 0,92, 0,88 e 0,27. Le classi non si parlano: due si dichiarano entrambe «quasi certe», e la somma fa 2,07. Ma le classi si escludono a vicenda, una cifra è un 3 oppure un 8: le probabilità devono sommare a 1.</p>
   <p>Serve una regola che guardi tutti i punteggi insieme e restituisca numeri positivi con somma 1. La costruiamo in due mosse.</p>

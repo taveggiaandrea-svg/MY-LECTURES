@@ -1,0 +1,56 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.347
+Where do the scores come from? The last layer is an ordinary linear layer:
+
+00:00:05.347 --> 00:00:10.607
+the score of each class is a weighted sum of the outputs of the last hidden layer,
+
+00:00:10.607 --> 00:00:16.637
+plus a bias. The correct class is written as a one-hot vector: one in the position of the true
+
+00:00:16.637 --> 00:00:18.048
+class, zero elsewhere.
+
+00:00:19.633 --> 00:00:25.328
+As in lesson seven, we use maximum likelihood: we want the network to give high probability to
+
+00:00:25.328 --> 00:00:29.629
+the class that was observed. The network gave these four probabilities,
+
+00:00:29.629 --> 00:00:35.748
+and the true class is the third. The number that says whether it did well is the probability assigned
+
+00:00:35.748 --> 00:00:40.655
+to the true class: here zero point five eight. The other three bars do not count.
+
+00:00:41.155 --> 00:00:46.984
+We want a cost: small if that probability is close to one, large if it is close to zero.
+
+00:00:46.984 --> 00:00:49.368
+Take the logarithm, and change sign.
+
+00:00:49.868 --> 00:00:55.164
+It is the cross-entropy. Follow the point: with zero point nine, it costs little.
+
+00:00:55.164 --> 00:01:00.133
+With zero point zero five it costs three, and it keeps rising without limit.
+
+00:01:00.133 --> 00:01:03.009
+Being sure of the wrong answer costs dearly.
+
+00:01:03.509 --> 00:01:09.445
+With the one-hot target, it can be written without saying in advance which the true class is:
+
+00:01:09.445 --> 00:01:14.040
+add up the logarithms of all the classes, each multiplied by its target.
+
+00:01:14.040 --> 00:01:17.550
+Three terms vanish. The one for the true class is left.
+
+00:01:19.167 --> 00:01:23.963
+Choose which class is the true one: the loss depends on a single yellow bar,
+
+00:01:23.963 --> 00:01:28.823
+that of the true class. With two classes, it is the log loss of lesson seven.
+

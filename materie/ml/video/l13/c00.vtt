@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.371
+Lesson thirteen. How does a network choose among many classes?
+
+00:00:07.100 --> 00:00:11.893
+A network that recognizes handwritten digits must choose among ten classes.
+
+00:00:11.893 --> 00:00:18.219
+Its last layer produces ten numbers, one per class: the scores. Lesson twelve suggested one against
+
+00:00:18.219 --> 00:00:23.651
+all: pass each score through a sigmoid, and read it as the probability of that class.
+
+00:00:24.151 --> 00:00:30.210
+Take three classes, with scores two point five, two, and minus one. The three sigmoids give zero
+
+00:00:30.210 --> 00:00:36.332
+point nine two, zero point eight eight, and zero point two seven. The classes do not talk to each
+
+00:00:36.332 --> 00:00:41.380
+other: two both declare themselves almost certain, and the sum is more than two.
+
+00:00:41.380 --> 00:00:46.240
+But the classes are mutually exclusive: the probabilities must add up to one.
+

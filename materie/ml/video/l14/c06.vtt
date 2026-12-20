@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.816
+If one thing from this lesson stays with you: PCA describes the data with their coordinates along
+
+00:00:06.816 --> 00:00:11.366
+the eigenvectors of the covariance matrix with the largest eigenvalues.
+
+00:00:11.366 --> 00:00:17.325
+They are the directions of maximum variance, and those that lose least in the reconstruction.
+
+00:00:18.933 --> 00:00:25.196
+On the page, below this video: find the principal direction by eye, then compare it with the one
+
+00:00:25.196 --> 00:00:29.697
+computed from the covariance matrix. Then the exercises and the quiz.
+
+00:00:31.300 --> 00:00:37.515
+PCA sums up each data point with a few numbers. Another way of summing up is to say which group
+
+00:00:37.515 --> 00:00:40.721
+it belongs to. It is clustering: the next lesson.
+

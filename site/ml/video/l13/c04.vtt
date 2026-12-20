@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.876
+If one thing from this lesson stays with you: with softmax output and cross-entropy,
+
+00:00:05.876 --> 00:00:12.785
+the error of each class is predicted probability minus target. The whole of backpropagation starts from there.
+
+00:00:14.400 --> 00:00:19.916
+On the page, below this video: go the other way round. Given the probabilities you want,
+
+00:00:19.916 --> 00:00:22.988
+find the scores. Then the exercises and the quiz.
+
+00:00:24.600 --> 00:00:29.346
+Supervised learning ends here. In the next lessons the labels disappear:
+
+00:00:29.346 --> 00:00:36.202
+only the data are left, and the question becomes how to describe them more compactly. We begin with PCA.
+

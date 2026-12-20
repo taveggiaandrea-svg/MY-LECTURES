@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.511
+We need a rule that looks at all the scores together, and returns positive numbers adding up to
+
+00:00:06.511 --> 00:00:12.547
+one. First move: the exponential of each score. It is always positive, and it respects the order.
+
+00:00:13.047 --> 00:00:19.739
+Now they are positive, but their sum is almost twenty. So divide each by the sum of all the exponentials:
+
+00:00:19.739 --> 00:00:22.480
+each number becomes its share of the total.
+
+00:00:22.980 --> 00:00:28.732
+These are the probabilities the network assigns to the classes: zero point six one,
+
+00:00:28.732 --> 00:00:33.167
+zero point three seven, and zero point zero two. The sum is one.
+
+00:00:33.667 --> 00:00:39.533
+And the classes now talk to each other. Raise only the third score, from minus one to three:
+
+00:00:39.533 --> 00:00:45.080
+its probability rises, and the other two fall, even though their scores have not moved.
+
+00:00:45.080 --> 00:00:46.674
+This rule is the softmax.
+
+00:00:48.267 --> 00:00:52.909
+Side by side: on the left each class decides on its own, with a sigmoid.
+
+00:00:52.909 --> 00:00:58.068
+On the right, the softmax. Move the scores: on the right, the sum is always one.
+

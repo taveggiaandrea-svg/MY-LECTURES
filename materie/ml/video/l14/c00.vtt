@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.072
+Lesson fourteen. How do you sum up a thousand numbers in two?
+
+00:00:07.100 --> 00:00:12.746
+From here on there are no more labels: it is unsupervised learning. There are only the data,
+
+00:00:12.746 --> 00:00:18.699
+and the question is how to describe them more compactly. An image of twenty-eight by twenty-eight
+
+00:00:18.699 --> 00:00:23.302
+pixels is a point in a space with seven hundred and eighty-four dimensions.
+
+00:00:23.302 --> 00:00:29.010
+But real data are redundant: many coordinates can be obtained, more or less, from the others.
+
+00:00:29.510 --> 00:00:35.938
+The simplest case has two coordinates: an almost flat cloud of points. Try to describe each point
+
+00:00:35.938 --> 00:00:42.432
+with a single coordinate. Throwing away x two costs almost nothing, because along x two the points
+
+00:00:42.432 --> 00:00:47.800
+are almost all the same. Throwing away x one destroys almost all the information.
+
+00:00:48.300 --> 00:00:52.809
+The coordinate to keep is the one along which the data are most spread out:
+
+00:00:52.809 --> 00:00:57.739
+the one with the most variance. Dimensionality reduction is a form of compression.
+

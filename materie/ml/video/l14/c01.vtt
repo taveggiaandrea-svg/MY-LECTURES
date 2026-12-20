@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.744
+Usually the cloud is tilted, and none of the original coordinates is the good one.
+
+00:00:05.744 --> 00:00:11.391
+So we look for any direction: a line through the origin, onto which to project the points.
+
+00:00:11.391 --> 00:00:17.225
+Rotate the white line: the orange points are the projections, the pink segments what is lost.
+
+00:00:17.725 --> 00:00:23.631
+There are two ways of saying: the best line. We can want the projections to be as spread out as
+
+00:00:23.631 --> 00:00:28.107
+possible: maximum variance. Or the points to move as little as possible:
+
+00:00:28.107 --> 00:00:33.826
+minimum reconstruction error. In the small chart, where one is highest, the other is lowest.
+
+00:00:34.326 --> 00:00:41.015
+They coincide by Pythagoras. For each point, projection and residual are the legs of a right triangle,
+
+00:00:41.015 --> 00:00:47.180
+whose hypotenuse is the distance of the point from the origin, and that does not depend on the
+
+00:00:47.180 --> 00:00:52.229
+line. If one leg lengthens, the other shortens. Principal Component Analysis,
+
+00:00:52.229 --> 00:00:55.836
+PCA, finds this direction, and then the following ones.
+

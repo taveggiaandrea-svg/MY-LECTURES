@@ -1,0 +1,101 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.274
+Among all the directions, which makes the projections most spread out? First we need a number
+
+00:00:06.274 --> 00:00:12.008
+that measures how spread out they are along a given direction. Take four data points with zero
+
+00:00:12.008 --> 00:00:17.987
+mean, and the same direction as before. Their codes are three, two point six, and their opposites.
+
+00:00:18.487 --> 00:00:21.208
+The sign must not count, so each code is squared.
+
+00:00:24.487 --> 00:00:29.131
+And the mean of the squares is the variance of the projections along that direction.
+
+00:00:31.487 --> 00:00:36.695
+To try another direction, we would have to project all the data again. Instead,
+
+00:00:36.695 --> 00:00:41.573
+summarize them once in a table: the covariance matrix, S. On the diagonal,
+
+00:00:41.573 --> 00:00:47.110
+the variance of each coordinate. Off it, how much the two coordinates vary together.
+
+00:00:47.610 --> 00:00:53.707
+The variance along a direction comes out of the table, by multiplying S by the direction on both
+
+00:00:53.707 --> 00:00:58.089
+sides. The same number as before, without touching the data any more.
+
+00:00:58.589 --> 00:01:04.565
+Now changing direction costs little. Rotating it, the variance goes from a minimum of two to a
+
+00:01:04.565 --> 00:01:10.287
+maximum of eight, at forty-five degrees: the direction along which the cloud is stretched.
+
+00:01:10.287 --> 00:01:12.385
+How do we find it without trying?
+
+00:01:14.000 --> 00:01:18.971
+Instead of the number that comes out of S, look at what S does to a vector.
+
+00:01:18.971 --> 00:01:24.407
+Multiply S by the vector one, zero: out comes another vector, longer, and rotated.
+
+00:01:24.907 --> 00:01:30.148
+Rotate the vector. At forty-five degrees, S stretches it without rotating it:
+
+00:01:30.148 --> 00:01:35.184
+the same vector, eight times longer. Such a vector is an eigenvector of S,
+
+00:01:35.184 --> 00:01:37.975
+and the factor, eight, is its eigenvalue.
+
+00:01:38.474 --> 00:01:43.908
+Meanwhile the variance has risen to eight, its maximum. That is no coincidence.
+
+00:01:43.908 --> 00:01:49.274
+S b always leans to the side on which the variance grows. As long as it leans,
+
+00:01:49.274 --> 00:01:54.365
+rotating that way is a gain. At the maximum there is nothing left to gain:
+
+00:01:54.365 --> 00:01:55.878
+S b is aligned with b.
+
+00:01:56.378 --> 00:02:01.821
+And the variance along an eigenvector? In the formula, write lambda b in place of S b.
+
+00:02:01.821 --> 00:02:04.542
+Lambda is a number, and moves to the front.
+
+00:02:05.042 --> 00:02:12.129
+What is left is the squared length of b, which is one. So the variance along an eigenvector is its eigenvalue.
+
+00:02:14.133 --> 00:02:19.179
+On the sixty points from before: rotate the white vector until the yellow one,
+
+00:02:19.179 --> 00:02:24.806
+S b, is aligned with it. There are two special directions, perpendicular to each other.
+
+00:02:24.806 --> 00:02:31.080
+Along the one with the larger eigenvalue, the variance is highest. Along the other, it is lowest.
+
+00:02:32.667 --> 00:02:38.761
+It holds in general. The direction of maximum variance is the eigenvector of the covariance matrix
+
+00:02:38.761 --> 00:02:43.364
+with the largest eigenvalue, and the variance along it is that eigenvalue.
+
+00:02:43.364 --> 00:02:49.832
+It is called the first principal component. The second direction is looked for among those perpendicular
+
+00:02:49.832 --> 00:02:55.616
+to the first, so as not to capture the same information twice: it is the eigenvector with the
+
+00:02:55.616 --> 00:02:57.917
+second largest eigenvalue. And so on.
+

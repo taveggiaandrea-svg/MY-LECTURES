@@ -1,0 +1,80 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.414
+To update the weights we need to know how the loss changes if each score is shifted slightly.
+
+00:00:06.414 --> 00:00:12.353
+Try with numbers: three classes, and the true one is the first. For now the network prefers the
+
+00:00:12.353 --> 00:00:15.917
+second: it gives the true class only zero point one nine.
+
+00:00:16.417 --> 00:00:22.989
+Raise by zero point one the score of the second class, which is wrong. The loss rises by zero
+
+00:00:22.989 --> 00:00:30.620
+point zero seven: relative to the push, about zero point seven. It is exactly the probability of that class.
+
+00:00:31.119 --> 00:00:36.476
+Raise the score of the true class instead. The loss falls: relative to the push,
+
+00:00:36.476 --> 00:00:42.100
+about minus zero point eight. That is zero point one nine, minus one. The same rule,
+
+00:00:42.100 --> 00:00:43.908
+but we subtract the target.
+
+00:00:44.408 --> 00:00:50.212
+Put the three classes together: predicted probability, minus target. It is the error signal,
+
+00:00:50.212 --> 00:00:57.088
+delta, of lesson twelve, and it has the same form already seen for least squares and for logistic regression.
+
+00:00:58.700 --> 00:01:03.501
+Gradient descent goes the opposite way. It raises the score of the true class,
+
+00:01:03.501 --> 00:01:08.855
+and lowers the others, the more so the more probability they had been given by mistake.
+
+00:01:10.800 --> 00:01:16.704
+From the scores to the weights. A weight enters the loss only through the score of its class,
+
+00:01:16.704 --> 00:01:22.353
+where it multiplies the output of a hidden unit. So, as for every layer in lesson twelve,
+
+00:01:22.353 --> 00:01:27.876
+the derivative is: error of the unit of arrival, times output of the unit of departure.
+
+00:01:27.876 --> 00:01:34.478
+For the bias, only the error is left. And a gradient descent step moves each parameter the opposite way.
+
+00:01:36.067 --> 00:01:41.018
+Three classes and four hidden units. Each cell is the change of one weight:
+
+00:01:41.018 --> 00:01:46.036
+the error of its row, times the output of its column, with the sign changed.
+
+00:01:46.036 --> 00:01:53.167
+Green, the weight grows. Red, it falls. And a hidden unit that was not active for this input is not touched.
+
+00:01:54.767 --> 00:01:59.845
+This is only the last layer. The rest is the backpropagation of lesson twelve:
+
+00:01:59.845 --> 00:02:06.160
+backward, we start from probability minus target, and propagate the error to the previous layers.
+
+00:02:06.160 --> 00:02:12.931
+Here, a network with ten hidden units and softmax output, trained on three classes arranged in a spiral.
+
+00:02:14.533 --> 00:02:20.873
+Lessons ten to thirteen, in four lines. A tree asks the question that most reduces the entropy.
+
+00:02:20.873 --> 00:02:25.879
+The perceptron corrects its weights only when it is wrong. Backpropagation:
+
+00:02:25.879 --> 00:02:32.820
+error of the unit of arrival, times output of the unit of departure. And with softmax and cross-entropy,
+
+00:02:32.820 --> 00:02:35.422
+that error is probability minus target.
+
