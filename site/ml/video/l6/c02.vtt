@@ -1,0 +1,71 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.631
+How do we measure how large the weights are, with a single number? Start from two candidate models
+
+00:00:06.631 --> 00:00:12.785
+for the same data. Looking only at the error, model A wins: zero point two against zero point eight.
+
+00:00:13.285 --> 00:00:19.398
+But A uses large weights, three and minus four. B uses small ones. Adding the weights up would
+
+00:00:19.398 --> 00:00:25.315
+not work: plus a thousand and minus a thousand would give zero. So we add up their squares:
+
+00:00:25.315 --> 00:00:27.201
+twenty-five for A, two for B.
+
+00:00:27.701 --> 00:00:33.570
+How much should that count, compared with the error? Lambda decides: a positive number chosen
+
+00:00:33.570 --> 00:00:39.376
+by us. It multiplies the sum of squares, and the result, the penalty, is added to the error.
+
+00:00:39.876 --> 00:00:44.441
+Now B wins. A is less wrong, but the gain does not pay for the penalty.
+
+00:00:44.441 --> 00:00:46.048
+This is ridge regression.
+
+00:00:48.967 --> 00:00:53.913
+The sum of the squares of the weights is also written as the two-norm, squared.
+
+00:00:53.913 --> 00:00:59.172
+Lambda is a hyperparameter: the model does not find it, we choose it. If it is zero,
+
+00:00:59.172 --> 00:01:03.993
+we are back to least squares. If it is large, almost only the penalty counts.
+
+00:01:04.493 --> 00:01:09.624
+One detail: the sum starts from weight number one. The intercept is not penalized,
+
+00:01:09.624 --> 00:01:15.069
+because it moves the whole curve up or down, and has nothing to do with its complexity.
+
+00:01:16.667 --> 00:01:21.246
+What happens to the individual weights as lambda grows? Take ten features,
+
+00:01:21.246 --> 00:01:27.001
+of which only three are really needed. Each line is one weight, with lambda growing from left
+
+00:01:27.001 --> 00:01:34.612
+to right. Coloured, the three useful features. Grey, the other seven. They all approach zero together, but none gets there.
+
+00:01:36.200 --> 00:01:42.223
+Shrinking the weights makes the model more rigid. It is the same knob as the trade-off between
+
+00:01:42.223 --> 00:01:46.772
+bias and variance of lesson four, only continuous. With a small lambda,
+
+00:01:46.772 --> 00:01:51.321
+the model depends a lot on the sample: high variance. With a large one,
+
+00:01:51.321 --> 00:01:54.717
+it can no longer follow the true function: high bias.
+
+00:01:55.217 --> 00:02:01.809
+The best value lies in between, and in practice it is not known. It is chosen with the cross-validation
+
+00:02:01.809 --> 00:02:04.369
+of lesson five, trying a grid of values.
+

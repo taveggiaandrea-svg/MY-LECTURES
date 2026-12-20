@@ -1,0 +1,65 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.558
+To see why no weight reached zero, look at a single one. Without the penalty,
+
+00:00:05.558 --> 00:00:10.259
+its best value is two. Shift it slightly: the error changes by its slope,
+
+00:00:10.259 --> 00:00:15.733
+the distance from the best value. The pink arrow shows which way the error goes down.
+
+00:00:16.233 --> 00:00:21.963
+And the penalty? Its slope is two lambda times the weight: proportional to the weight itself.
+
+00:00:21.963 --> 00:00:23.380
+It pushes towards zero.
+
+00:00:23.880 --> 00:00:29.482
+The weight stops where the two slopes cancel, and moving no longer pays in either direction.
+
+00:00:29.482 --> 00:00:33.501
+It is the bottom of the white curve, the sum of error and penalty.
+
+00:00:34.001 --> 00:00:39.143
+Solving, we find the value without the penalty, divided by one plus two lambda.
+
+00:00:39.143 --> 00:00:43.179
+Raise lambda: the weight drops, but dividing never gives zero.
+
+00:00:44.767 --> 00:00:50.704
+With many weights, the reasoning is identical, written with vectors. The gradient of the new cost
+
+00:00:50.704 --> 00:00:56.029
+is the sum of two gradients. The first is the gradient of the error, from lesson three.
+
+00:00:56.029 --> 00:01:00.620
+The second is the slope of the penalty: each weight is pushed towards zero,
+
+00:01:00.620 --> 00:01:03.497
+with a force proportional to the weight itself.
+
+00:01:03.997 --> 00:01:10.592
+We can use gradient descent, or set the gradient to zero and solve. Again there is a closed formula:
+
+00:01:10.592 --> 00:01:16.924
+the least squares formula, with a positive number added to the diagonal of the matrix to invert.
+
+00:01:16.924 --> 00:01:21.278
+It is the dividing by a larger number from before, in matrix form.
+
+00:01:22.867 --> 00:01:29.649
+And there is an extra gift. In lesson three, the formula broke when X transpose X was not invertible,
+
+00:01:29.649 --> 00:01:36.231
+for example with two identical features. The cost had a flat channel, with infinitely many minima.
+
+00:01:36.731 --> 00:01:41.892
+Adding a positive multiple of the identity makes the matrix always invertible.
+
+00:01:41.892 --> 00:01:47.186
+The channel becomes a bowl with a single bottom. With ridge the solution exists,
+
+00:01:47.186 --> 00:01:49.370
+and is unique, whatever the data.
+

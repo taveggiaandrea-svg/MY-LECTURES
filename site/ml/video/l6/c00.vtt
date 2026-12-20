@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.711
+Lesson six. How do you stop a model from overdoing it?
+
+00:00:07.100 --> 00:00:12.059
+In lesson five we learned to choose between models of different complexity.
+
+00:00:12.059 --> 00:00:18.671
+But complexity was adjusted in jumps, by changing the degree of the polynomial. Here is a finer way.
+
+00:00:19.171 --> 00:00:25.026
+A polynomial of degree nine, fitted to twelve points. With no brake, it passes close to all of
+
+00:00:25.026 --> 00:00:29.573
+them, and oscillates in between. Now apply a brake, which we call lambda.
+
+00:00:29.573 --> 00:00:33.996
+The degree never changes: the weights shrink, and the curve calms down.
+
+00:00:34.496 --> 00:00:38.075
+With a huge lambda, it becomes almost a horizontal line.
+
+00:00:40.496 --> 00:00:45.077
+Go back to no brake, and look at the bars. To pass through all the points,
+
+00:00:45.077 --> 00:00:50.092
+the polynomial uses huge weights, positive and negative, that offset one another.
+
+00:00:50.092 --> 00:00:54.054
+Large weights are the sign of a model that is chasing the noise.
+

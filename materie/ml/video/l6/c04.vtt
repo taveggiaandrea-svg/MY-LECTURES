@@ -1,0 +1,74 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.298
+The square is not the only way of removing the sign from the weights before adding them up.
+
+00:00:06.298 --> 00:00:11.558
+There is also the absolute value. Use the sum of the absolute values as the penalty,
+
+00:00:11.558 --> 00:00:15.879
+the one-norm, and you get the lasso. It looks like a minor variation.
+
+00:00:17.467 --> 00:00:22.311
+Redo the experiment of the ten features, with the two methods side by side:
+
+00:00:22.311 --> 00:00:28.319
+ridge on the left, the lasso on the right. Raise lambda. With ridge, the useless weights stay
+
+00:00:28.319 --> 00:00:33.938
+small, but not zero. With the lasso, beyond a certain lambda, they become exactly zero,
+
+00:00:33.938 --> 00:00:36.781
+and only the three useful features are left.
+
+00:00:37.281 --> 00:00:43.816
+A model in which many weights are exactly zero is called sparse. It is an advantage for interpretability:
+
+00:00:43.816 --> 00:00:49.355
+the lasso not only estimates the weights, it also says which features can be thrown away.
+
+00:00:50.967 --> 00:00:56.799
+Why? Take the single weight from before, with best value two. The slope of the error has not changed.
+
+00:00:57.967 --> 00:01:04.475
+But now the penalty is the absolute value of the weight, times lambda. Its slope is always the
+
+00:01:04.475 --> 00:01:09.946
+same: lambda, far from zero just as one step from zero. Watch the orange arrow:
+
+00:01:09.946 --> 00:01:13.685
+it never shortens. With ridge, near zero, it vanished.
+
+00:01:14.185 --> 00:01:18.756
+The weight stops where the two slopes cancel: the value without the penalty,
+
+00:01:18.756 --> 00:01:21.763
+minus lambda. A fixed amount less, not a division.
+
+00:01:22.263 --> 00:01:28.425
+And if the value without the penalty is smaller than lambda? Subtracting would take us below zero,
+
+00:01:28.425 --> 00:01:32.198
+but the weight stops at zero. The penalty wins, all the way.
+
+00:01:33.800 --> 00:01:38.619
+The two penalties side by side: the lasso on the left, ridge on the right.
+
+00:01:38.619 --> 00:01:45.002
+Take the value without the penalty towards zero. With the lasso, the minimum sticks to zero before
+
+00:01:45.002 --> 00:01:51.514
+that value gets there. With ridge it follows it, shrunk, and is zero only if that value is zero too.
+
+00:01:52.014 --> 00:01:57.096
+It all lies in the shape of the two penalties near zero. The square is flat there:
+
+00:01:57.096 --> 00:02:02.860
+the last little bit of weight costs almost nothing, so it never pays to remove it completely.
+
+00:02:02.860 --> 00:02:08.376
+The absolute value has a constant slope: if the gain on the error is smaller than lambda,
+
+00:02:08.376 --> 00:02:10.483
+it pays to set the weight to zero.
+

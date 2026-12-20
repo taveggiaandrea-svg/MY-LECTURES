@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.372
+If large weights are the symptom, why not forbid them? Because sometimes they are really needed:
+
+00:00:06.372 --> 00:00:11.664
+a ban would also throw away the good models. Better to make them pay. To the usual cost,
+
+00:00:11.664 --> 00:00:17.436
+which measures the error on the data, we add a second number, which grows when the weights grow,
+
+00:00:17.436 --> 00:00:18.819
+and minimize the total.
+
+00:00:19.319 --> 00:00:25.074
+The second term is called the regularizer. The model can still use large weights to lower the
+
+00:00:25.074 --> 00:00:30.953
+error, but only if the gain exceeds the penalty. It is a way of preferring simple explanations.
+

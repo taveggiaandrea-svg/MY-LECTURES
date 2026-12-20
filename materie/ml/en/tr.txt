@@ -4863,6 +4863,12 @@
 `Separa senza errori. Larghezza della strada: <b>${nf(2*mn,2)}</b>. La più larga possibile è ${nf(2/BEST.n,2)}.`
 `It separates without errors. Width of the street: <b>${nf(2*mn,2)}</b>. The widest possible is ${nf(2/BEST.n,2)}.`
 
+' e '
+' and '
+
+'m = etichetta × punteggio'
+'m = label × score'
+
 ' moltiplicati per'
 ' multiplied by'
 

@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.941
+There is a second way of writing the same two problems, useful because it can be drawn.
+
+00:00:05.941 --> 00:00:11.097
+Instead of making the weights pay, fix a budget, s: a ceiling on their overall size.
+
+00:00:11.097 --> 00:00:16.868
+Then minimize the error on the data without exceeding it. For ridge, the ceiling is on the sum
+
+00:00:16.868 --> 00:00:20.858
+of the squares. For the lasso, on the sum of the absolute values.
+
+00:00:21.358 --> 00:00:27.708
+The two formulations are equivalent: to each lambda corresponds a budget that gives the same solution.
+
+00:00:27.708 --> 00:00:31.008
+And the stronger the penalty, the smaller the budget.
+
+00:00:32.600 --> 00:00:38.841
+The pink ellipses are the contour lines of the error, with the unconstrained minimum at the centre.
+
+00:00:38.841 --> 00:00:43.821
+The light blue region is the weights allowed by the budget: a circle for ridge,
+
+00:00:43.821 --> 00:00:50.503
+a diamond for the lasso. The solution, the yellow point, is where the region touches the smallest ellipse.
+
+00:00:51.003 --> 00:00:56.680
+Reduce the budget. The circle is smooth: the ellipses touch it at any point of the border,
+
+00:00:56.680 --> 00:01:01.159
+almost never on an axis. The diamond has its corners right on the axes,
+
+00:01:01.159 --> 00:01:07.278
+and a corner sticks out: the ellipses often end up touching it there. Being on an axis means that
+
+00:01:07.278 --> 00:01:08.855
+the other weight is zero.
+
+00:01:09.355 --> 00:01:13.563
+It is the corners of the diamond that produce the zero weights of the lasso.
+

@@ -2597,7 +2597,7 @@ BUILD.l06_ridge={
     return (k,fr,fin)=>{g.textContent='';const t=ez(clamp(fr/0.6,0,1)),lam=k<2?0:k===2?0.1*t:0.1;
       S('line',{x1:40,x2:560,y1:B,y2:B,stroke:'#777'},g);
       MD.forEach((m,i)=>{const ss=m.w[0]*m.w[0]+m.w[1]*m.w[1],he=m.e*U*(k===0?t:1),hp=lam*ss*U,x=m.x,win=k>=3&&i===1;
-        lab(g,x+50,22,m.n,'#fff',null,16);lab(g,x+50,42,'weights '+String(m.w[0])+' e '+String(m.w[1]).replace('-','−'),C.yellow,null,14);
+        lab(g,x+50,22,m.n,'#fff',null,16);lab(g,x+50,42,'weights '+String(m.w[0])+' and '+String(m.w[1]).replace('-','−'),C.yellow,null,14);
         S('rect',{x:x-22,y:B-he,width:44,height:he,fill:C.pink},g);
         if(hp>0.3)S('rect',{x:x-22,y:B-he-hp,width:44,height:hp,fill:C.orange},g);
         if(win){const a=ez(clamp(fr/0.5,0,1));S('rect',{x:x-28,y:B-he-hp-6,width:56,height:he+hp+6,fill:'none',stroke:'#fff','stroke-width':2.5,opacity:a,rx:4},g)}
@@ -2821,7 +2821,7 @@ BUILD.l8_hinge={
       S('line',{x1:X(-1.2),x2:X(2.5),y1:B,y2:B,stroke:'#777'},g);[-1,0,1,2].forEach(v=>lab(g,X(v),B+18,String(v).replace('-','−'),'#aaa',null,13));
       S('line',{x1:X(0),x2:X(0),y1:34,y2:B,stroke:'#fff','stroke-width':2},g);lab(g,X(0),26,'boundary','#fff',null,13);
       S('line',{x1:X(1),x2:X(1),y1:34,y2:B,stroke:C.yellow,'stroke-width':1.5,'stroke-dasharray':'5 4'},g);lab(g,X(1),26,'edge of the street',C.yellow,null,13);
-      lab(g,X(-1.2),B+38,'m = etichetta × punteggio','#bbb','start',13);
+      lab(g,X(-1.2),B+38,'m = label × score','#bbb','start',13);
       Ms.forEach((m,i)=>{const y=RY[i],gap=1-m,viol=gap>0;
         if(k>=1){const a=k===1?t:1,fade=!viol&&k>=2?(k===2?1-t:0):1;if(fade>0.02){const x2=X(m)+(X(1)-X(m))*a;S('line',{x1:X(m),x2,y1:y,y2:y,stroke:viol?C.pink:'#999','stroke-width':viol?4:3,opacity:fade,'stroke-dasharray':viol?'':'4 4'},g)}}
         S('circle',{cx:X(m),cy:y,r:7,fill:'#fff',stroke:'#000','stroke-width':1.5},g);
@@ -4231,7 +4231,7 @@ FIG.manylines=function(st){
 
 FIG.distance=function(st){
   let c=1,pt=[1.6,1.2];const w0=[0.8,0.6],b0=-0.4;
-  slider(st,K('\\Wv')+' e '+K('\\Bi')+' multiplied by',0.5,3,0.05,c,v=>nf(v,2),v=>{c=v;draw()});
+  slider(st,K('\\Wv')+' and '+K('\\Bi')+' multiplied by',0.5,3,0.05,c,v=>nf(v,2),v=>{c=v;draw()});
   const p=lbPlot(st);const q=hline(p,w0,b0,0);S('path',{d:p.poly([q[0],q[1]]),fill:'none',stroke:'#fff','stroke-width':2.2},p.g);
   S('path',{d:p.poly([q[0],q[1],[q[1][0]+w0[0]*20,q[1][1]+w0[1]*20],[q[0][0]+w0[0]*20,q[0][1]+w0[1]*20]])+'Z',fill:'rgba(255,134,47,.10)'},p.bg);
   const g=S('g',null,p.g),res=out(st);res.style.minHeight='3.4em';
@@ -4304,7 +4304,7 @@ FIG.soft=function(st){
 FIG.hingecmp=function(st){
   let m=0.4;slider(st,'Label × score '+K('m'),-3,3,0.05,m,v=>nf(v,2),v=>{m=v;draw()});
   legend(st,[[C.lg,'0-1 loss'],[C.pink,'hinge loss'],[C.blue,'log loss']]);
-  const p=Plot(st,{W:600,H:320,m:[40,10,12,42],xr:[-3,3],yr:[0,4.2],label:'Zero-one, hinge and logistic loss'});p.axes([-3,-2,-1,0,1,2,3],[0,1,2,3,4],'m = etichetta × punteggio','cost');
+  const p=Plot(st,{W:600,H:320,m:[40,10,12,42],xr:[-3,3],yr:[0,4.2],label:'Zero-one, hinge and logistic loss'});p.axes([-3,-2,-1,0,1,2,3],[0,1,2,3,4],'m = label × score','cost');
   S('rect',{x:p.sx(0),width:p.sx(1)-p.sx(0),y:p.ay,height:p.ah,fill:'rgba(255,255,0,.08)'},p.bg);S('line',{x1:p.sx(0),x2:p.sx(0),y1:p.ay,y2:p.ay+p.ah,stroke:'#555'},p.bg);
   S('path',{d:`M${p.sx(-3)} ${p.sy(1)}L${p.sx(0)} ${p.sy(1)}L${p.sx(0)} ${p.sy(0)}L${p.sx(3)} ${p.sy(0)}`,fill:'none',stroke:C.lg,'stroke-width':2},p.g);
   const lg=x=>Math.log(1+Math.exp(-x)),hg=x=>Math.max(0,1-x);S('path',{d:p.curve(lg,-3,3,200),fill:'none',stroke:C.blue,'stroke-width':2},p.g);S('path',{d:p.curve(hg,-3,3,300),fill:'none',stroke:C.pink,'stroke-width':2.8},p.g);

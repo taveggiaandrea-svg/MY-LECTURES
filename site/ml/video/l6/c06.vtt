@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.454
+If one thing from this lesson stays with you: regularizing means adding to the cost a penalty
+
+00:00:06.454 --> 00:00:11.993
+on the weights. With the square, ridge, the weights all shrink. With the absolute value,
+
+00:00:11.993 --> 00:00:14.259
+the lasso, many become exactly zero.
+
+00:00:15.867 --> 00:00:20.821
+On the page, below this video: find the best lambda without seeing the curve,
+
+00:00:20.821 --> 00:00:26.098
+with only six measurements on the validation set. Then the exercises and the quiz.
+
+00:00:27.700 --> 00:00:33.825
+So far, the answer to predict was always a number. From the next lesson it becomes a category:
+
+00:00:33.825 --> 00:00:39.169
+yes or no, ill or healthy. We will discover that linear regression, used as it is,
+
+00:00:39.169 --> 00:00:42.036
+does not work, and what to put in its place.
+
