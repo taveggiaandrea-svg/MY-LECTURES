@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.359
+An employer has to hire. She interviews the candidates in alphabetical order,
+
+00:00:05.359 --> 00:00:10.550
+and stops at the first one who is good enough. If nobody is, she takes the last one.
+
+00:00:11.050 --> 00:00:16.216
+The height of each bar is a candidate’s value. With an aspiration level of zero,
+
+00:00:16.216 --> 00:00:18.670
+she hires c, although d is worth more.
+
+00:00:19.170 --> 00:00:25.481
+Raise the aspiration to two. Now c is no longer good enough, and the first candidate to reach it is d.
+
+00:00:26.170 --> 00:00:31.147
+It does not look like maximization. Yet every choice function of this kind,
+
+00:00:31.147 --> 00:00:37.651
+called satisficing, is rationalizable. The preference behind it puts the satisfactory alternatives
+
+00:00:37.651 --> 00:00:42.362
+on top, in the order of examination, and the unsatisfactory ones below,
+
+00:00:42.362 --> 00:00:45.216
+in reverse order. The figure writes it out.
+
+00:00:45.716 --> 00:00:50.110
+Rationalizable does not mean that the person really maximizes something.
+
+00:00:50.110 --> 00:00:54.382
+It means that an observer cannot tell her apart from someone who does.
+

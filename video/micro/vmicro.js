@@ -8,7 +8,9 @@ V.FIG.page=function(sg,o){
   let src;if(o.id!=null){const w=document.getElementById(o.id);if(!w)throw new Error('figura non trovata: '+o.id);src=w.closest('.stage')}
   else src=document.querySelectorAll('article.lesson:not([hidden]) .stage')[o.k];
   if(!src)throw new Error('riquadro non trovato: '+(o.id||o.k));
-  [...src.children].forEach(c=>{if(!(o.drop||[]).some(s=>c.matches(s)))sg.appendChild(c)});
+  /* o.whole: anche ciò che nella figura sta fuori dal riquadro nero (per esempio le tabelle), tranne la didascalia */
+  const kids=o.whole?[...src.closest('figure').children].flatMap(c=>c===src?[...src.children]:c.tagName==='FIGCAPTION'?[]:[c]):[...src.children];
+  kids.forEach(c=>{if(!(o.drop||[]).some(s=>c.matches(s)))sg.appendChild(c)});
   sg.classList.add('vpage');if(o.cls)sg.classList.add(o.cls);
   return {}};
 /* scorciatoia: una scena con una figura della pagina */

@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.093
+Think of a woman looking for a job. Describing her behaviour does not mean saying only which job
+
+00:00:06.093 --> 00:00:12.215
+she would take if all of them were available. It means saying what she would choose from any set of offers.
+
+00:00:12.715 --> 00:00:20.649
+A choice problem is a non-empty subset A of the alternatives. A choice function c picks one element from each problem.
+
+00:00:21.149 --> 00:00:25.943
+Careful with the letter c. In pink, it is the choice function. In white,
+
+00:00:25.943 --> 00:00:27.741
+it stays the alternative c.
+
+00:00:29.333 --> 00:00:35.699
+So far, preferences have not appeared. The usual link in economics is the rationality hypothesis.
+
+00:00:35.699 --> 00:00:40.752
+The person has a preference relation, knows which alternatives are available,
+
+00:00:40.752 --> 00:00:42.983
+and picks the best one among them.
+
+00:00:43.483 --> 00:00:49.452
+If the preference has a utility u, the person behaves as if they maximized u over the set A.
+
+00:00:49.951 --> 00:00:55.741
+Rational says nothing about what the preferences are. Someone who always picks the most painful
+
+00:00:55.741 --> 00:01:00.799
+option is rational in this sense. And from the outside we never see the preference.
+
+00:01:00.799 --> 00:01:02.261
+We only see the choices.
+

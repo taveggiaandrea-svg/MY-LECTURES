@@ -30,7 +30,9 @@ MICRO_HTML = [('>Nessuna violazione<', '>No violation<'), ('>Almeno una<', '>At 
               ('>seconda coordinata ', '>second coordinate '), ('Scegli la funzione \\(f\\) da applicare', 'Choose the function \\(f\\) to apply'),
               ('Scegli quali candidati sono disponibili', 'Choose which candidates are available'), ('>aspirazione ', '>aspiration '),
               ('>Scelta fra A e B<', '>Choice between A and B<'), ('>Scelta fra A, B e C<', '>Choice among A, B and C<'), ('>Fotocamera ', '>Camera '),
-              ('>Perso il biglietto<', '>Lost the ticket<'), ('>Persi 40 dollari<', '>Lost 40 dollars<')]
+              ('>Perso il biglietto<', '>Lost the ticket<'), ('>Persi 40 dollari<', '>Lost 40 dollars<'),
+              ('>Scelgono A su B<', '>Choose A over B<'), ('>Scelgono D su C<', '>Choose D over C<'), ('>Bianco<', '>White<'), ('>Rosso<', '>Red<'),
+              ('>Verde<', '>Green<'), ('>Giallo<', '>Yellow<'), ('>Nero<', '>Black<')]
 
 MICRO_LESSONS = [1, 2, 3, 4, 5]  # lezioni con le figure tradotte in video/micro/tr.txt
 
@@ -48,6 +50,7 @@ def build_micro_video():
     for n in nums:
         h = open('%s/materie/micro/lezioni/l%d.html' % (REPO, n), encoding='utf-8').read()
         for a, b in MICRO_HTML: h = h.replace(a, b)
+        h = re.sub(r'[ \t]*<div class="lvid"[^\n]*\n', '', h)  # i video già pubblicati non servono nella copia da filmare
         open('%s/lezioni/l%d.html' % (src, n), 'w', encoding='utf-8').write(h)
         t, u = B.translate_js(open('%s/materie/micro/js/l%d.js' % (REPO, n), encoding='utf-8').read(), tr, res); used |= u
         open('%s/js/l%d.js' % (src, n), 'w', encoding='utf-8').write(t)

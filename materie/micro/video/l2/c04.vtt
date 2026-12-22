@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.440
+The three examples fail in the same way. Something is chosen from a large set.
+
+00:00:05.440 --> 00:00:10.529
+Then the set shrinks, the chosen thing is still available, and the choice changes.
+
+00:00:11.029 --> 00:00:16.880
+Property alpha forbids exactly this. If B is a part of A, and the choice from A is still in B,
+
+00:00:16.880 --> 00:00:19.370
+then the choice from B must be the same.
+
+00:00:19.871 --> 00:00:25.514
+Whoever wins a tournament still wins when playing against only some of the same opponents.
+
+00:00:25.514 --> 00:00:31.345
+Removing alternatives that were not chosen must not change the choice. That is why it is also
+
+00:00:31.345 --> 00:00:34.292
+called independence of irrelevant alternatives.
+
+00:00:35.900 --> 00:00:41.579
+This property is exactly what separates the rationalizable choice functions from the others.
+
+00:00:41.579 --> 00:00:47.382
+Every rationalizable function satisfies it: if the choice is at least as good as everything in
+
+00:00:47.382 --> 00:00:51.086
+A, it is also at least as good as everything in a part of A.
+
+00:00:51.586 --> 00:00:57.186
+And with finitely many alternatives, every function that satisfies it is rationalizable.
+
+00:00:57.186 --> 00:01:03.169
+The proof is again a recipe, this time from the top. Call a one the choice from the whole set.
+
+00:01:03.169 --> 00:01:08.260
+Remove it, and call a two the choice from what is left. Then a three, and so on.
+
+00:01:08.260 --> 00:01:11.951
+The order a one, a two, a three rationalizes the function.
+

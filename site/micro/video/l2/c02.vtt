@@ -1,0 +1,56 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.938
+Almost nobody consciously maximizes a preference relation. The standard justification is more
+
+00:00:06.938 --> 00:00:10.755
+modest: behaviour can often be described as if they did.
+
+00:00:11.255 --> 00:00:17.527
+The classic image is from the economist Milton Friedman. To predict the shots of a billiards champion,
+
+00:00:17.527 --> 00:00:23.245
+it works very well to assume he knows the formulas of the trajectories and computes them in a
+
+00:00:23.245 --> 00:00:27.980
+flash. Not because he does, but because otherwise he would not be a champion.
+
+00:00:29.567 --> 00:00:34.639
+A choice function is rationalizable if there is a preference relation such that,
+
+00:00:34.639 --> 00:00:38.760
+for every problem A, the chosen alternative is the best one in A.
+
+00:00:39.260 --> 00:00:44.681
+The best means the only best. If one of the best were enough, the preference in which everything
+
+00:00:44.681 --> 00:00:49.820
+is indifferent would rationalize any choice function, and the definition would say nothing.
+
+00:00:51.433 --> 00:00:55.773
+With three alternatives there are four problems with at least two elements.
+
+00:00:55.773 --> 00:01:01.096
+Each row is one of them, and the highlighted alternative is what the person chooses from it.
+
+00:01:01.596 --> 00:01:07.804
+This first example is rationalizable: it behaves as if it maximized a, then b, then c.
+
+00:01:08.304 --> 00:01:13.286
+The second example. From all three, the person picks a. From a and b, she picks b,
+
+00:01:13.286 --> 00:01:18.146
+although a is still there. A winner, beaten as soon as some of the others leave.
+
+00:01:18.646 --> 00:01:24.189
+The third example. From the pairs come a against b, b against c, and c against a:
+
+00:01:24.189 --> 00:01:28.979
+the same circle as in lesson one, now seen from the side of behaviour.
+
+00:01:29.479 --> 00:01:35.573
+With three alternatives there are twenty-four choice functions. Only six are rationalizable:
+
+00:01:35.573 --> 00:01:38.222
+one for each way of ordering a, b and c.
+
