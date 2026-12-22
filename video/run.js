@@ -8,7 +8,7 @@ V.scene=function(o){o.sec=o.sec==null?V._sec:o.sec;if(V._new){o.chapter=true;V._
 /* nel testo di una battuta il segno ^ marca un momento (cue): la sua posizione fra i caratteri dà l'istante dentro la frase narrata */
 V.B=(text,o)=>{const sp=text.replace(/\[([^|\]]*)\|([^\]]*)\]/g,'$2'),cues=[];let n=0;for(const ch of sp){if(ch==='^')cues.push(n);else n++}
   return Object.assign({text:text.replace(/\^/g,''),cues:cues.map(c=>c/Math.max(1,n))},typeof o==='function'?{run:o}:o||{})};
-V.c=i=>({cue:i});
+V.c=(i,dt)=>({cue:i,dt:dt||0});  /* dt: secondi dopo il cue */
 V.script=()=>({meta:V.meta,scenes:V.scenes.map(s=>({id:s.id,sec:s.sec,chapter:!!s.chapter,beats:s.beats.map(b=>b.text)}))});
 
 V.start=function(i,durs){const sc=V.cur=V.scenes[i];V.setTop('Lesson '+V.meta.n,sc.sec||V.meta.title);V.top.style.opacity=sc.noTop?0:1;
@@ -37,7 +37,7 @@ V.tw=(fn,a,b,u0,u1,lin)=>{let last=-1;return (u)=>{const s=cl((u-(u0||0))/((u1==
 /* come tw ma in secondi dall'inizio della battuta (alla fine della battuta va comunque a compimento) */
 V.tt=(fn,a,b,t0,t1)=>{let last=-1;return (u,t)=>{const s=u>=1?1:cl((t-t0)/(t1-t0));if(s===last)return false;last=s;fn(lerp(a,b,ease(s)),s)}};
 /* dal cue in poi, per dur secondi; when può essere un cue (V.c(i)) o dei secondi */
-const when=w=>typeof w==='object'?V._b.cues[w.cue]*V._b.audio:w;
+const when=w=>typeof w==='object'?V._b.cues[w.cue]*V._b.audio+(w.dt||0):w;
 V.tc=(fn,a,b,w,dur)=>{let last=-1;return (u,t)=>{const t0=when(w),s=u>=1?1:cl((t-t0)/(dur||.7));if(s===last)return false;last=s;fn(lerp(a,b,ease(s)),s)}};
 V.onceC=(w,fn)=>{let done=false;return (u,t)=>{if(!done&&(t>=when(w)||u>=1)){done=true;fn(V);return true}return false}};
 V.pressC=(match,w)=>V.onceC(w,()=>V.click(match));

@@ -2282,7 +2282,7 @@ INIT[7]=function(){
   /* sinistra: prezzi (1,1), ricchezza 6, 10, 14 */
   (function(){const m=mini(15,280);let s='';
     [6,10,14].forEach(w=>{s+=m.bl(1,1,w,GRN,2)});
-    s+=m.spline([[0,0],[2.4,1],[4,2],[5.5,4.5]],BLUE)+m.spline([[5.5,4.5],[5.2,7],[4.5,9.5]],RED,3.4);
+    s+=m.spline([[0,0],[2.4,1],[4,2],[5.5,4.5]],BLUE)+'<g class="vr1">'+m.spline([[5.5,4.5],[5.2,7],[4.5,9.5]],RED,3.4)+'</g>';
     [[4,2,'w'],[5.5,4.5,'w′'],[4.5,9.5,'w″']].forEach(q=>{s+=m.dot(q,PINK)+m.lab(q,q[2],10,-6)});
     s+=m.lab([6.1,7.6],'bene 1 inferiore',0,0,RED,13);
     cell(duo,'La ricchezza sale: '+K('\\wl \\lt \\wl\' \\lt \\wl\'\''),m.axes()+s,m.S,m.H,'Tre rette di bilancio parallele e il sentiero di espansione della ricchezza che piega verso sinistra nell\'ultimo tratto',
@@ -2291,7 +2291,7 @@ INIT[7]=function(){
   /* destra: w=10, p1=1, p2 = 2, 1,25, 0,8 */
   (function(){const m=mini(14,280);let s='';
     [2,1.25,0.8].forEach(p=>{s+=m.bl(1,p,10,GRN,2)});
-    s+=m.spline([[9,0.4],[6,2],[3.75,5]],BLUE)+m.spline([[3.75,5],[5.2,4.8],[6.8,4]],RED,3.4);
+    s+=m.spline([[9,0.4],[6,2],[3.75,5]],BLUE)+'<g class="vr2">'+m.spline([[3.75,5],[5.2,4.8],[6.8,4]],RED,3.4)+'</g>';
     [[6,2],[3.75,5],[6.8,4]].forEach(q=>{s+=m.dot(q,PINK)});
     s+=m.lab([0.9,4.55],'p₂',4,-7,ORG,14)+m.lab([0.9,7.28],'p₂′',4,-7,ORG,14)+m.lab([0.9,11.4],'p₂″',4,-7,ORG,14);
     s+=m.lab([3.75,5],'x₂ = 5',8,-10,'#fff',13)+m.lab([6.8,4],'x₂ = 4',10,2,'#fff',13)+m.lab([6,2],'x₂ = 2',-10,16,'#fff',13,'end');
@@ -2369,11 +2369,11 @@ INIT[7]=function(){
 (function(){
   const root=$('#slut7'),pl=plane(20,[0,10,20],'Aumento del prezzo del bene 1 con ricchezza compensata: la nuova retta passa per il vecchio paniere a');
   const a=[6,6],b=[4.5,9];
-  let s=pl.tri(2,1,18,GRN)+pl.bline(1,1,12,GRAY,'stroke-dasharray="6 6"').replace('stroke-width="3"','stroke-width="2"')+pl.bline(2,1,18,GRN);
-  s+='<line x1="'+pl.X(6)+'" y1="'+pl.Y(6)+'" x2="'+pl.X(9)+'" y2="'+pl.Y(0)+'" stroke="'+RED+'" stroke-width="5" stroke-linecap="round"/>';
-  pl.svg.innerHTML=pl.defs+pl.clip(s)+pl.axes()+pl.dot(a,'#fff',9)+pl.lab(a,'a',14,4)+pl.dot(b,PINK,8)+pl.lab(b,'b',14,-8,PINK)+
+  let s='<g class="vs1">'+pl.tri(2,1,18,GRN)+'</g>'+pl.bline(1,1,12,GRAY,'stroke-dasharray="6 6"').replace('stroke-width="3"','stroke-width="2"')+'<g class="vs1">'+pl.bline(2,1,18,GRN)+'</g>';
+  s+='<line class="vs2" x1="'+pl.X(6)+'" y1="'+pl.Y(6)+'" x2="'+pl.X(9)+'" y2="'+pl.Y(0)+'" stroke="'+RED+'" stroke-width="5" stroke-linecap="round"/>';
+  pl.svg.innerHTML=pl.defs+pl.clip(s)+pl.axes()+pl.dot(a,'#fff',9)+pl.lab(a,'a',14,4)+'<g class="vs3">'+pl.dot(b,PINK,8)+pl.lab(b,'b',14,-8,PINK)+'</g>'+
      '<text class="g" x="'+(pl.X(12)+7)+'" y="'+(pl.Y(0)-8)+'" font-size="13" text-anchor="start" style="paint-order:stroke;stroke:#000;stroke-width:4px">prima</text>'+
-    '<text x="'+(pl.X(2.2)+8)+'" y="'+(pl.Y(13.6))+'" font-size="13" style="fill:'+GRN+';paint-order:stroke;stroke:#000;stroke-width:4px">dopo, compensata</text>';
+    '<text class="vs1" x="'+(pl.X(2.2)+8)+'" y="'+(pl.Y(13.6))+'" font-size="13" style="fill:'+GRN+';paint-order:stroke;stroke:#000;stroke-width:4px">dopo, compensata</text>';
   root.append(legend([[GRAY,'retta di bilancio di partenza','dash'],[GRN,'bilancio compensato','box'],['#fff','vecchia scelta a','dot'],[PINK,'nuova scelta b','dot'],[RED,'tratto vietato dall\'assioma debole']]),pl.svg);
 })();
 /* Beatty e Crawford: quote che superano il test e insiemi annidati */
@@ -2381,7 +2381,7 @@ INIT[7]=function(){
   const root=$('#bc7');
   const W=520,rows=[['famiglie vere',95.7,'95,7%',PINK],['famiglie simulate, scelte a caso',91.2,'circa 91%',GRAY]];
   let s='';rows.forEach((r,k)=>{const y=14+k*52;
-    s+=tx(0,y+12,r[0],{a:'start',s:14,f:'#fff'})+'<rect x="0" y="'+(y+20)+'" width="'+(W-90)+'" height="16" fill="#1c1c1c"/><rect x="0" y="'+(y+20)+'" width="'+((W-90)*r[1]/100).toFixed(1)+'" height="16" fill="'+r[3]+'"/>'+tx(W-80,y+34,r[2],{a:'start',s:15,f:'#fff'})});
+    s+=tx(0,y+12,r[0],{a:'start',s:14,f:'#fff'})+'<rect x="0" y="'+(y+20)+'" width="'+(W-90)+'" height="16" fill="#1c1c1c"/><rect class="vbar" x="0" y="'+(y+20)+'" width="'+((W-90)*r[1]/100).toFixed(1)+'" height="16" fill="'+r[3]+'"/><g class="vpct">'+tx(W-80,y+34,r[2],{a:'start',s:15,f:'#fff'})+'</g>'});
   svgBox(root,W,116,s,'Quota di famiglie che supera il test di razionalità: 95,7 per cento delle famiglie vere, circa 91 per cento di quelle simulate','32rem');
   const duo=el('div','duo');root.append(legend([[GRN,'primo bilancio','box'],[PUR,'secondo bilancio','box'],['#fff','scelte','dot']]),duo);
   (function(){const m=mini(11,240);
@@ -2541,12 +2541,12 @@ chase($('#mrs5'),true);
 (function(){
   const root=$('#hicks8'),pl=plane(26,[0,12,24],'Compensazione di Hicks dopo un aumento del prezzo del bene 2');
   const A=[6,6],B=[12,3],C=[6,1.5];
-  let s=pl.tri(1,4,24,GRN,.2)+pl.bline(1,1,12,GRAY,'stroke-dasharray="6 6"').replace('stroke-width="3"','stroke-width="2"')+
-    pl.bline(1,4,12,GRN).replace('stroke-width="3"','stroke-width="1.6"')+pl.bline(1,4,24,GRN)+
+  let s='<g class="vs3">'+pl.tri(1,4,24,GRN,.2)+'</g>'+pl.bline(1,1,12,GRAY,'stroke-dasharray="6 6"').replace('stroke-width="3"','stroke-width="2"')+
+    '<g class="vs1">'+pl.bline(1,4,12,GRN).replace('stroke-width="3"','stroke-width="1.6"')+'</g><g class="vs3">'+pl.bline(1,4,24,GRN)+'</g>'+
     '<path d="'+pl.path(hyp(36,26))+'" fill="none" stroke="'+BLUE+'" stroke-width="3"/>';
   const T=(p,t,dx,dy,c,a)=>'<text x="'+(pl.X(p[0])+dx)+'" y="'+(pl.Y(p[1])+dy)+'" font-size="14" text-anchor="'+(a||'start')+'" style="paint-order:stroke;stroke:#000;stroke-width:4px;fill:'+c+'">'+t+'</text>';
-  pl.svg.innerHTML=pl.defs+pl.clip(s)+pl.axes()+pl.dot(A,'#fff',8)+pl.dot(B,PINK,8)+pl.dot(C,PUR,7)+
-    T(A,'(6, 6)',12,-10,'#fff')+T(B,'(12, 3)',6,-14,PINK)+T([2.6,13.8],'utilità 36',8,0,BLUE);
+  pl.svg.innerHTML=pl.defs+pl.clip(s)+pl.axes()+pl.dot(A,'#fff',8)+'<g class="vs4">'+pl.dot(B,PINK,8)+'</g><g class="vs2">'+pl.dot(C,PUR,7)+'</g>'+
+    T(A,'(6, 6)',12,-10,'#fff')+'<g class="vs4">'+T(B,'(12, 3)',6,-14,PINK)+'</g>'+T([2.6,13.8],'utilità 36',8,0,BLUE);
   root.append(legend([[GRAY,'retta di partenza, prezzi (1, 1)','dash'],[GRN,'nuovi prezzi (1, 4): sottile con ricchezza 12, spessa con 24'],[BLUE,'curva di indifferenza di partenza'],['#fff','scelta di partenza','dot'],[PINK,'domanda compensata','dot'],[PUR,'domanda senza compensazione','dot']]),pl.svg);
 })();
 };
@@ -2611,20 +2611,21 @@ function prefTable(al,mode){
   s+=tx(x0+2,16,'più forte',{a:'start',f:ORG,s:13})+tx(x0+4*cw-6,16,'più debole',{a:'end',f:ORG,s:13});
   s+='<line x1="'+(x0+68)+'" y1="12" x2="'+(x0+4*cw-82)+'" y2="12" stroke="'+ORG+'" stroke-width="2" marker-end="url(#pwA)"/>';
   IND.forEach((i,c)=>{const cx=x0+c*cw+cw/2-3;
-    s+='<circle cx="'+cx+'" cy="42" r="14" fill="none" stroke="#fff" stroke-width="1.5"/>'+tx(cx,47,i,{s:16})});
+    s+='<circle class="pwp" cx="'+cx+'" cy="42" r="14" fill="none" stroke="#fff" stroke-width="1.5"/>'+tx(cx,47,i,{s:16})});
   ['1ª','2ª','3ª','4ª'].forEach((t,r)=>{s+=tx(x0-12,y0+r*ch+ch/2+3,t,{a:'end',f:GRAY,s:13})});
   s+=tx(14,y0+2*ch,'scelta',{f:GRAY,s:13,x:' transform="rotate(-90 14 '+(y0+2*ch)+')"'});
-  IND.forEach((i,c)=>{const mine=rank(i,al[i-1]);
+  IND.forEach((i,c)=>{const mine=rank(i,al[i-1]);s+='<g class="pwcol">';
     P[i].forEach((h,r)=>{const x=x0+c*cw,y=y0+r*ch,cx=x+cw/2-3;
       let fill='none',stroke='none',col='#6b6b6b',tag='',tcol=GRAY;
       if(r===mine){fill=PINK;col='#000'}
       else if(r<mine&&mode==='envy'){const k=holder(al,h);
         if(k>i){fill=RED;col='#000';tcol='#000';tag='è di '+k}else{stroke='#777';col='#e6e6e6';tag='è di '+k}}
       else if(r<mine){col='#e6e6e6'}
-      s+='<rect x="'+(x+1)+'" y="'+(y+2)+'" width="'+(cw-8)+'" height="'+(ch-6)+'" rx="4" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.3"/>';
+      s+='<g class="pwcell'+(r===mine?' pwmine':fill===RED?' pwred':'')+'"><rect x="'+(x+1)+'" y="'+(y+2)+'" width="'+(cw-8)+'" height="'+(ch-6)+'" rx="4" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.3"/>';
       s+=tx(cx,y+(tag?21:ch/2+5),h,{s:18,f:col,serif:1,i:1});
       if(tag)s+=tx(cx,y+38,tag,{s:13,f:tcol});
-    })});
+      s+='</g>';
+    });s+='</g>'});
   return {s,W,H};
 }
 const ENVY_LEG=[[PINK,'la caverna che occupa','box'],[RED,'la preferisce, ed è di uno più debole: può prenderla','box'],['#777','la preferisce, ma è di uno più forte','dash']];
@@ -2661,13 +2662,14 @@ const alName=al=>'('+al.join(',\\,')+')';
     const lw=78,cw=44,rh=38,y0=34,W=lw+4*cw+62,H=y0+g.rows.length*rh+6;
     let s='';['A','B','C','D'].forEach((h,c)=>{s+=tx(lw+c*cw+cw/2,22,h,{s:17,serif:1,i:1})});
     s+=tx(lw+4*cw+33,22,'fuori',{s:13,f:GRAY});
-    g.rows.forEach((r,k)=>{const y=y0+k*rh,last=k===g.rows.length-1;
+    g.rows.forEach((r,k)=>{const y=y0+k*rh,last=k===g.rows.length-1;s+='<g class="jrow">';
       s+=tx(lw-10,y+rh/2+5,r.who?'tocca a '+r.who:'inizio',{a:'end',s:13,f:r.who?'#fff':GRAY});
       ['A','B','C','D'].forEach((h,c)=>{const v=r.c[h],x=lw+c*cw,mv=r.who&&r.to===h;
         s+='<rect x="'+(x+3)+'" y="'+(y+3)+'" width="'+(cw-6)+'" height="'+(rh-6)+'" rx="4" fill="'+(mv?PINK:'none')+'" stroke="'+(mv?PINK:(v?(last?'#fff':'#777'):'#555'))+'" stroke-width="'+(last&&v?1.8:1.2)+'"'+(v?'':' stroke-dasharray="3 4"')+'/>';
         if(v)s+=tx(x+cw/2,y+rh/2+5,v,{s:16,f:mv?'#000':'#fff'})});
       r.out.forEach((o,q)=>{const x=lw+4*cw+16+q*30;
         s+='<rect x="'+x+'" y="'+(y+5)+'" width="30" height="'+(rh-10)+'" rx="4" fill="'+RED+'"/>'+tx(x+15,y+rh/2+5,o,{s:16,f:'#000'})});
+      s+='</g>';
     });
     svgBox(d,W,H,s,'Sequenza di mosse del gioco della giungla: '+g.t,'21rem');
   });
@@ -2703,7 +2705,7 @@ const alName=al=>'('+al.join(',\\,')+')';
   const root=$('#junSerial');
   const cw=128,ch=44,x0=30,y0=70,W=x0+4*cw,H=y0+4*ch+50;
   let s='<defs>'+arrowDef('sdA','#fff')+'</defs>',taken=[];
-  IND.forEach((i,c)=>{const x=x0+c*cw,cx=x+44;
+  IND.forEach((i,c)=>{const x=x0+c*cw,cx=x+44;s+='<g class="scol">';
     s+=tx(cx,20,(c+1)+'° a scegliere',{s:13,f:GRAY});
     s+='<circle cx="'+cx+'" cy="46" r="14" fill="none" stroke="#fff" stroke-width="1.5"/>'+tx(cx,51,i,{s:16});
     const pick=P[i].find(h=>!taken.includes(h));
@@ -2713,7 +2715,7 @@ const alName=al=>'('+al.join(',\\,')+')';
       if(gone)s+='<line x1="'+(cx-17)+'" y1="'+(y+ch/2-1)+'" x2="'+(cx+17)+'" y2="'+(y+ch/2-1)+'" stroke="'+RED+'" stroke-width="2.5"/>'});
     s+=tx(cx,y0+4*ch+26,'prende '+pick,{s:14,f:PINK});
     if(c<3)s+='<line x1="'+(cx+38)+'" y1="46" x2="'+(cx+cw-42)+'" y2="46" stroke="#fff" stroke-width="1.8" marker-end="url(#sdA)"/>';
-    taken.push(pick);
+    s+='</g>';taken.push(pick);
   });
   root.append(legend([[PINK,'la casa che prende','box'],[RED,'già presa da chi ha scelto prima']]));
   svgBox(root,W,H,s,'Dittatura seriale: gli individui scelgono in ordine di forza la casa migliore fra quelle rimaste','36rem');
@@ -2724,7 +2726,7 @@ const alName=al=>'('+al.join(',\\,')+')';
   const root=$('#junUniq');
   const X=[70,120,194,268,342,416,490,564],lab=['1','2','…','i*−1','i*','j','k','n'],cw=58;
   let s=tx(22,30,'i',{i:1,s:16})+tx(22,74,'a(i)',{i:1,s:16,f:PINK})+tx(22,118,'b(i)',{i:1,s:16,f:PUR});
-  X.forEach((x,c)=>{s+=tx(x,30,lab[c],{s:15,i:1});
+  X.forEach((x,c)=>{s+='<g class="'+(c<4?'uq0':c===4?'uq1':'uq2')+'">'+tx(x,30,lab[c],{s:15,i:1});
     [[62,'a'],[106,'b']].forEach(([y,row])=>{
       let f='#3a3a3a';
       if(c===4)f=row==='a'?ORG:BLUE;
@@ -2733,8 +2735,8 @@ const alName=al=>'('+al.join(',\\,')+')';
       if(c===2){s+=tx(x,y+6,'…',{s:15,f:GRAY});return}
       s+='<rect x="'+(x-cw/2+4)+'" y="'+(y-16)+'" width="'+(cw-8)+'" height="30" rx="4" fill="'+f+'"/>';
       if(c<4)s+=tx(x,y+5,'=',{s:14,f:GRAY});
-    })});
-  s+=tx(157,150,'qui a e b coincidono',{s:13,f:GRAY})+tx(453,150,'tutti più deboli di i*',{s:13,f:GRAY});
+    });s+='</g>'});
+  s+='<g class="uq0">'+tx(157,150,'qui a e b coincidono',{s:13,f:GRAY})+'</g><g class="uq2">'+tx(453,150,'tutti più deboli di i*',{s:13,f:GRAY})+'</g>';
   root.append(legend([[ORG,'la casa a(i*)','box'],[BLUE,'la casa b(i*)','box'],['#3a3a3a','altre case','box']]));
   svgBox(root,600,162,s,'Le due allocazioni a e b coincidono fino a i* meno 1; la casa a di i* tocca in b a un individuo j più debole, e la casa b di i* tocca in a a un individuo k più debole','36rem');
 })();
@@ -2744,12 +2746,13 @@ const alName=al=>'('+al.join(',\\,')+')';
   const root=$('#clanSwap'),al=['D','A','C','B'];
   const pairs=[[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]],rh=40,W=560,H=34+pairs.length*rh+6;
   let s=tx(60,20,'scambio',{s:13,f:GRAY})+tx(220,20,'il primo',{s:13,f:GRAY})+tx(420,20,'il secondo',{s:13,f:GRAY});
-  pairs.forEach(([i,j],k)=>{const y=34+k*rh;
+  pairs.forEach(([i,j],k)=>{const y=34+k*rh;s+='<g class="srow">';
     s+='<line x1="10" y1="'+y+'" x2="'+(W-10)+'" y2="'+y+'" stroke="#333"/>';
     s+=tx(60,y+rh/2+5,i+' ↔ '+j,{s:16});
     [[i,j,220],[j,i,420]].forEach(([me,ot,x])=>{const from=al[me-1],to=al[ot-1],good=rank(me,to)<rank(me,from),c=good?GRN:RED;
       s+=tx(x-12,y+rh/2+5,me+':  '+from+' → '+to,{s:16,f:c});
       s+=tx(x+62,y+rh/2+5,good?'ci guadagna':'ci perde',{s:13,f:c,a:'start'})});
+    s+='</g>';
   });
   root.append(legend([[GRN,'riceve una caverna che preferisce','box'],[RED,'riceve una caverna peggiore','box']]));
   svgBox(root,W,H,s,'I sei scambi possibili fra due giocatori a partire da D, A, C, B: in ognuno uno dei due ci perde','34rem');
@@ -2760,14 +2763,14 @@ const alName=al=>'('+al.join(',\\,')+')';
   const root=$('#clanCycle'),N={1:[320,78],3:[492,300],2:[148,300]},r=34;
   const cut=(p,q)=>{const dx=q[0]-p[0],dy=q[1]-p[1],d=Math.hypot(dx,dy);return [p[0]+dx/d*(r+8),p[1]+dy/d*(r+8),q[0]-dx/d*(r+16),q[1]-dy/d*(r+16)].map(v=>v.toFixed(1))};
   const arr=(a,b)=>{const c=cut(N[a],N[b]);return '<line x1="'+c[0]+'" y1="'+c[1]+'" x2="'+c[2]+'" y2="'+c[3]+'" stroke="'+GRN+'" stroke-width="3.5" marker-end="url(#ccA)"/>'};
-  let s='<defs>'+arrowDef('ccA',GRN)+'</defs>'+arr(1,3)+arr(3,2)+arr(2,1);
+  let s='<defs>'+arrowDef('ccA',GRN)+'</defs><g class="cy1">'+arr(1,3)+'</g><g class="cy2">'+arr(3,2)+'</g><g class="cy3">'+arr(2,1)+'</g>';
   const house={1:'D',2:'A',3:'C'};
   [1,2,3].forEach(i=>{s+='<circle cx="'+N[i][0]+'" cy="'+N[i][1]+'" r="'+r+'" fill="#000" stroke="#fff" stroke-width="2"/>'+tx(N[i][0],N[i][1]-2,i,{s:22})+tx(N[i][0],N[i][1]+19,'in '+house[i],{s:13,f:GRAY})});
-  s+=tx(444,166,'1 passa in C',{s:16,a:'start',f:GRN})+tx(444,188,'la preferisce a D',{s:13,a:'start',f:GRAY});
-  s+=tx(320,362,'3 passa in A',{s:16,f:GRN})+tx(320,384,'la preferisce a C',{s:13,f:GRAY});
-  s+=tx(196,166,'2 passa in D',{s:16,a:'end',f:GRN})+tx(196,188,'la preferisce ad A',{s:13,a:'end',f:GRAY});
-  s+='<circle cx="578" cy="46" r="26" fill="#000" stroke="'+GRAY+'" stroke-width="2"/>'+tx(578,44,4,{s:20,f:'#c9c9c9'})+tx(578,60,'in B',{s:13,f:GRAY})+tx(578,92,'resta dov\'è',{s:13,f:GRAY});
-  s+=tx(320,220,'tre ci guadagnano',{s:15,f:GRN})+tx(320,244,'nessuno ci perde',{s:15,f:'#fff'});
+  s+='<g class="cy1">'+tx(444,166,'1 passa in C',{s:16,a:'start',f:GRN})+tx(444,188,'la preferisce a D',{s:13,a:'start',f:GRAY})+'</g>';
+  s+='<g class="cy2">'+tx(320,362,'3 passa in A',{s:16,f:GRN})+tx(320,384,'la preferisce a C',{s:13,f:GRAY})+'</g>';
+  s+='<g class="cy3">'+tx(196,166,'2 passa in D',{s:16,a:'end',f:GRN})+tx(196,188,'la preferisce ad A',{s:13,a:'end',f:GRAY})+'</g>';
+  s+='<circle class="cy4" cx="578" cy="46" r="26" fill="#000" stroke="'+GRAY+'" stroke-width="2"/>'+tx(578,44,4,{s:20,f:'#c9c9c9'})+tx(578,60,'in B',{s:13,f:GRAY})+tx(578,92,'resta dov\'è',{s:13,f:GRAY});
+  s+='<g class="cy5">'+tx(320,220,'tre ci guadagnano',{s:15,f:GRN})+tx(320,244,'nessuno ci perde',{s:15,f:'#fff'})+'</g>';
   root.append(legend([[GRN,'va nella caverna di…']]));
   svgBox(root,640,400,s,'Rotazione a tre: 1 passa nella caverna C di 3, 3 nella caverna A di 2, 2 nella caverna D di 1; 4 resta in B','34rem');
 })();
@@ -2778,12 +2781,12 @@ function rankChart(root,alA,alB,nA,nB){
   let s='<defs>'+arrowDef('rkG',GRN)+arrowDef('rkR',RED)+'</defs>';
   ['1ª scelta','2ª scelta','3ª scelta','4ª scelta'].forEach((t,r)=>{s+='<line x1="70" y1="'+Y(r)+'" x2="'+(W-14)+'" y2="'+Y(r)+'" stroke="#2a2a2a"/>'+tx(62,Y(r)+5,t,{a:'end',s:13,f:GRAY})});
   IND.forEach(i=>{const a=alA[i-1],b=alB[i-1],ra=rank(i,a),rb=rank(i,b),x=X(i);
-    s+=tx(x,H-30,i,{s:17})+tx(x,H-10,ra===rb?'resta in '+a:(rb<ra?'sta meglio':'sta peggio'),{s:13,f:ra===rb?GRAY:rb<ra?GRN:RED});
+    s+=tx(x,H-30,i,{s:17})+'<g class="rklab rk'+i+'">'+tx(x,H-10,ra===rb?'resta in '+a:(rb<ra?'sta meglio':'sta peggio'),{s:13,f:ra===rb?GRAY:rb<ra?GRN:RED})+'</g>';
     if(ra===rb){s+='<circle cx="'+x+'" cy="'+Y(ra)+'" r="17" fill="'+PUR+'" stroke="#fff" stroke-width="2.5"/>'+tx(x,Y(ra)+6,a,{s:17,serif:1,i:1,f:'#000'});return}
     const up=rb<ra,c=up?GRN:RED,d=up?-1:1;
-    s+='<line x1="'+x+'" y1="'+(Y(ra)+d*19)+'" x2="'+x+'" y2="'+(Y(rb)-d*26)+'" stroke="'+c+'" stroke-width="3.5" marker-end="url(#'+(up?'rkG':'rkR')+')"/>';
+    s+='<line class="rkarr rk'+i+'" x1="'+x+'" y1="'+(Y(ra)+d*19)+'" x2="'+x+'" y2="'+(Y(rb)-d*26)+'" stroke="'+c+'" stroke-width="3.5" marker-end="url(#'+(up?'rkG':'rkR')+')"/>';
     s+='<circle cx="'+x+'" cy="'+Y(ra)+'" r="17" fill="#000" stroke="#fff" stroke-width="2"/>'+tx(x,Y(ra)+6,a,{s:17,serif:1,i:1});
-    s+='<circle cx="'+x+'" cy="'+Y(rb)+'" r="17" fill="'+PUR+'"/>'+tx(x,Y(rb)+6,b,{s:17,serif:1,i:1,f:'#000'});
+    s+='<g class="rkb rk'+i+'"><circle cx="'+x+'" cy="'+Y(rb)+'" r="17" fill="'+PUR+'"/>'+tx(x,Y(rb)+6,b,{s:17,serif:1,i:1,f:'#000'})+'</g>';
   });
   s+=tx(W/2+28,H-52,'individuo',{s:13,f:GRAY});
   root.append(legend([['#fff',nA,'dash'],[PUR,nB,'dot'],[GRN,'sta meglio'],[RED,'sta peggio']]));
@@ -2872,11 +2875,10 @@ INIT[10]=function(){
   [1,2,3,4].forEach(r=>{s+=tx(X(r),Y(0)+18,fmt(r),{s:13,f:GRAY})+'<line x1="'+X(r)+'" y1="'+(Y(0)-4)+'" x2="'+X(r)+'" y2="'+(Y(0)+4)+'" stroke="#fff"/>'});
   s+=tx(ax+aw,ay+ah+40,'prezzo relativo delle mele r',{s:13,f:GRAY,a:'end'});
   const path=fn=>{let d='';for(let i=0;i<=120;i++){const r=lo+(hi-lo)*i/120,v=fn(r);if(v>ymax)continue;d+=(d?'L':'M')+f(X(r))+' '+f(Y(v))}return d};
-  s+='<path d="'+path(r=>-2)+'" fill="none" stroke="'+YEL+'" stroke-width="2.5" stroke-dasharray="7 5"/>';
-  s+='<path d="'+path(r=>2/r)+'" fill="none" stroke="'+PUR+'" stroke-width="2.5" stroke-dasharray="7 5"/>';
-  s+='<path d="'+path(r=>2/r-2)+'" fill="none" stroke="'+PINK+'" stroke-width="3.5"/>';
-  s+='<circle cx="'+X(1)+'" cy="'+Y(0)+'" r="7" fill="'+ORG+'" stroke="#000" stroke-width="1.5"/>'+tx(X(1)-10,Y(0)+22,'equilibrio: r = 1',{s:14,f:ORG,a:'end'});
-  s+=tx(X(3.2),Y(-2)+20,'Ann: −2',{s:13,f:YEL})+tx(X(0.62),Y(4.6),'Bob: 2/r',{s:13,f:PUR,a:'start'})+tx(X(1.7),Y(0.75),'totale: 2/r − 2',{s:13,f:PINK,a:'start'});
+  s+='<g class="zA"><path d="'+path(r=>-2)+'" fill="none" stroke="'+YEL+'" stroke-width="2.5" stroke-dasharray="7 5"/>'+tx(X(3.2),Y(-2)+20,'Ann: −2',{s:13,f:YEL})+'</g>';
+  s+='<g class="zB"><path d="'+path(r=>2/r)+'" fill="none" stroke="'+PUR+'" stroke-width="2.5" stroke-dasharray="7 5"/>'+tx(X(0.62),Y(4.6),'Bob: 2/r',{s:13,f:PUR,a:'start'})+'</g>';
+  s+='<g class="zT"><path d="'+path(r=>2/r-2)+'" fill="none" stroke="'+PINK+'" stroke-width="3.5"/>'+tx(X(1.25),Y(-2)-7,'totale: 2/r − 2',{s:13,f:PINK,a:'start'})+'</g>';
+  s+='<g class="zE"><circle cx="'+X(1)+'" cy="'+Y(0)+'" r="7" fill="'+ORG+'" stroke="#000" stroke-width="1.5"/>'+tx(X(1)+9,Y(0)-9,'r = 1',{s:14,f:ORG,a:'start'})+'</g>';
   root.append(legend([[YEL,'eccesso di Ann','dash'],[PUR,'eccesso di Bob','dash'],[PINK,'domanda in eccesso totale'],[ORG,'prezzo di equilibrio','dot']]));
   svgBox(root,W,H,s,'Domanda in eccesso di mele: Ann sempre meno 2, Bob 2 diviso r, totale 2 diviso r meno 2, che si annulla in r uguale 1','34rem');
 })();

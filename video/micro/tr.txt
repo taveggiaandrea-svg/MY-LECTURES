@@ -1476,9 +1476,6 @@
 'prezzo relativo delle mele r'
 'relative price of apples r'
 
-'equilibrio: r = 1'
-'equilibrium: r = 1'
-
 'totale: 2/r − 2'
 'total: 2/r − 2'
 
@@ -1643,3 +1640,9 @@
 
 '4ª'
 '4th'
+
+' a '
+' to '
+
+'; ma '
+'; but '

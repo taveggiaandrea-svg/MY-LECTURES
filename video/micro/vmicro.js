@@ -32,6 +32,34 @@ V.sideM=()=>{let c=V.stage;while(c.children.length===1&&c.firstElementChild.tagN
   const kids=[...c.children],area=s=>{const r=s.getBoundingClientRect();return r.width*r.height};let big=null,ba=0;
   kids.forEach(k=>{const ss=k.tagName.toLowerCase()==='svg'?[k]:[...k.querySelectorAll('svg')].filter(s=>!s.closest('.katex'));ss.forEach(s=>{const a=area(s);if(a>ba){ba=a;big=k}})});
   if(!big)throw new Error('sideM: nessun disegno');const right=document.createElement('div');right.className='vside';kids.forEach(k=>{if(k!==big)right.appendChild(k)});c.appendChild(right);c.classList.add('vsplit')};
+/* figure ferme: si costruiscono a pezzi seguendo la voce. sel è un selettore CSS dentro il palco o una funzione che
+   restituisce l'elemento o gli elementi; when sono secondi dall'inizio della battuta oppure un cue V.c(i) */
+const whenM=w=>typeof w==='object'?V._b.cues[w.cue]*V._b.audio+(w.dt||0):w;
+V.q=sel=>()=>typeof sel==='function'?[].concat(sel(V)).filter(Boolean):[...V.stage.querySelectorAll(sel)];
+V.hideQ=(...sels)=>sels.forEach(s=>V.setOp(V.q(s)(),0));
+V.opC=(sel,a,b,w,d)=>{let E=null;return V.tc(v=>{if(!E)E=V.q(sel)();V.setOp(E,v)},a,b,w,d||.8)};
+V.inC=(sel,w,d)=>V.opC(sel,0,1,w,d);
+/* barre che crescono: la larghezza finale è quella disegnata dalla figura (la init la porta a zero con V.zeroW) */
+V.zeroW=sel=>V.q(sel)().forEach(e=>{e._w=+e.getAttribute('width');e.setAttribute('width',0)});
+V.growC=(sel,i,w,d)=>{let E=null;return V.tc(v=>{if(!E)E=V.q(sel)()[i];E.setAttribute('width',(E._w*v).toFixed(1))},0,1,w,d||1.2)};
+/* un segno giallo (anello, o riquadro con o.box) che si stringe attorno a ciascun elemento indicato per guidare lo sguardo,
+   resta qualche secondo e svanisce prima della fine della battuta */
+V.markC=(sel,w,o)=>{o=o||{};let M=null,last='';return (u,t)=>{
+  if(u>=1){if(M&&M.length&&M[0].style.opacity!=='0'){M.forEach(c=>{c.style.opacity=0});return true}return false}
+  const t0=whenM(w);if(t<t0)return false;
+  if(!M){const E=V.q(sel)();if(!E.length)throw new Error('markC: elemento non trovato');
+    M=E.map(e=>{const svg=e.ownerSVGElement||e,b=e.getBBox(),c=document.createElementNS('http://www.w3.org/2000/svg',o.box?'rect':'circle');
+      c.setAttribute('fill','none');c.setAttribute('stroke',o.col||'#FFFF00');c.setAttribute('stroke-width',o.sw||3);c.style.pointerEvents='none';
+      c._b=b;c._r=o.r||Math.max(b.width,b.height)/2+9;if(o.box)c.setAttribute('rx',6);svg.appendChild(c);return c})}
+  const d=t-t0,h=Math.max(.5,Math.min(o.hold||3,V._b.dur-t0-1.1)),a=d<.45?V.ease(d/.45):d<.45+h?1:Math.max(0,1-(d-.45-h)/.45),g=1-V.ease(Math.min(1,d/.45));
+  const k=a.toFixed(3)+'|'+g.toFixed(3);if(k===last)return false;last=k;
+  M.forEach(c=>{const b=c._b;
+    if(o.box){const p=(o.pad||4)+14*g;c.setAttribute('x',(b.x-p).toFixed(1));c.setAttribute('y',(b.y-p).toFixed(1));c.setAttribute('width',(b.width+2*p).toFixed(1));c.setAttribute('height',(b.height+2*p).toFixed(1))}
+    else{c.setAttribute('cx',b.x+b.width/2);c.setAttribute('cy',b.y+b.height/2);c.setAttribute('r',(c._r*(1+.9*g)).toFixed(2))}
+    c.style.opacity=a});
+  return true}};
+V.ringC=V.markC;
+V.boxC=(sel,w,o)=>V.markC(sel,w,Object.assign({box:true},o||{}));
 const st=document.createElement('style');st.textContent=`
 #V .vsplit{display:grid!important;grid-template-columns:1fr 1.15fr;gap:0 28px;align-items:center;justify-items:center}
 #V .vsplit>.vside{display:flex;flex-direction:column;gap:14px;align-items:center;min-width:0;width:100%}

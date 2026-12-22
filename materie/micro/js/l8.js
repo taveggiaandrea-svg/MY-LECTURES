@@ -109,12 +109,12 @@ chase($('#mrs5'),true);
 (function(){
   const root=$('#hicks8'),pl=plane(26,[0,12,24],'Compensazione di Hicks dopo un aumento del prezzo del bene 2');
   const A=[6,6],B=[12,3],C=[6,1.5];
-  let s=pl.tri(1,4,24,GRN,.2)+pl.bline(1,1,12,GRAY,'stroke-dasharray="6 6"').replace('stroke-width="3"','stroke-width="2"')+
-    pl.bline(1,4,12,GRN).replace('stroke-width="3"','stroke-width="1.6"')+pl.bline(1,4,24,GRN)+
+  let s='<g class="vs3">'+pl.tri(1,4,24,GRN,.2)+'</g>'+pl.bline(1,1,12,GRAY,'stroke-dasharray="6 6"').replace('stroke-width="3"','stroke-width="2"')+
+    '<g class="vs1">'+pl.bline(1,4,12,GRN).replace('stroke-width="3"','stroke-width="1.6"')+'</g><g class="vs3">'+pl.bline(1,4,24,GRN)+'</g>'+
     '<path d="'+pl.path(hyp(36,26))+'" fill="none" stroke="'+BLUE+'" stroke-width="3"/>';
   const T=(p,t,dx,dy,c,a)=>'<text x="'+(pl.X(p[0])+dx)+'" y="'+(pl.Y(p[1])+dy)+'" font-size="14" text-anchor="'+(a||'start')+'" style="paint-order:stroke;stroke:#000;stroke-width:4px;fill:'+c+'">'+t+'</text>';
-  pl.svg.innerHTML=pl.defs+pl.clip(s)+pl.axes()+pl.dot(A,'#fff',8)+pl.dot(B,PINK,8)+pl.dot(C,PUR,7)+
-    T(A,'(6, 6)',12,-10,'#fff')+T(B,'(12, 3)',6,-14,PINK)+T([2.6,13.8],'utilità 36',8,0,BLUE);
+  pl.svg.innerHTML=pl.defs+pl.clip(s)+pl.axes()+pl.dot(A,'#fff',8)+'<g class="vs4">'+pl.dot(B,PINK,8)+'</g><g class="vs2">'+pl.dot(C,PUR,7)+'</g>'+
+    T(A,'(6, 6)',12,-10,'#fff')+'<g class="vs4">'+T(B,'(12, 3)',6,-14,PINK)+'</g>'+T([2.6,13.8],'utilità 36',8,0,BLUE);
   root.append(legend([[GRAY,'retta di partenza, prezzi (1, 1)','dash'],[GRN,'nuovi prezzi (1, 4): sottile con ricchezza 12, spessa con 24'],[BLUE,'curva di indifferenza di partenza'],['#fff','scelta di partenza','dot'],[PINK,'domanda compensata','dot'],[PUR,'domanda senza compensazione','dot']]),pl.svg);
 })();
 };

@@ -1,0 +1,71 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.898
+From that example comes a general rule. If someone buys a when they could have bought b,
+
+00:00:05.898 --> 00:00:09.631
+the choice reveals that, for them, a is at least as good as b.
+
+00:00:10.131 --> 00:00:15.117
+If b also cost less than their wealth, and goods are desirable, we conclude more:
+
+00:00:15.117 --> 00:00:16.840
+a is revealed better than b.
+
+00:00:17.340 --> 00:00:23.416
+A demand function satisfies the weak axiom of revealed preference if there are never two bundles
+
+00:00:23.416 --> 00:00:29.492
+such that a is revealed at least as good as b, and at the same time b is revealed better than a.
+
+00:00:31.100 --> 00:00:35.589
+Two budget sets with wealth ten: the green one with prices one and two,
+
+00:00:35.589 --> 00:00:40.520
+the purple one with prices two and one. Bundle a is chosen from the green set,
+
+00:00:40.520 --> 00:00:41.911
+b from the purple one.
+
+00:00:42.411 --> 00:00:48.231
+At green prices b costs six and a half, less than ten: a is revealed better than b.
+
+00:00:48.231 --> 00:00:53.420
+At purple prices a also costs six and a half: b is revealed better than a.
+
+00:00:53.420 --> 00:00:55.313
+The weak axiom is violated.
+
+00:00:55.813 --> 00:01:01.339
+Slide a along its line, to six and two. Now a was not affordable when b was chosen,
+
+00:01:01.339 --> 00:01:05.466
+and the choice of b reveals nothing about a. No contradiction.
+
+00:01:07.067 --> 00:01:13.286
+The slides write the same axiom with prices and wealth: if at prices p and wealth w you choose
+
+00:01:13.286 --> 00:01:18.314
+a bundle while the bundle chosen at p prime and w prime was also affordable,
+
+00:01:18.314 --> 00:01:23.342
+then at p prime and w prime your first bundle must not have been affordable.
+
+00:01:23.342 --> 00:01:27.312
+Otherwise, to be consistent, you would have chosen it again.
+
+00:01:28.900 --> 00:01:34.844
+The same two budget sets, in five situations. The axiom is violated only when each of the two
+
+00:01:34.844 --> 00:01:39.766
+bundles was affordable in the budget set from which the other one was chosen.
+
+00:01:40.266 --> 00:01:46.032
+Every demand function rationalized by a monotone preference satisfies the weak axiom.
+
+00:01:46.032 --> 00:01:50.916
+The converse does not hold: the weak axiom is necessary, not sufficient.
+
+00:01:50.916 --> 00:01:55.665
+The sufficient condition, the strong axiom, is not part of the course.
+

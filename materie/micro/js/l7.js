@@ -87,7 +87,7 @@ INIT[7]=function(){
   /* sinistra: prezzi (1,1), ricchezza 6, 10, 14 */
   (function(){const m=mini(15,280);let s='';
     [6,10,14].forEach(w=>{s+=m.bl(1,1,w,GRN,2)});
-    s+=m.spline([[0,0],[2.4,1],[4,2],[5.5,4.5]],BLUE)+m.spline([[5.5,4.5],[5.2,7],[4.5,9.5]],RED,3.4);
+    s+=m.spline([[0,0],[2.4,1],[4,2],[5.5,4.5]],BLUE)+'<g class="vr1">'+m.spline([[5.5,4.5],[5.2,7],[4.5,9.5]],RED,3.4)+'</g>';
     [[4,2,'w'],[5.5,4.5,'w′'],[4.5,9.5,'w″']].forEach(q=>{s+=m.dot(q,PINK)+m.lab(q,q[2],10,-6)});
     s+=m.lab([6.1,7.6],'bene 1 inferiore',0,0,RED,13);
     cell(duo,'La ricchezza sale: '+K('\\wl \\lt \\wl\' \\lt \\wl\'\''),m.axes()+s,m.S,m.H,'Tre rette di bilancio parallele e il sentiero di espansione della ricchezza che piega verso sinistra nell\'ultimo tratto',
@@ -96,7 +96,7 @@ INIT[7]=function(){
   /* destra: w=10, p1=1, p2 = 2, 1,25, 0,8 */
   (function(){const m=mini(14,280);let s='';
     [2,1.25,0.8].forEach(p=>{s+=m.bl(1,p,10,GRN,2)});
-    s+=m.spline([[9,0.4],[6,2],[3.75,5]],BLUE)+m.spline([[3.75,5],[5.2,4.8],[6.8,4]],RED,3.4);
+    s+=m.spline([[9,0.4],[6,2],[3.75,5]],BLUE)+'<g class="vr2">'+m.spline([[3.75,5],[5.2,4.8],[6.8,4]],RED,3.4)+'</g>';
     [[6,2],[3.75,5],[6.8,4]].forEach(q=>{s+=m.dot(q,PINK)});
     s+=m.lab([0.9,4.55],'p₂',4,-7,ORG,14)+m.lab([0.9,7.28],'p₂′',4,-7,ORG,14)+m.lab([0.9,11.4],'p₂″',4,-7,ORG,14);
     s+=m.lab([3.75,5],'x₂ = 5',8,-10,'#fff',13)+m.lab([6.8,4],'x₂ = 4',10,2,'#fff',13)+m.lab([6,2],'x₂ = 2',-10,16,'#fff',13,'end');
@@ -174,11 +174,11 @@ INIT[7]=function(){
 (function(){
   const root=$('#slut7'),pl=plane(20,[0,10,20],'Aumento del prezzo del bene 1 con ricchezza compensata: la nuova retta passa per il vecchio paniere a');
   const a=[6,6],b=[4.5,9];
-  let s=pl.tri(2,1,18,GRN)+pl.bline(1,1,12,GRAY,'stroke-dasharray="6 6"').replace('stroke-width="3"','stroke-width="2"')+pl.bline(2,1,18,GRN);
-  s+='<line x1="'+pl.X(6)+'" y1="'+pl.Y(6)+'" x2="'+pl.X(9)+'" y2="'+pl.Y(0)+'" stroke="'+RED+'" stroke-width="5" stroke-linecap="round"/>';
-  pl.svg.innerHTML=pl.defs+pl.clip(s)+pl.axes()+pl.dot(a,'#fff',9)+pl.lab(a,'a',14,4)+pl.dot(b,PINK,8)+pl.lab(b,'b',14,-8,PINK)+
+  let s='<g class="vs1">'+pl.tri(2,1,18,GRN)+'</g>'+pl.bline(1,1,12,GRAY,'stroke-dasharray="6 6"').replace('stroke-width="3"','stroke-width="2"')+'<g class="vs1">'+pl.bline(2,1,18,GRN)+'</g>';
+  s+='<line class="vs2" x1="'+pl.X(6)+'" y1="'+pl.Y(6)+'" x2="'+pl.X(9)+'" y2="'+pl.Y(0)+'" stroke="'+RED+'" stroke-width="5" stroke-linecap="round"/>';
+  pl.svg.innerHTML=pl.defs+pl.clip(s)+pl.axes()+pl.dot(a,'#fff',9)+pl.lab(a,'a',14,4)+'<g class="vs3">'+pl.dot(b,PINK,8)+pl.lab(b,'b',14,-8,PINK)+'</g>'+
      '<text class="g" x="'+(pl.X(12)+7)+'" y="'+(pl.Y(0)-8)+'" font-size="13" text-anchor="start" style="paint-order:stroke;stroke:#000;stroke-width:4px">prima</text>'+
-    '<text x="'+(pl.X(2.2)+8)+'" y="'+(pl.Y(13.6))+'" font-size="13" style="fill:'+GRN+';paint-order:stroke;stroke:#000;stroke-width:4px">dopo, compensata</text>';
+    '<text class="vs1" x="'+(pl.X(2.2)+8)+'" y="'+(pl.Y(13.6))+'" font-size="13" style="fill:'+GRN+';paint-order:stroke;stroke:#000;stroke-width:4px">dopo, compensata</text>';
   root.append(legend([[GRAY,'retta di bilancio di partenza','dash'],[GRN,'bilancio compensato','box'],['#fff','vecchia scelta a','dot'],[PINK,'nuova scelta b','dot'],[RED,'tratto vietato dall\'assioma debole']]),pl.svg);
 })();
 /* Beatty e Crawford: quote che superano il test e insiemi annidati */
@@ -186,7 +186,7 @@ INIT[7]=function(){
   const root=$('#bc7');
   const W=520,rows=[['famiglie vere',95.7,'95,7%',PINK],['famiglie simulate, scelte a caso',91.2,'circa 91%',GRAY]];
   let s='';rows.forEach((r,k)=>{const y=14+k*52;
-    s+=tx(0,y+12,r[0],{a:'start',s:14,f:'#fff'})+'<rect x="0" y="'+(y+20)+'" width="'+(W-90)+'" height="16" fill="#1c1c1c"/><rect x="0" y="'+(y+20)+'" width="'+((W-90)*r[1]/100).toFixed(1)+'" height="16" fill="'+r[3]+'"/>'+tx(W-80,y+34,r[2],{a:'start',s:15,f:'#fff'})});
+    s+=tx(0,y+12,r[0],{a:'start',s:14,f:'#fff'})+'<rect x="0" y="'+(y+20)+'" width="'+(W-90)+'" height="16" fill="#1c1c1c"/><rect class="vbar" x="0" y="'+(y+20)+'" width="'+((W-90)*r[1]/100).toFixed(1)+'" height="16" fill="'+r[3]+'"/><g class="vpct">'+tx(W-80,y+34,r[2],{a:'start',s:15,f:'#fff'})+'</g>'});
   svgBox(root,W,116,s,'Quota di famiglie che supera il test di razionalità: 95,7 per cento delle famiglie vere, circa 91 per cento di quelle simulate','32rem');
   const duo=el('div','duo');root.append(legend([[GRN,'primo bilancio','box'],[PUR,'secondo bilancio','box'],['#fff','scelte','dot']]),duo);
   (function(){const m=mini(11,240);

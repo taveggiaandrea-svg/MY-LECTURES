@@ -43,7 +43,8 @@ def build_micro_video():
     """La pagina di Microeconomia da filmare: le lezioni con il video in lavorazione, figure in inglese, numeri con il punto,
     e gli aiuti che il palco usa (video/micro/expose.js) esposti in window.__ML. Non è pubblicata: sta in video/.work/site/."""
     sys.path.insert(0, REPO); import build as B
-    B.SITE = SITE
+    tmp = WORK + '/site-tmp'; shutil.rmtree(tmp, ignore_errors=True); os.makedirs(tmp)
+    B.SITE = tmp  # si costruisce a parte e poi si sostituisce file per file (vedi in fondo)
     if not os.path.isdir(SITE + '/assets'):
         shutil.copytree(REPO + '/site/assets', SITE + '/assets')
     shutil.copyfile(REPO + '/shared/style.css', SITE + '/assets/style.css')  # sempre lo stile attuale del sito
@@ -61,7 +62,7 @@ def build_micro_video():
     if miss: print('  tr.txt: %d voci non trovate nel sorgente, per esempio %s' % (len(miss), miss[0][:80]))
     meta = dict(json.load(open(REPO + '/materie/micro/materia.json', encoding='utf-8')), lingua='en')
     B.build_page('micro', meta, src, 'micro-video', '../', 'en', [])
-    p = SITE + '/micro-video/app.js'; js = open(p, encoding='utf-8').read()
+    p = tmp + '/micro-video/app.js'; js = open(p, encoding='utf-8').read()
     for a, b in (("const fmt=v=>String(Math.round(v*100)/100).replace('-','−').replace('.',',');", "const fmt=v=>String(Math.round(v*100)/100).replace('-','−');"),
                  ("const tn=v=>String(Math.round(v*100)/100).replace('.','{,}');", "const tn=v=>String(Math.round(v*100)/100);")):
         if a not in js: raise SystemExit('build_micro_video: non trovo in core.js ' + a)
@@ -74,6 +75,9 @@ def build_micro_video():
     k = js.rstrip().rfind('})();')
     js = js[:k] + open(ROOT + '/micro/expose.js', encoding='utf-8').read() + '\n})();\n'
     open(p, 'w', encoding='utf-8').write(js)
+    # os.replace è atomico: una ripresa in corso che ricarica la pagina non legge mai un file scritto a metà
+    dst = SITE + '/micro-video'; os.makedirs(dst, exist_ok=True)
+    for f in os.listdir(tmp + '/micro-video'): os.replace(tmp + '/micro-video/' + f, dst + '/' + f)
 
 def wav_path(text):
     h = hashlib.sha1(('%s|%s|%s' % (VOICE, SPEED, text)).encode()).hexdigest()[:16]
@@ -336,7 +340,7 @@ def cmd_publish(n):
 if __name__ == '__main__':
     cmd = sys.argv[1]; n = sys.argv[2]; rest = sys.argv[3:]
     if cmd in ('script', 'still', 'stills', 'film'):
-        if SUBJ == 'micro': build_micro_video()
+        if SUBJ == 'micro' and not os.environ.get('NOBUILD'): build_micro_video()  # NOBUILD=1: usa la copia già costruita (per esempio mentre un'altra ripresa è in corso)
         threading.Thread(target=serve, daemon=True).start()
     if cmd == 'script': asyncio.run(cmd_script(n))
     elif cmd == 'tts': cmd_tts(n)

@@ -1,0 +1,59 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.802
+The weak axiom has consequences for how demand reacts to prices, but only for a special kind of
+
+00:00:06.802 --> 00:00:11.959
+change. When a price goes up, two things happen at once: relative costs change,
+
+00:00:11.959 --> 00:00:13.852
+and the consumer gets poorer.
+
+00:00:14.352 --> 00:00:20.720
+To isolate the first, give back exactly the wealth needed to buy the old bundle at the new prices.
+
+00:00:20.720 --> 00:00:22.864
+This is the Slutsky compensation.
+
+00:00:24.467 --> 00:00:30.568
+A consumer who spends half the wealth on each good, with prices one and one and wealth twelve,
+
+00:00:30.568 --> 00:00:36.605
+chooses a, six and six. The price of good one goes up to two, and wealth goes up to two times
+
+00:00:36.605 --> 00:00:38.098
+six plus six, eighteen.
+
+00:00:38.598 --> 00:00:44.388
+The new line passes through a, and it is steeper. The red stretch of the new line lies inside
+
+00:00:44.388 --> 00:00:49.805
+the old budget set. A bundle chosen there would have been affordable when a was chosen,
+
+00:00:49.805 --> 00:00:53.105
+while a is affordable now: the weak axiom forbids it.
+
+00:00:53.604 --> 00:00:57.831
+So the new choice lies to the left of a: here b, four and a half and nine.
+
+00:00:57.831 --> 00:00:59.945
+Less of the good whose price went up.
+
+00:01:01.533 --> 00:01:07.926
+For a demand that is homogeneous and satisfies Walras’ law, the weak axiom is equivalent to this:
+
+00:01:07.926 --> 00:01:13.329
+after every compensated change, prices and quantities move in opposite directions.
+
+00:01:13.829 --> 00:01:19.485
+In the picture, delta p is one and zero, and delta x is minus one and a half and three:
+
+00:01:19.485 --> 00:01:21.825
+the product is minus one and a half.
+
+00:01:22.325 --> 00:01:26.967
+And the law of demand without compensation? The weak axiom is not enough.
+
+00:01:26.967 --> 00:01:33.580
+Take away the compensation and impoverishment comes back into play: that is where Giffen goods are born.
+

@@ -1,0 +1,71 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.425
+A demand function has three inputs: two prices and the wealth. To study it,
+
+00:00:05.425 --> 00:00:11.923
+we move one at a time and keep the others fixed. This way of reasoning is called comparative statics.
+
+00:00:12.423 --> 00:00:18.915
+Three slices of the same demand. With p two and w fixed, the quantity of good one as its price
+
+00:00:18.915 --> 00:00:25.338
+changes is its regular demand. The quantity of good two as p one changes is the cross demand.
+
+00:00:25.338 --> 00:00:30.310
+With prices fixed, the quantity as wealth changes is the Engel function.
+
+00:00:30.810 --> 00:00:36.183
+For the consumer who spends half the wealth on each good, raise the price of good one from two
+
+00:00:36.183 --> 00:00:40.871
+to three: the point slides down the regular demand, while good two does not react.
+
+00:00:41.372 --> 00:00:46.078
+Raise the wealth from twelve to eighteen: the Engel function is a line going up.
+
+00:00:49.467 --> 00:00:54.872
+The wealth effect on good i is the derivative of its demand with respect to w.
+
+00:00:54.872 --> 00:01:00.070
+The good is normal where it is non-negative, inferior where it is negative.
+
+00:01:00.570 --> 00:01:06.912
+Normal is reasonable for large aggregates, such as food or housing. Much less for a specific good:
+
+00:01:06.912 --> 00:01:11.184
+of a certain pair of cheap shoes, you buy fewer when you get rich.
+
+00:01:11.683 --> 00:01:16.134
+You would expect a price and its quantity to move in opposite directions:
+
+00:01:16.134 --> 00:01:22.599
+the law of demand. It is not guaranteed. A good is Giffen where its demand goes up when its price goes up.
+
+00:01:24.200 --> 00:01:30.676
+In the first picture, prices are fixed and wealth rises: the chosen bundles trace the wealth expansion
+
+00:01:30.676 --> 00:01:35.247
+path. In its last stretch it bends left, and there good one is inferior.
+
+00:01:35.747 --> 00:01:40.617
+In the second, wealth and p one are fixed and p two falls: the line rotates,
+
+00:01:40.617 --> 00:01:46.127
+and the chosen bundles trace the offer curve. In the last stretch good two costs less,
+
+00:01:46.127 --> 00:01:51.125
+yet less of it is bought, from five to four. These two curves are qualitative,
+
+00:01:51.125 --> 00:01:52.663
+redrawn from the slides.
+
+00:01:53.163 --> 00:01:59.354
+The classic story is about potatoes. A poor consumer eats many, because they are the cheapest
+
+00:01:59.354 --> 00:02:04.480
+way not to be hungry. If the price of potatoes falls, he is in effect richer:
+
+00:02:04.480 --> 00:02:10.538
+he can afford better food, and buys fewer potatoes. Wealth is involved, not only the price.
+
