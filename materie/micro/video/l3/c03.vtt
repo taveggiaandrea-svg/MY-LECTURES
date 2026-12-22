@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.202
+Take three prizes, with a better than b and b better than c, and mix the best and the worst.
+
+00:00:06.202 --> 00:00:11.926
+With all the weight on a, the mixture is better than b. With all the weight on c, it is worse.
+
+00:00:12.426 --> 00:00:17.551
+Moving the weight smoothly from one extreme to the other, somewhere we should meet a point of
+
+00:00:17.551 --> 00:00:19.369
+indifference. That is continuity.
+
+00:00:19.869 --> 00:00:26.060
+Said another way: small changes in the probabilities do not suddenly flip the order between two lotteries.
+
+00:00:27.667 --> 00:00:32.341
+The segment holds all the mixtures of a and c: c alone at the left end,
+
+00:00:32.341 --> 00:00:38.661
+a alone at the right. The point is the mixture with weight alpha on a, compared with b for sure.
+
+00:00:39.161 --> 00:00:44.343
+For this person, with low weights the mixture is worse than b. With high weights it is better.
+
+00:00:48.161 --> 00:00:54.021
+And at zero point six she is exactly indifferent: that is the point continuity promises.
+
+00:00:54.521 --> 00:00:59.308
+Now the pessimist. As long as c can come out, even with a tiny probability,
+
+00:00:59.308 --> 00:01:05.307
+for her the mixture is worth as much as c. She jumps from worse to better without ever passing
+
+00:01:05.307 --> 00:01:08.116
+through indifference: she is not continuous.
+

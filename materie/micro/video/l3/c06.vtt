@@ -1,0 +1,74 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.394
+Back to the two questions from the beginning. These are the answers of almost eight thousand students,
+
+00:00:06.394 --> 00:00:08.893
+collected online by the authors of the book.
+
+00:00:09.393 --> 00:00:15.480
+The most common pair: the riskier option in the first question, and the sure three thousand in the second.
+
+00:00:17.067 --> 00:00:22.508
+Now notice that the first left lottery is the second left lottery, mixed with three quarters of
+
+00:00:22.508 --> 00:00:26.174
+probability of winning nothing. And the same holds on the right.
+
+00:00:26.674 --> 00:00:32.509
+So, by independence, whoever prefers the risky option in the second question must prefer it in
+
+00:00:32.509 --> 00:00:34.930
+the first too, and the other way round.
+
+00:00:36.533 --> 00:00:42.116
+You can see it with numbers. Fix v of zero at zero and v of four thousand at one,
+
+00:00:42.116 --> 00:00:44.114
+and move v of three thousand.
+
+00:00:44.614 --> 00:00:49.783
+Whatever value you choose, the two comparisons flip at the same point: zero point eight.
+
+00:00:53.614 --> 00:00:58.375
+Among those with a strict preference, only those who answer left and left,
+
+00:00:58.375 --> 00:01:03.651
+or right and right, can be described by expected utility: about fifty-one percent.
+
+00:01:03.651 --> 00:01:09.891
+The most common pair, left then right, clashes with the theory. This clash is the Allais paradox.
+
+00:01:11.500 --> 00:01:17.240
+The experiment is named after the economist Maurice Allais. In his original version the prizes
+
+00:01:17.240 --> 00:01:20.537
+were two and a half million, half a million, and zero.
+
+00:01:21.037 --> 00:01:27.026
+The most common choices are the sure half million in the first pair, and the riskier lottery in
+
+00:01:27.026 --> 00:01:33.142
+the second. Yet between the two pairs, in both lotteries, the same slice of zero point eight nine
+
+00:01:33.142 --> 00:01:38.059
+moves from half a million to zero. The common part changes, the rest does not.
+
+00:01:39.667 --> 00:01:44.918
+Is whoever chooses this way rational? Yes, in the sense of the first two lessons:
+
+00:01:44.918 --> 00:01:49.975
+it is a preference like any other. Is it consistent with expected utility? No.
+
+00:01:50.475 --> 00:01:55.904
+One can react in four ways. Say that whoever answers this way should correct themselves.
+
+00:01:55.904 --> 00:02:00.963
+Say that it matters little, since it concerns probabilities close to zero and one.
+
+00:02:00.963 --> 00:02:07.071
+Change the objects of choice, as regret theory does. Or keep the lotteries and replace independence
+
+00:02:07.071 --> 00:02:08.429
+with something weaker.
+

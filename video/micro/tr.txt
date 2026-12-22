@@ -705,3 +705,18 @@
 
 'Da '
 'From '
+
+'L₁ e L₂'
+'L₁ and L₂'
+
+'L₁ e R₂'
+'L₁ and R₂'
+
+'R₁ e L₂'
+'R₁ and L₂'
+
+'R₁ e R₂'
+'R₁ and R₂'
+
+' (tu)'
+' (you)'

@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.950
+Here are three people. The pessimist has a strict ranking of the prizes,
+
+00:00:04.950 --> 00:00:08.635
+and judges each lottery by the worst prize that can come out.
+
+00:00:09.135 --> 00:00:15.407
+The second splits the prizes into good and bad, and only looks at the total probability of getting a good one.
+
+00:00:15.907 --> 00:00:21.655
+The third does not care which prize comes out. She just wants to prepare for as few possibilities
+
+00:00:21.655 --> 00:00:25.388
+as she can: she prefers the lottery with fewer possible prizes.
+
+00:00:27.000 --> 00:00:33.387
+In the triangle the prizes are ranked: a above b, and b above c. The good prizes are a and b.
+
+00:00:33.387 --> 00:00:37.919
+The table says how each person compares the two lotteries p and q.
+
+00:00:38.419 --> 00:00:44.453
+Move q towards c. The pessimist now sees c as the worst prize of q, and prefers p.
+
+00:00:44.453 --> 00:00:49.163
+The good and bad person sees fewer good prizes in q, and agrees.
+
+00:00:49.663 --> 00:00:54.581
+The verdicts can also go in opposite directions. With prizes of one hundred,
+
+00:00:54.581 --> 00:01:00.665
+ten and one dollars, where only one hundred is good, the pessimist and the good and bad person
+
+00:01:00.665 --> 00:01:03.577
+rank the same two lotteries the opposite way.
+

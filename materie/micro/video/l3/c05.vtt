@@ -1,0 +1,71 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.033
+Here is the kind of preference most used in economics. The person attaches a number,
+
+00:00:06.033 --> 00:00:10.948
+v of z, to each prize, and judges a lottery by the average of those numbers,
+
+00:00:10.948 --> 00:00:12.888
+weighted by the probabilities.
+
+00:00:13.388 --> 00:00:17.858
+The function v is called the Bernoulli function. Notice the two levels:
+
+00:00:17.858 --> 00:00:22.139
+v gives numbers to the prizes, and U gives numbers to the lotteries.
+
+00:00:23.733 --> 00:00:30.058
+The same triangle, with v of a equal to one, v of c equal to zero, and v of b to be chosen.
+
+00:00:30.058 --> 00:00:36.799
+The yellow lines join lotteries with the same expected utility. They are parallel straight lines,
+
+00:00:36.799 --> 00:00:39.648
+because U is linear in the probabilities.
+
+00:00:40.148 --> 00:00:42.675
+Change v of b and they all turn together.
+
+00:00:47.148 --> 00:00:53.111
+Look at the thickest line, the one that starts from the corner b. It reaches the side between
+
+00:00:53.111 --> 00:00:59.395
+a and c exactly at the mixture that is indifferent to b for sure: the mixture continuity promises,
+
+00:00:59.395 --> 00:01:00.933
+with weight v of b on a.
+
+00:01:02.533 --> 00:01:08.897
+In fact the two properties and expected utility are the same thing. A preference consistent with
+
+00:01:08.897 --> 00:01:12.542
+expected utility satisfies continuity and independence.
+
+00:01:13.042 --> 00:01:19.661
+And conversely, with finitely many prizes, every preference over lotteries that satisfies continuity
+
+00:01:19.661 --> 00:01:23.169
+and independence is consistent with expected utility.
+
+00:01:23.669 --> 00:01:28.756
+How unique is v? Less than the utility of lesson one, but not completely.
+
+00:01:28.756 --> 00:01:34.400
+Any k times v plus h, with k positive, works just as well, and nothing else does.
+
+00:01:34.400 --> 00:01:38.511
+An arbitrary increasing transformation is no longer enough.
+
+00:01:40.100 --> 00:01:45.148
+Why is expected utility so widely used? For two reasons. One is technical:
+
+00:01:45.148 --> 00:01:49.582
+with it the calculations are easy, without it they are very hard.
+
+00:01:50.082 --> 00:01:55.307
+The other is normative. Reasoning systematically about risky alternatives is hard,
+
+00:01:55.307 --> 00:02:01.170
+and whoever thinks their choices should respect independence can use the theorem as a guide.
+

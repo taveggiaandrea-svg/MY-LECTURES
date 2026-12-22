@@ -27,7 +27,15 @@ V.slEl=match=>{if(typeof match==='string'&&match[0]==='#')return V.stage.querySe
 V.setSl=(match,v)=>{const i=V.slEl(match),st=+i.step||1,q=Math.round((v-+i.min)/st)*st+ +i.min;if(+i.value!==+q.toFixed(6)){i.value=q;i.dispatchEvent(new Event('input',{bubbles:true}))}};
 V.sld=(match,a,b,u0,u1)=>V.tw(v=>V.setSl(match,v),a,b,u0,u1);
 V.sldC=(match,a,b,w,d)=>V.tc(v=>V.setSl(match,v),a,b,w,d);
+/* figura alta: il disegno più grande a sinistra, tutto il resto (comandi, legenda, testo) in colonna a destra */
+V.sideM=()=>{let c=V.stage;while(c.children.length===1&&c.firstElementChild.tagName==='DIV')c=c.firstElementChild;
+  const kids=[...c.children],area=s=>{const r=s.getBoundingClientRect();return r.width*r.height};let big=null,ba=0;
+  kids.forEach(k=>{const ss=k.tagName.toLowerCase()==='svg'?[k]:[...k.querySelectorAll('svg')].filter(s=>!s.closest('.katex'));ss.forEach(s=>{const a=area(s);if(a>ba){ba=a;big=k}})});
+  if(!big)throw new Error('sideM: nessun disegno');const right=document.createElement('div');right.className='vside';kids.forEach(k=>{if(k!==big)right.appendChild(k)});c.appendChild(right);c.classList.add('vsplit')};
 const st=document.createElement('style');st.textContent=`
+#V .vsplit{display:grid!important;grid-template-columns:1fr 1.15fr;gap:0 28px;align-items:center;justify-items:center}
+#V .vsplit>.vside{display:flex;flex-direction:column;gap:14px;align-items:center;min-width:0;width:100%}
+#V .vsplit>.vside .ctl{flex-wrap:wrap;justify-content:center}
 #V .stage.vpage{gap:14px}
 #V .stage.vpage .out{font-size:1.02rem;line-height:1.55;min-height:0}
 #V .vpage .legend{font-size:.95rem}

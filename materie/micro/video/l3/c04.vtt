@@ -1,0 +1,59 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.855
+To state the second property we need one more idea: uncertainty in two stages.
+
+00:00:05.855 --> 00:00:13.130
+First we draw which lottery to play, then we play it. The overall result is again a lottery over the prizes.
+
+00:00:13.630 --> 00:00:19.537
+Here the prizes are a win, a draw and a loss. The third bar is the compound lottery:
+
+00:00:19.537 --> 00:00:26.359
+alpha times p, plus one minus alpha times q. Each probability is the weighted average of the two.
+
+00:00:27.967 --> 00:00:33.780
+Now the property. If we mix two lotteries with the same third one, the order between the two mixtures
+
+00:00:33.780 --> 00:00:36.600
+should not depend on which third lottery we used.
+
+00:00:37.100 --> 00:00:42.203
+Think of a coin. Heads, you play p in one case and q in the other. Tails,
+
+00:00:42.203 --> 00:00:48.704
+you play r in both. With tails the two mixtures are identical, so only the comparison between
+
+00:00:48.704 --> 00:00:50.242
+p and q should decide.
+
+00:00:50.742 --> 00:00:55.214
+Why should r be irrelevant? Because you do not consume it together with p:
+
+00:00:55.214 --> 00:01:00.955
+you get it instead of p. With baskets of goods it is different: how much you like sugar depends
+
+00:01:00.955 --> 00:01:04.883
+on how much coffee you have. Here one outcome excludes the other.
+
+00:01:06.467 --> 00:01:12.711
+Who among our three people respects it? Not the pessimist: give her a with probability zero point
+
+00:01:12.711 --> 00:01:18.505
+six and b otherwise, against b for sure. Independence wants the first one strictly better.
+
+00:01:18.505 --> 00:01:22.110
+For her they are the same: the worst prize is b in both.
+
+00:01:22.610 --> 00:01:27.955
+Not the person who wants fewer outcomes: for her, a and b for sure are equally good,
+
+00:01:27.955 --> 00:01:31.646
+yet a fifty-fifty mix of the two is worse than b for sure.
+
+00:01:32.145 --> 00:01:38.978
+The good and bad person does. Replacing one prize changes her probability of a good prize in proportion,
+
+00:01:38.978 --> 00:01:41.344
+so the two comparisons always agree.
+

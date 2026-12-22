@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.410
+We start from a set of prizes. A lottery says with what probability each prize is won.
+
+00:00:06.410 --> 00:00:14.043
+We write it like this: prize z one with probability alpha one, prize z two with probability alpha two, and so on.
+
+00:00:14.543 --> 00:00:19.191
+A lottery that gives the prize z for sure is written z in square brackets.
+
+00:00:19.191 --> 00:00:22.458
+Nothing about it is random: it is called degenerate.
+
+00:00:24.067 --> 00:00:29.997
+With three prizes, a lottery is a point of a triangle. The corners are the three sure prizes,
+
+00:00:29.997 --> 00:00:34.206
+and the closer a point is to a corner, the more likely that prize.
+
+00:00:34.706 --> 00:00:40.591
+Move the lottery p towards a. The probability of a grows. Now onto the bottom side:
+
+00:00:40.591 --> 00:00:45.200
+there, the prize of the opposite corner, a, has probability zero.
+
+00:00:45.700 --> 00:00:51.447
+This is the picture we will use for the whole lesson. From the point of view of lesson one nothing
+
+00:00:51.447 --> 00:00:57.312
+has changed: the alternatives are now the lotteries, and we look for preference relations over them.
+
+00:00:58.900 --> 00:01:03.247
+Comparing lotteries is not trivial. Which of these three would you take?
+
+00:01:03.247 --> 00:01:09.284
+Each bar has length one, and the width of each piece is the probability of the prize written inside.
+
+00:01:09.784 --> 00:01:14.758
+The third has the highest expected value, but also the most possible outcomes.
+
+00:01:14.758 --> 00:01:18.839
+The second has more than a one in four chance of giving nothing.
+
