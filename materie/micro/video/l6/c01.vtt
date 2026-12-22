@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.109
+There are two goods. An alternative is a pair of non-negative numbers, x one and x two,
+
+00:00:06.109 --> 00:00:09.085
+the quantity of each good. We call it a bundle.
+
+00:00:09.585 --> 00:00:13.731
+The set of alternatives is the whole quadrant of non-negative pairs.
+
+00:00:14.231 --> 00:00:19.047
+The goods can be tables, potatoes, money or free time; or, more abstractly,
+
+00:00:19.047 --> 00:00:24.248
+two things the consumer cares about, such as the attention given to two projects.
+
+00:00:24.248 --> 00:00:30.219
+Quantities are treated as continuous for convenience, and there are two goods only so that we
+
+00:00:30.219 --> 00:00:33.879
+can draw: almost every result holds with a million goods.
+
+00:00:35.467 --> 00:00:41.238
+Bundles can be added, and multiplied by a number. One operation will matter a lot:
+
+00:00:41.238 --> 00:00:49.122
+given two bundles x and y and a number lambda between zero and one, the bundle lambda x plus one minus lambda y.
+
+00:00:49.622 --> 00:00:56.340
+With lambda equal to one it coincides with x. With lambda equal to zero it coincides with y.
+
+00:00:57.622 --> 00:01:04.618
+In between, it slides along the segment that joins them. With lambda one half it is the midpoint: ten and ten.
+

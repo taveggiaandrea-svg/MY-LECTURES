@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.456
+The first property says that goods are, indeed, goods. Having at least as much of both never makes
+
+00:00:06.456 --> 00:00:10.460
+you worse off, and having more of both always makes you better off.
+
+00:00:10.960 --> 00:00:17.074
+For example, three and seven is preferred to two and six. Against three and five it can be preferred
+
+00:00:17.074 --> 00:00:18.908
+or indifferent, but not worse.
+
+00:00:19.409 --> 00:00:24.403
+A preference is strongly monotone if having more of one good, and no less of the other,
+
+00:00:24.403 --> 00:00:26.469
+is enough to be strictly better off.
+
+00:00:28.067 --> 00:00:34.050
+The same map, with one more element. The dashed rectangle contains the bundles with more of both
+
+00:00:34.050 --> 00:00:39.722
+goods than a. If the preference is monotone, the whole rectangle lies inside the blue area.
+
+00:00:40.222 --> 00:00:45.872
+For the ideal bundle it does not: beyond the ideal, having more takes you further away.
+
+00:00:45.872 --> 00:00:49.249
+Of the six, it is the only one that is not monotone.
+
+00:00:49.750 --> 00:00:55.513
+Many of the others are monotone but not strongly. For someone who wants the two goods in equal
+
+00:00:55.513 --> 00:00:59.560
+amounts, an extra right shoe without the left one changes nothing.
+
+00:01:00.059 --> 00:01:05.939
+And what if a commodity is a bad, like pollution? Just redefine it: measure the consumption of
+
+00:01:05.939 --> 00:01:08.692
+clean air instead, and monotonicity is back.
+

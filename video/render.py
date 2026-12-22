@@ -34,7 +34,10 @@ MICRO_HTML = [('>Nessuna violazione<', '>No violation<'), ('>Almeno una<', '>At 
               ('>Scelgono A su B<', '>Choose A over B<'), ('>Scelgono D su C<', '>Choose D over C<'), ('>Bianco<', '>White<'), ('>Rosso<', '>Red<'),
               ('>Verde<', '>Green<'), ('>Giallo<', '>Yellow<'), ('>Nero<', '>Black<')]
 
-MICRO_LESSONS = [1, 2, 3, 4, 5]  # lezioni con le figure tradotte in video/micro/tr.txt
+CORE_EN = [('font-size="14" text-anchor="middle">quantità del bene 1</text>', 'font-size="14" text-anchor="middle">quantity of good 1</text>'),
+           (')">quantità del bene 2</text>', ')">quantity of good 2</text>'), ("lx||'bene 1'", "lx||'good 1'"), ("ly||'bene 2'", "ly||'good 2'")]
+
+MICRO_LESSONS = list(range(1, 13))  # lezioni con le figure tradotte in video/micro/tr.txt
 
 def build_micro_video():
     """La pagina di Microeconomia da filmare: le lezioni con il video in lavorazione, figure in inglese, numeri con il punto,
@@ -61,6 +64,9 @@ def build_micro_video():
     p = SITE + '/micro-video/app.js'; js = open(p, encoding='utf-8').read()
     for a, b in (("const fmt=v=>String(Math.round(v*100)/100).replace('-','−').replace('.',',');", "const fmt=v=>String(Math.round(v*100)/100).replace('-','−');"),
                  ("const tn=v=>String(Math.round(v*100)/100).replace('.','{,}');", "const tn=v=>String(Math.round(v*100)/100);")):
+        if a not in js: raise SystemExit('build_micro_video: non trovo in core.js ' + a)
+        js = js.replace(a, b)
+    for a, b in CORE_EN:  # scritte italiane disegnate da shared/core.js (assi del piano dei panieri)
         if a not in js: raise SystemExit('build_micro_video: non trovo in core.js ' + a)
         js = js.replace(a, b)
     tg = open(REPO + '/shared/topgrid.js', encoding='utf-8').read()

@@ -379,7 +379,7 @@ const provaTu=(host,t)=>{const d=el('div','labtag','Prova tu'+(t?' · '+t:''));h
 })();
 
 
-/* Microeconomia: sfide «Ora tocca a te» ed esercizi «Calcola tu» delle lezioni 1-5 (dicembre 2026).
+/* Microeconomia: sfide «Ora tocca a te» ed esercizi «Calcola tu» delle lezioni 1-12 (dicembre 2026).
    LAB[N] parte dopo INIT[N], quando la lezione N si apre la prima volta; ogni sfida si monta in <div class="w" id="labN">.
    Persone, clienti e numeri delle sfide sono inventati o estratti a caso, e ogni didascalia lo dice.
    Tutto sta dentro una funzione: i nomi di questo file non si scontrano con quelli delle lezioni. */
@@ -667,6 +667,482 @@ EX['5b']=()=>({q:'Ora la scommessa su Challenger è data 3 a 1: se vince Challen
   f:[{l:'probabilità minima di Ace',a:.6,t:.001},{l:'U della scommessa su Bolt',a:2,t:.01}],
   h:'Con la nuova quota l\'utilità attesa della scommessa su Challenger è \\(30c - 10(1-c) = 40c - 10\\), quella di \\(\\af\\) è \\(20a - 10\\). La scommessa su Bolt dà 30 con la probabilità di Bolt e \\(-10\\) altrimenti.',
   s:'\\(20a - 10 \\ge 40 \\cdot 0{,}3 - 10\\) vuol dire \\(a \\ge 0{,}6\\): con una quota più alta su Challenger, Ace deve essere due volte più probabile, non più una volta e mezza. Per Dario: \\(0{,}3 \\cdot 30 + 0{,}7 \\cdot (-10) = 2\\).'});
+/* ===== Lezioni 6-12 (dicembre 2026) ===== */
+/* piano dei panieri per le sfide 6, 7 e 8: griglia leggera, assi, numeri, nomi dei beni */
+function bplane(W,H,M,MX,MY,step,grid){
+  const X=v=>M.l+v/MX*(W-M.l-M.r),Y=v=>H-M.b-v/MY*(H-M.t-M.b);
+  let s='';
+  if(grid)for(let v=0;v<=Math.max(MX,MY);v++){const g=v%5===0?'#2a2a2a':'#161616';
+    if(v<=MX)s+='<line x1="'+X(v)+'" y1="'+Y(0)+'" x2="'+X(v)+'" y2="'+Y(MY)+'" stroke="'+g+'"/>';
+    if(v<=MY)s+='<line x1="'+X(0)+'" y1="'+Y(v)+'" x2="'+X(MX)+'" y2="'+Y(v)+'" stroke="'+g+'"/>'}
+  s+='<line x1="'+X(0)+'" y1="'+Y(0)+'" x2="'+X(MX)+'" y2="'+Y(0)+'" stroke="#888"/><line x1="'+X(0)+'" y1="'+Y(0)+'" x2="'+X(0)+'" y2="'+Y(MY)+'" stroke="#888"/>';
+  for(let v=0;v<=MX+1e-9;v+=step)s+=tx(X(v),Y(0)+18,v,{s:13,f:GRAY});
+  for(let v=step;v<=MY+1e-9;v+=step)s+=tx(X(0)-8,Y(v)+4,v,{s:13,f:GRAY,a:'end'});
+  s+=tx(X(MX),Y(0)+35,'bene 1',{s:13,f:GRAY,a:'end'})+tx(X(0)+8,Y(MY)-8,'bene 2',{s:13,f:GRAY,a:'start'});
+  return {X,Y,s,clip:id=>'<clipPath id="'+id+'"><rect x="'+X(0)+'" y="'+Y(MY)+'" width="'+(X(MX)-X(0))+'" height="'+(Y(0)-Y(MY))+'"/></clipPath>'};
+}
+const bt=p=>'('+tn(p[0])+';\\,'+tn(p[1])+')';
+const n2=v=>(v<-.004?'−':'')+Math.abs(Math.round(v*100)/100).toFixed(2).replace('.',',');/* due decimali, nel testo, con il segno meno vero */
+
+/* ===== Lezione 6: indovina quale dei sei consumatori della lezione si nasconde ===== */
+LAB[6]=function(){
+  const h=$('#lab6');if(!h)return;
+  const win=sfida(h,'consumatore','riconosci tre consumatori di fila, con al più quattro confronti ciascuno');
+  const ID=[12,9],RT=4/3,MAXQ=4;
+  /* gli stessi sei consumatori della figura «Sei modi di volere due beni» (js/l6.js), con gli stessi numeri */
+  const C=[
+    {n:'Scambio costante',u:p=>RT*p[0]+p[1],why:'scambia i beni a un tasso fisso: un\'unità di bene 1 vale per lui 4/3 di bene 2'},
+    {n:'Conta solo il bene 2',u:p=>p[1],why:'guarda soltanto la quantità di bene 2'},
+    {n:'Prima 10 del bene 1',u:p=>p[0]<=10?p[0]:11+p[1],why:'finché il bene 1 non supera 10 guarda solo quello, e oltre 10 guarda solo il bene 2'},
+    {n:'Complementari',u:p=>Math.min(p[0],p[1]),why:'guarda soltanto la minore delle due quantità'},
+    {n:'Paniere ideale',u:p=>-(Math.abs(p[0]-ID[0])+Math.abs(p[1]-ID[1])),why:'preferisce i panieri più vicini al suo ideale, (12; 9)'},
+    {n:'Lessicografiche',lex:true,why:'guarda prima il bene 1, e il bene 2 solo a parità di bene 1'}];
+  const cmp=(c,a,b)=>{if(c.lex)return a[0]!==b[0]?(a[0]>b[0]?1:-1):a[1]===b[1]?0:a[1]>b[1]?1:-1;
+    const d=c.u(a)-c.u(b);return Math.abs(d)<1e-9?0:d>0?1:-1};
+  const rel=v=>v>0?'a \\spf b':v<0?'b \\spf a':'a \\ind b';
+  const W=400,H=380,M={l:46,r:16,t:26,b:42},MX=20,pl=bplane(W,H,M,MX,MX,5,true),X=pl.X,Y=pl.Y;
+  const svg=svgEl(W,H,'labgrid drag','Piano dei panieri con i due panieri a e b da trascinare');
+  const info=el('div','pick'),hist=el('div','labst'),o=out(),row=el('div','ctl'),ask=btn('Confronta a e b');ask.classList.add('solid');row.append(ask);
+  const guess=C.map((c,i)=>{const b=btn(c.n);b.onclick=()=>pick(i);return b});
+  const nx=btn('Prossimo consumatore'),row2=el('div','ctl');row2.append(nx);
+  h.append(info,svg,row,hist,group('Chi è? Scegli quando sei pronto',guess),o,row2);
+  const r=rnd(606);let order=shuffle([0,1,2,3,4,5],r),k=0,cur,qs,done,streak=0,idx=1,A,B,which=null;
+  /* una coppia di panieri che separa due consumatori: serve a spiegare un errore */
+  const G=[0,4,8,12,16,20],PTS=[];G.forEach(x=>G.forEach(y=>PTS.push([x,y])));
+  function sep(i,j){for(let a=0;a<PTS.length;a++)for(let b=a+1;b<PTS.length;b++){const v1=cmp(C[i],PTS[a],PTS[b]),v2=cmp(C[j],PTS[a],PTS[b]);
+    if(v1!==v2)return 'con '+K('a='+bt(PTS[a]))+' e '+K('b='+bt(PTS[b]))+' «'+C[i].n+'» risponde '+K(rel(v1))+', «'+C[j].n+'» invece '+K(rel(v2))}return ''}
+  function draw(){
+    let s=pl.s;
+    [[A,'a',TEAL],[B,'b',PUR]].forEach(([p,l,c])=>{const right=p[0]>16,low=p[1]>17;
+      s+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="9" fill="'+c+'" stroke="#000" stroke-width="2"/>'+
+        tx(X(p[0])+(right?-14:14),Y(p[1])+(low?22:-11),l,{s:19,i:1,serif:1,f:c,a:right?'end':'start',x:' paint-order="stroke" stroke="#000" stroke-width="3"'})});
+    svg.innerHTML=s;
+    info.innerHTML='Consumatore '+idx+' di 3 della serie · domande usate: '+qs.length+' su '+MAXQ+' · '+K('a='+bt(A))+', '+K('b='+bt(B));renderMath(info);
+    ask.disabled=done||qs.length>=MAXQ;guess.forEach(b=>b.disabled=done)}
+  function round(){
+    if(streak>=3)streak=0;idx=streak+1;
+    if(k>0&&k%6===0)order=shuffle([0,1,2,3,4,5],r);
+    cur=order[k%6];k++;qs=[];done=false;A=[5,5];B=[15,15];hist.innerHTML='';nx.hidden=true;guess.forEach(b=>b.classList.remove('solid','nope'));
+    o.innerHTML='Si nasconde uno dei sei consumatori della lezione. Trascina i panieri '+K('a')+' e '+K('b')+' e premi «Confronta»: ti dice quale preferisce. Con al più quattro domande, scopri chi è.';
+    draw()}
+  drag(svg,(e,start)=>{if(done)return;const [x,y]=svgPoint(svg,e,W,H);
+    const v=[clamp(Math.round((x-M.l)/(W-M.l-M.r)*MX),0,MX),clamp(Math.round((H-M.b-y)/(H-M.t-M.b)*MX),0,MX)];
+    if(start){const da=Math.hypot(X(A[0])-x,Y(A[1])-y),db=Math.hypot(X(B[0])-x,Y(B[1])-y);which=da<=db?A:B}
+    if(which){which[0]=v[0];which[1]=v[1];draw()}});
+  ask.onclick=()=>{if(done||qs.length>=MAXQ)return;const v=cmp(C[cur],A,B);qs.push([A.slice(),B.slice(),v]);
+    hist.innerHTML=qs.map((q,i)=>'<span>'+(i+1)+'. '+K(bt(q[0])+(q[2]>0?'\\ \\spf\\ ':q[2]<0?'\\ \\wpf\\ ':'\\ \\ind\\ ')+bt(q[1]))+'</span>').join('');
+    o.innerHTML='Risposta: '+K(rel(v))+'.'+(qs.length>=MAXQ?' Le domande sono finite: ora scegli chi è.':' Puoi fare un\'altra domanda, o scegliere.');renderMath(o);draw()};
+  function pick(i){if(done)return;done=true;const c=C[cur];
+    if(i===cur){streak++;guess[i].classList.add('solid');
+      o.innerHTML=ok('Giusto:')+' è il consumatore «'+c.n+'», che '+c.why+'.'+(streak>=3?' Tre di fila: sai leggere una preferenza dalle sue risposte.':' Serie: '+streak+' su 3.');
+      if(streak>=3){win();nx.textContent='Ricomincia'}else nx.textContent='Prossimo consumatore'}
+    else{guess[cur].classList.add('solid');guess[i].classList.add('nope');
+      o.innerHTML=ko('No:')+' era il consumatore «'+c.n+'», che '+c.why+'. Per distinguerlo da «'+C[i].n+'» bastava una domanda: '+sep(cur,i)+'. La serie riparte da zero.';
+      streak=0;nx.textContent='Prossimo consumatore'}
+    nx.hidden=false;renderMath(o);draw()}
+  nx.onclick=round;
+  round();
+};
+EX['6a']=()=>({q:'Con \\(\\uu = x_1x_2\\) prendi i tre panieri indifferenti della lezione: \\(a = (10,\\,10)\\), \\(b = (11,\\ 10-\\beta)\\) e \\(c = (12,\\ 10-\\beta-\\gamma)\\). Quanto valgono \\(\\beta\\) e \\(\\gamma\\)?',
+  f:[{l:'β, il bene 2 ceduto per la prima unità di bene 1',a:10/11,t:.005},{l:'γ, il bene 2 ceduto per la seconda',a:100/11-100/12,t:.005}],
+  h:'Indifferenti vuol dire stessa utilità: \\(\\uu(a) = 100\\), quindi \\(11\\,(10-\\beta) = 100\\) e \\(12\\,(10-\\beta-\\gamma) = 100\\).',
+  s:'Da \\(11\\,(10-\\beta) = 100\\) viene \\(10 - \\beta \\approx 9{,}09\\), cioè \\(\\beta \\approx 0{,}909\\). Da \\(12\\,(10-\\beta-\\gamma) = 100\\) viene \\(10-\\beta-\\gamma \\approx 8{,}33\\), cioè \\(\\gamma \\approx 0{,}758\\). Come vuole la convessità, \\(\\beta \\ge \\gamma\\): la seconda unità di bene 1 il consumatore la paga meno della prima.'});
+EX['6b']=()=>({q:'Per \\(\\uu = x_1x_2\\) le valutazioni locali in \\(z\\) sono \\((\\vv_1(z), \\vv_2(z)) = (z_2, z_1)\\). In \\(z = (2,\\,6)\\), quanto vale il rapporto \\(\\vv_1(z)/\\vv_2(z)\\)? E quanto vale lo spostamento \\((\\delta_1, \\delta_2) = (1, -2)\\), misurato con quelle valutazioni?',
+  f:[{l:'v₁(z)/v₂(z)',a:3,t:.001},{l:'valore di (1, −2)',a:2,t:.001}],
+  h:'Le valutazioni locali di \\(x_1x_2\\) in \\(z\\) sono le due coordinate di \\(z\\), scambiate di posto. Il valore di uno spostamento è \\(\\vv_1\\delta_1 + \\vv_2\\delta_2\\).',
+  s:'Le valutazioni sono \\((6, 2)\\): un pezzetto di bene 1 vale per il consumatore tre volte un pezzetto di bene 2. Lo spostamento vale \\(6 \\cdot 1 + 2 \\cdot (-2) = 2 \\gt 0\\): un piccolo passo in quella direzione è un miglioramento. Con \\((1, -4)\\) varrebbe \\(-2\\), e sarebbe un peggioramento.'});
+
+/* ===== Lezione 7: il detective dell'assioma debole ===== */
+LAB[7]=function(){
+  const h=$('#lab7');if(!h)return;
+  const win=sfida(h,'detective','risolvi tre casi di fila: trova la coppia che viola l\'assioma debole, o dichiara che non c\'è');
+  const W=400,H=380,M={l:46,r:16,t:26,b:42},MX=20,pl=bplane(W,H,M,MX,MX,5,false),X=pl.X,Y=pl.Y;
+  const COL=[GRN,PUR,ORG,TEAL],NM=i=>K('x^{'+(i+1)+'}');
+  const svg=svgEl(W,H,'labgrid tap','Quattro rette di bilancio, ciascuna con il paniere scelto da quel bilancio');
+  const info=el('div','pick'),chips=el('div','ctl'),o=out(),row=el('div','ctl');
+  const acc=btn('Queste due violano l\'assioma');acc.classList.add('solid');const none=btn('Nessuna coppia lo viola');row.append(acc,none);
+  const nx=btn('Prossimo caso'),row2=el('div','ctl');row2.append(nx);
+  const chg=el('div','grp');chg.append(el('div','pick','Scegli i panieri da accusare (al più due)'),chips);
+  h.append(info,svg,chg,row,o,row2);
+  /* un bilancio è la retta fra (ix, 0) e (0, iy): il paniere x è acquistabile se x1/ix + x2/iy < 1 */
+  const aff=(b,x)=>x[0]/b.ix+x[1]/b.iy;
+  function make(seed,target){const r=rnd(seed);
+    for(let t=0;t<6000;t++){const obs=[];
+      for(let i=0;i<4;i++){const ix=7+Math.floor(r()*13),iy=7+Math.floor(r()*13),x1=Math.round((.18+r()*.64)*ix*2)/2;obs.push({ix,iy,x:[x1,(1-x1/ix)*iy]})}
+      let good=true;
+      for(let i=0;i<4&&good;i++)for(let j=0;j<4&&good;j++){if(i===j)continue;
+        if(Math.abs(aff(obs[i],obs[j].x)-1)<.08)good=false;
+        if(Math.hypot(obs[i].x[0]-obs[j].x[0],obs[i].x[1]-obs[j].x[1])<2.4)good=false;
+        if(Math.abs(obs[i].ix-obs[j].ix)+Math.abs(obs[i].iy-obs[j].iy)<3)good=false}
+      if(!good)continue;
+      const viol=[];let cross=0,nest=0;
+      for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){
+        if(aff(obs[i],obs[j].x)<1&&aff(obs[j],obs[i].x)<1)viol.push([i,j]);
+        const d=(obs[i].ix-obs[j].ix)*(obs[i].iy-obs[j].iy);if(d<0)cross++;else nest++}
+      if(viol.length===target&&cross>=2&&(target===1||nest>=1))return {obs,viol,nest};
+    }
+    return null}
+  let n=0,series=0,pat,cs,sel=[],done,streak=0;
+  const p0=()=>{pat=shuffle([1,1,0],rnd(770+series));series++};
+  function draw(){
+    let s='<defs>'+pl.clip('c7')+'</defs>'+pl.s;
+    sel.forEach(i=>{const b=cs.obs[i];s+='<path d="M'+X(0)+' '+Y(0)+'L'+X(b.ix)+' '+Y(0)+'L'+X(0)+' '+Y(b.iy)+'Z" fill="'+COL[i]+'" fill-opacity=".17" clip-path="url(#c7)"/>'});
+    cs.obs.forEach((b,i)=>{s+='<line x1="'+X(b.ix)+'" y1="'+Y(0)+'" x2="'+X(0)+'" y2="'+Y(b.iy)+'" stroke="'+COL[i]+'" stroke-width="'+(sel.includes(i)?3:1.8)+'" clip-path="url(#c7)"/>'});
+    cs.obs.forEach((b,i)=>{const on=sel.includes(i);
+      s+='<g data-i="'+i+'" style="cursor:pointer"><circle cx="'+X(b.x[0])+'" cy="'+Y(b.x[1])+'" r="12" fill="'+(on?COL[i]:'#000')+'" stroke="'+COL[i]+'" stroke-width="2.5"/>'+
+        tx(X(b.x[0]),Y(b.x[1])+5,i+1,{s:14,f:on?'#000':'#fff',w:600})+'</g>'});
+    svg.innerHTML=s;
+    chips.innerHTML='';cs.obs.forEach((b,i)=>{const c=btn(NM(i)+' sulla retta '+['verde','viola','arancione','verde acqua'][i],true);c.style.boxShadow='inset 0 -3px 0 '+COL[i];press(c,sel.includes(i));c.onclick=()=>tog(i);c.disabled=done;chips.append(c)});
+    info.innerHTML='Caso '+(n)+' · serie: '+streak+' su 3. Ogni retta è un bilancio, e il cerchio con il suo numero è il paniere scelto da quel bilancio.';
+    acc.disabled=done||sel.length!==2;none.disabled=done;renderMath(chips)}
+  function tog(i){if(done)return;const k=sel.indexOf(i);if(k>=0)sel.splice(k,1);else{sel.push(i);if(sel.length>2)sel.shift()}
+    o.innerHTML=sel.length===1?'Ora è colorato il bilancio di '+NM(sel[0])+': ciò che sta dentro il triangolo era acquistabile, e costava meno della ricchezza, quando è stato scelto '+NM(sel[0])+'.':sel.length===2?'Ora sono colorati i bilanci di '+NM(sel[0])+' e di '+NM(sel[1])+': ciò che sta dentro ciascun triangolo era acquistabile, e costava meno della ricchezza, quando è stato scelto il paniere di quel bilancio.':'Tocca un paniere, o il suo pulsante, per colorare il suo bilancio.';renderMath(o);
+    draw()}
+  svg.addEventListener('click',e=>{const g=e.target.closest('g[data-i]');if(g)tog(+g.dataset.i)});
+  function round(){if(streak>=3)streak=0;if(n%3===0)p0();const target=pat[n%3];n++;cs=null;
+    for(let t=0;!cs&&t<20;t++)cs=make(7000+131*n+977*t,target);
+    sel=[];done=false;nx.hidden=true;
+    o.innerHTML='Tocca un paniere, o il suo pulsante, per colorare il suo bilancio. Poi scegli due panieri e accusali, oppure dichiara che nessuna coppia viola l\'assioma.';draw()}
+  function finish(){
+    if(streak>=3){win();o.innerHTML+=' Tre casi di fila: caso chiuso.';nx.textContent='Ricomincia'}else nx.textContent='Prossimo caso';renderMath(o);
+    nx.hidden=false;draw()}
+  const said=(i,j)=>aff(cs.obs[j],cs.obs[i].x)<1?NM(i)+' era acquistabile quando è stato scelto '+NM(j):NM(i)+' non era acquistabile quando è stato scelto '+NM(j);
+  acc.onclick=()=>{if(done||sel.length!==2)return;done=true;const [i,j]=sel.slice().sort((a,b)=>a-b);
+    if(cs.viol.some(v=>v[0]===i&&v[1]===j)){streak++;
+      o.innerHTML=ok('Giusto.')+' '+said(i,j)+', e '+said(j,i)+': '+NM(i)+' è rivelato migliore di '+NM(j)+', e '+NM(j)+' di '+NM(i)+'. Nessuna preferenza monotona fa entrambe le cose.'}
+    else{streak=0;
+      o.innerHTML=ko('Non regge:')+' '+said(i,j)+', e '+said(j,i)+'. '+(cs.viol.length?'La coppia giusta era '+NM(cs.viol[0][0])+' e '+NM(cs.viol[0][1])+': ora è colorata.':'In questo caso nessuna coppia viola l\'assioma.')+' La serie riparte.';
+      if(cs.viol.length)sel=cs.viol[0].slice()}
+    finish()};
+  none.onclick=()=>{if(done)return;done=true;
+    if(!cs.viol.length){streak++;o.innerHTML=ok('Giusto: nessuna coppia viola l\'assioma.')+' In ogni coppia almeno una delle due scelte non era acquistabile quando è stata fatta l\'altra. Dove un bilancio sta tutto dentro un altro, l\'assioma non può fallire, qualunque cosa si scelga.'}
+    else{streak=0;const [i,j]=cs.viol[0];sel=[i,j];o.innerHTML=ko('C\'era:')+' '+said(i,j)+', e '+said(j,i)+'. Ora i due bilanci sono colorati. La serie riparte.'}
+    finish()};
+  nx.onclick=round;
+  round();
+};
+EX['7a']=()=>({q:'Riprendi la domanda della lezione con \\(\\bet = 0{,}5\\): \\(\\dx_1 = \\frac{\\pd}{\\pu+\\pd}\\cdot\\frac{\\wl}{\\pu}\\) e \\(\\dx_2 = \\frac{\\bet\\,\\pu}{\\pu+\\pd}\\cdot\\frac{\\wl}{\\pd}\\). Con prezzi \\((1, 1)\\) e ricchezza 10, quanto bene 1 compra il consumatore? E quanto spende in tutto?',
+  f:[{l:'quantità di bene 1',a:5,t:.001},{l:'spesa totale',a:7.5,t:.001}],
+  h:'Con prezzi uguali le due frazioni \\(\\frac{\\pd}{\\pu+\\pd}\\) e \\(\\frac{\\pu}{\\pu+\\pd}\\) valgono un mezzo. La spesa è \\(\\pu\\dx_1 + \\pd\\dx_2\\).',
+  s:'\\(\\dx_1 = \\tfrac12 \\cdot 10 = 5\\) e \\(\\dx_2 = 0{,}5 \\cdot \\tfrac12 \\cdot 10 = 2{,}5\\). La spesa è \\(5 + 2{,}5 = 7{,}5\\), meno della ricchezza: con \\(\\bet \\lt 1\\) la legge di Walras non vale. L\'omogeneità invece sì: con prezzi \\((2, 2)\\) e ricchezza 20 il paniere sarebbe lo stesso.'});
+EX['7b']=()=>({q:'Il consumatore che spende metà della ricchezza per bene, con prezzi \\((1, 1)\\) e ricchezza 12, sceglie \\(a = (6, 6)\\). Il prezzo del bene 1 sale a 3, con la compensazione di Slutsky. Quanto diventa la ricchezza? E quanto vale \\(\\Delta\\pp \\cdot \\Delta\\dx\\)?',
+  f:[{l:'ricchezza compensata',a:24,t:.001},{l:'Δp · Δx',a:-4,t:.001}],
+  h:'La ricchezza compensata è il costo di \\(a\\) ai nuovi prezzi. Con quella ricchezza il consumatore spende metà per bene ai prezzi \\((3, 1)\\).',
+  s:'\\(\\wl\' = 3 \\cdot 6 + 1 \\cdot 6 = 24\\). La nuova scelta è \\((12/3,\\ 12/1) = (4, 12)\\), quindi \\(\\Delta\\dx = (-2, 6)\\) e \\(\\Delta\\pp = (2, 0)\\): il prodotto è \\(2 \\cdot (-2) + 0 \\cdot 6 = -4 \\le 0\\), come vuole la legge della domanda compensata.'});
+
+/* ===== Lezione 8: compensa un consumatore dopo un rincaro, prima alla Slutsky e poi alla Hicks ===== */
+LAB[8]=function(){
+  const h=$('#lab8');if(!h)return;
+  const win=sfida(h,'compensa','compensa tre consumatori, prima alla Slutsky e poi alla Hicks, sbagliando al più due volte ciascuno');
+  const CS=[{al:.5,tex:'\\uu = x_1^{1/2}x_2^{1/2}',p:[2,1],ch:'il prezzo del bene 1 sale a 2'},
+    {al:1/3,tex:'\\uu = x_1^{1/3}x_2^{2/3}',p:[1,2],ch:'il prezzo del bene 2 sale a 2'},
+    {comp:true,tex:'\\uu = \\min\\{x_1,x_2\\}',p:[3,1],ch:'il prezzo del bene 1 sale a 3'}];
+  const P0=[1,1],W0=12,MAXM=2;
+  const dem=(c,p,w)=>c.comp?[w/(p[0]+p[1]),w/(p[0]+p[1])]:[c.al*w/p[0],(1-c.al)*w/p[1]];
+  const U=(c,x)=>c.comp?Math.min(x[0],x[1]):Math.pow(x[0],c.al)*Math.pow(x[1],1-c.al);
+  const spesa=(c,p,u)=>c.comp?(p[0]+p[1])*u:Math.pow(c.al,-c.al)*Math.pow(1-c.al,c.al-1)*Math.pow(p[0],c.al)*Math.pow(p[1],1-c.al)*u;
+  const W=400,H=410,M={l:46,r:16,t:26,b:42},MX=24,pl=bplane(W,H,M,MX,MX,6,false),X=pl.X,Y=pl.Y;
+  const svg=svgEl(W,H,'labseg','Retta di bilancio dopo il rincaro, con il paniere di partenza e la sua curva di indifferenza');
+  const info=el('div','pick'),o=out();let w=W0;
+  const sl=slider('nuova ricchezza',6,30,0.1,W0,v=>{w=v;draw()});
+  const step=d=>{w=Math.round(clamp(w+d,6,30)*10)/10;sl.set(w);draw()};
+  const mi=btn('−0,10'),pp=btn('+0,10'),chk=btn('Verifica');chk.classList.add('solid');mi.onclick=()=>step(-.1);pp.onclick=()=>step(.1);
+  const row=el('div','ctl');row.append(mi,pp,chk);const nx=btn('Prossimo consumatore'),row2=el('div','ctl');row2.append(nx);
+  h.append(info,legend([['#8c8c8c','bilancio di partenza','dash'],[GRN,'bilancio dopo il rincaro'],[BLUE,'curva di indifferenza di a'],[PINK,'ciò che compra ora','dot']]),svg,sl,row,o,row2);
+  let k=0,ph,miss,done,a,ub;
+  function draw(){const c=CS[k];let s='<defs>'+pl.clip('c8')+'</defs>'+pl.s;
+    s+='<line x1="'+X(W0)+'" y1="'+Y(0)+'" x2="'+X(0)+'" y2="'+Y(W0)+'" stroke="#8c8c8c" stroke-width="1.6" stroke-dasharray="6 5"/>';
+    {let d='';
+      if(c.comp)d='M'+X(ub)+' '+Y(MX)+'L'+X(ub)+' '+Y(ub)+'L'+X(MX)+' '+Y(ub);
+      else for(let i=0;i<=160;i++){const x1=.4+i*(MX-.4)/160,x2=Math.pow(ub/Math.pow(x1,c.al),1/(1-c.al));d+=(i?'L':'M')+X(x1)+' '+Y(Math.min(x2,MX*1.5))}
+      s+='<path d="'+d+'" fill="none" stroke="'+BLUE+'" stroke-width="2.2" clip-path="url(#c8)"/>'}
+    const p=c.p;s+='<line x1="'+X(w/p[0])+'" y1="'+Y(0)+'" x2="'+X(0)+'" y2="'+Y(w/p[1])+'" stroke="'+GRN+'" stroke-width="2.6" clip-path="url(#c8)"/>';
+    const x=dem(c,p,w);
+    s+='<circle cx="'+X(a[0])+'" cy="'+Y(a[1])+'" r="6" fill="#fff"/>'+tx(X(a[0])-11,Y(a[1])+22,'a',{s:18,i:1,serif:1,a:'end',f:'#fff',x:' paint-order="stroke" stroke="#000" stroke-width="3"'});
+    if(x[0]<=MX&&x[1]<=MX)s+='<circle cx="'+X(x[0])+'" cy="'+Y(x[1])+'" r="7" fill="'+PINK+'" stroke="#000" stroke-width="2"/>';
+    svg.innerHTML=s;
+    info.innerHTML='Consumatore '+(k+1)+' di 3: '+K(c.tex)+'. Con prezzi '+K('(1, 1)')+' e ricchezza 12 compra '+K('a='+bt(a))+'. Ora '+c.ch+'.<br><b>'+(ph==='S'?'Compensazione di Slutsky:</b> dagli la ricchezza che basta per ricomprare '+K('a')+'.':'Compensazione di Hicks:</b> dagli la ricchezza minima che lo riporta all\'utilità di prima, sulla curva azzurra.')+' Errori: '+miss+' su '+MAXM+'.';renderMath(info);
+    chk.disabled=mi.disabled=pp.disabled=done;sl.input.disabled=done}
+  function start(){const c=CS[k];a=dem(c,P0,W0);ub=U(c,a);ph='S';miss=0;done=false;w=W0;sl.set(w);nx.hidden=true;
+    o.innerHTML='Muovi il cursore della ricchezza: la retta verde è il nuovo bilancio, il punto rosa ciò che il consumatore comprerebbe. Poi premi «Verifica».';draw()}
+  function wrong(t){miss++;
+    if(miss>MAXM){o.innerHTML=t+' '+ko('Troppi errori:')+' si ricomincia con questo consumatore.';ph='S';miss=0;w=W0;sl.set(w)}else o.innerHTML=t}
+  chk.onclick=()=>{if(done)return;const c=CS[k],p=c.p;
+    if(ph==='S'){const t=p[0]*a[0]+p[1]*a[1];
+      if(Math.abs(w-t)<=.15){ph='H';w=Math.round(t*10)/10;sl.set(w);
+        o.innerHTML=ok('Giusto:')+' '+K('\\wl\' = '+tn(t))+', il costo di '+K('a')+' ai nuovi prezzi: la retta passa per '+K('a')+'. '+(c.comp?'Qui il punto rosa coincide con '+K('a')+': con i beni complementari il consumatore ricompra proprio '+K('a')+', e sta come prima. Ora la compensazione di Hicks: la ricchezza minima che lo lascia contento come prima.':'Ma il punto rosa non è '+K('a')+': ai nuovi prezzi il consumatore compra altro, e sta meglio di prima. Ora trova la ricchezza minima che lo lascia contento come prima.')}
+      else wrong(ko(w<t?'Non basta.':'È troppo.')+' '+(w<t?'Con questa ricchezza '+K('a')+' non è più acquistabile.':'Con questa ricchezza '+K('a')+' costa meno di quanto il consumatore ha.'))}
+    else{const t=spesa(c,p,ub);
+      if(Math.abs(w-t)<=Math.max(.2,.01*t)){done=true;const ts=p[0]*a[0]+p[1]*a[1];
+        o.innerHTML=ok('Giusto:')+' bastano '+K('\\ee(\\pp\',\\ub) \\approx '+tn(t))+(c.comp?', proprio quanto con Slutsky. Con i beni complementari non c\'è niente da sostituire: per tornare all\'utilità di prima deve ricomprare '+K('a')+'.':', contro i '+tn(ts).replace('{,}',',')+' di Slutsky: il consumatore torna sulla vecchia curva comprando un paniere diverso da '+K('a')+', con più del bene che non è rincarato.');
+        if(k===CS.length-1){win();nx.textContent='Ricomincia'}else nx.textContent='Prossimo consumatore';nx.hidden=false}
+      else wrong(ko(w<t?'Non basta.':'Si può dare meno.')+' '+(w<t?'Con questa ricchezza il punto rosa resta sotto la curva azzurra.':'Il punto rosa è sopra la curva azzurra: con meno ricchezza il consumatore ci arriverebbe lo stesso.'))}
+    renderMath(o);draw()};
+  nx.onclick=()=>{k=(k+1)%CS.length;start()};
+  start();
+};
+EX['8a']=()=>({q:'Il consumatore della lezione con \\(\\uu = x_1 + \\sqrt{x_2}\\), ricchezza 6 e \\(\\pd = 1\\). Se \\(\\pu = 3\\), qual è il paniere ottimo?',
+  f:[{l:'x₁*',a:1.25,t:.005},{l:'x₂*',a:2.25,t:.005}],
+  h:'Prima controlla se la soluzione è interna: lo è se \\(2\\sqrt{\\wl/\\pd} \\ge \\pu/\\pd\\). Poi uguaglia \\(\\mrs = 2\\sqrt{x_2}\\) al rapporto fra i prezzi.',
+  s:'\\(2\\sqrt 6 \\approx 4{,}9 \\ge 3\\): la soluzione è interna. Da \\(2\\sqrt{x_2^*} = 3\\) viene \\(x_2^* = 9/4 = 2{,}25\\), che costa 2,25. Il resto, 3,75, va nel bene 1: \\(x_1^* = 3{,}75/3 = 1{,}25\\). La formula della lezione dà lo stesso: \\(\\wl/\\pu - \\pu/(4\\pd) = 2 - 0{,}75\\).'});
+EX['8b']=()=>({q:'Con \\(\\uu = x_1^{1/2}x_2^{1/2}\\), prezzi \\((1, 4)\\) e ricchezza 40, quanto vale l\'utilità indiretta \\(\\vv(\\pp,\\wl)\\)? E quanto spende, al minimo, chi vuole raggiungere l\'utilità 15 a quei prezzi?',
+  f:[{l:'v(p, w)',a:10,t:.01},{l:'e(p, 15)',a:60,t:.01}],
+  h:'La domanda Cobb-Douglas con \\(\\alf = 1/2\\) spende metà della ricchezza per bene. Per la spesa minima usa la formula di \\(\\ee\\) con \\(\\alf = 1/2\\): \\(\\ee = 2\\sqrt{\\pu\\pd}\\,\\ub\\).',
+  s:'Il consumatore compra \\((20, 5)\\), con utilità \\(\\sqrt{100} = 10\\). La spesa minima è \\(2\\sqrt{1 \\cdot 4} \\cdot 15 = 60\\). Controllo con la dualità: \\(\\ee(\\pp, 10) = 40\\), proprio la ricchezza da cui si era partiti.'});
+
+/* ===== Lezione 9: assegna le caverne, con la forza e con l'accordo ===== */
+LAB[9]=function(){
+  const h=$('#lab9');if(!h)return;
+  const win=sfida(h,'caverne','compi le tre missioni sulle caverne');
+  const N=5,HS=['A','B','C','D','E'],r=rnd(909);
+  const perms=a=>a.length<2?[a]:a.flatMap((x,i)=>perms(a.slice(0,i).concat(a.slice(i+1))).map(p=>[x].concat(p)));
+  const ALL=perms(HS);let P,J,S;
+  const rk=(i,c)=>P[i].indexOf(c);
+  const serial=ord=>{const al=[],taken=new Set();ord.forEach(i=>{const c=P[i].find(c=>!taken.has(c));al[i]=c;taken.add(c)});return al};
+  const dom=(b,a)=>{let st=false;for(let i=0;i<N;i++){const d=rk(i,a[i])-rk(i,b[i]);if(d<0)return false;if(d>0)st=true}return st};
+  const dominator=a=>ALL.find(b=>dom(b,a));
+  const same=(a,b)=>a.every((c,i)=>c===b[i]);
+  /* preferenze estratte con un seme fisso; la partenza della missione 2 è dominata, ma nessuno scambio a due la migliora */
+  for(let t=0;t<400;t++){P=[];for(let i=0;i<N;i++)P.push(shuffle(HS,r));J=serial([0,1,2,3,4]);
+    const other=ALL.some(a=>!same(a,J)&&!dominator(a));if(!other)continue;
+    const cand=shuffle(ALL,r).filter(a=>{if(same(a,J)||!ALL.some(b=>dom(b,a)&&!same(b,J)))return false;
+      for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const b=a.slice();[b[i],b[j]]=[b[j],b[i]];if(dom(b,a))return false}return true});
+    if(cand.length){S=cand[0];break}}
+  const MS=[{t:'Trova l\'equilibrio della giungla, con la forza '+K('1 \\pw 2 \\pw 3 \\pw 4 \\pw 5')+'.',start:()=>Array(N).fill(null)},
+    {t:'Si parte dall\'allocazione '+K('('+S.join(',\\,')+')')+', con il bordo bianco tratteggiato. Nessuno scambio a due la migliora: proponi un\'allocazione che tutti accettano, in cui nessuno ci perde e almeno uno ci guadagna.',start:()=>S.slice()},
+    {t:'Trova un\'allocazione Pareto stabile diversa dall\'equilibrio della giungla, che è quella di partenza.',start:()=>J.slice()}];
+  const cw=70,ch=46,x0=64,y0=70,W=x0+N*cw+8,H=y0+N*ch+8;
+  const svg=svgEl(W,H,'labgrid','Classifiche delle caverne dei cinque giocatori, con la caverna assegnata a ciascuno');svg.style.maxWidth='26rem';
+  const mis=el('div','pick'),o=out(),row=el('div','ctl'),chk=btn('Controlla');chk.classList.add('solid');const nx=btn('Prossima missione');row.append(chk,nx);
+  h.append(mis,legend([[PINK,'caverna assegnata','box'],[RED,'la preferisce ed è di uno più debole','box'],['#fff','caverna di partenza, nella missione 2','dash']]),svg,row,o);
+  let m=0,al,envy=[],done;
+  function draw(){
+    let s='<defs>'+arrowDef('pw9',ORG)+'</defs>';
+    s+=tx(x0+2,16,'più forte',{a:'start',f:ORG,s:13})+tx(x0+N*cw-6,16,'più debole',{a:'end',f:ORG,s:13});
+    s+='<line x1="'+(x0+68)+'" y1="12" x2="'+(x0+N*cw-82)+'" y2="12" stroke="'+ORG+'" stroke-width="2" marker-end="url(#pw9)"/>';
+    for(let i=0;i<N;i++){const cx=x0+i*cw+cw/2-3;s+='<circle cx="'+cx+'" cy="44" r="15" fill="none" stroke="#fff" stroke-width="1.5"/>'+tx(cx,49,i+1,{s:16})}
+    for(let q=0;q<N;q++)s+=tx(x0-12,y0+q*ch+ch/2+4,(q+1)+'ª',{a:'end',f:GRAY,s:13});
+    for(let i=0;i<N;i++)P[i].forEach((c,q)=>{const x=x0+i*cw,y=y0+q*ch,cx=x+cw/2-3,mine=al[i]===c,red=envy.some(e=>e[0]===i&&e[1]===c),st=m===1&&S[i]===c;
+      s+='<g data-i="'+i+'" data-c="'+c+'" style="cursor:pointer"><rect x="'+(x+1)+'" y="'+(y+2)+'" width="'+(cw-8)+'" height="'+(ch-6)+'" rx="5" fill="'+(mine?PINK:red?RED:'#0c0c0c')+'" stroke="'+(st?'#fff':'#2a2a2a')+'" stroke-width="'+(st?2:1)+'"'+(st?' stroke-dasharray="5 4"':'')+'/>'+
+        tx(cx,y+ch/2+3,c,{s:19,f:mine||red?'#000':'#e6e6e6',serif:1,i:1})+'</g>'});
+    svg.innerHTML=s;
+    mis.innerHTML='Missione '+(m+1)+' di 3. '+MS[m].t;renderMath(mis);chk.disabled=done}
+  svg.addEventListener('click',e=>{const g=e.target.closest('g[data-i]');if(!g||done)return;const i=+g.dataset.i,c=g.dataset.c;
+    if(al[i]===c)al[i]=null;else{const j=al.indexOf(c);if(j>=0)al[j]=null;al[i]=c}envy=[];o.innerHTML='Allocazione: '+K('('+al.map(c=>c||'\\cdot').join(',\\,')+')')+'.';draw()});
+  const pos=(i,c)=>(rk(i,c)+1)+'ª';
+  chk.onclick=()=>{if(done)return;if(al.some(c=>!c)){o.innerHTML='Ognuno deve avere una caverna: tocca una casella in ogni colonna.';return}
+    if(m===0){envy=[];for(let i=0;i<N;i++)for(let j=i+1;j<N;j++)if(rk(i,al[j])<rk(i,al[i]))envy.push([i,al[j],j]);
+      if(!envy.length){done=true;o.innerHTML=ok('È l\'equilibrio:')+' nessuno preferisce la caverna di uno più debole. Lo dà la dittatura seriale: ognuno, dal più forte, prende la migliore fra quelle rimaste.'}
+      else{const e=envy[0];o.innerHTML=ko('Non è un equilibrio:')+' le caselle rosse sono caverne di giocatori più deboli che il proprietario della colonna preferisce. Per esempio '+(e[0]+1)+' preferisce '+e[1]+', che è di '+(e[2]+1)+'.'}}
+    else if(m===1){if(dom(al,S)){done=true;const up=[];for(let i=0;i<N;i++)if(rk(i,al[i])<rk(i,S[i]))up.push(i+1);
+        o.innerHTML=ok('Accettata da tutti:')+' nessuno ci perde, e '+(up.length>1?up.slice(0,-1).join(', ')+' e '+up[up.length-1]+' ci guadagnano':up[0]+' ci guadagna')+'. Serviva un giro a tre o più: è il secondo round del clan.'}
+      else{const lo=[];for(let i=0;i<N;i++)if(rk(i,al[i])>rk(i,S[i]))lo.push(i);
+        o.innerHTML=ko(lo.length?'Non tutti accettano:':'Nessuno ci guadagna.')+(lo.length?' '+(lo[0]+1)+' ci perde, dalla '+pos(lo[0],S[lo[0]])+' alla '+pos(lo[0],al[lo[0]])+' scelta.':' Cambia qualcosa per qualcuno, senza peggiorare nessuno.')}}
+    else{const d=dominator(al);
+      if(same(al,J))o.innerHTML='Questo è l\'equilibrio della giungla: serve un\'allocazione diversa.';
+      else if(d)o.innerHTML=ko('Non è Pareto stabile:')+' '+K('('+d.join(',\\,')+')')+' la domina, perché nessuno ci perde e qualcuno ci guadagna.';
+      else{done=true;o.innerHTML=ok('Pareto stabile, e non è un equilibrio della giungla.')+' La stabilità di Pareto non sceglie un\'allocazione sola: ogni ordine della dittatura seriale ne dà una.'}}
+    if(done){if(m===2){win();nx.textContent='Ricomincia'}else nx.textContent='Prossima missione';nx.hidden=false}
+    draw()};
+  function start(){al=MS[m].start();envy=[];done=false;nx.hidden=true;o.innerHTML='Tocca una caverna nella colonna di un giocatore per dargliela; se era di un altro, l\'altro resta senza. Poi premi «Controlla».';draw()}
+  nx.onclick=()=>{m=(m+1)%3;start()};
+  start();
+};
+EX['9a']=()=>({q:'Con 4 individui e 4 case, quante assegnazioni ci sono? E quante allocazioni?',
+  f:[{l:'assegnazioni',a:256,t:0},{l:'allocazioni',a:24,t:0}],
+  h:'Un\'assegnazione dà a ciascuno una casa qualsiasi, anche la stessa di un altro. Un\'allocazione dà case tutte diverse.',
+  s:'Assegnazioni: 4 scelte per ciascuno dei 4 individui, \\(4^4 = 256\\). Allocazioni: 4 case per il primo, 3 per il secondo, 2 per il terzo, 1 per l\'ultimo, \\(4 \\cdot 3 \\cdot 2 \\cdot 1 = 24\\).'});
+EX['9b']=()=>({q:'Nel gioco della lezione le preferenze sono \\(B \\spf_1 C \\spf_1 D \\spf_1 A\\), \\(B \\spf_2 D \\spf_2 A \\spf_2 C\\), \\(A \\spf_3 B \\spf_3 C \\spf_3 D\\), \\(B \\spf_4 C \\spf_4 A \\spf_4 D\\). Fai la dittatura seriale nell\'ordine 2, 4, 1, 3. Quale posizione della propria classifica ottiene il giocatore 1? E il giocatore 4?',
+  f:[{l:'giocatore 1 (1 = la preferita)',a:3,t:0},{l:'giocatore 4',a:2,t:0}],
+  h:'Il primo dell\'ordine prende la sua preferita; ognuno dopo prende la migliore fra quelle rimaste.',
+  s:'2 prende \\(B\\); 4, senza \\(B\\), prende \\(C\\), la sua seconda scelta; 1, senza \\(B\\) e \\(C\\), prende \\(D\\), la sua terza; 3 prende \\(A\\). Il risultato è \\((D, B, A, C)\\): è Pareto stabile, come ogni dittatura seriale, anche se non è l\'equilibrio della giungla.'});
+
+/* ===== Lezione 10: il banditore annuncia prezzi finché i mercati tornano ===== */
+LAB[10]=function(){
+  const h=$('#lab10');if(!h)return;
+  const MAXA=6,TOL=.02;
+  const win=sfida(h,'banditore','trova il prezzo di equilibrio di tre isole, con al più sei annunci ciascuna');
+  /* isole inventate: Ann e Bob con utilità Cobb-Douglas e dotazioni diverse */
+  const IS=[{aA:1/2,eA:[6,1],aB:1/3,eB:[2,5],tA:'x_1^{1/2}x_2^{1/2}',tB:'x_1^{1/3}x_2^{2/3}'},
+    {aA:2/3,eA:[5,2],aB:1/4,eB:[1,6],tA:'x_1^{2/3}x_2^{1/3}',tB:'x_1^{1/4}x_2^{3/4}'},
+    {aA:1/4,eA:[2,6],aB:3/4,eB:[5,1],tA:'x_1^{1/4}x_2^{3/4}',tB:'x_1^{3/4}x_2^{1/4}'}];
+  IS.forEach(s=>{s.T=[s.eA[0]+s.eB[0],s.eA[1]+s.eB[1]];s.rs=(s.aA*s.eA[1]+s.aB*s.eB[1])/((1-s.aA)*s.eA[0]+(1-s.aB)*s.eB[0])});
+  const dem=(al,e,r)=>{const w=r*e[0]+e[1];return [al*w/r,(1-al)*w]};
+  const svg=svgEl(400,330,'labseg','Scatola di Edgeworth con la dotazione, la retta di bilancio al prezzo annunciato e i panieri chiesti da Ann e Bob');
+  const info=el('div','pick'),o=out(),tab=el('div','labtab');let r=1;
+  const sl=slider('banane per mela',.1,4,.01,1,v=>{r=v;draw()});
+  const step=d=>{r=Math.round(clamp(r+d,.1,4)*100)/100;sl.set(r);draw()};
+  const mi=btn('−0,01'),pp=btn('+0,01'),ann=btn('Annuncia');ann.classList.add('solid');mi.onclick=()=>step(-.01);pp.onclick=()=>step(.01);
+  const row=el('div','ctl');row.append(mi,pp,ann);const nx=btn('Prossima isola'),row2=el('div','ctl');row2.append(nx);
+  h.append(info,legend([['#fff','dotazione','dot'],[GRN,'retta di bilancio'],[PINK,'chiesto da Ann','dot'],[TEAL,'chiesto da Bob','ring']]),svg,sl,row,o,tab,row2);
+  let k=0,log,done,retry=false;
+  function draw(){const s=IS[k],T=s.T,sc=Math.min(300/T[0],240/T[1]),bw=T[0]*sc,bh=T[1]*sc,x0=(400-bw)/2+10,y0=40;
+    const X=v=>x0+v*sc,Y=v=>y0+bh-v*sc;let g='<defs><clipPath id="c10"><rect x="'+x0+'" y="'+y0+'" width="'+bw+'" height="'+bh+'"/></clipPath></defs>';
+    g+='<rect x="'+x0+'" y="'+y0+'" width="'+bw+'" height="'+bh+'" fill="none" stroke="#888"/>';
+    g+=tx(x0,y0+bh+20,'Ann',{s:14,f:PINK,a:'start'})+tx(x0+bw,y0-10,'Bob',{s:14,f:TEAL,a:'end'});
+    g+=tx(x0+bw/2,y0+bh+20,T[0]+' mele',{s:13,f:GRAY})+tx(x0-12,y0+bh/2,T[1]+' banane',{s:13,f:GRAY,x:' transform="rotate(-90 '+(x0-12)+' '+(y0+bh/2)+')"'});
+    const e=s.eA,L=40;g+='<line x1="'+X(e[0]-L)+'" y1="'+Y(e[1]+L*r)+'" x2="'+X(e[0]+L)+'" y2="'+Y(e[1]-L*r)+'" stroke="'+GRN+'" stroke-width="2.4" clip-path="url(#c10)"/>';
+    const last=log[log.length-1];
+    /* i panieri chiesti si vedono solo per l'ultimo prezzo annunciato; se escono dalla scatola, un segno tratteggiato sul bordo */
+    if(last&&Math.abs(last.r-r)<1e-9){const pin=(x,y)=>[clamp(x,0,T[0]),clamp(y,0,T[1])],a=pin(last.dA[0],last.dA[1]),b=pin(T[0]-last.dB[0],T[1]-last.dB[1]),
+        outA=a[0]!==last.dA[0]||a[1]!==last.dA[1],outB=b[0]!==T[0]-last.dB[0]||b[1]!==T[1]-last.dB[1];
+      g+='<circle cx="'+X(a[0])+'" cy="'+Y(a[1])+'" r="7" fill="'+(outA?'none':PINK)+'" stroke="'+(outA?PINK:'#000')+'" stroke-width="2"'+(outA?' stroke-dasharray="3 3"':'')+'/>';
+      g+='<circle cx="'+X(b[0])+'" cy="'+Y(b[1])+'" r="8" fill="none" stroke="'+TEAL+'" stroke-width="3"'+(outB?' stroke-dasharray="3 3"':'')+'/>'}
+    g+='<circle cx="'+X(e[0])+'" cy="'+Y(e[1])+'" r="5.5" fill="#fff"/>';
+    svg.innerHTML=g;
+    const nm=(v,a,b)=>v+' '+(v===1?a:b);info.innerHTML='Isola '+(k+1)+' di 3. Ann ha '+nm(s.eA[0],'mela','mele')+' e '+nm(s.eA[1],'banana','banane')+', con '+K('\\uu_A = '+s.tA)+'; Bob ha '+nm(s.eB[0],'mela','mele')+' e '+nm(s.eB[1],'banana','banane')+', con '+K('\\uu_B = '+s.tB)+'. Annunci: '+log.length+' su '+MAXA+'.';
+    let t='<table class="tight"><thead><tr><th>Prezzo annunciato</th><th class="n">Mele chieste</th><th class="n">Banane chieste</th></tr></thead><tbody>';
+    log.forEach(l=>{t+='<tr><td>'+n2(l.r)+'</td><td class="n">'+n2(l.d[0])+' su '+T[0]+'</td><td class="n">'+n2(l.d[1])+' su '+T[1]+'</td></tr>'});
+    tab.innerHTML=log.length?t+'</tbody></table>':'';
+    ann.disabled=mi.disabled=pp.disabled=done||log.length>=MAXA;sl.input.disabled=done}
+  function start(){log=[];done=false;r=1;sl.set(1);nx.hidden=true;
+    o.innerHTML='Muovi il prezzo e premi «Annuncia»: Ann e Bob dicono che cosa comprerebbero a quel prezzo, e i loro panieri compaiono nella scatola. Il mercato torna quando i due punti coincidono.';draw()}
+  ann.onclick=()=>{if(done||log.length>=MAXA)return;const s=IS[k],dA=dem(s.aA,s.eA,r),dB=dem(s.aB,s.eB,r),d=[dA[0]+dB[0],dA[1]+dB[1]],T=s.T;log.push({r,dA,dB,d});
+    const ex=d[0]-T[0];
+    if(Math.abs(r-s.rs)/s.rs<=TOL+1e-9){done=true;const xA=dem(s.aA,s.eA,s.rs),xB=dem(s.aB,s.eB,s.rs),r2=v=>Math.round(v*100)/100,exact=Math.abs(r-s.rs)<.004;
+      o.innerHTML=ok(exact?'Equilibrio:':'Ci sei:')+(exact?' a '+n2(r)+' banane per mela i due panieri coincidono, e tornano entrambi i mercati.':' a '+n2(r)+' banane per mela i due panieri quasi coincidono: sei entro il 2%. Il prezzo esatto è '+n2(s.rs)+'.')+' Al prezzo di equilibrio Ann chiede '+K(bt(xA.map(r2)))+', Bob '+K(bt(xB.map(r2)))+'.';
+      if(k===IS.length-1){win();nx.textContent='Ricomincia'}else nx.textContent='Prossima isola';nx.hidden=false}
+    else{o.innerHTML='A '+n2(r)+' le mele '+(ex>0?'non bastano: ne mancano '+n2(ex):'avanzano: ne restano '+n2(-ex))+', e le banane '+(ex>0?'avanzano':'non bastano')+'. '+(ex>0?'Le mele sono troppo a buon mercato.':'Le mele sono troppo care.');
+      if(log.length>=MAXA){o.innerHTML+=' '+ko('Annunci finiti:')+' il prezzo di equilibrio stava fra '+n2(Math.floor(s.rs*.9*10)/10)+' e '+n2(Math.ceil(s.rs*1.1*10)/10)+'. Si ricomincia con questa isola.';nx.textContent='Riprova';nx.hidden=false;done=true;retry=true}}
+    draw()};
+  nx.onclick=()=>{if(!retry)k=(k+1)%IS.length;retry=false;start()};
+  start();
+};
+EX['10a']=()=>({q:'Dalla simulazione del primo parziale: \\(\\sN = \\{A, B\\}\\), \\(\\uu_A = x_1x_2\\), \\(\\uu_B = x_1^2x_2\\), \\(e_A = (2, 3)\\), \\(e_B = (5, 4)\\). Ai prezzi \\((2, 1)\\), quanto bene 1 chiede \\(A\\)? E quanto ne chiedono in tutto \\(A\\) e \\(B\\)?',
+  f:[{l:'bene 1 chiesto da A',a:1.75,t:.005},{l:'bene 1 chiesto in tutto',a:1.75+28/6,t:.01}],
+  h:'Ai prezzi \\((2, 1)\\) le ricchezze sono i valori delle dotazioni. \\(\\uu_A\\) spende metà della ricchezza per bene; \\(\\uu_B = x_1^2x_2\\) è una trasformazione crescente di \\(x_1^{2/3}x_2^{1/3}\\), quindi spende due terzi nel bene 1.',
+  s:'Ricchezze: \\(2 \\cdot 2 + 3 = 7\\) e \\(2 \\cdot 5 + 4 = 14\\). \\(A\\) spende 3,5 nel bene 1 e ne chiede 1,75; \\(B\\) spende \\(28/3\\) e ne chiede \\(14/3 \\approx 4{,}67\\). In tutto circa 6,42, ma ce ne sono 7: a quel prezzo il bene 1 avanza, quindi in equilibrio il suo prezzo deve essere più basso di 2.'});
+EX['10b']=()=>({q:'Sull\'isola della lezione Ann ha ora 6 mele e 3 banane, Bob sempre 6 banane; le utilità sono le stesse, \\(\\uu_1 = x_1^{2/3}x_2^{1/3}\\) e \\(\\uu_2 = x_1^{1/3}x_2^{2/3}\\). Quante banane vale una mela in equilibrio? E quante mele tiene Ann?',
+  f:[{l:'r di equilibrio',a:2,t:.002},{l:'mele di Ann',a:5,t:.005}],
+  h:'Ai prezzi \\((r, 1)\\) Ann vale \\(6r + 3\\) e spende due terzi nelle mele; Bob vale 6 e spende un terzo nelle mele. Le mele sono 6.',
+  s:'Ann chiede \\(\\tfrac23(6r+3)/r = 4 + 2/r\\) mele, Bob \\(\\tfrac13 \\cdot 6/r = 2/r\\). Il mercato torna se \\(4 + 4/r = 6\\), cioè \\(r = 2\\). Ann tiene 5 mele e Bob ne compra una. Controllo sulle banane: Ann ne chiede \\(\\tfrac13 \\cdot 15 = 5\\), Bob \\(\\tfrac23 \\cdot 6 = 4\\), in tutto 9, quante ce ne sono.'});
+
+/* ===== Lezione 11: dall'albero alla matrice ===== */
+LAB[11]=function(){
+  const h=$('#lab11');if(!h)return;
+  const MAXE=2;
+  const win=sfida(h,'matrice','riempi la forma normale di tre giochi, con al più due errori per albero');
+  const it=(t,c)=>'<i class="'+(c||'')+'" style="font-family:var(--serif)">'+t+'</i>';
+  const pr=(i,j,R,C)=>'('+it(R[i],'k-pink')+', '+it(C[j],'k-blue')+')';
+  const TR=[{t:'il gioco dei prezzi sequenziale',W:300,H:226,ps:13,
+      nodes:[{id:'r',x:150,y:34,p:'1'},{id:'a',x:75,y:112,p:'2',lx:-14,ly:-4},{id:'b',x:225,y:112,p:'2',lx:14,ly:-4},
+        {id:'aa',x:38,y:188,pay:[1,1]},{id:'ab',x:112,y:188,pay:[0,2]},{id:'ba',x:188,y:188,pay:[2,0]},{id:'bb',x:262,y:188,pay:[0.5,0.5]}],
+      edges:[['r','a','H',-9],['r','b','L',9],['a','aa','H',-9],['a','ab','L',9],['b','ba','H′',-9],['b','bb','L′',9]],infos:[],
+      R:['H','L'],C:['HH′','HL′','LH′','LL′'],path:(i,j)=>{const s2=[['H','H'],['H','L'],['L','H'],['L','L']][j];return i===0?['r','a',s2[0]==='H'?'aa':'ab']:['r','b',s2[1]==='H'?'ba':'bb']}},
+    {t:'il gioco con tre decisioni',W:400,H:200,lift:true,
+      nodes:[{id:'r',x:50,y:70,p:'1'},{id:'o1',x:50,y:150,pay:[2,2]},{id:'n2',x:180,y:70,p:'2'},{id:'o2',x:180,y:150,pay:[1,3]},
+        {id:'n3',x:310,y:70,p:'1'},{id:'a',x:270,y:150,pay:[4,2]},{id:'b',x:350,y:150,pay:[3,4]}],
+      edges:[['r','o1','O'],['r','n2','I'],['n2','o2','O'],['n2','n3','I'],['n3','a','A',-9],['n3','b','B',9]],infos:[],
+      R:['OA','OB','IA','IB'],C:['O','I'],path:(i,j)=>i<2?['r','o1']:j===0?['r','n2','o2']:['r','n2','n3',i===2?'a':'b']},
+    {t:'un gioco nuovo, con un insieme di informazione con due nodi',W:380,H:276,
+      nodes:[{id:'r',x:200,y:34,p:'1'},{id:'u',x:110,y:104,p:'2',lx:-14,ly:-4},{id:'d',x:290,y:104,p:'2',lx:14,ly:-4},
+        {id:'n3',x:60,y:174,p:'1',lx:-14,ly:-4},{id:'ur',x:160,y:174,pay:[1,2]},{id:'dl',x:250,y:174,pay:[2,2]},{id:'dr',x:330,y:174,pay:[0,3]},
+        {id:'ula',x:28,y:240,pay:[3,1]},{id:'ulb',x:92,y:240,pay:[0,0]}],
+      edges:[['r','u','U',-9],['r','d','D',9],['u','n3','l',-9],['u','ur','r',9],['d','dl','l',-9],['d','dr','r',9],['n3','ula','a',-9],['n3','ulb','b',9]],infos:[['u','d']],
+      R:['Ua','Ub','Da','Db'],C:['l','r'],path:(i,j)=>i<2?(j===0?['r','u','n3',i===0?'ula':'ulb']:['r','u','ur']):['r','d',j===0?'dl':'dr']}];
+  const host=el('div'),mat=el('div','labmat'),o=out(),row=el('div','ctl'),nx=btn('Prossimo albero'),redo=btn('Rifai questo albero');row.append(redo,nx);
+  const info=el('div','pick');host.style.cssText='width:100%;max-width:30rem';
+  h.append(info,legend([[P1C,'giocatore 1','box'],[P2C,'giocatore 2','box'],['#fff','insieme di informazione con più nodi','dash'],[YEL,'la partita del profilo scelto']]),host,mat,o,row);
+  let k=0,T,fill,selc,err,tries,flash=null,done;
+  const leafOf=(i,j)=>{const p=T.path(i,j);return p[p.length-1]};
+  const story=(i,j)=>{const p=T.path(i,j),N={};T.nodes.forEach(n=>N[n.id]=n);
+    return p.slice(0,-1).map((u,q)=>{const e=T.edges.find(e=>e[0]===u&&e[1]===p[q+1]);return 'il giocatore '+N[u].p+' sceglie '+it(e[2])}).join(', ')};
+  function drawTree(){const N={};T.nodes.forEach(n=>N[n.id]=n);let s='';
+    if(flash){const p=flash.path;for(let q=0;q+1<p.length;q++){const a=N[p[q]],b=N[p[q+1]];s+='<line x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke="'+YEL+'" stroke-width="5" stroke-linecap="round" opacity=".55"/>'}}
+    let gt=gameTree({nodes:T.nodes,edges:T.edges,infos:T.infos,ps:T.ps});if(T.lift)gt=gt.replace(/(<text x="[\d.]+" y=")68(")/g,'$160$2');s+=gt;
+    T.nodes.filter(n=>n.pay).forEach(n=>{const bad=flash&&flash.bad===n.id,good=flash&&flash.good===n.id;
+      s+='<g data-leaf="'+n.id+'" style="cursor:pointer"><rect x="'+(n.x-28)+'" y="'+(n.y-12)+'" width="56" height="38" rx="7" fill="'+(bad?'rgba(252,98,85,.35)':good?'rgba(131,193,103,.3)':'rgba(255,255,255,.04)')+'" stroke="'+(bad?RED:good?GRN:'#444')+'"/>'+
+        '<rect x="'+(n.x-4)+'" y="'+(n.y-4)+'" width="8" height="8" fill="#fff"/></g>'});
+    host.innerHTML='<svg viewBox="0 0 '+T.W+' '+T.H+'" class="labseg" role="img" aria-label="Albero del gioco: tocca il nodo terminale a cui porta il profilo scelto">'+s+'</svg>'}
+  function drawMat(){let t='<table><thead><tr><th></th>'+T.C.map(c=>'<th>'+it(c,'k-blue')+'</th>').join('')+'</tr></thead><tbody>';
+    T.R.forEach((rw,i)=>{t+='<tr><th>'+it(rw,'k-pink')+'</th>';T.C.forEach((c,j)=>{const f=fill[i][j],on=selc&&selc[0]===i&&selc[1]===j;
+      t+='<td><button type="button" class="btn" data-i="'+i+'" data-j="'+j+'" aria-pressed="'+on+'"'+(f||done?' disabled':'')+'>'+(f?'<span style="color:'+P1C+'">'+fmt(f[0])+'</span>, <span style="color:'+P2C+'">'+fmt(f[1])+'</span>':'?')+'</button></td>'});t+='</tr>'});
+    mat.innerHTML=t+'</tbody></table>';renderMath(mat)}
+  function draw(){info.innerHTML='Albero '+(k+1)+' di 3: '+T.t+'. Errori: '+err+' su '+MAXE+'.';drawTree();drawMat()}
+  function start(){T=TR[k];fill=T.R.map(()=>T.C.map(()=>null));selc=null;err=0;tries=0;flash=null;done=false;nx.hidden=true;redo.hidden=true;
+    o.innerHTML='Tocca una casella della matrice: è un profilo di strategie. Poi tocca nell\'albero il nodo terminale a cui porta quel profilo.';draw()}
+  mat.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b||done)return;selc=[+b.dataset.i,+b.dataset.j];tries=0;flash=null;
+    o.innerHTML='Profilo '+pr(selc[0],selc[1],T.R,T.C)+': parti dalla radice e, a ogni nodo, segui l\'azione che la strategia di chi muove prescrive lì. A quale nodo terminale arrivi?';draw()});
+  host.addEventListener('click',e=>{const g=e.target.closest('g[data-leaf]');if(!g||done)return;
+    if(!selc){o.innerHTML='Prima tocca una casella della matrice.';return}
+    const [i,j]=selc,want=leafOf(i,j),N={};T.nodes.forEach(n=>N[n.id]=n);
+    if(g.dataset.leaf===want){fill[i][j]=N[want].pay;flash={path:T.path(i,j),good:want};
+      o.innerHTML=ok('Sì:')+' con '+pr(i,j,T.R,T.C)+' '+story(i,j)+'.';selc=null}
+    else{err++;tries++;flash={bad:g.dataset.leaf,path:[]};
+      if(tries>=2){fill[i][j]=N[want].pay;flash={path:T.path(i,j),good:want,bad:g.dataset.leaf};o.innerHTML=ko('No.')+' La partita era: '+story(i,j)+'.';selc=null}
+      else o.innerHTML=ko('No:')+' quella partita non è '+pr(i,j,T.R,T.C)+'. Ricorda che la strategia di un giocatore dice che cosa fa in ogni suo insieme di informazione: segui solo le azioni del profilo.'}
+    if(fill.every(rw=>rw.every(f=>f))){done=true;
+      if(err<=MAXE){o.innerHTML+=' '+ok('Matrice completa.')+(k===1?' Le righe '+it('OA','k-pink')+' e '+it('OB','k-pink')+' sono uguali: uscendo subito, la seconda scelta non conta, ma il piano deve dirla lo stesso.':k===2?' Anche qui due righe uguali, '+it('Da','k-pink')+' e '+it('Db','k-pink')+'.':'');
+        if(k===TR.length-1){win();nx.textContent='Ricomincia'}else nx.textContent='Prossimo albero';nx.hidden=false}
+      else{o.innerHTML+=' Matrice completa, ma con '+err+' errori: rifai questo albero.';redo.hidden=false}}
+    draw()});
+  nx.onclick=()=>{k=(k+1)%TR.length;start()};redo.onclick=start;
+  start();
+};
+EX['11a']=()=>({q:'Nel gioco dei prezzi sequenziale le imprese hanno tre prezzi invece di due: alto, medio e basso. L\'impresa 2 vede la scelta dell\'impresa 1. Quante strategie ha l\'impresa 2? E quante celle ha la forma normale?',
+  f:[{l:'strategie dell\'impresa 2',a:27,t:0},{l:'celle della matrice',a:81,t:0}],
+  h:'L\'impresa 2 ha un insieme di informazione per ogni prezzo che può osservare, e in ciascuno sceglie fra tre prezzi.',
+  s:'Tre insiemi di informazione, tre azioni in ciascuno: \\(3^3 = 27\\) strategie, una per ogni modo di rispondere ai tre prezzi possibili. L\'impresa 1 ne ha 3, quindi le celle sono \\(3 \\cdot 27 = 81\\).'});
+EX['11b']=()=>({q:'Nel gioco dei prezzi sequenziale della lezione (payoff in milioni), quanto guadagna l\'impresa 1 con il profilo \\((L,\\ HL\')\\)? E quanto guadagna l\'impresa 2 con \\((H,\\ LH\')\\)?',
+  f:[{l:'impresa 1, profilo (L, HL′)',a:.5,t:.001},{l:'impresa 2, profilo (H, LH′)',a:2,t:.001}],
+  h:'La strategia dell\'impresa 2 si legge così: la prima lettera è la risposta a \\(H\\), la seconda la risposta a \\(L\\).',
+  s:'Con \\((L, HL\')\\) l\'impresa 1 sceglie \\(L\\) e l\'impresa 2 risponde \\(L\'\\): prezzi bassi per entrambe, 0,5 ciascuna. Con \\((H, LH\')\\) l\'impresa 1 sceglie \\(H\\) e l\'impresa 2 risponde \\(L\\): prende tutto il mercato, 2 milioni.'});
+
+/* ===== Lezione 12: il punto debole di tre avversari a sasso, carta, forbici ===== */
+LAB[12]=function(){
+  const h=$('#lab12');if(!h)return;
+  const MAXT=2;
+  const win=sfida(h,'rps','batti tre avversari: la miglior risposta alle loro abitudini, l\'ultima con una strategia mista');
+  const A=['R','P','S'],NAME={R:'sasso',P:'carta',S:'forbici'},beat={R:'S',S:'P',P:'R'};
+  const u=(i,j)=>i===j?0:beat[A[i]]===A[j]?1:-1;
+  const OPP=[{c:[20,12,8],t:'Trova una miglior risposta alle sue abitudini.'},
+    {c:[16,10,14],t:'Trova una miglior risposta. Attenzione: battere la mossa più frequente non basta sempre.'},
+    {c:[18,6,12],t:'Qui due mosse rendono lo stesso. Trova una strategia mista, con almeno il 20% su ciascuna delle due, che sia comunque una miglior risposta.'}];
+  OPP.forEach((p,q)=>{const r=rnd(1212+q),seq=[];p.c.forEach((n,i)=>{for(let k=0;k<n;k++)seq.push(A[i])});p.seq=shuffle(seq,r);p.n=seq.length;p.th=p.c.map(n=>n/p.n)});
+  const Wd=360,Hd=300,TA=[40,262],TP=[180,30],TS=[320,262];
+  const svg=svgEl(Wd,Hd,'labtri','Triangolo delle strategie miste: il punto dice con che probabilità giochi sasso, carta e forbici');
+  const mis=el('div','pick'),hist=el('div','labhist'),o=out(),row=el('div','ctl'),go=btn('Gioca');go.classList.add('solid');const nx=btn('Prossimo avversario');row.append(go,nx);
+  h.append(mis,hist,svg,row,o);
+  const det=(TP[1]-TS[1])*(TA[0]-TS[0])+(TS[0]-TP[0])*(TA[1]-TS[1]);
+  function bary(x,y){let l0=((TP[1]-TS[1])*(x-TS[0])+(TS[0]-TP[0])*(y-TS[1]))/det,l1=((TS[1]-TA[1])*(x-TS[0])+(TA[0]-TS[0])*(y-TS[1]))/det,l2=1-l0-l1;
+    let v=[l0,l1,l2].map(z=>Math.max(0,z));const s=v[0]+v[1]+v[2];v=v.map(z=>z/s);
+    const q=[Math.round(v[0]*20)/20,Math.round(v[1]*20)/20,0];q[2]=Math.round((1-q[0]-q[1])*20)/20;if(q[2]<0){q[1]=Math.round((q[1]+q[2])*20)/20;q[2]=0}return q}
+  const xy=w=>[w[0]*TA[0]+w[1]*TP[0]+w[2]*TS[0],w[0]*TA[1]+w[1]*TP[1]+w[2]*TS[1]];
+  let k=0,sig,tries,done,restart=false;
+  const pure=p=>A.map((_,i)=>p.th.reduce((s,t,j)=>s+t*u(i,j),0));
+  const pc=v=>Math.round(v*100)+'%';
+  function draw(){const p=OPP[k],[px,py]=xy(sig);
+    let s='<path d="M'+TA+'L'+TP+'L'+TS+'Z" fill="#0d1418" stroke="#555"/>';
+    s+=tx(TP[0],TP[1]-12,'carta (P)',{s:14})+tx(TA[0]-14,TA[1]+26,'sasso (R)',{s:14,a:'start'})+tx(TS[0]+14,TS[1]+26,'forbici (S)',{s:14,a:'end'});
+    s+='<circle cx="'+px+'" cy="'+py+'" r="10" fill="'+TEAL+'" stroke="#000" stroke-width="2" style="cursor:grab"/>';
+    svg.innerHTML=s;
+    mis.innerHTML='Avversario '+(k+1)+' di 3. '+p.t+' Tentativi: '+tries+' su '+MAXT+'.';
+    hist.innerHTML='<div class="seq">'+p.seq.map(a=>'<i class="m'+a+'">'+a+'</i>').join('')+'</div><div>Le sue ultime '+p.n+' mani: sasso '+p.c[0]+' volte, carta '+p.c[1]+', forbici '+p.c[2]+'. La tua convinzione: le stesse proporzioni.</div>';
+    go.disabled=done}
+  function line(){return 'La tua strategia mista: sasso '+pc(sig[0])+', carta '+pc(sig[1])+', forbici '+pc(sig[2])+'.'}
+  function start(){sig=[1/3,1/3,1/3].map(v=>Math.round(v*20)/20);sig[2]=Math.round((1-sig[0]-sig[1])*20)/20;tries=0;done=false;nx.hidden=true;draw();
+    o.innerHTML=line()+' Trascina il punto e premi «Gioca»: vinci se il tuo payoff atteso, calcolato con le sue frequenze, è il più alto possibile.'}
+  drag(svg,e=>{if(done)return;const [x,y]=svgPoint(svg,e,Wd,Hd);sig=bary(x,y);draw();o.innerHTML=line()});
+  go.onclick=()=>{if(done)return;const p=OPP[k],pu=pure(p),best=Math.max(...pu),U=sig.reduce((s,v,i)=>s+v*pu[i],0);tries++;
+    const why='Contro queste abitudini il sasso rende '+n2(pu[0])+', la carta '+n2(pu[1])+', le forbici '+n2(pu[2])+'.';
+    let good=U>=best-1e-9;if(k===2)good=good&&sig[0]>=.2-1e-9&&sig[1]>=.2-1e-9;
+    if(good){done=true;
+      o.innerHTML=ok('Colpito:')+' payoff atteso '+n2(U)+', il massimo possibile. '+why+(k===1?' La mossa più frequente è il sasso, e la carta lo batte; ma la carta perde contro le forbici, che sono quasi altrettanto frequenti.':k===2?' Una strategia mista rende la media pesata delle sue mosse: è una miglior risposta solo se mette peso soltanto sulle mosse migliori.':'');
+      if(k===OPP.length-1){win();nx.textContent='Ricomincia'}else nx.textContent='Prossimo avversario';nx.hidden=false}
+    else if(tries>=MAXT){done=true;o.innerHTML=ko('Non è una miglior risposta.')+' Payoff atteso '+n2(U)+', ma si poteva arrivare a '+n2(best)+'. '+why+' Si ricomincia dal primo avversario.';restart=true;nx.textContent='Ricomincia';nx.hidden=false}
+    else o.innerHTML=ko('Non ancora:')+' payoff atteso '+n2(U)+(k===2&&U>=best-1e-9?': rende il massimo, ma non è abbastanza mista.':'. Esiste una strategia che rende di più.')+' '+line();
+    draw()};
+  nx.onclick=()=>{k=restart?0:(k+1)%OPP.length;restart=false;start()};
+  start();
+};
+EX['12a']=()=>({q:'Nella battaglia dei sessi (payoff \\((2, 1)\\) se entrambi scelgono \\(A\\), \\((1, 2)\\) se entrambi scelgono \\(B\\), \\((0, 0)\\) altrimenti) il giocatore 1 gioca \\(\\sig_1 = (0{,}4;\\ 0{,}6)\\) e crede \\(\\bel_{-1} = (0{,}25;\\ 0{,}75)\\), con le azioni nell\'ordine \\((A, B)\\). Quanto vale il suo payoff atteso? E quello del giocatore 2, se gioca proprio \\((0{,}25;\\ 0{,}75)\\) e crede che il giocatore 1 giochi \\((0{,}4;\\ 0{,}6)\\)?',
+  f:[{l:'payoff atteso del giocatore 1',a:.65,t:.001},{l:'payoff atteso del giocatore 2',a:1,t:.001}],
+  h:'Solo le celle \\((A, A)\\) e \\((B, B)\\) danno qualcosa. Il loro peso è il prodotto delle due probabilità.',
+  s:'Giocatore 1: \\(0{,}4 \\cdot 0{,}25 \\cdot 2 + 0{,}6 \\cdot 0{,}75 \\cdot 1 = 0{,}2 + 0{,}45 = 0{,}65\\). Giocatore 2: \\(0{,}4 \\cdot 0{,}25 \\cdot 1 + 0{,}6 \\cdot 0{,}75 \\cdot 2 = 0{,}1 + 0{,}9 = 1\\).'});
+EX['12b']=()=>({q:'Nel gioco «chi dice il numero più grande» (vince 1, perde \\(-1\\), parità 0) credi che l\'altro dica un numero a caso, uniforme fra 0 e 1. Quanto vale in media dire 0,8? E quale numero ti dà payoff atteso zero?',
+  f:[{l:'payoff atteso dicendo 0,8',a:.6,t:.001},{l:'numero con payoff atteso zero',a:.5,t:.001}],
+  h:'Chiediti con che probabilità l\'altro dice un numero più piccolo del tuo, e con quale uno più grande.',
+  s:'Il payoff atteso di \\(x\\) è \\(x \\cdot 1 + (1-x)\\cdot(-1) = 2x - 1\\): con 0,8 vale 0,6, e vale zero con \\(x = 0{,}5\\). Con questa convinzione la miglior risposta è dire 1.'});
 })();
 
 INIT[1]=function(){

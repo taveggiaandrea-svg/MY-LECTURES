@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.809
+The second property says that preferences do not jump. If x is preferred to y,
+
+00:00:05.809 --> 00:00:09.482
+bundles close to x are preferred to bundles close to y.
+
+00:00:09.982 --> 00:00:16.563
+Precisely: there is a distance epsilon such that every bundle within epsilon of x beats every
+
+00:00:16.563 --> 00:00:18.473
+bundle within epsilon of y.
+
+00:00:20.067 --> 00:00:25.042
+Lexicographic preferences are not continuous. Take x equal to one and two,
+
+00:00:25.042 --> 00:00:30.287
+and y equal to one and zero: the same amount of good one and more of good two,
+
+00:00:30.287 --> 00:00:31.901
+so x is strictly better.
+
+00:00:32.401 --> 00:00:38.193
+Now look for an epsilon that works. However small the circle around x, it contains a bundle a
+
+00:00:38.193 --> 00:00:41.556
+with a little less of good one, and a is worse than y.
+
+00:00:42.056 --> 00:00:48.774
+For these preferences, any loss of good one, however tiny, outweighs any amount of good two. That is the jump.
+
+00:00:50.367 --> 00:00:57.121
+The link with utility is tight. A preference represented by a continuous utility function is continuous.
+
+00:00:57.121 --> 00:01:04.070
+The converse holds too, with a harder proof: every continuous preference has a continuous utility function.
+
+00:01:04.570 --> 00:01:09.845
+There is also a consequence that recalls the lesson on lotteries. If a is better than b,
+
+00:01:09.845 --> 00:01:15.420
+and b better than c, somewhere on the segment from a to c there is a bundle indifferent to b.
+

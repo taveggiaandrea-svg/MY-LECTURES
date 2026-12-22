@@ -723,3 +723,923 @@
 
 '6,4'
 '6.4'
+
+# lezioni 6-12 (dicembre 2026)
+
+'Scambio costante'
+'Constant exchange'
+
+'Ogni unità del bene 1 vale sempre lo stesso numero di unità del bene 2. Le curve di indifferenza sono rette parallele.'
+'Each unit of good 1 is always worth the same number of units of good 2. The indifference curves are parallel straight lines.'
+
+'Con entrambi i valori positivi, più di un bene qualsiasi migliora sempre.'
+'With both values positive, more of any good always improves.'
+
+'Conta solo il bene 2'
+'Only good 2 counts'
+
+'Il bene 1 le è del tutto indifferente. Le curve di indifferenza sono rette orizzontali.'
+'Good 1 is of no interest at all. The indifference curves are horizontal lines.'
+
+'Più bene 1 da solo lascia indifferenti: monotona, ma non fortemente.'
+'More good 1 alone leaves the consumer indifferent: monotone, but not strongly.'
+
+'Prima 10 del bene 1'
+'First 10 of good 1'
+
+'\\uu = \\begin{cases}x_1 & \\text{se } x_1\\le 10\\\\ 11+x_2 & \\text{se } x_1>10\\end{cases}'
+'\\uu = \\begin{cases}x_1 & \\text{if } x_1\\le 10\\\\ 11+x_2 & \\text{if } x_1>10\\end{cases}'
+
+'Finché il bene 1 non supera 10 conta solo quello; oltre, conta solo il bene 2. Sopra la soglia le curve sono semirette orizzontali, aperte a sinistra.'
+'Until good 1 exceeds 10, only good 1 counts; beyond that, only good 2. Above the threshold the curves are horizontal half-lines, open to the left.'
+
+'Sotto la soglia, più bene 2 non serve; sopra, più bene 1 non serve. Monotona, ma non fortemente.'
+'Below the threshold more good 2 is useless; above it, more good 1 is useless. Monotone, but not strongly.'
+
+'Complementari'
+'Complements'
+
+'Vuole i due beni nella stessa quantità, come scarpe destre e sinistre. Le curve sono a forma di L.'
+'Wants the two goods in equal amounts, like right and left shoes. The curves are L-shaped.'
+
+'Una scarpa in più senza l\'altra non cambia nulla: monotona, ma non fortemente.'
+'One extra shoe without the other changes nothing: monotone, but not strongly.'
+
+'Paniere ideale'
+'Ideal bundle'
+
+'Ha in mente un paniere ideale e preferisce i panieri che gli sono più vicini, sommando le differenze nei due beni. Le curve sono rombi attorno all\'ideale.'
+'Has an ideal bundle in mind and prefers the bundles closest to it, adding up the differences in the two goods. The curves are diamonds around the ideal.'
+
+'Superato l\'ideale, avere di più peggiora: non è monotona.'
+'Past the ideal, having more makes things worse: not monotone.'
+
+'Lessicografiche'
+'Lexicographic'
+
+'\\text{nessuna funzione di utilità}'
+'\\text{no utility function}'
+
+'Conta prima di tutto il bene 1; a parità, il bene 2. Ogni insieme di indifferenza è un solo punto.'
+'Good 1 counts first of all; on a tie, good 2. Every indifference set is a single point.'
+
+'Più di un bene qualsiasi migliora sempre: fortemente monotona.'
+'More of any good always improves: strongly monotone.'
+
+'Scegli il consumatore'
+'Choose the consumer'
+
+'rapporto '
+'ratio '
+
+'direzione (gradi)'
+'direction (degrees)'
+
+'" font-size="14" text-anchor="middle">quantità del bene 1</text>'
+'" font-size="14" text-anchor="middle">quantity of good 1</text>'
+
+')">quantità del bene 2</text>'
+')">quantity of good 2</text>'
+
+'curve di indifferenza'
+'indifference curves'
+
+'curva che passa per a'
+'curve through a'
+
+'buoni almeno quanto a'
+'at least as good as a'
+
+'più di entrambi i beni'
+'more of both goods'
+
+'Monotona: <span class="'
+'Monotone: <span class="'
+
+'ok">sì'
+'ok">yes'
+
+'</span> &nbsp;·&nbsp; fortemente monotona: <span class="'
+'</span> &nbsp;·&nbsp; strongly monotone: <span class="'
+
+'Scegli la preferenza'
+'Choose the preference'
+
+'buoni almeno quanto il peggiore dei due'
+'at least as good as the worse of the two'
+
+'tratto che resta dentro'
+'part that stays inside'
+
+'tratto che esce'
+'part that goes outside'
+
+'<span class="bad">Non convessa.</span> Un tratto del segmento è peggiore di '
+'<span class="bad">Not convex.</span> Part of the segment is worse than '
+
+', anche se l\'altro estremo è buono almeno quanto '
+', even though the other endpoint is at least as good as '
+
+'Qui il segmento resta dentro. Prova a mettere '
+'Here the segment stays inside. Try putting '
+
+' ai lati opposti della diagonale: questa preferenza (dal Problema 2 del capitolo) non è convessa.'
+' on opposite sides of the diagonal: this preference (from Problem 2 of the chapter) is not convex.'
+
+'<span class="ok">Tutto il segmento è buono almeno quanto '
+'<span class="ok">The whole segment is at least as good as '
+
+'.</span> Succede per ogni coppia di panieri: la preferenza è convessa.'
+'.</span> This holds for every pair of bundles: the preference is convex.'
+
+'curva di indifferenza per z'
+'indifference curve through z'
+
+'retta delle valutazioni locali'
+'line of the local valuations'
+
+'spostamento che migliora'
+'move that improves'
+
+'spostamento che non migliora'
+'move that does not improve'
+
+'<span class="ok">Positivo:</span> un piccolo passo in questa direzione porta a un paniere preferito a '
+'<span class="ok">Positive:</span> a small step in this direction leads to a bundle preferred to '
+
+'<span class="bad">Non positivo:</span> nessun piccolo passo in questa direzione migliora.'
+'<span class="bad">Not positive:</span> no small step in this direction improves.'
+
+'raggio '
+'radius '
+
+'panieri a distanza minore di ε'
+'bundles at distance less than ε'
+
+'il paniere a'
+'the bundle a'
+
+'<text class="g" x="200" y="341" font-size="14" text-anchor="middle">quantità del bene 1</text>'
+'<text class="g" x="200" y="341" font-size="14" text-anchor="middle">quantity of good 1</text>'
+
+'<text class="g" x="13" y="160" font-size="14" text-anchor="middle" transform="rotate(-90 13 160)">quantità del bene 2</text>'
+'<text class="g" x="13" y="160" font-size="14" text-anchor="middle" transform="rotate(-90 13 160)">quantity of good 2</text>'
+
+' dista '
+' is at distance '
+
+', eppure '
+', yet '
+
+': ha meno del bene 1.'
+': it has less of good 1.'
+
+'panieri x e y'
+'bundles x and y'
+
+'paniere intermedio'
+'intermediate bundle'
+
+'insieme di bilancio'
+'budget set'
+
+'retta di bilancio'
+'budget line'
+
+'prezzo del bene 1'
+'price of good 1'
+
+'moltiplica tutto per '
+'multiply everything by '
+
+'<br>La retta taglia gli assi in '
+'<br>The line cuts the axes at '
+
+' (i punti arancioni) e ha pendenza '
+' (the orange points) and has slope '
+
+'tutto sul bene meno caro'
+'everything on the cheaper good'
+
+'Se i prezzi sono uguali, divide la ricchezza a metà.'
+'If the prices are equal, it splits wealth in half.'
+
+'stesse quantità dei due beni'
+'equal quantities of the two goods'
+
+'Compra '
+'Buys '
+
+'la stessa quantità dei due beni e spende tutto.'
+'the same quantity of the two goods and spends everything.'
+
+'metà della ricchezza per bene'
+'half the wealth on each good'
+
+'Spende 6 per ciascun bene, qualunque siano i prezzi.'
+'Spends 6 on each good, whatever the prices.'
+
+'bene 1 fino a 7 unità, poi bene 2'
+'good 1 up to 7 units, then good 2'
+
+'Compra bene 1 finché arriva a 7 unità; quello che avanza va nel bene 2.'
+'Buys good 1 until it reaches 7 units; whatever is left goes to good 2.'
+
+'Scegli la regola di comportamento'
+'Choose the behavioral rule'
+
+'paniere scelto'
+'chosen bundle'
+
+'prezzo del bene 2'
+'price of good 2'
+
+': spende '
+': spends '
+
+' per il bene 1 e '
+' on good 1 and '
+
+' per il bene 2.'
+' on good 2.'
+
+'metà per bene: x₁ · x₂'
+'half on each good: x₁ · x₂'
+
+'Se il bene 1 rincara ne compra meno (bene regolare), mentre la quantità del bene 2 non reagisce. Se la ricchezza sale compra più bene 1 (bene normale).'
+'If good 1 gets more expensive it buys less of it (a regular good), while the quantity of good 2 does not react. If wealth rises it buys more good 1 (a normal good).'
+
+'complementari: min{x₁, x₂}'
+'complements: min{x₁, x₂}'
+
+'Le due quantità sono sempre uguali: se il bene 1 rincara scendono entrambe. Se la ricchezza sale compra più bene 1 (bene normale).'
+'The two quantities are always equal: if good 1 gets more expensive, both fall. If wealth rises it buys more good 1 (a normal good).'
+
+'Se il bene 1 rincara ne compra meno e passa al bene 2: la domanda incrociata sale, finché il bene 1 sparisce dal paniere. Dove ne compra, la funzione di Engel sale; dove non ne compra, resta a zero.'
+'If good 1 gets more expensive it buys less of it and switches to good 2: the cross demand rises, until good 1 disappears from the bundle. Where it buys some, the Engel function rises; where it buys none, it stays at zero.'
+
+'Domanda regolare del bene 1'
+'Regular demand for good 1'
+
+'bene 1'
+'good 1'
+
+'Domanda incrociata del bene 2'
+'Cross demand for good 2'
+
+'bene 2'
+'good 2'
+
+'Funzione di Engel del bene 1'
+'Engel function of good 1'
+
+'quantità domandata'
+'quantity demanded'
+
+'valori correnti'
+'current values'
+
+'rette di bilancio'
+'budget lines'
+
+'panieri scelti'
+'chosen bundles'
+
+'curva che li unisce'
+'curve joining them'
+
+'tratto in cui la quantità scende'
+'stretch where the quantity falls'
+
+'bene 1 inferiore'
+'good 1 inferior'
+
+'La ricchezza sale: '
+'Wealth rises: '
+
+' la quantità del bene 1 scende: lì il bene 1 è inferiore.'
+' the quantity of good 1 falls: there good 1 is inferior.'
+
+'Il prezzo del bene 2 scende: '
+'The price of good 2 falls: '
+
+' il bene 2 costa meno, eppure se ne compra meno: da 5 a 4.'
+' good 2 costs less, yet less of it is bought: from 5 to 4.'
+
+'tutto sul bene più caro'
+'everything on the more expensive good'
+
+'bilancio con prezzi (1, 2)'
+'budget with prices (1, 2)'
+
+'bilancio con prezzi (2, 1)'
+'budget with prices (2, 1)'
+
+' è scelto dal verde, '
+' is chosen from the green one, '
+
+' dal viola.<br><span class="bad">Contraddizione:</span> '
+' from the purple one.<br><span class="bad">Contradiction:</span> '
+
+' sta all\'interno del verde, quindi '
+' lies inside the green one, so '
+
+' sta all\'interno del viola, quindi '
+' lies inside the purple one, so '
+
+' dal viola.<br><span class="ok">Nessun conflitto:</span> '
+' from the purple one.<br><span class="ok">No conflict:</span> '
+
+' non è acquistabile nel verde e '
+' is not affordable in the green one and '
+
+' non lo è nel viola. La regola è razionalizzata da '
+' is not affordable in the purple one. The rule is rationalized by '
+
+'scelte a e b'
+'choices a and b'
+
+'Ai prezzi del '
+'At the prices of the '
+
+' costa '
+' costs '
+
+' è rivelato migliore di '
+' is revealed better than '
+
+' è rivelato buono almeno quanto '
+' is revealed at least as good as '
+
+'non era acquistabile, e la scelta di '
+'was not affordable, and the choice of '
+
+' non rivela nulla.'
+' reveals nothing.'
+
+'<span class="bad">L\'assioma debole è violato.</span>'
+'<span class="bad">The weak axiom is violated.</span>'
+
+'<span class="ok">L\'assioma debole è rispettato.</span>'
+'<span class="ok">The weak axiom is satisfied.</span>'
+
+'bilancio da cui si sceglie x′'
+'budget from which x′ is chosen'
+
+'bilancio da cui si sceglie x″'
+'budget from which x″ is chosen'
+
+' era acquistabile nel viola; '
+' was affordable in the purple one; '
+
+' non lo era nel verde.'
+' was not affordable in the green one.'
+
+'Nessuno dei due era acquistabile nell\'altro bilancio: le scelte non rivelano nulla.'
+'Neither was affordable in the other budget: the choices reveal nothing.'
+
+' sta sulla retta viola; '
+' lies on the purple line; '
+
+' non era acquistabile nel verde.'
+' was not affordable in the green one.'
+
+' era acquistabile nel verde e '
+' was affordable in the green one and '
+
+' nel viola.'
+' in the purple one.'
+
+'Ciascuno dei due era acquistabile, con margine, nell\'altro bilancio.'
+'Each was affordable, with room to spare, in the other budget.'
+
+'Situazione '
+'Situation '
+
+': assioma debole '
+': weak axiom '
+
+'Rispettato.'
+'Satisfied.'
+
+'Violato.'
+'Violated.'
+
+'" font-size="13" text-anchor="start" style="paint-order:stroke;stroke:#000;stroke-width:4px">prima</text>'
+'" font-size="13" text-anchor="start" style="paint-order:stroke;stroke:#000;stroke-width:4px">before</text>'
+
+';paint-order:stroke;stroke:#000;stroke-width:4px">dopo, compensata</text>'
+';paint-order:stroke;stroke:#000;stroke-width:4px">after, compensated</text>'
+
+'retta di bilancio di partenza'
+'initial budget line'
+
+'bilancio compensato'
+'compensated budget'
+
+'vecchia scelta a'
+'old choice a'
+
+'nuova scelta b'
+'new choice b'
+
+'tratto vietato dall\'assioma debole'
+'stretch ruled out by the weak axiom'
+
+'famiglie vere'
+'real households'
+
+'famiglie simulate, scelte a caso'
+'simulated households, random choices'
+
+'circa 91%'
+'about 91%'
+
+'primo bilancio'
+'first budget'
+
+'secondo bilancio'
+'second budget'
+
+'Uno dentro l\'altro'
+'One inside the other'
+
+'Ovunque cadano le due scelte, quella dal bilancio grande non era acquistabile nel piccolo: <span class="ok">mai una violazione.</span>'
+'Wherever the two choices fall, the one from the large budget was not affordable in the small one: <span class="ok">never a violation.</span>'
+
+'Che si incrociano'
+'Crossing'
+
+'Qui due scelte possono contraddirsi: <span class="bad">il test può fallire.</span>'
+'Here two choices can contradict each other: <span class="bad">the test can fail.</span>'
+
+'panieri acquistabili'
+'affordable bundles'
+
+'curva di indifferenza di z'
+'indifference curve of z'
+
+'acquistabili e migliori di z'
+'affordable and better than z'
+
+'retta con pendenza −MRS(z)'
+'line with slope −MRS(z)'
+
+', e vale '
+', and is worth '
+
+'<span class="ok">Nessun paniere acquistabile è migliore di questo.</span> La curva tocca la retta senza attraversarla.'
+'<span class="ok">No affordable bundle is better than this one.</span> The curve touches the line without crossing it.'
+
+'Puoi permetterti di meglio: spostati verso '
+'You can afford better: move towards '
+
+'meno bene 1 e più bene 2'
+'less good 1 and more good 2'
+
+'più bene 1 e meno bene 2'
+'more good 1 and less good 2'
+
+'<span class="ok">I due tassi coincidono:</span> nessuno scambio conviene. È la soluzione, '
+'<span class="ok">The two rates coincide:</span> no trade pays. This is the solution, '
+
+'Per te un\'unità del bene 1 vale '
+'To you one unit of good 1 is worth '
+
+' unità del bene 2, ma al mercato ne costa 2: conviene cedere bene 1.'
+' units of good 2, but on the market it costs 2: it pays to give up good 1.'
+
+' unità del bene 2 e al mercato ne costa solo 2: conviene comprarne ancora.'
+' units of good 2, and on the market it costs only 2: it pays to buy more.'
+
+'sostituti: x₁ + x₂'
+'substitutes: x₁ + x₂'
+
+'curva della soluzione'
+'curve through the solution'
+
+': quantità uguali, '
+': equal quantities, '
+
+'I due prezzi sono uguali: <span class="ok">ogni paniere della retta di bilancio è una soluzione.</span>'
+'The two prices are equal: <span class="ok">every bundle on the budget line is a solution.</span>'
+
+': il bene '
+': good '
+
+' costa meno, e tutta la ricchezza va lì.'
+' is cheaper, and all the wealth goes there.'
+
+': metà della ricchezza per ciascun bene, '
+': half the wealth on each good, '
+
+'<span class="ok">Soluzione interna:</span> il saggio marginale di sostituzione è pari al rapporto fra i prezzi.'
+'<span class="ok">Interior solution:</span> the marginal rate of substitution equals the price ratio.'
+
+'<span class="bad">Soluzione d\'angolo:</span> tutta la ricchezza nel bene 2, e '
+'<span class="bad">Corner solution:</span> all the wealth in good 2, and '
+
+'. Venderebbe altro bene 1, ma non ne ha.'
+'. It would sell more good 1, but it has none.'
+
+'ciò che è fissato'
+'what is fixed'
+
+'ciò che si fa variare'
+'what is varied'
+
+'il livello ottimo'
+'the optimal level'
+
+'Massimo dell\'utilità'
+'Utility maximization'
+
+'Ricchezza fissa a 4: la curva più alta che tocca il triangolo è '
+'Wealth fixed at 4: the highest curve touching the triangle is '
+
+'utilità ≥ 2'
+'utility ≥ 2'
+
+'Minimo della spesa'
+'Expenditure minimization'
+
+'Utilità fissa a 2: la retta di spesa più bassa che tocca la regione è quella da 4.'
+'Utility fixed at 2: the lowest expenditure line touching the region is the one at 4.'
+
+'utilità 36'
+'utility 36'
+
+'retta di partenza, prezzi (1, 1)'
+'initial line, prices (1, 1)'
+
+'nuovi prezzi (1, 4): sottile con ricchezza 12, spessa con 24'
+'new prices (1, 4): thin with wealth 12, thick with 24'
+
+'curva di indifferenza di partenza'
+'initial indifference curve'
+
+'scelta di partenza'
+'initial choice'
+
+'domanda compensata'
+'compensated demand'
+
+'domanda senza compensazione'
+'demand without compensation'
+
+'più forte'
+'stronger'
+
+'più debole'
+'weaker'
+
+'è di '
+'held by '
+
+'la caverna che occupa'
+'the cave occupied'
+
+'la preferisce, ed è di uno più debole: può prenderla'
+'preferred, and held by someone weaker: can be taken'
+
+'la preferisce, ma è di uno più forte'
+'preferred, but held by someone stronger'
+
+'Partenza (D, A, C, B)'
+'Start (D, A, C, B)'
+
+'Partenza (A, B, D, C)'
+'Start (A, B, D, C)'
+
+'chi si è appena mosso'
+'who just moved'
+
+'rimasto senza caverna'
+'left without a cave'
+
+'caverna vuota'
+'empty cave'
+
+'tocca a '
+'turn of '
+
+'Le due partite partono da allocazioni diverse e fanno un numero diverso di mosse, ma finiscono nello stesso punto: '
+'The two games start from different allocations and take a different number of moves, but end at the same point: '
+
+'casa assegnata due volte'
+'house assigned twice'
+
+'Un\'assegnazione che non è un\'allocazione'
+'An assignment that is not an allocation'
+
+'Un\'allocazione'
+'An allocation'
+
+': un equilibrio'
+': an equilibrium'
+
+': non è un equilibrio'
+': not an equilibrium'
+
+'prende '
+'takes '
+
+'la casa che prende'
+'the house taken'
+
+'già presa da chi ha scelto prima'
+'already taken by someone who chose earlier'
+
+'qui a e b coincidono'
+'here a and b coincide'
+
+'tutti più deboli di i*'
+'all weaker than i*'
+
+'la casa a(i*)'
+'the house a(i*)'
+
+'la casa b(i*)'
+'the house b(i*)'
+
+'altre case'
+'other houses'
+
+'il primo'
+'the first'
+
+'il secondo'
+'the second'
+
+'ci guadagna'
+'gains'
+
+'ci perde'
+'loses'
+
+'riceve una caverna che preferisce'
+'gets a cave they prefer'
+
+'riceve una caverna peggiore'
+'gets a worse cave'
+
+'1 passa in C'
+'1 moves to C'
+
+'la preferisce a D'
+'prefers it to D'
+
+'3 passa in A'
+'3 moves to A'
+
+'la preferisce a C'
+'prefers it to C'
+
+'2 passa in D'
+'2 moves to D'
+
+'la preferisce ad A'
+'prefers it to A'
+
+'resta dov\'è'
+'stays put'
+
+'tre ci guadagnano'
+'three gain'
+
+'nessuno ci perde'
+'nobody loses'
+
+'va nella caverna di…'
+'moves into the cave of…'
+
+'1ª scelta'
+'1st choice'
+
+'2ª scelta'
+'2nd choice'
+
+'3ª scelta'
+'3rd choice'
+
+'4ª scelta'
+'4th choice'
+
+'resta in '
+'stays in '
+
+'sta meglio'
+'better off'
+
+'sta peggio'
+'worse off'
+
+'esito della giungla (B, D, A, C)'
+'jungle outcome (B, D, A, C)'
+
+'esito del clan (C, D, A, B)'
+'clan outcome (C, D, A, B)'
+
+'curva di Ann'
+'Ann\'s curve'
+
+'curva di Bob'
+'Bob\'s curve'
+
+'scelta di Ann'
+'Ann\'s choice'
+
+'scelta di Bob'
+'Bob\'s choice'
+
+'r = 2: le richieste non combaciano'
+'r = 2: the requests do not match'
+
+'r = 1: equilibrio'
+'r = 1: equilibrium'
+
+'mele di Ann →'
+'Ann\'s apples →'
+
+'← mele di Bob'
+'← Bob\'s apples'
+
+'banane di Ann'
+'Ann\'s bananas'
+
+'Ann chiede (4, 2), Bob (2, 4): in tutto <span class="ok">(6, 6)</span>.'
+'Ann asks for (4, 2), Bob for (2, 4): in total <span class="ok">(6, 6)</span>.'
+
+'Ann chiede (4, 4), Bob (1, 4): in tutto <span class="bad">5 mele e 8 banane</span>.'
+'Ann asks for (4, 4), Bob for (1, 4): in total <span class="bad">5 apples and 8 bananas</span>.'
+
+'prezzo relativo delle mele r'
+'relative price of apples r'
+
+'equilibrio: r = 1'
+'equilibrium: r = 1'
+
+'totale: 2/r − 2'
+'total: 2/r − 2'
+
+'eccesso di Ann'
+'Ann\'s excess'
+
+'eccesso di Bob'
+'Bob\'s excess'
+
+'domanda in eccesso totale'
+'total excess demand'
+
+'prezzo di equilibrio'
+'equilibrium price'
+
+'giocatore 1 (payoff e nodi)'
+'player 1 (payoffs and nodes)'
+
+'giocatore 2'
+'player 2'
+
+'insieme di informazione con più nodi'
+'information set with several nodes'
+
+'Sequenziale: 2 vede la scelta di 1'
+'Sequential: 2 sees the choice of 1'
+
+'Simultaneo: 2 non la vede'
+'Simultaneous: 2 does not see it'
+
+'contributo osservato x'
+'observed contribution x'
+
+'risposta y = s₂(x)'
+'response y = s₂(x)'
+
+'«completo quello che manca, se posso»'
+'“I make up what is missing, if I can”'
+
+'«verso sempre 300»'
+'“I always give 300”'
+
+'Sequenziale'
+'Sequential'
+
+'Simultaneo'
+'Simultaneous'
+
+'Dilemma del prigioniero'
+'Prisoners\' dilemma'
+
+'Battaglia dei sessi'
+'Battle of the sexes'
+
+'Falco e colomba'
+'Hawk-dove'
+
+'Coordinamento'
+'Coordination'
+
+'Coordinamento di Pareto'
+'Pareto coordination'
+
+'q = probabilità che 2 scelga A'
+'q = probability that 2 chooses A'
+
+'conviene B'
+'B is better'
+
+'conviene A'
+'A is better'
+
+'Payoff atteso del giocatore 1'
+'Expected payoff of player 1'
+
+'peso della cella: più intenso, più probabile'
+'cell weight: more intense, more likely'
+
+'payoff atteso = <b>'
+'expected payoff = <b>'
+
+' persona'
+' person'
+
+' persone'
+' people'
+
+' con occhi azzurri'
+' with blue eyes'
+
+'compie il rito'
+'performs the ritual'
+
+'compiono il rito'
+'perform the ritual'
+
+'nessun rito'
+'no ritual'
+
+'riga 1: primo giorno dopo l\'annuncio · riga 2: secondo giorno · riga 3: terzo giorno'
+'row 1: first day after the announcement · row 2: second day · row 3: third day'
+
+'persona con gli occhi azzurri'
+'person with blue eyes'
+
+'giorno del rito'
+'day of the ritual'
+
+' da '
+' from '
+
+'Fra '
+'Between '
+
+'inizio'
+'start'
+
+'fuori'
+'out'
+
+'ricchezza'
+'wealth'
+
+'verde'
+'green budget,'
+
+'viola'
+'purple budget,'
+
+'scelte'
+'choices'
+
+'soluzione'
+'solution'
+
+'individui'
+'individuals'
+
+'case'
+'houses'
+
+'scambio'
+'swap'
+
+'individuo'
+'individual'
+
+'dotazione'
+'endowment'
+
+'95,7%'
+'95.7%'
+
+'1ª'
+'1st'
+
+'2ª'
+'2nd'
+
+'3ª'
+'3rd'
+
+'4ª'
+'4th'

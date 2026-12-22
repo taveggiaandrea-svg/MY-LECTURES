@@ -1,0 +1,47 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.686
+The last property asks that indifference curves have no corners. We define it only for monotone
+
+00:00:06.686 --> 00:00:08.159
+and convex preferences.
+
+00:00:08.659 --> 00:00:13.915
+The idea: at every bundle z the consumer has two numbers in mind, v one and v two,
+
+00:00:13.915 --> 00:00:18.787
+which say how much a little more of each good is worth to them, right there.
+
+00:00:19.287 --> 00:00:25.083
+A small move in the direction delta one, delta two is an improvement exactly when its value,
+
+00:00:25.083 --> 00:00:27.666
+measured with those numbers, is positive.
+
+00:00:28.166 --> 00:00:34.347
+Geometrically, a line passes through z and cleanly separates the directions that improve from
+
+00:00:34.347 --> 00:00:40.728
+those that do not. Only the ratio of the two valuations matters: it gives the slope of the line.
+
+00:00:42.333 --> 00:00:48.355
+Here the preference is the one represented by x one times x two, and z is seven and nine.
+
+00:00:48.355 --> 00:00:54.038
+Its local valuations are nine and seven: the two partial derivatives of the utility.
+
+00:00:54.538 --> 00:00:59.251
+The arrow is a small move. It is green when it leads to preferred bundles.
+
+00:00:59.251 --> 00:01:04.410
+Rotate it past the white line, and it turns red: no small step that way improves.
+
+00:01:04.910 --> 00:01:07.440
+Bring it back above the line, and it improves again.
+
+00:01:10.910 --> 00:01:17.282
+When the curve has a corner, as for complements along the diagonal, many lines leave all the better
+
+00:01:17.282 --> 00:01:24.618
+bundles on one side, and none separates them as required. Lexicographic preferences are not differentiable either.
+
