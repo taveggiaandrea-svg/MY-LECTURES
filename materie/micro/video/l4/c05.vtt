@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.732
+So far we compared people: the attitude towards risk is subjective. Now we compare lotteries,
+
+00:00:06.732 --> 00:00:12.600
+and ask something objective. When is a lottery better than another without any ambiguity?
+
+00:00:13.100 --> 00:00:20.185
+First criterion: everyone who maximizes an expected utility and prefers more money to less chooses p.
+
+00:00:20.685 --> 00:00:27.573
+Second criterion, with the distribution function: F of z is the probability of getting at most
+
+00:00:27.573 --> 00:00:34.315
+z. Luckily, the two criteria are the same: p dominates q exactly when F never rises above G.
+
+00:00:34.814 --> 00:00:40.745
+At first sight the direction looks wrong. But a lower F means less probability on the small prizes.
+
+00:00:42.333 --> 00:00:48.024
+On the left, the example of the slides: prizes of one, ten and one hundred dollars.
+
+00:00:48.024 --> 00:00:53.097
+The distribution function of p never goes above that of q, so p dominates.
+
+00:00:53.597 --> 00:00:57.954
+On the right, the share and the bond from the beginning. The two curves cross,
+
+00:00:57.954 --> 00:00:59.182
+and neither dominates.
+
+00:00:59.682 --> 00:01:04.975
+Stochastic dominance is not complete: many pairs of lotteries cannot be compared,
+
+00:01:04.975 --> 00:01:11.247
+and that is exactly where the attitude towards risk matters. Alice and Bianca can disagree about
+
+00:01:11.247 --> 00:01:16.343
+the share and the bond, because neither dominates. It is, however, transitive.
+

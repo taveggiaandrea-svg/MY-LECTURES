@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.977
+The definition compares each lottery with one thing only: its own expected value,
+
+00:00:05.977 --> 00:00:13.279
+received for sure. It applies to any preference over lotteries, even one not consistent with expected utility.
+
+00:00:13.779 --> 00:00:20.263
+A preference is risk averse if the expected value for sure is always at least as good as the lottery.
+
+00:00:20.263 --> 00:00:26.811
+Risk neutral if the two are always indifferent. Risk loving if the lottery is always at least as good.
+
+00:00:27.311 --> 00:00:33.320
+Strictly risk averse if the sure expected value is strictly better, for every lottery with more
+
+00:00:33.320 --> 00:00:34.838
+than one possible prize.
+
+00:00:36.433 --> 00:00:42.657
+Whoever buys insurance pays to replace a lottery with something closer to its expected value:
+
+00:00:42.657 --> 00:00:44.731
+a sign of strict risk aversion.
+
+00:00:45.231 --> 00:00:50.696
+Whoever gambles pays to replace a sure sum with a lottery of lower expected value:
+
+00:00:50.696 --> 00:00:53.228
+those preferences are not risk averse.
+
+00:00:53.728 --> 00:00:58.447
+Two limits of the definition. It asks for consistency over all lotteries,
+
+00:00:58.447 --> 00:01:04.459
+so the three categories do not cover every case: the same person can insure her house and buy
+
+00:01:04.459 --> 00:01:10.470
+a lottery ticket. And it is not very operational: to classify someone, we would have to check
+
+00:01:10.470 --> 00:01:13.120
+every lottery against its expected value.
+

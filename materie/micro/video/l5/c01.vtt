@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.409
+Three horses: Ace, Bolt and Challenger. Ruling out ties, the race can end in six ways,
+
+00:00:06.409 --> 00:00:14.244
+one for each order of arrival. These are the states of the world: a list of all the ways the situation can turn out.
+
+00:00:14.744 --> 00:00:20.191
+The list must be exhaustive, so one of them happens, and exclusive, so never two of them together.
+
+00:00:20.691 --> 00:00:25.603
+An act is an action defined by the prize it gives in each state of the world.
+
+00:00:25.603 --> 00:00:28.857
+Formally, a function from the states to the prizes.
+
+00:00:30.467 --> 00:00:37.321
+Two example acts. Act f is a ten-euro bet on Ace, at even odds: if Ace wins you collect ten euros,
+
+00:00:37.321 --> 00:00:42.706
+otherwise you lose ten. Act g is a ten-euro bet on Challenger, at two to one:
+
+00:00:42.706 --> 00:00:47.043
+if Challenger wins you collect twenty, otherwise you lose ten.
+
+00:00:47.543 --> 00:00:52.704
+Each row is a state of the world. The two columns on the right are the two acts:
+
+00:00:52.704 --> 00:00:57.544
+for each state, how many euros you win or lose. An act is its whole column.
+
+00:00:58.044 --> 00:01:03.688
+Notice that no probability appears anywhere in the table. An act says what you get if something
+
+00:01:03.688 --> 00:01:06.065
+happens, not how likely it is to happen.
+

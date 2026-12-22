@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.859
+If the preference is consistent with expected utility, risk aversion becomes an inequality between
+
+00:00:06.859 --> 00:00:12.480
+two numbers: the expected utility of the lottery, and the utility of its expected value.
+
+00:00:12.980 --> 00:00:18.643
+This is Jensen’s inequality, and it is the property that defines concave functions:
+
+00:00:18.643 --> 00:00:21.713
+the curve lies above every one of its chords.
+
+00:00:23.300 --> 00:00:30.167
+On the horizontal axis, money. On the vertical axis, the value v. The lottery gives x with probability
+
+00:00:30.167 --> 00:00:36.629
+alpha, and y otherwise. The yellow point, on the curve, is the utility of the expected value for
+
+00:00:36.629 --> 00:00:41.678
+sure. The teal point, on the chord, is the expected utility of the lottery.
+
+00:00:42.178 --> 00:00:47.519
+With a concave v, the curve lies above the chord: risk averse. With a linear v,
+
+00:00:47.519 --> 00:00:53.469
+curve and chord coincide: risk neutral. With a convex v, the curve lies below the chord.
+
+00:00:53.969 --> 00:00:59.403
+Back to the square root, and move the prizes: whatever the lottery, the curve stays above the chord.
+
+00:01:01.969 --> 00:01:08.422
+With expected utility: risk aversion is a concave v, strict aversion a strictly concave v,
+
+00:01:08.422 --> 00:01:16.668
+neutrality a linear v. If v can be differentiated twice, aversion means a second derivative that is never positive.
+
+00:01:18.267 --> 00:01:25.138
+Strict concavity means a decreasing marginal utility of money: one euro more brings less utility
+
+00:01:25.138 --> 00:01:32.440
+than one euro less takes away. That is why a fair bet, win one euro or lose one euro, is not worth it.
+

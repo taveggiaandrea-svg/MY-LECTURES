@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.772
+Lesson five. And if nobody knows the probabilities?
+
+00:00:07.100 --> 00:00:12.522
+In lessons three and four, a lottery came with its probabilities already written on it.
+
+00:00:12.522 --> 00:00:18.317
+That is a good description of the Italian SuperEnalotto: whoever spends two euros on a ticket
+
+00:00:18.317 --> 00:00:22.741
+has one chance in more than six hundred million of hitting the jackpot.
+
+00:00:22.741 --> 00:00:25.421
+Objective numbers, that anyone can compute.
+
+00:00:25.921 --> 00:00:31.821
+Now think of a race with three horses. Whoever bets two euros on horse A does not necessarily
+
+00:00:31.821 --> 00:00:37.974
+have one chance in three of winning. It depends on the horses, and nobody has a table to consult.
+
+00:00:38.473 --> 00:00:43.812
+For bets like this, lotteries are not enough: we would not know which numbers to write in them.
+
+00:00:43.812 --> 00:00:48.757
+We need a different object, one that describes the bet without naming the probabilities.
+

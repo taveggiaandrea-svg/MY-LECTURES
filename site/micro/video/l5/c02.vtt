@@ -1,0 +1,50 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.981
+The theory of subjective expected utility describes someone who chooses in four steps.
+
+00:00:05.981 --> 00:00:12.364
+They give each state of the world the probability they believe it has. They give each prize a utility.
+
+00:00:12.864 --> 00:00:18.420
+They compute the expected utility of each act, with those probabilities and those utilities.
+
+00:00:18.420 --> 00:00:21.137
+And they choose the act with the highest one.
+
+00:00:22.733 --> 00:00:27.440
+Call pi of omega the probability the person attaches to the state omega.
+
+00:00:27.440 --> 00:00:33.063
+The probability that Ace wins is the sum over the two states in which Ace comes first,
+
+00:00:33.063 --> 00:00:34.893
+and the same for the others.
+
+00:00:35.393 --> 00:00:42.021
+With a linear v, a risk-neutral person, the expected utility of f is ten times the probability
+
+00:00:42.021 --> 00:00:47.026
+that Ace wins, minus ten times the probability that he does not. For g,
+
+00:00:47.026 --> 00:00:49.705
+twenty and minus ten, with Challenger.
+
+00:00:50.205 --> 00:00:55.242
+The comparison reduces to a ratio. The person prefers f when, in their view,
+
+00:00:55.242 --> 00:00:59.748
+Ace is at least one and a half times as likely to win as Challenger.
+
+00:01:01.333 --> 00:01:06.090
+Every point of this triangle is a belief about the chances of the three horses:
+
+00:01:06.090 --> 00:01:10.245
+the closer to a corner, the more that horse is seen as the favourite.
+
+00:01:10.745 --> 00:01:15.950
+The line separates those who choose f from those who choose g, for a risk-neutral person.
+
+00:01:16.451 --> 00:01:23.216
+Dario and Elena have the same Bernoulli function. They choose differently only because they believe different things.
+

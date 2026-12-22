@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.485
+Back to the share that pays one or nine. Alice is indifferent between the share and some sure
+
+00:00:06.485 --> 00:00:12.624
+sum. So are Bianca and Carlo, each with a sum of their own. What can we say about the three sums?
+
+00:00:13.124 --> 00:00:19.329
+Given a Bernoulli function v, the certainty equivalent of a lottery is the sum of money that the
+
+00:00:19.329 --> 00:00:24.823
+person finds exactly as good as the lottery: its utility equals the expected utility.
+
+00:00:26.433 --> 00:00:32.652
+It is built in three moves. Take the expected utility, on the chord above the expected value.
+
+00:00:32.652 --> 00:00:36.865
+Move horizontally to the curve. Then go down to the money axis.
+
+00:00:37.365 --> 00:00:42.936
+The same lottery, one or nine with probability one half, for three Bernoulli functions.
+
+00:00:42.936 --> 00:00:47.482
+For Alice, the logarithm, the certainty equivalent is three. For Carlo,
+
+00:00:47.482 --> 00:00:53.948
+linear, it is five. For Bianca, the square, it is the square root of forty-one: about six point four.
+
+00:00:54.448 --> 00:00:59.909
+Alice accepts three sure euros in place of a lottery that is worth five on average.
+
+00:00:59.909 --> 00:01:03.856
+She gives up some expected return in exchange for certainty.
+
+00:01:05.467 --> 00:01:11.149
+This holds in general, because v is increasing. For a preference with expected utility,
+
+00:01:11.149 --> 00:01:16.570
+these three properties are equivalent: risk aversion, a concave Bernoulli function,
+
+00:01:16.570 --> 00:01:20.358
+and a certainty equivalent never above the expected value.
+

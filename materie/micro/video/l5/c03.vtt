@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:07.303
+Here is the general definition. A preference over acts has a subjective expected utility representation
+
+00:00:07.303 --> 00:00:12.638
+if there are a utility function over the prizes and a probability over the states,
+
+00:00:12.638 --> 00:00:19.341
+such that one act is at least as good as another exactly when its expected utility is at least as high.
+
+00:00:20.933 --> 00:00:27.064
+Put the two formulas one under the other. In the first, the probabilities are part of the alternative:
+
+00:00:27.064 --> 00:00:32.773
+they are given, the same for everyone. Two people can choose differently only because they have
+
+00:00:32.773 --> 00:00:34.576
+different Bernoulli functions.
+
+00:00:35.076 --> 00:00:39.384
+In the second, the probabilities pi are part of the person, just like v.
+
+00:00:39.384 --> 00:00:45.187
+With subjective expected utility, two people can choose differently because they value the prizes
+
+00:00:45.187 --> 00:00:49.375
+differently, or because they believe different things about the world.
+
