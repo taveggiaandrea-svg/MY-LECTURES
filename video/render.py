@@ -1,24 +1,30 @@
 """Video delle lezioni: copione -> voce -> ripresa delle scene -> montaggio (vedi README, «Video delle lezioni»).
-   python3 video/render.py script N | tts N | stills N [scena ...] | still N scena t1 t2 ... | film N [scena ...] [--force] | join N | publish N
-   Materia: SUBJ=ml (predefinita), SUBJ=micro oppure SUBJ=alg, per esempio SUBJ=micro python3 video/render.py script 1.
+   python3 video/render.py script N | tts N | stills N [scena ...] | still N scena t1 t2 ... | bordi N [scena ...] | film N [scena ...] [--force] | join N | poster N | publish N
+   Materia: SUBJ=ml (predefinita), SUBJ=micro, SUBJ=cp oppure SUBJ=alg, per esempio SUBJ=micro python3 video/render.py script 1.
    ML: le scene si filmano sulla pagina vera del sito (site/ml/en), quindi prima va lanciato build.py.
    Microeconomia: le scene si filmano su una copia della pagina con le figure in inglese (dizionario video/micro/tr.txt),
    costruita da questo script in video/.work/site/micro-video/; ogni scena riparte dalla pagina appena caricata.
+   Computer Programming: le scene si filmano su una copia di site/cp (quindi prima va lanciato build.py) senza la griglia della barra
+   e con gli stessi aiuti di Microeconomia; anche qui ogni scena riparte dalla pagina appena caricata.
    Algoritmi: come Microeconomia, con video/alg/tr.txt e video/.work/site/alg-video/.
    I file di lavoro (voce, scene, video montati) stanno in video/.work/, fuori da git."""
-import asyncio, sys, json, os, hashlib, subprocess, time, threading, http.server, functools, base64, re, shutil
+import asyncio, sys, json, os, hashlib, subprocess, tempfile, time, threading, http.server, functools, base64, re, shutil
 import numpy as np, soundfile as sf
 ROOT = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(ROOT); SITE = os.path.join(REPO, 'site'); PORT = int(os.environ.get('VIDEO_PORT', 8802))  # una porta per processo, se si filmano più scene insieme
 WORK = os.environ.get('VIDEO_WORK', os.path.join(ROOT, '.work'))  # voce, modello della voce, caratteri, scene filmate
 VOICE = 'af_heart'; LANG = 'en-us'; SPEED = 0.96; SR = 24000; FPS = 30
+PRESET = os.environ.get('PRESET', 'veryfast' if os.environ.get('SUBJ') == 'cp' else 'medium')  # x264: veryfast costa un terzo del tempo, a parità di crf il file cresce di poco
 BUDGET = int(os.environ.get('BUDGET', 520))  # secondi per comando: poi ci si ferma e si riprende al comando successivo
 T0 = time.time()
-STAGE = {'micro': ('micro/vmicro.js',), 'alg': ('micro/vmicro.js', 'alg/valg.js')}  # pezzi del palco propri della materia
+STAGE = {'micro': ('micro/vmicro.js',), 'cp': ('micro/vmicro.js', 'cp/vcp.js'), 'alg': ('micro/vmicro.js', 'alg/valg.js')}  # pezzi del palco propri della materia
 SUBJ = os.environ.get('SUBJ', 'ml')
 COPIA = SUBJ in STAGE  # le figure stanno già nella pagina: si filma una copia in inglese, ricaricata prima di ogni scena
 if SUBJ == 'micro':
     SITE = WORK + '/site'  # copia della pagina con le figure in inglese, costruita da build_micro_video
     PAGE = '/micro-video/#lezione-%s'; SCRIPTS = ROOT + '/micro'; OUTP = 'micro-l'; SUBJECT = 'Microeconomics'
+elif SUBJ == 'cp':
+    SITE = WORK + '/site'
+    PAGE = '/cp-video/#lezione-%s'; SCRIPTS = ROOT + '/cp'; OUTP = 'cp-l'; SUBJECT = 'Computer Programming'
 elif SUBJ == 'alg':
     SITE = WORK + '/site'  # come per micro: copia costruita da build_alg_video
     PAGE = '/alg-video/#lezione-%s'; SCRIPTS = ROOT + '/alg'; OUTP = 'alg-l'; SUBJECT = 'Algorithms'
@@ -100,6 +106,20 @@ def build_micro_video():
     dst = SITE + '/micro-video'; os.makedirs(dst, exist_ok=True)
     for f in os.listdir(tmp + '/micro-video'): os.replace(tmp + '/micro-video/' + f, dst + '/' + f)
 
+def build_cp_video():
+    """La pagina di Computer Programming da filmare: quella costruita da build.py, senza i video già pubblicati e senza la griglia animata
+    della barra, con gli aiuti del palco (video/micro/expose.js) esposti in window.__ML. Non è pubblicata: sta in video/.work/site/."""
+    src = REPO + '/site/cp'; dst = SITE + '/cp-video'; os.makedirs(dst, exist_ok=True)
+    if not os.path.isdir(SITE + '/assets'): shutil.copytree(REPO + '/site/assets', SITE + '/assets')
+    shutil.copyfile(REPO + '/shared/style.css', SITE + '/assets/style.css')
+    h = re.sub(r'[ \t]*<div class="lvid"[^\n]*\n', '', open(src + '/index.html', encoding='utf-8').read())
+    js = open(src + '/app.js', encoding='utf-8').read().replace(open(REPO + '/shared/topgrid.js', encoding='utf-8').read(), '')
+    k = js.rstrip().rfind('})();'); js = js[:k] + open(ROOT + '/micro/expose.js', encoding='utf-8').read() + '\n})();\n'
+    # numeri casuali sempre uguali: la voce può citare quelli che si vedono, e una scena rifilmata è identica
+    js = '(()=>{let s=20261222;Math.random=()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296}})();\n' + js
+    for name, t in (('index.html', h), ('app.js', js), ('style.css', open(src + '/style.css', encoding='utf-8').read())):
+        open(dst + '/' + name + '.tmp', 'w', encoding='utf-8').write(t); os.replace(dst + '/' + name + '.tmp', dst + '/' + name)
+
 ALG_JS = [(".replace('.',',')", ''), (".replace('.','{,}')", ''),  # numeri con il punto decimale
           (".replace(/\\B(?=(\\d{3})+(?!\\d))/g,'.')", ".replace(/\\B(?=(\\d{3})+(?!\\d))/g,',')"),  # e la virgola delle migliaia
           ("num(D.size)+' out of '+num(S.size)", "num(D.size)+' for '+num(S.size)")]  # lezione 4: lo stesso « su » con un altro senso
@@ -145,7 +165,14 @@ def spoken(text):
     t = re.sub(r'\[([^|\]]*)\|([^\]]*)\]', r'\2', t)  # [scritto|detto]
     for a, b in [('f̂', 'f hat'), ('ŷ', 'y hat'), ('ε', 'epsilon'), ('σ', 'sigma'), ('k-NN', 'k nearest neighbours'), ('MSE', 'M S E'), (' = ', ' equals '), ('%', ' percent')]:
         t = t.replace(a, b)
+    if SUBJ == 'cp':
+        for a, b in CP_DETTO: t = re.sub(a, b, t)
     return t
+
+# parole di programmazione che la voce leggerebbe male (solo per SUBJ=cp); nel sottotitolo resta la forma scritta
+CP_DETTO = [(r'\bnumpy\b', 'num pie'), (r'\bNumpy\b', 'Num pie'), (r'\bscipy\b', 'sigh pie'), (r'\bScipy\b', 'Sigh pie'), (r'\bmatplotlib\b', 'mat plot lib'), (r'\buint(\d+)\b', r'you int \1'), (r'\bint(\d+)\b', r'int \1'), (r'\bfloat(\d+)\b', r'float \1'),
+            (r'\bBFGS\b', 'B F G S'), (r'\bTSP\b', 'T S P'), (r'\bBST\b', 'B S T'), (r'\bdtype\b', 'D type'), (r'\bRAM\b', 'ram'), ('α', 'alpha'), ('β', 'beta'), ('Δc', 'delta c'), ('δ', 'delta'), ('π', 'pie'),
+            (r'\bwhence\b', 'whence'), (r'\bnp\.', 'num pie dot '), (r'\bNone\b', 'none')]
 
 def beat_dur(text):
     p = wav_path(text)
@@ -242,27 +269,34 @@ async def run_scene(pg, cdp, n, i, s, times=None, film=None):
     info = await pg.evaluate('V.start(%d,%s)' % (i, json.dumps(durs)))
     await pg.wait_for_timeout(120)
     await pg.evaluate('V.fit()')
-    N = info['frames']; ff = None; last = None; nd = 0
+    N = info['frames']; nd = 0; stills = []
     if film:
-        ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'image2pipe', '-framerate', str(FPS), '-c:v', 'mjpeg', '-i', '-',
-                               '-c:v', 'libx264', '-preset', 'medium', '-crf', '22', '-tune', 'animation', '-g', '240', '-keyint_min', '30', '-pix_fmt', 'yuv420p',
-                               '-color_range', 'tv', '-vf', 'scale=in_range=full:out_range=tv', '-r', str(FPS), film + '.tmp.mp4'], stdin=subprocess.PIPE)
+        # Si riprendono solo i fotogrammi in cui qualcosa cambia (V.frame lo dice), ciascuno con la sua durata: ffmpeg li legge una volta sola
+        # e li ripete a 30 al secondo. I tratti fermi scorrono dentro la pagina, senza un viaggio di andata e ritorno per fotogramma.
+        tmp = tempfile.mkdtemp(prefix='film', dir='/dev/shm' if os.path.isdir('/dev/shm') else None)
+        try:
+            marks = []; f = 0
+            while f < N:
+                g = await pg.evaluate('a=>{for(let i=a[0];i<a[1];i++)if(V.frame(i)||i===0)return i;return -1}', [f, N])
+                if g < 0: break
+                open('%s/%05d.jpg' % (tmp, nd), 'wb').write(await shot(cdp)); marks.append(g); nd += 1; f = g + 1
+            lst = ''.join("file '%s/%05d.jpg'\nduration %.6f\n" % (tmp, k, ((marks[k + 1] if k + 1 < nd else N) - marks[k]) / FPS) for k in range(nd)) + "file '%s/%05d.jpg'\n" % (tmp, nd - 1)
+            open(tmp + '/list.txt', 'w').write(lst)
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', tmp + '/list.txt',
+                            '-vf', 'scale=in_range=full:out_range=tv,fps=%d,tpad=stop=-1:stop_mode=clone' % FPS, '-frames:v', str(N),
+                            '-c:v', 'libx264', '-preset', PRESET, '-crf', '22', '-tune', 'animation', '-g', '240', '-keyint_min', '30', '-pix_fmt', 'yuv420p',
+                            '-color_range', 'tv', '-r', str(FPS), film + '.tmp.mp4'], check=True)
+        finally: shutil.rmtree(tmp, ignore_errors=True)
+        os.replace(film + '.tmp.mp4', film)
+        json.dump(info, open(film[:-4] + '.json', 'w'))
+        return info, stills, nd
     want = sorted(set(min(N - 1, int(round(t * FPS))) for t in (times or [])))
-    stills = []
     for f in range(N):
-        dirty = await pg.evaluate('V.frame(%d)' % f)
-        if film:
-            if dirty or last is None: last = await shot(cdp); nd += 1
-            ff.stdin.write(last)
+        await pg.evaluate('V.frame(%d)' % f)
         if f in want:
             name = '%s/stills/%s_%06.2f.jpg' % (out_dir(n), s['id'], f / FPS); os.makedirs(os.path.dirname(name), exist_ok=True)
             open(name, 'wb').write(await shot(cdp)); stills.append(name)
-        if not film and want and f >= want[-1]: break
-    if film:
-        ff.stdin.close(); rc = ff.wait()
-        if rc != 0: raise RuntimeError('ffmpeg ' + str(rc))
-        os.replace(film + '.tmp.mp4', film)
-        json.dump(info, open(film[:-4] + '.json', 'w'))
+        if want and f >= want[-1]: break
     return info, stills, nd
 
 async def cmd_still(n, sid, times):
@@ -293,6 +327,39 @@ async def cmd_stills(n, only):
                 await pg.evaluate('V.frame(%d)' % f)
                 if f in want: open('%s/%02d_%s_b%d.jpg' % (d, i, s['id'], want[f]), 'wb').write(await shot(cdp))
             print('%-12s %5.1fs  s=%s w=%s h=%s' % (s['id'], info['total'], info['info']['s'], info['info']['w'], info['info']['h']), flush=True)
+        await b.close()
+
+BORDI = r"""a=>{const [f0,f1]=a,out=[];
+ const vis=e=>{for(let x=e;x&&x!==V.box.parentNode;x=x.parentElement){const c=getComputedStyle(x);if(c.display==='none'||c.visibility==='hidden'||+c.opacity<.05)return false}return true};
+ const look=f=>{const W=document.createTreeWalker(V.box,NodeFilter.SHOW_TEXT);let n;const E=new Set();while(n=W.nextNode())if(n.nodeValue.trim())E.add(n.parentElement);
+  V.box.querySelectorAll('svg,canvas,button,img').forEach(e=>{if(!e.closest('.katex'))E.add(e)});
+  E.forEach(e=>{if(e.closest('.katex-mathml,script,style,title'))return;const r=e.getBoundingClientRect();if(!r.width||!r.height)return;
+   const d=[r.bottom-534,2-r.top,4-r.left,r.right-956,(r.top<38&&r.left<235&&e.tagName!=='svg'&&e.tagName!=='CANVAS')?38-r.top:0],m=Math.max(...d);if(m>=2&&vis(e))out.push([f,d.indexOf(m),m,(e.textContent||e.tagName).trim().slice(0,60)])})};
+ const D=[];for(let f=f0;f<f1;f++){const d=V.frame(f);if(d)D.push(f);if((d&&f%6===0)||f===f1-1)look(f)}return [out,D]}"""
+
+async def cmd_bordi(n, only):
+    """gira le scene senza riprenderle e segnala ciò che esce dal quadro, lo tocca o finisce sotto il titolo corrente, e quando;
+    segnala anche le battute che finiscono con più di 2 secondi senza voce e senza movimento"""
+    from playwright.async_api import async_playwright
+    async with async_playwright() as p:
+        b, pg, cdp = await open_stage(p, n); sc = await load_script(pg, n); tot = 0
+        for i, s in enumerate(sc['scenes']):
+            if only and s['id'] not in only: continue
+            if COPIA: await goto_stage(pg, n)
+            await load_script(pg, n)
+            info = await pg.evaluate('V.start(%d,%s)' % (i, json.dumps([beat_dur(t) for t in s['beats']])))
+            await pg.wait_for_timeout(100); await pg.evaluate('V.fit()')
+            N = info['frames']; best = {}; mossi = []
+            for f0 in range(0, N, 120):
+                out, D = await pg.evaluate(BORDI, [f0, min(N, f0 + 120)]); mossi += D
+                for f, k, m, t in out:
+                    q = best.setdefault((k, t), [f, f, m]); q[1] = f; q[2] = max(q[2], m)
+            for k, (b0, ad, bd) in enumerate(info['beats']):  # la voce ha finito e nulla si muove più: se dura troppo, `min` è più lungo del necessario
+                q = max([b0 + ad] + [f / FPS for f in mossi if b0 <= f / FPS < b0 + bd - .35])
+                if b0 + bd - q > 2 and s['id'] != 'title': tot += 1; print('%-12s battuta %d: alla fine %.1f s senza voce e senza movimento' % (s['id'], k, b0 + bd - q), flush=True)
+            for (k, t), (a, z, m) in sorted(best.items(), key=lambda x: -x[1][2])[:4]:
+                tot += 1; print('%-12s %s di %.0f px, da %.1f a %.1f s su %.1f: %s' % (s['id'], ['in basso', 'in alto', 'a sinistra', 'a destra', 'sul titolo'][k], m, a / FPS, z / FPS, N / FPS, t.replace('\n', ' ')), flush=True)
+        print('lezione %s: %d segnalazioni' % (n, tot))
         await b.close()
 
 async def cmd_film(n, only, force):
@@ -366,12 +433,25 @@ def cmd_join(n):
     whole = '%s/Lesson %s.mp4' % (d, n)
     run('-f', 'concat', '-safe', '0', '-i', d + '/list.txt', '-c', 'copy', '-movflags', '+faststart', whole)
     open('%s/Lesson %s.vtt' % (d, n), 'w', encoding='utf-8').write('WEBVTT\n\n' + ''.join('%s --> %s\n%s\n\n' % (vtt_time(a), vtt_time(b), x) for a, b, x in cues))
-    run('-ss', '21', '-i', whole, '-frames:v', '1', '-vf', 'scale=1280:720', '-q:v', '3', site + '/poster.jpg')  # la figura di apertura: il titolo è già scritto nella pagina, sopra il video
+    cmd_poster(n)
     cfg = {'id': '%s-%s' % (SUBJ, n), 'dir': 'video/l%s/' % n, 'title': sc['meta']['title'], 'lang': 'en',
            'ch': [[c['title'], 'c%02d.mp4' % k, round(c['dur'], 2)] for k, c in enumerate(chapters)]}
     json.dump(cfg, open(d + '/site.json', 'w'), ensure_ascii=False)
     print('durata %d:%02d' % (t // 60, t % 60), ' capitoli', len(chapters), ' file intero %.1f MB' % (os.path.getsize(whole) / 1e6))
     for k, c in enumerate(chapters): print('  %6.1f  %6.1fs  %5.1f MB  %s' % (c['t'], c['dur'], os.path.getsize(parts[k]) / 1e6, c['title']))
+
+def cmd_poster(n):
+    """La copertina del video, cioè il fotogramma che si vede prima di premere play (il titolo è già scritto nella pagina). Di solito è la figura
+    di apertura, a 21 secondi; se lì c'è uno stacco si sceglie nel copione, con V.lesson({..., poster: ['idScena', frazione della scena]})."""
+    d = out_dir(n); sc = json.load(open(d + '/script.json')); t = 21.0; want = sc['meta'].get('poster')
+    if want:
+        t = 0.0
+        for i, s in enumerate(sc['scenes']):
+            fr = json.load(open('%s/%02d_%s.json' % (d, i, s['id'])))['frames']
+            if s['id'] == want[0]: t += min(fr - 1, round(fr * want[1])) / FPS; break
+            t += fr / FPS
+        else: raise SystemExit('copertina: non trovo la scena ' + want[0])
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % t, '-i', '%s/Lesson %s.mp4' % (d, n), '-frames:v', '1', '-vf', 'scale=1280:720', '-q:v', '3', d + '/site/poster.jpg'], check=True)
 
 def cmd_publish(n):
     """Porta nel sito il video montato: i file dei capitoli in materie/ml/video/lN/ e il riquadro in cima alla lezione,
@@ -395,13 +475,15 @@ def cmd_publish(n):
 
 if __name__ == '__main__':
     cmd = sys.argv[1]; n = sys.argv[2]; rest = sys.argv[3:]
-    if cmd in ('script', 'still', 'stills', 'film'):
-        if COPIA and not os.environ.get('NOBUILD'): {'micro': build_micro_video, 'alg': build_alg_video}[SUBJ]()  # NOBUILD=1: usa la copia già costruita (per esempio mentre un'altra ripresa è in corso)
+    if cmd in ('script', 'still', 'stills', 'bordi', 'film'):
+        if COPIA and not os.environ.get('NOBUILD'): {'micro': build_micro_video, 'cp': build_cp_video, 'alg': build_alg_video}[SUBJ]()  # NOBUILD=1: usa la copia già costruita (per esempio mentre un'altra ripresa è in corso)
         threading.Thread(target=serve, daemon=True).start()
     if cmd == 'script': asyncio.run(cmd_script(n))
     elif cmd == 'tts': cmd_tts(n)
     elif cmd == 'still': asyncio.run(cmd_still(n, rest[0], [float(x) for x in rest[1:]]))
     elif cmd == 'stills': asyncio.run(cmd_stills(n, rest))
+    elif cmd == 'bordi': asyncio.run(cmd_bordi(n, rest))
     elif cmd == 'film': asyncio.run(cmd_film(n, [x for x in rest if not x.startswith('--')], '--force' in rest))
     elif cmd == 'join': cmd_join(n)
+    elif cmd == 'poster': cmd_poster(n)
     elif cmd == 'publish': cmd_publish(n)

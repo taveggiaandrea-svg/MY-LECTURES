@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.664
+Lesson three. How do you compute on a whole array at once?
+
+00:00:07.100 --> 00:00:12.635
+Throw points at random in a square, and count how many fall inside the quarter circle.
+
+00:00:12.635 --> 00:00:18.943
+The fraction is close to the area, pi over four. Multiply by four, and you have an estimate of pi.
+
+00:00:19.443 --> 00:00:24.318
+With a hundred points it is rough. Throw a thousand more. And another thousand.
+
+00:00:24.318 --> 00:00:27.650
+The line wanders less and less around the right value.
+
+00:00:28.443 --> 00:00:33.903
+This way of computing, with random samples, is called Monte Carlo. We will use it for half of
+
+00:00:33.903 --> 00:00:36.427
+the course. But first: how do you write it?
+

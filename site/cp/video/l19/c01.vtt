@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.585
+Keep the second knob still, and move only the first: the landscape becomes a curve,
+
+00:00:05.585 --> 00:00:11.351
+and you know how to take its slope. It is called a partial derivative. Then do the same with the
+
+00:00:11.351 --> 00:00:15.615
+other knob. Here the two slopes are two point two, and eight point two.
+
+00:00:16.600 --> 00:00:21.660
+Put them in one vector, and you have the gradient. At a minimum every slice is flat,
+
+00:00:21.660 --> 00:00:23.527
+so all its components are zero.
+
+00:00:26.100 --> 00:00:30.942
+To see where you are, you need a map. Cut the landscape with a horizontal plane:
+
+00:00:30.942 --> 00:00:36.632
+on the edge of the cut the height is always the same. Lower the plane, and each cut leaves its
+
+00:00:36.632 --> 00:00:41.595
+line on the map, like on a hiking map. At the bottom, the line shrinks to a point.
+

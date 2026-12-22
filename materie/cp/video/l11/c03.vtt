@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.505
+But if the first answers appear at the start, why begin from the end? Fill a table,
+
+00:00:05.505 --> 00:00:11.061
+from the first layer to the last. When you reach a node, everything it needs is already there.
+
+00:00:11.561 --> 00:00:17.261
+Layer one. Layer two: in numpy, old costs plus links, then the minimum of each column.
+
+00:00:17.261 --> 00:00:18.852
+Layer three. Layer four.
+
+00:00:20.361 --> 00:00:24.658
+Then go backwards, and read where each minimum came from. No recursion,
+
+00:00:24.658 --> 00:00:29.198
+only loops. It is called bottom-up. And the loop over the layers must stay:
+
+00:00:29.198 --> 00:00:31.437
+layer three needs layer two finished.
+
+00:00:34.467 --> 00:00:40.772
+One last thing. When two ways cost the same, two correct programs can return two different paths.
+
+00:00:40.772 --> 00:00:46.298
+One keeps the first that it finds, the other the last. But never two different costs.
+
+00:00:46.298 --> 00:00:48.183
+Dynamic programming is exact.
+
+00:00:49.767 --> 00:00:55.364
+To sum up. Write the answer in terms of smaller answers. Solve each small problem only once,
+
+00:00:55.364 --> 00:00:59.865
+with a memo, or by filling a table. Remember where each minimum came from,
+
+00:00:59.865 --> 00:01:06.436
+and walk back. In the next lesson we use it on a photograph, to make it narrower without squeezing anything.
+

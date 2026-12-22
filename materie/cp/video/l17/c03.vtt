@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.773
+How long should a step be? With a small one you land a bit lower, as the tangent promised.
+
+00:00:05.773 --> 00:00:11.750
+A longer one is better. But this one jumps over the valley, and lands much higher than where it started.
+
+00:00:14.400 --> 00:00:20.040
+Here is the number of iterations, for each step size. Too small, and it takes for ever.
+
+00:00:20.040 --> 00:00:26.134
+Around zero point zero four, four iterations are enough. Longer, and it jumps from one side to
+
+00:00:26.134 --> 00:00:29.440
+the other. Then there is a cliff: it never arrives.
+
+00:00:31.400 --> 00:00:37.196
+The limit is two divided by the curvature of the valley. A narrow valley needs short steps,
+
+00:00:37.196 --> 00:00:38.980
+a wide one allows long ones.
+
+00:00:40.567 --> 00:00:46.182
+And just beyond the limit? Not an explosion. The walker jumps for ever between two points.
+
+00:00:46.182 --> 00:00:52.171
+Then between more and more, and then in a disorder that never repeats. If you see the cost going
+
+00:00:52.171 --> 00:00:55.665
+up and down without end, this is it. Use a shorter step.
+
+00:00:58.667 --> 00:01:03.616
+To sum up. Step against the slope, until it is zero. You find the valley you are in,
+
+00:01:03.616 --> 00:01:08.979
+not always the deepest. And the curvature of the valley decides how long your steps can be.
+
+00:01:08.979 --> 00:01:13.693
+In the next lesson: how do you get the slope, when nobody gives you the formula?
+

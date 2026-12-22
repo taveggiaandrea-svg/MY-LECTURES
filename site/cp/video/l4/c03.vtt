@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.512
+First remedy: try again. The outcome depends on where you start. From some configurations you
+
+00:00:06.512 --> 00:00:12.488
+always reach nine, from others never. On average it works thirty-eight times out of a hundred.
+
+00:00:12.988 --> 00:00:17.692
+So you start many times at random, and keep the best result. Two attempts,
+
+00:00:17.692 --> 00:00:21.760
+sixty-two percent. Ten attempts, ninety-nine. Let us launch ten.
+
+00:00:22.260 --> 00:00:27.199
+On real problems, however, the local minima are not three. They are millions.
+
+00:00:27.199 --> 00:00:33.165
+The second remedy is deeper: sometimes accept something worse. It will take us a few lessons.
+

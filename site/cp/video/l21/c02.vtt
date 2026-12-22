@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.094
+In Python. First the model. Then the mean of the squares, with no loop,
+
+00:00:05.094 --> 00:00:09.969
+because everything is an array. A minimizer wants a function of one argument,
+
+00:00:09.969 --> 00:00:14.526
+so close over the data with a lambda. Call minimize, with a first guess.
+
+00:00:14.526 --> 00:00:16.109
+And read the answer in x.
+

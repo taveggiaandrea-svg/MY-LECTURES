@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.693
+Lesson twenty-two. How do you keep data sorted, while it keeps changing?
+
+00:00:07.100 --> 00:00:12.583
+A tournament keeps its scores in order, and new ones keep arriving. In a sorted array,
+
+00:00:12.583 --> 00:00:18.448
+finding the place is quick: you halve the interval each time. But then somebody has to move.
+
+00:00:18.448 --> 00:00:21.827
+For fifty-two, five elements. For a two, all of them.
+
+00:00:23.100 --> 00:00:28.666
+With a million scores, that is half a million moves for each arrival. We need a structure where
+
+00:00:28.666 --> 00:00:31.713
+the order does not depend on the position in memory.
+

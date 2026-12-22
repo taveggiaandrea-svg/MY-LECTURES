@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.283
+The formula calls itself, so you can write it as a function that calls itself.
+
+00:00:05.283 --> 00:00:11.527
+But look: twenty-three calls, for thirteen nodes. In red, the questions that have already been answered.
+
+00:00:12.027 --> 00:00:16.645
+In a larger network the calls explode, like the paths. The remedy is simple:
+
+00:00:16.645 --> 00:00:22.538
+write each answer down the first time, and look it up afterwards. This notebook is called a memo.
+
+00:00:25.133 --> 00:00:29.587
+Here it is in Python. First, check whether the answer is already there.
+
+00:00:29.587 --> 00:00:36.738
+Then the base case. Then the formula: try all the previous nodes. And write the result down, before you return it.
+
+00:00:38.333 --> 00:00:43.285
+Let us watch it work. To know F one it asks H, which asks D, which asks B,
+
+00:00:43.285 --> 00:00:47.701
+which asks S two: a start. Then the answers come back, one by one.
+
+00:00:49.233 --> 00:00:55.252
+When D is asked again, the answer is in the memo. No work to do. In the end every node is solved
+
+00:00:55.252 --> 00:00:57.697
+once, and every link is looked at once.
+

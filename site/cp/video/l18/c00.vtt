@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.584
+Lesson eighteen. Can a computer take derivatives?
+
+00:00:07.100 --> 00:00:12.034
+In the last lesson somebody had worked out the slope by hand. Without a formula,
+
+00:00:12.034 --> 00:00:16.906
+go back to the definition: the line through two very close points of the curve.
+
+00:00:16.906 --> 00:00:20.792
+Here the true slope is about six, and the line says twenty-one.
+
+00:00:21.292 --> 00:00:26.502
+Bring the points closer: the error shrinks. Better still, take one step on each side.
+
+00:00:26.502 --> 00:00:31.221
+The curvature pulls the two ends the same way, and most of the error cancels.
+
+00:00:33.800 --> 00:00:38.635
+That is all the computer needs. It calls the function twice, and subtracts.
+
+00:00:38.635 --> 00:00:45.983
+It does not know what a derivative is. With this version, if you divide delta by ten you gain two digits, not one.
+

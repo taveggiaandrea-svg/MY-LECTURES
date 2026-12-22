@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.319
+So why not always use Newton? Because of the price. With a million parameters the gradient takes
+
+00:00:06.319 --> 00:00:10.251
+eight megabytes. The Hessian takes eight terabytes, at every step.
+
+00:00:11.867 --> 00:00:17.804
+The quasi-Newton methods find a way around. Curvature is how much the slope changes when you move.
+
+00:00:17.804 --> 00:00:22.892
+After a step you have two slopes: compare them, and you have measured the curvature,
+
+00:00:22.892 --> 00:00:25.316
+without computing any second derivative.
+
+00:00:26.867 --> 00:00:32.936
+Draw the line, go where it crosses zero, measure again. Every step corrects the estimate.
+
+00:00:32.936 --> 00:00:35.392
+The most used one is called B F G S.
+

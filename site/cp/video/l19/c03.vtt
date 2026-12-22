@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.618
+The computer does one knob at a time. It writes a slightly larger number in the first place,
+
+00:00:06.618 --> 00:00:12.964
+and calls the function. Then a slightly smaller one. Subtract, divide, and put the original value
+
+00:00:12.964 --> 00:00:14.730
+back. Then the second knob.
+
+00:00:17.600 --> 00:00:23.992
+But look at what happens if the array contains integers. One point zero zero one becomes one.
+
+00:00:23.992 --> 00:00:31.483
+Zero point nine nine nine becomes zero. Python says nothing, and the gradient is wrong. Always write the dot.
+

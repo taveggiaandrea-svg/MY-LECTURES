@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.861
+Our gradient descent finds the valley, but it needs almost one thousand eight hundred iterations.
+
+00:00:07.400 --> 00:00:13.404
+The function minimize needs nine. It is a quasi-Newton method: it guesses the curvature from the
+
+00:00:13.404 --> 00:00:19.970
+gradients, and chooses both the direction and the length of the step. This was a question of a past exam.
+
+00:00:22.600 --> 00:00:28.602
+It returns an object, not an array. The best values are in x. The final cost is in fun.
+
+00:00:28.602 --> 00:00:34.673
+The number of iterations is in nit. And success only says that the slope is almost zero.
+

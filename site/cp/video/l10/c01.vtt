@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.047
+Let us open the program. There are two loops: one over the temperatures,
+
+00:00:05.047 --> 00:00:11.409
+one over the moves. Ask the problem for a move. Ask how much the cost would change. Then toss the coin.
+
+00:00:12.900 --> 00:00:18.639
+If the answer is yes, tell the problem to carry it out. A worse move can be accepted too:
+
+00:00:18.639 --> 00:00:24.377
+this one had one chance in three. But the best tour ever seen is kept aside, with a copy.
+
+00:00:25.900 --> 00:00:32.556
+At the end, beta is infinite, and no worsening is accepted. The function returns the best, not the last.
+
+00:00:35.200 --> 00:00:41.390
+The list of temperatures has a simple shape: equally spaced values from beta zero to beta one,
+
+00:00:41.390 --> 00:00:43.695
+and then one last step at infinity.
+
+00:00:44.200 --> 00:00:49.409
+In the lecture, for the salesman, beta goes from two to one hundred, in fifty steps.
+
+00:00:49.409 --> 00:00:54.245
+But what is hot and what is cold depends on the problem. So how do you choose?
+

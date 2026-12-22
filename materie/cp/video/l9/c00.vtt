@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.495
+Lesson nine. How do you climb out of a local minimum?
+
+00:00:07.100 --> 00:00:12.730
+Take a piece of metal, heat it until its atoms move freely, and plunge it into cold water.
+
+00:00:12.730 --> 00:00:17.547
+Every region freezes the way it happened to be. The metal is full of defects.
+
+00:00:19.100 --> 00:00:25.596
+Now the same thing, but slowly. The regions have the time to grow, and to agree with each other.
+
+00:00:25.596 --> 00:00:31.010
+The atoms settle into one regular crystal, with less energy. No atom had a plan.
+
+00:00:31.010 --> 00:00:32.499
+They only needed time.
+
+00:00:35.200 --> 00:00:40.521
+Now read energy as cost. Our greedy optimizer rolls downhill. If it starts here,
+
+00:00:40.521 --> 00:00:46.042
+it ends in the left valley, at cost three. Every neighbour costs more, so it stops.
+
+00:00:47.200 --> 00:00:52.633
+The best state is on the other side of the hill, at cost one. To get there you must accept,
+
+00:00:52.633 --> 00:00:57.469
+for a while, moves that make things worse. The question is how many, and how bad.
+

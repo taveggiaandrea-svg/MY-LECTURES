@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.228
+The function receives the price list, and its length is the length of the rod.
+
+00:00:05.228 --> 00:00:10.272
+First the base case, where it answers without calling itself. Then every first piece,
+
+00:00:10.272 --> 00:00:13.358
+plus the answer for the shorter list. Keep the best.
+
+00:00:14.967 --> 00:00:19.797
+Follow it on a rod of length three. Every call opens a new sheet of paper,
+
+00:00:19.797 --> 00:00:26.260
+with its own variables, and the one that called waits. Three asks two, two asks one, one asks zero.
+
+00:00:28.967 --> 00:00:34.506
+Zero is the base case. Then the sheets close one after the other, and the answers go up.
+
+00:00:34.506 --> 00:00:38.094
+In the end the pile is empty: eight, leave the rod whole.
+

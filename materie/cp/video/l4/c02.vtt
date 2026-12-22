@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.242
+The idea is not to look at everything, but to move. You need a notion of neighbour.
+
+00:00:05.242 --> 00:00:09.213
+For strings of bits, two are neighbours if they differ in a single bit.
+
+00:00:09.713 --> 00:00:15.815
+From zero zero zero you go to one zero zero, then to one one zero, then to one one one.
+
+00:00:15.815 --> 00:00:18.551
+Small steps, but they reach everything.
+
+00:00:20.167 --> 00:00:25.882
+Here each circle is a configuration, with its cost in yellow, and the lines join neighbours.
+
+00:00:25.882 --> 00:00:31.225
+The greedy rule is: look at a neighbour, and go there only if the cost does not go up.
+
+00:00:31.725 --> 00:00:37.216
+We start at twelve, cost two and a half. Ten costs zero point six: accepted.
+
+00:00:37.216 --> 00:00:39.818
+Six costs zero point five: accepted.
+
+00:00:40.318 --> 00:00:45.469
+And now we are stuck. Every neighbour of six costs more. This is a local minimum.
+
+00:00:45.469 --> 00:00:51.447
+The best of all was nine, with zero point two, two steps away. But to get there you have to go
+
+00:00:51.447 --> 00:00:53.673
+up first, and greedy never goes up.
+

@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.416
+And if the first guess is bad? Start from a frequency of five. It converges,
+
+00:00:05.416 --> 00:00:10.423
+it says success, and the wave is wrong. It is a local minimum. Start from four,
+
+00:00:10.423 --> 00:00:12.261
+and it finds the deep valley.
+
+00:00:15.500 --> 00:00:20.000
+The remedy is an old one. Start many times at random, and keep the lowest.
+
+00:00:20.000 --> 00:00:26.384
+One start in five finds the deep valley. With twenty-two starts, you miss it less than once in a hundred.
+
+00:00:29.300 --> 00:00:33.498
+To sum up. Write the model, the mean of the squares, close over the data,
+
+00:00:33.498 --> 00:00:39.077
+and call minimize. Read the answer, and then look at the plot, because success does not mean that
+
+00:00:39.077 --> 00:00:44.368
+it is right. In the next lesson we change subject: how do you find one name among a million,
+
+00:00:44.368 --> 00:00:45.748
+with twenty comparisons?
+

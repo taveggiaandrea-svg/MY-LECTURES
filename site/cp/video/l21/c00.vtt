@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.859
+Lesson twenty-one. How do you fit a curve to noisy data?
+
+00:00:07.100 --> 00:00:12.341
+Thirty measurements, each one a bit wrong. You suspect that behind them there is a wave,
+
+00:00:12.341 --> 00:00:18.117
+but you do not know its height, its amplitude, or its frequency. The red segments are the errors.
+
+00:00:18.617 --> 00:00:24.637
+Try by hand. A bit higher, smaller, and faster. Now it fits. By eye you know when it is going
+
+00:00:24.637 --> 00:00:28.068
+well. A computer needs one number that says how well.
+

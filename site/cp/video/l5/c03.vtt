@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.081
+Since the cities do not move, the distances are computed only once, at the beginning,
+
+00:00:06.081 --> 00:00:10.402
+and stored in a table. Row two, column five: zero point three four.
+
+00:00:10.902 --> 00:00:17.233
+With broadcasting there is no need for loops: a column of coordinates minus a row of coordinates
+
+00:00:17.233 --> 00:00:22.970
+gives all the differences. The table is symmetric, and on the diagonal there are zeros.
+
+00:00:24.567 --> 00:00:29.690
+One run ends at a local minimum. Here, with a hundred cities, eight point eight four.
+
+00:00:29.690 --> 00:00:32.584
+So we launch it again, from other random routes.
+
+00:00:34.067 --> 00:00:39.537
+Each time it stops somewhere else. The best one so far goes down, but less and less often.
+
+00:00:39.537 --> 00:00:42.211
+We need something smarter, and it will come.
+
+00:00:43.800 --> 00:00:48.380
+To sum up. A route is a permutation, and the move reverses a block of it.
+
+00:00:48.380 --> 00:00:54.591
+The change of cost needs only four distances. You accept the move if it does not make things worse,
+
+00:00:54.591 --> 00:01:01.429
+you restart, and keep the best. In the next lesson we rewrite this program so that it works with any problem.
+

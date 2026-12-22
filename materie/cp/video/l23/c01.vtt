@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.359
+Who comes right after a given key? It is called the successor. If the node has a right subtree,
+
+00:00:06.359 --> 00:00:12.057
+it is in there: one step to the right, and then always left. After one hundred and fifty-seven
+
+00:00:12.057 --> 00:00:13.997
+comes one hundred and sixty-one.
+
+00:00:15.500 --> 00:00:21.365
+If it has no right subtree, you climb. From sixty-seven you go up, until you arrive from a left
+
+00:00:21.365 --> 00:00:25.811
+child: sixty-eight. If that never happens, you started from the largest,
+
+00:00:25.811 --> 00:00:27.169
+and nobody comes next.
+

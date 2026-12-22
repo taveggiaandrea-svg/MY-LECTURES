@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.016
+Could we skip the chain, and compute the probabilities? You would need Z,
+
+00:00:05.016 --> 00:00:11.368
+one term for every configuration. For the salesman, every route. With fifteen cities, less than a minute.
+
+00:00:11.868 --> 00:00:15.345
+With twenty, two years. With twenty-five, millions of years.
+
+00:00:19.067 --> 00:00:25.139
+But the rule of the last lesson only asks for a ratio: the new state over the current one.
+
+00:00:25.139 --> 00:00:31.414
+They have the same Z, and it cancels. What remains is the exponential of minus beta times the
+
+00:00:31.414 --> 00:00:34.721
+change of cost. Beta is one over the temperature.
+
+00:00:35.221 --> 00:00:40.970
+This is the acceptance rule. You can sample from a distribution that you are not able to write down.
+
+00:00:42.567 --> 00:00:48.659
+If the cost does not go up, the move is certain. If it goes up by one, with beta equal to one
+
+00:00:48.659 --> 00:00:53.638
+half, it is accepted sixty-one times in a hundred. A worse move, less often.
+
+00:00:54.567 --> 00:00:59.462
+When beta grows, you become picky. In the end you refuse every worsening.
+
+00:00:59.462 --> 00:01:06.168
+That is precisely the greedy algorithm. And with beta equal to zero, everything goes: a random walk.
+

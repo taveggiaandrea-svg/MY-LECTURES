@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.478
+The heart of numpy is the ndarray. It has a fixed size, and one type for all its elements.
+
+00:00:06.478 --> 00:00:08.242
+That is what makes it fast.
+
+00:00:08.742 --> 00:00:14.768
+But watch what happens if one single element has a decimal point: all of them become decimals.
+
+00:00:14.768 --> 00:00:20.538
+And if that element is a piece of text, all the numbers become text. No error, once again.
+
+00:00:22.133 --> 00:00:27.773
+An array can have several dimensions. Here two rows and three columns: its shape is two,
+
+00:00:27.773 --> 00:00:33.476
+three. You choose an element with one index for each axis, and counting starts from zero.
+
+00:00:33.976 --> 00:00:39.115
+Row one, column two. Add a row, and the shape changes with it. In the next lessons,
+
+00:00:39.115 --> 00:00:42.829
+reading the shape will be the first thing to do, every time.
+
+00:00:44.433 --> 00:00:50.134
+To sum up. numpy gives you arrays with one type and a fixed size, and operations on the whole
+
+00:00:50.134 --> 00:00:55.897
+array: speed. In exchange its numbers have a fixed number of bits, and when they are too large
+
+00:00:55.897 --> 00:01:01.843
+they go around without telling you. In the next lesson we look inside the memory of the computer,
+
+00:01:01.843 --> 00:01:03.804
+to see where these numbers live.
+

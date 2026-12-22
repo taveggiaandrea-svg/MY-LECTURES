@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.691
+In Python it is very short. Start from a copy of the direct roads. For each town that opens,
+
+00:00:06.691 --> 00:00:12.849
+for every pair, keep the smaller of the two. One table is enough, because while town k opens,
+
+00:00:12.849 --> 00:00:15.299
+its own row and column do not change.
+
+00:00:16.900 --> 00:00:22.164
+The example of the notes, with six towns. There is no road from zero to five.
+
+00:00:22.164 --> 00:00:27.291
+After town one opens, ninety. After town two, eighty-five. After town four,
+
+00:00:27.291 --> 00:00:29.820
+eighty-three. The route found itself.
+
+00:00:32.400 --> 00:00:37.072
+The three loops look alike. Can you write them in the natural order, i,
+
+00:00:37.072 --> 00:00:41.811
+j, k? Four costs come out wrong. With k outside, all right. Open a town,
+
+00:00:41.811 --> 00:00:45.101
+update everybody, and only then open the next one.
+
+00:00:47.700 --> 00:00:53.905
+To sum up. Allow one more stop at a time. For every pair, ask whether passing through it is cheaper.
+
+00:00:53.905 --> 00:00:59.552
+And keep the loop over k outside. We have the costs. In the next lesson we find the routes,
+
+00:00:59.552 --> 00:01:02.406
+and we make the code two hundred times faster.
+

@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.275
+Here is the sampler of the lecture. Five states on a ring, with these target probabilities.
+
+00:00:06.275 --> 00:00:12.075
+Start from a random state. Propose a neighbour. Draw a random number, and compare it with the
+
+00:00:12.075 --> 00:00:14.258
+acceptance. If it is smaller, move.
+
+00:00:15.600 --> 00:00:21.056
+There is no else. When the answer is no, the variable keeps its value, and the loop goes on.
+
+00:00:24.300 --> 00:00:29.992
+Does it work? Take ten thousand walks. With two steps each, the frequencies are still far from
+
+00:00:29.992 --> 00:00:32.354
+the target: the start is not forgotten.
+
+00:00:34.300 --> 00:00:38.678
+Give each walk forty steps, and try again. Every bar sits on its mark.
+
+00:00:41.300 --> 00:00:47.478
+To sum up. Propose a nearby state. If the proposals are symmetric, accept it with probability
+
+00:00:47.478 --> 00:00:53.524
+new over old, at most one. A refusal is a step too. Notice that the rule only needs ratios,
+
+00:00:53.524 --> 00:00:59.835
+never the sum of all the probabilities. In the next lesson this lets us sample from more states
+
+00:00:59.835 --> 00:01:01.695
+than anyone could ever list.
+

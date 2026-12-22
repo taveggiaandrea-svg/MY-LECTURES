@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.200
+Python was designed to be readable, and to let you write programs quickly.
+
+00:00:05.200 --> 00:00:11.664
+It was not designed to be fast. In this line it checks the type of every single number, a million times.
+
+00:00:12.164 --> 00:00:18.221
+numpy adds a container for numbers, the array, and operations that work on the whole array at
+
+00:00:18.221 --> 00:00:19.719
+once, in compiled code.
+
+00:00:21.333 --> 00:00:26.352
+The difference is not small. These are the times measured for a million squares:
+
+00:00:26.352 --> 00:00:32.938
+the list takes about sixty-three times as long as a program in C, and forty-eight times as long as numpy.
+
+00:00:33.438 --> 00:00:39.152
+Thirty-seven milliseconds, once, are nothing. But an algorithm repeats these operations thousands
+
+00:00:39.152 --> 00:00:45.043
+of times. And then one version finishes while you watch, and with the other you go and get a coffee.
+

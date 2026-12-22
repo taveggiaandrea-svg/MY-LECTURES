@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.286
+To insert a key, start from the root, and ask one question at each node:
+
+00:00:05.286 --> 00:00:10.492
+am I smaller or larger? One hundred and ninety-three is larger than thirty-five:
+
+00:00:10.492 --> 00:00:17.325
+go right. Larger than one hundred and seventy-six: right again. There is nobody there. That is its place.
+
+00:00:17.825 --> 00:00:22.402
+The new node becomes a child of the last one visited, and nobody else moves.
+
+00:00:22.402 --> 00:00:23.848
+That is the whole point.
+
+00:00:25.433 --> 00:00:30.255
+Search is the same walk. For ninety-seven, eight comparisons. For one hundred,
+
+00:00:30.255 --> 00:00:35.263
+nine, and then nobody. If it were in the tree, it would have to be exactly there.
+
+00:00:35.263 --> 00:00:37.550
+Forty-one nodes were never looked at.
+

@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.642
+The inner loop can go. Put three copies of the previous row in a small matrix:
+
+00:00:05.642 --> 00:00:12.752
+as it is, shifted one way, and shifted the other way. Each column now holds the three candidates of one pixel.
+
+00:00:13.252 --> 00:00:18.672
+One argmin along the columns picks all the winners together. The loop over the rows stays:
+
+00:00:18.672 --> 00:00:21.141
+each row needs the previous one finished.
+
+00:00:23.767 --> 00:00:29.123
+Then remove the seam. In each row, copy what comes before it and what comes after.
+
+00:00:29.123 --> 00:00:35.263
+One column less. Now pixels that were apart have become neighbours, so the differences must be
+
+00:00:35.263 --> 00:00:38.268
+computed again. And so on, one seam at a time.
+
+00:00:39.867 --> 00:00:44.471
+To sum up. Fill the table of the costs row by row. Next to each minimum,
+
+00:00:44.471 --> 00:00:50.418
+write where it came from. Then read the solution backwards. In the next lesson we cut an iron
+
+00:00:50.418 --> 00:00:56.109
+rod, with a recursive function, and we meet two bugs that everybody writes at least once.
+

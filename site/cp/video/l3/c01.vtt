@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.992
+The obvious way is a loop: one point at a time, an if, a counter. It works, and it is slow.
+
+00:00:06.492 --> 00:00:11.670
+With numpy you draw all the coordinates at once, and then a single line does everything.
+
+00:00:13.267 --> 00:00:17.975
+Here is what happens inside that line, with only eight points. The squares,
+
+00:00:17.975 --> 00:00:24.630
+element by element. Then the sums. Then the comparison with one, which gives eight answers, true or false.
+
+00:00:25.130 --> 00:00:29.656
+True counts as one and false as zero. So adding them up means counting:
+
+00:00:29.656 --> 00:00:31.887
+six points out of eight are inside.
+
+00:00:33.500 --> 00:00:39.038
+The rule is simple: every operation works element by element. With the times sign,
+
+00:00:39.038 --> 00:00:44.982
+each number is multiplied by the one in the same position. It is not the matrix product.
+
+00:00:45.482 --> 00:00:49.073
+Comparisons too: the result is an array of true and false.
+

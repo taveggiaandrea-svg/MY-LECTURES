@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.012
+Lesson twelve. How do you shrink a picture without squashing it?
+
+00:00:07.100 --> 00:00:12.443
+You have a wide picture and a narrow space. You could squash it, and everybody gets thin.
+
+00:00:12.443 --> 00:00:18.386
+You could cut off a side, and lose the tree. Or you can take away the lines of pixels where nothing
+
+00:00:18.386 --> 00:00:21.088
+is happening. The pink line is the first one.
+
+00:00:21.588 --> 00:00:27.219
+Forty lines out. Eighty. The castle, the balloon and the two people have kept their shape.
+
+00:00:27.219 --> 00:00:29.721
+Only the sky and the grass are narrower.
+
+00:00:31.188 --> 00:00:36.049
+Each line is called a seam: one pixel from every row, from top to bottom.
+
+00:00:36.049 --> 00:00:42.041
+Finding the best one is the problem of the last lesson, with pixels in the place of nodes.
+

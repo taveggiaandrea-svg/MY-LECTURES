@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.321
+The best route from zero to five costs eighty-three. It passes through two.
+
+00:00:05.321 --> 00:00:11.175
+Then its two pieces must be the best ones: ten, plus seventy-three. If one could be improved,
+
+00:00:11.175 --> 00:00:13.063
+the whole route would improve.
+
+00:00:15.700 --> 00:00:21.972
+This suggests a formula: the best cost from i to j is the minimum, over all the stops k,
+
+00:00:21.972 --> 00:00:28.316
+of the two pieces. It is true, and it is useless. To know zero five, you need zero three.
+
+00:00:28.316 --> 00:00:32.878
+But to know zero three, you need zero five. Nobody can go first.
+

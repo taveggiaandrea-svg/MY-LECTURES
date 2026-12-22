@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.618
+To take a piece of an array you use a slice: start, stop, step. The stop is excluded.
+
+00:00:06.618 --> 00:00:10.866
+From zero to five, two by two: positions zero, two and four.
+
+00:00:11.366 --> 00:00:13.476
+With a negative step you walk backwards.
+
+00:00:17.567 --> 00:00:22.972
+A slice does not copy anything. It is a view: a window on the same boxes of memory.
+
+00:00:22.972 --> 00:00:27.466
+Write nine hundred and ninety-nine in b, and it appears in a as well.
+
+00:00:27.966 --> 00:00:32.799
+With a list of positions, instead, numpy creates a new array. Write in b,
+
+00:00:32.799 --> 00:00:37.699
+and a does not notice. The two look the same, and behave in opposite ways.
+
+00:00:37.699 --> 00:00:41.804
+In the exam, and in real life, this is where you lose an hour.
+
+00:00:43.400 --> 00:00:49.424
+To sum up. Operations work element by element, and true counts as one. Shapes are aligned on the
+
+00:00:49.424 --> 00:00:55.385
+right, and the ones are stretched. A slice is a view, while a list of positions or a mask makes
+
+00:00:55.385 --> 00:01:00.092
+a copy. Now you have the tools. In the next lesson the real problems begin:
+
+00:01:00.092 --> 00:01:03.731
+those with so many solutions that you cannot try them all.
+

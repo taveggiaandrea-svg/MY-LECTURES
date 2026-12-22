@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.965
+Lesson four. What makes an optimization problem hard?
+
+00:00:07.100 --> 00:00:12.766
+Finding the shortest route, the best timetable, the cheapest way to cut a piece of steel.
+
+00:00:12.766 --> 00:00:17.286
+They all have the same form. There is a set of possible configurations,
+
+00:00:17.286 --> 00:00:19.005
+X. And each one has a cost.
+
+00:00:19.505 --> 00:00:23.109
+Find the one that costs least. It sounds easy: try them all.
+

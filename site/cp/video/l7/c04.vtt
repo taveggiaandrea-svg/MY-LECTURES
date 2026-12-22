@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.430
+All these proportions fit in one matrix. Here the walker lives on nine points,
+
+00:00:05.430 --> 00:00:10.756
+and leaving from one side brings you back from the other. The column is where you are.
+
+00:00:10.756 --> 00:00:12.242
+The row is where you go.
+
+00:00:12.742 --> 00:00:17.547
+From one to two: a quarter. From one to five: zero, they are not neighbours.
+
+00:00:17.547 --> 00:00:22.415
+Every column adds up to one, because from anywhere you must end up somewhere.
+
+00:00:25.033 --> 00:00:31.671
+The flow of the water is exactly the product of a matrix and a vector. So t steps are t products.
+
+00:00:31.671 --> 00:00:33.997
+In Python, one line inside a loop.
+

@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.309
+August twenty twenty-five. Coins of one, two and five. In how many ways can you pay eight?
+
+00:00:06.309 --> 00:00:10.877
+Here you count, so the minimum becomes a sum: the ways without the five,
+
+00:00:10.877 --> 00:00:13.224
+plus the ways with at least one five.
+
+00:00:14.600 --> 00:00:19.523
+Using a coin sends you to a cell of the same row, because you can use it again.
+
+00:00:19.523 --> 00:00:22.950
+And there is exactly one way to pay zero: give nothing.
+
+00:00:24.567 --> 00:00:29.468
+One row is enough, if you update it in place. With the coins in the outer loop,
+
+00:00:29.468 --> 00:00:34.493
+four can be paid in three ways. Exchange the two loops, and the ways become five.
+
+00:00:34.493 --> 00:00:40.821
+Now one plus two is different from two plus one. The order of the loops decides what you are counting.
+

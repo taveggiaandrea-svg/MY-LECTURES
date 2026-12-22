@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.776
+The table of all the second derivatives is called the Hessian. It is the curvature,
+
+00:00:05.776 --> 00:00:11.762
+for many knobs. Gradient descent only looks at the gradient. Newton multiplies it by the inverse
+
+00:00:11.762 --> 00:00:14.069
+of the Hessian, and corrects the aim.
+
+00:00:15.667 --> 00:00:20.900
+One arrow is the steepest way, the other is Newton. On a landscape like this one,
+
+00:00:20.900 --> 00:00:26.068
+where the curvature is the same everywhere, Newton lands exactly on the minimum.
+
+00:00:26.068 --> 00:00:29.040
+From here, from here, from anywhere. One step.
+
+00:00:31.667 --> 00:00:36.877
+How fast is fast? Count the correct digits, on the curve of the last lessons.
+
+00:00:36.877 --> 00:00:41.682
+After three steps, Newton has two. After four, six. After five, twelve.
+
+00:00:41.682 --> 00:00:43.983
+At every step they roughly double.
+
+00:00:45.667 --> 00:00:51.704
+Gradient descent wins one digit every seven iterations or so. After sixty, it has eight.
+

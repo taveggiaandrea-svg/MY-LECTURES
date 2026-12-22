@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.371
+Take a random chain with five states, and four different starting points. One step. Two. Three.
+
+00:00:07.900 --> 00:00:13.618
+After six steps, nobody can tell where each one started. They all agree at two decimals.
+
+00:00:13.618 --> 00:00:19.335
+The limit is called the stationary distribution: apply Q, and you get it back unchanged.
+
+00:00:21.000 --> 00:00:27.560
+Be careful about what settles. A single walker never stops: he keeps jumping between the three states for ever.
+
+00:00:30.000 --> 00:00:35.031
+It is the fraction of time he spends in each state that settles, on the same numbers.
+
+00:00:35.031 --> 00:00:40.240
+So a simulation that is long enough gives you a sample from the stationary distribution.
+
+00:00:41.833 --> 00:00:48.028
+To sum up. A Markov chain forgets everything but the current state. One step of the probabilities
+
+00:00:48.028 --> 00:00:53.903
+is one matrix product. And in the long run, many chains settle on a stationary distribution,
+
+00:00:53.903 --> 00:00:59.395
+whatever the start. In the next lesson we go backwards: first choose the distribution,
+
+00:00:59.395 --> 00:01:01.758
+then build the chain that reaches it.
+

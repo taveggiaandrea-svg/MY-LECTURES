@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.820
+And how do you notice a loop that pays? Look at the diagonal: the cost of going from a town back
+
+00:00:06.820 --> 00:00:12.003
+to itself. It starts at zero. Lower this road, and the diagonal goes below zero:
+
+00:00:12.003 --> 00:00:14.335
+somebody has found a negative cycle.
+
+00:00:16.900 --> 00:00:21.867
+Sometimes it is good news. Change euros into dollars, dollars into francs,
+
+00:00:21.867 --> 00:00:28.177
+francs back into euros. The logarithm turns the products into sums, and the minus sign turns a
+
+00:00:28.177 --> 00:00:33.078
+gain into a cost. If the dollar moves a little, a negative cycle appears:
+
+00:00:33.078 --> 00:00:35.830
+a hundred euros become a hundred and one.
+
+00:00:37.433 --> 00:00:42.269
+To sum up. Store only the last step of each route, and rebuild it backwards.
+
+00:00:42.269 --> 00:00:46.786
+When you pass through k, copy the last step of its route, not k itself.
+
+00:00:46.786 --> 00:00:52.067
+Two loops become one line of numpy and a mask. In the next lesson the networks end.
+
+00:00:52.067 --> 00:00:54.166
+We walk down a curve, in the fog.
+

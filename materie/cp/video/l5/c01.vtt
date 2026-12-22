@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.202
+A salesman must visit all the cities once, and go home, travelling as little as possible.
+
+00:00:06.202 --> 00:00:12.055
+How many tours are there? The orders of n cities, divided by two n, because the same tour can
+
+00:00:12.055 --> 00:00:14.573
+start anywhere and go in two directions.
+
+00:00:15.073 --> 00:00:20.121
+With ten cities, a hundred and eighty thousand. With twenty, sixty million billion.
+
+00:00:20.121 --> 00:00:24.743
+With two hundred, the number has more than three hundred and seventy digits.
+
+00:00:26.333 --> 00:00:32.386
+First idea: always go to the nearest city. It seems sensible. At the beginning it goes well,
+
+00:00:32.386 --> 00:00:38.438
+but some cities are left behind, and at the end you have to fetch them with very long roads.
+
+00:00:38.438 --> 00:00:39.885
+Six point seven seven.
+
+00:00:40.385 --> 00:00:45.372
+The search by small changes, on the same cities, reaches five point six four.
+
+00:00:45.372 --> 00:00:48.416
+The second idea is better. How do you write it?
+

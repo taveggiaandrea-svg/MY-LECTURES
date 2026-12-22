@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.849
+Memory has only one dimension. So where does a table go? One way is a list of rows,
+
+00:00:05.849 --> 00:00:11.224
+each in a different place, reached through other pointers. numpy uses only one block:
+
+00:00:11.224 --> 00:00:14.955
+a header with the shape, and then all the numbers in a row.
+
+00:00:16.567 --> 00:00:23.671
+In which order? Normally one row after the other. The element in row i and column j is at position
+
+00:00:23.671 --> 00:00:31.138
+i times the number of columns, plus j. Row one, column zero: three times one plus zero, position three.
+
+00:00:31.638 --> 00:00:36.681
+Row one, column two: position five. Just a multiplication and an addition:
+
+00:00:36.681 --> 00:00:41.044
+numpy does not search for an element, it calculates where it is.
+
+00:00:42.633 --> 00:00:48.370
+When you add up a table you have to say along which axis. Axis zero goes down the rows:
+
+00:00:48.370 --> 00:00:54.633
+you get one number for each column, four and six. The axis you name is the one that disappears.
+
+00:00:55.133 --> 00:01:00.323
+Axis one goes along the columns, and you get one number for each row: three and seven.
+
+00:01:02.233 --> 00:01:07.139
+To sum up. An array is a header followed by the values, one next to the other.
+
+00:01:07.139 --> 00:01:13.177
+A list is a row of addresses that lead to objects scattered around. And a table is flattened one
+
+00:01:13.177 --> 00:01:19.278
+row after the other. In the next lesson we use all this to compute without writing a single loop.
+

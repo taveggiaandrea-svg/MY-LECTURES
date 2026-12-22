@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.585
+Lesson eleven. What if you never solved the same subproblem twice?
+
+00:00:07.100 --> 00:00:12.010
+A network of roads goes from left to right. At each layer you choose the next node,
+
+00:00:12.010 --> 00:00:17.511
+and every link has a cost. Which path is the cheapest? With four layers there are eighty-one.
+
+00:00:18.011 --> 00:00:24.299
+With twenty layers, three and a half billion. But look at the links: only one hundred and seventy-one.
+
+00:00:24.299 --> 00:00:31.204
+The paths multiply, the links only add up. Today we find the best path with an effort proportional to the links.
+

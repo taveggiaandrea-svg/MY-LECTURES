@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.227
+Read this function. Prepare a random configuration. Compute its cost. Propose a move.
+
+00:00:06.227 --> 00:00:10.993
+Ask how much the cost would change. If it does not get worse, accept it.
+
+00:00:11.493 --> 00:00:15.938
+There is not a single word about cities. It asks everything to an object,
+
+00:00:15.938 --> 00:00:19.104
+the problem, by calling methods with an agreed name.
+
+00:00:20.700 --> 00:00:26.517
+Six methods. A random start, and the cost. A proposal, and how much it would change the cost.
+
+00:00:26.517 --> 00:00:32.959
+How to make the move, and how to make a copy. To solve a new problem you write these, and nothing else.
+

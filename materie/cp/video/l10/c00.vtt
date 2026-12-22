@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.814
+Lesson ten. How do you teach the annealer a new problem?
+
+00:00:07.100 --> 00:00:11.850
+The same tangled tour, of eighty cities. On one side the greedy optimizer,
+
+00:00:11.850 --> 00:00:16.921
+on the other simulated annealing, with the same number of moves. Let them race.
+
+00:00:22.100 --> 00:00:27.615
+At first the annealer looks foolish. Its tour stays a mess, while greedy is already done.
+
+00:00:27.615 --> 00:00:32.882
+Then it overtakes. The time spent accepting bad moves is what buys the better ending.
+

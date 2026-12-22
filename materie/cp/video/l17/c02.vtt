@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.035
+The whole algorithm is one line. Take the slope where you are, and go the opposite way.
+
+00:00:06.035 --> 00:00:10.845
+Alpha is the step size: how much of it you take. And there is a second merit.
+
+00:00:10.845 --> 00:00:16.092
+Where the ground is steep the step is long, near the bottom it gets short by itself.
+
+00:00:17.700 --> 00:00:24.637
+Let it run. Long steps at first, then shorter and shorter. After thirty iterations it is in the global minimum.
+
+00:00:26.100 --> 00:00:30.779
+But start from the other side of the hill, and it ends in the other valley,
+
+00:00:30.779 --> 00:00:34.523
+perfectly satisfied. It is as local as the greedy optimizer.
+

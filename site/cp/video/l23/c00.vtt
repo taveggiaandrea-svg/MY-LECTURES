@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.415
+Lesson twenty-three. Who comes next, and how do you remove a node?
+
+00:00:07.100 --> 00:00:12.049
+Where is the smallest key of a subtree? Smaller always means left. So go left,
+
+00:00:12.049 --> 00:00:16.680
+until there is no left any more. The largest is all the way to the right.
+
+00:00:16.680 --> 00:00:21.185
+No comparison is needed: the shape of the tree already says everything.
+

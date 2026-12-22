@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.048
+Ask the small question: what is the minimum cost of a seam that arrives in this pixel?
+
+00:00:06.048 --> 00:00:13.650
+In the first row, it is the pixel itself. Below, you pay the pixel, and you arrive from the cheapest of the three above.
+
+00:00:15.233 --> 00:00:19.940
+The first row is copied. Then two, plus the smaller of one and one: three.
+
+00:00:19.940 --> 00:00:25.219
+At the border there are only two pixels above. One, plus the smallest of the three:
+
+00:00:25.219 --> 00:00:27.635
+one and a half, coming from the right.
+
+00:00:29.133 --> 00:00:34.942
+And so on, row after row. In the third table we write where each minimum came from:
+
+00:00:34.942 --> 00:00:41.030
+minus one, zero or plus one column. The last row now holds the costs of complete seams.
+
+00:00:43.633 --> 00:00:49.335
+Now climb back up. The smallest number of the last row is two: the best seam ends there.
+
+00:00:49.335 --> 00:00:54.388
+Its note says minus one: go up, and one column to the left. Zero: straight up.
+
+00:00:55.933 --> 00:01:01.749
+Plus one. Plus one again, and we are at the top. No search at all: we only read what we had written.
+

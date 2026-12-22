@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:07.075
+Now the speed. Fix k, and look at the two inner loops. For each pair, they add a number of column
+
+00:00:07.075 --> 00:00:14.150
+k and a number of row k. A column plus a row: numpy fills the whole table in one go. This is broadcasting.
+
+00:00:15.600 --> 00:00:20.232
+But the column must stand up, with a reshape. Without it, both are flat,
+
+00:00:20.232 --> 00:00:26.859
+and you get four numbers instead of sixteen, repeated in every row. No error appears. Only wrong costs.
+
+00:00:29.700 --> 00:00:36.183
+Then change only what improves. Compare the two tables: here, here, and here the new cost is smaller.
+
+00:00:36.183 --> 00:00:42.281
+This table of true and false is called a mask. Used as an index, it writes only in those cells.
+
+00:00:44.900 --> 00:00:51.183
+The loop over k stays. The other two are gone. With a hundred towns, half a second becomes three
+
+00:00:51.183 --> 00:00:57.728
+milliseconds: about two hundred times faster. With two hundred towns, five seconds become twenty-two
+
+00:00:57.728 --> 00:01:02.571
+milliseconds. The operations are the same. They are done in compiled code.
+

@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.767
+So do both, in order. Start hot, sample for a while, lower the temperature a little,
+
+00:00:05.767 --> 00:00:10.319
+and go on from where you are. Here are a hundred chains, in random states.
+
+00:00:10.319 --> 00:00:13.518
+First we cool them fast, and from a low temperature.
+
+00:00:14.600 --> 00:00:20.291
+More than forty of them end in the wrong valley. Now start warmer, and give them a hundred times
+
+00:00:20.291 --> 00:00:23.789
+more steps. This time more than ninety find the best state.
+
+00:00:29.700 --> 00:00:35.748
+To sum up. Accept every move that does not worsen the cost. Accept the others with a probability
+
+00:00:35.748 --> 00:00:41.291
+that shrinks with the damage and with beta. Let beta grow slowly. It gives no guarantee,
+
+00:00:41.291 --> 00:00:46.079
+but it is general, and often very good. In the next lesson we write it once,
+
+00:00:46.079 --> 00:00:47.969
+and we use it for any problem.
+

@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.923
+Lesson fourteen. Can you fill the table from the bottom up?
+
+00:00:07.100 --> 00:00:11.648
+In the last lesson the function asked for length seven, which asked for six,
+
+00:00:11.648 --> 00:00:18.531
+down to zero. But we already know that we will need them all. So start from the smallest rod, and work your way up.
+
+00:00:19.031 --> 00:00:24.018
+Length one. Length two: one plus one, or five whole. Five wins. And so on:
+
+00:00:24.018 --> 00:00:27.388
+everything a length needs is already on the table.
+
+00:00:28.931 --> 00:00:34.202
+The second array, whence, remembers the first piece that won. No function calls itself,
+
+00:00:34.202 --> 00:00:36.746
+and the notebook has become a plain array.
+
+00:00:38.333 --> 00:00:44.250
+How long does it take? Read it off the code. For each length, one turn for each possible first
+
+00:00:44.250 --> 00:00:50.670
+piece: here, thirty-six turns. With forty, eight hundred and twenty, against a thousand billion calls.
+
+00:00:53.433 --> 00:00:59.690
+And where do you cut? The array does not contain the solution, but one instruction for each length.
+
+00:00:59.690 --> 00:01:05.503
+Seven long: cut a piece of one. Six are left: sell them whole. One plus seventeen, eighteen.
+

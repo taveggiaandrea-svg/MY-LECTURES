@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.178
+A Latin square: each number once in every row and in every column. What is the cost?
+
+00:00:06.178 --> 00:00:11.224
+The number of wrong rows and columns, here three. The move: change one cell.
+
+00:00:11.724 --> 00:00:18.159
+You write the class, and pass it to the same function as before. Greedy has not changed by a single comma.
+
+00:00:19.767 --> 00:00:25.814
+To sum up. The problem goes in a class, the search in a function. An assignment does not copy:
+
+00:00:25.814 --> 00:00:31.476
+to save the best you need a real copy. And all the moves must have the same probability.
+
+00:00:31.476 --> 00:00:37.588
+In the next lesson we leave optimization for a while, and follow a drunk man walking at random.
+

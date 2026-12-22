@@ -6,6 +6,7 @@
 </div></section>
 
 <section><div class="col">
+  <div class="lvid" data-video='{"id":"cp-6","dir":"video/l6/","title":"How do you write an optimizer that works for any problem?","lang":"en","ch":[["Introduction","c00.mp4",18.0],["Two halves that do not know each other","c01.mp4",33.97],["Two names for one array","c02.mp4",44.87],["A fair move","c03.mp4",47.97],["Another problem, the same optimizer","c04.mp4",38.6]]}'></div>
   <p>Lesson 5 ended with a working greedy for the TSP, but written as loose functions: <code>greedy(cities, ...)</code> calls <code>init_config(cities)</code>, <code>cost(cities, route)</code>, <code>propose_move(route)</code>. Look at what the main loop needs to know. Nothing in it is about cities: it proposes, measures, accepts. The lectures' next step is to make that explicit, so that the same <code>greedy</code> can solve any problem.</p>
   <h2>Disentangling the problem from the optimizer</h2>
   <p>The refactored code (version 3) puts everything that is specific to the TSP inside a class, <code>TSP</code>, as <strong>methods</strong>: functions that belong to an object and receive it as their first argument, <code>self</code>. The optimizer receives an object <code>probl</code> and only calls its methods. Any class that provides the same methods can be optimized by the same code. The list of methods is the <strong>interface</strong> between the two.</p>

@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.397
+First, a number for each pixel: how much would we miss it? Look at how different it is from its
+
+00:00:06.397 --> 00:00:11.767
+two neighbours in the row. Here, two on one side and zero on the other: on average, one.
+
+00:00:13.500 --> 00:00:18.251
+At the border there is only one neighbour. Here the two are equal, so zero.
+
+00:00:18.251 --> 00:00:23.319
+If the pixel changes, the number grows. Where the picture is flat you get zeros,
+
+00:00:23.319 --> 00:00:28.007
+on the edge of an object large numbers. We want the path that costs least.
+
+00:00:29.600 --> 00:00:35.588
+A seam starts from any pixel of the first row, and from one row to the next it can move by one
+
+00:00:35.588 --> 00:00:38.582
+column at most. Down here, then here, and here.
+
+00:00:40.100 --> 00:00:45.875
+In a picture with two hundred rows, each starting pixel opens up to three to the one hundred and
+
+00:00:45.875 --> 00:00:48.522
+ninety-nine seams. We will not try them all.
+

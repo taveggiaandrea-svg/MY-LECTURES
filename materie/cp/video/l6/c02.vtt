@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.424
+Now the traps. The route lives inside the object: self dot route. In a method you write:
+
+00:00:06.424 --> 00:00:12.512
+route equals self dot route. Nothing has been copied. They are two names for the same array.
+
+00:00:13.012 --> 00:00:18.771
+If you write inside it, both see the change. But if you assign a new array to the name route,
+
+00:00:18.771 --> 00:00:23.230
+only that name moves. The object stays as it was, and your move is lost.
+
+00:00:25.100 --> 00:00:29.533
+The same thing happens when you save the best result. Best equals problem.
+
+00:00:29.533 --> 00:00:35.883
+It looks saved. But at the next restart the object is overwritten, and your best route disappears with it.
+
+00:00:36.383 --> 00:00:42.762
+A deep copy duplicates everything, arrays included. Now the restart touches only the original.
+

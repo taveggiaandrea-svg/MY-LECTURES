@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.689
+Now stop following one walker, and follow the probability. Think of three tanks.
+
+00:00:05.689 --> 00:00:13.323
+All the water starts in the first. At each tick, every tank sends away its water along the arrows, in fixed proportions.
+
+00:00:13.823 --> 00:00:17.300
+One step: half stays, half goes on. Another. And another.
+
+00:00:19.723 --> 00:00:25.317
+No water is created or lost. Keep going, and the levels stop changing: one seventh,
+
+00:00:25.317 --> 00:00:31.585
+two sevenths, four sevenths. The flows go on, but every tank gets back exactly what it gives.
+

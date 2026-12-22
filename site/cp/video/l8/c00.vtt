@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.135
+Lesson eight. How do you build a chain that samples what you want?
+
+00:00:07.100 --> 00:00:12.866
+A museum has three rooms in a row, and one guard. He must spend half of his time in room one,
+
+00:00:12.866 --> 00:00:17.206
+and a quarter in each of the others. But he has no plan and no memory.
+
+00:00:17.706 --> 00:00:22.885
+From room two he picks a side at random and goes. In the end rooms he may hesitate,
+
+00:00:22.885 --> 00:00:29.124
+and we choose how much. If he never hesitates, he spends half of his time in the middle room. Wrong.
+
+00:00:29.624 --> 00:00:34.842
+From room one, let him leave only once in four times. From room three, once in two.
+
+00:00:34.842 --> 00:00:41.192
+Exactly what we ordered. We found the two numbers by trial. With a million states, we need a formula.
+

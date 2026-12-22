@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.922
+First bug. Who creates the dictionary? It is tempting to put it in the first line,
+
+00:00:05.922 --> 00:00:11.634
+as a default value. Call it for shop A: ten, correct. Now for shop B, with other prices.
+
+00:00:13.600 --> 00:00:19.030
+Wrong! Python creates that empty dictionary only once, when it reads the definition.
+
+00:00:19.030 --> 00:00:23.878
+The notebook was full of the answers of the other shop. Write None instead,
+
+00:00:23.878 --> 00:00:25.559
+and open a new one inside.
+
+00:00:28.200 --> 00:00:33.123
+Second bug. Now you also want the cuts, so the memo holds a list for each length.
+
+00:00:33.123 --> 00:00:38.107
+You take the list of the shorter rod, and append your piece. But it is not a copy.
+
+00:00:38.107 --> 00:00:40.720
+It is the very list that lives in the memo.
+
+00:00:42.200 --> 00:00:47.440
+In the end, the pieces of a rod of length four add up to eleven. The cure is one line:
+
+00:00:47.440 --> 00:00:50.913
+build a new list, with the piece first, plus the old one.
+
+00:00:53.500 --> 00:00:59.684
+To sum up. Choose the first piece in every possible way, and let the same function solve the rest.
+
+00:00:59.684 --> 00:01:05.553
+Keep its answers in a dictionary. And never scribble on a list that belongs to somebody else.
+
+00:01:05.553 --> 00:01:09.529
+In the next lesson we solve it again, with no recursion at all.
+

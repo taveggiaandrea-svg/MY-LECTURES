@@ -1,0 +1,50 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.873
+What do you give up for this speed? In numpy every number has a fixed number of bits.
+
+00:00:05.873 --> 00:00:11.332
+Take only four: sixteen combinations, and so sixteen numbers, from minus eight to seven,
+
+00:00:11.332 --> 00:00:12.697
+placed around a wheel.
+
+00:00:13.197 --> 00:00:17.998
+We are on five. Add one: six. Add one more: seven, the largest. And one more.
+
+00:00:17.998 --> 00:00:22.237
+There is no eight. The wheel goes round, and you are at minus eight.
+
+00:00:24.197 --> 00:00:28.876
+This is called overflow. The hardware does not stop, and does not complain.
+
+00:00:28.876 --> 00:00:30.248
+It simply goes around.
+
+00:00:31.833 --> 00:00:37.868
+A numpy integer has sixty-four bits by default. It goes from minus two to the sixty-three,
+
+00:00:37.868 --> 00:00:40.281
+to two to the sixty-three minus one.
+
+00:00:40.781 --> 00:00:45.618
+Three to the thirty-nine is just below the limit. Three to the forty is above it.
+
+00:00:45.618 --> 00:00:48.484
+That is where our dots went mad. Mystery solved.
+
+00:00:50.100 --> 00:00:55.600
+The smaller the type, the easier it is to fall into the trap. uint8 uses one byte,
+
+00:00:55.600 --> 00:01:01.770
+and goes from zero to two hundred and fifty-five. It is the type of the pixels in a picture.
+
+00:01:01.770 --> 00:01:03.782
+Two hundred plus thirty: fine.
+
+00:01:04.282 --> 00:01:08.907
+Two hundred plus one hundred should be three hundred. numpy says forty-four:
+
+00:01:08.907 --> 00:01:11.706
+three hundred minus two hundred and fifty-six.
+

@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.223
+The function called most often is the change of cost. In another exam you had to pair the blue
+
+00:00:06.223 --> 00:00:09.752
+points with the red ones, with the shortest possible lines.
+
+00:00:10.252 --> 00:00:15.965
+A move swaps the partners of two blue points. Take zero, and three. Two distances go,
+
+00:00:15.965 --> 00:00:18.721
+and two arrive. All the rest is the same.
+
+00:00:20.252 --> 00:00:24.714
+So you compute four distances, whether the points are ten or ten thousand.
+
+00:00:24.714 --> 00:00:29.718
+While you write it, keep the slow version next to it, and check that the two agree.
+
+00:00:29.718 --> 00:00:31.225
+Then remove the slow one.
+
+00:00:32.833 --> 00:00:38.512
+To sum up. The optimizer never changes: you describe your problem with seven small functions.
+
+00:00:38.512 --> 00:00:44.556
+Compute only the change of cost, and check it. And tune the temperature by watching the acceptance,
+
+00:00:44.556 --> 00:00:49.319
+from about a half down to a few percent. In the next lesson, a different idea:
+
+00:00:49.319 --> 00:00:54.508
+some problems can be solved exactly, if you never solve the same small problem twice.
+

@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.581
+A route is a list of cities in the order in which you visit them. That is,
+
+00:00:05.581 --> 00:00:11.909
+a permutation: a shuffled array. Road number zero joins the city in position zero with the one
+
+00:00:11.909 --> 00:00:13.726
+in position one, and so on.
+
+00:00:14.226 --> 00:00:20.822
+And the last road? It goes from the last city back to the first. To avoid a special case you use
+
+00:00:20.822 --> 00:00:25.976
+the remainder of the division: position five plus one, modulo six, is zero.
+
+00:00:27.567 --> 00:00:32.690
+The move: choose two roads, the red ones, and replace them with the two dotted ones.
+
+00:00:32.690 --> 00:00:38.362
+In the array it means something very simple. The block of cities between the two is reversed.
+
+00:00:38.862 --> 00:00:42.857
+Done. The crossing has disappeared, and the route is one unit shorter.
+
+00:00:45.467 --> 00:00:49.752
+In numpy the reversal is a single line: a slice read backwards.
+
+00:00:50.252 --> 00:00:56.253
+And the change of cost? The two new roads, minus the two old ones. All the others are still there,
+
+00:00:56.253 --> 00:01:01.213
+and cancel out. Four numbers to read, whether the cities are ten or ten thousand.
+

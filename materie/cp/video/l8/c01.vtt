@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.666
+The recipe is called Metropolis Hastings, and it splits every step in two.
+
+00:00:05.666 --> 00:00:12.717
+First you propose a move, drawn from simple proposals. Then you toss a loaded coin that says yes or no.
+
+00:00:13.217 --> 00:00:17.848
+Let one tick go by. And another. If the coin says no, you stay where you are,
+
+00:00:17.848 --> 00:00:19.833
+and the tick counts all the same.
+
+00:00:21.317 --> 00:00:28.639
+Fifty more. Do not throw the refusals away: those repeated visits are exactly what makes the likely states count more.
+

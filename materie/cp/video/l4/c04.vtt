@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.479
+One more thing makes the difference in practice. In a long route you replace one node with another.
+
+00:00:06.479 --> 00:00:10.754
+Do you add up the whole length again? No: only four pieces have changed.
+
+00:00:11.254 --> 00:00:16.807
+With twenty nodes it makes little difference. With two thousand, it is five hundred times less
+
+00:00:16.807 --> 00:00:22.064
+work, at every single move. We will always write a function for this: the change of cost.
+
+00:00:23.667 --> 00:00:27.887
+There is another way of being greedy: build the solution piece by piece,
+
+00:00:27.887 --> 00:00:33.749
+always choosing the cheapest one. Here we go from left to right, taking the cheapest road each time.
+
+00:00:35.667 --> 00:00:40.267
+It starts very well, with zero point three. And it pays for it at the end:
+
+00:00:40.267 --> 00:00:47.044
+two point six in all, while a cheaper path exists. Being clever at each step is not the same as being clever.
+
+00:00:48.633 --> 00:00:53.512
+To sum up. The configurations grow exponentially, and you cannot try them all.
+
+00:00:53.512 --> 00:00:57.952
+Greedy moves from neighbour to neighbour, and stops at a local minimum.
+
+00:00:57.952 --> 00:01:02.393
+You restart many times, and at each move you compute only what changes.
+
+00:01:02.393 --> 00:01:06.958
+In the next lesson we do it for real: a salesman, and two hundred cities.
+

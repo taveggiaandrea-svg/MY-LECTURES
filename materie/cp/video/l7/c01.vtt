@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.932
+We already know one use of chance: throw points in a box, count how many fall inside,
+
+00:00:05.932 --> 00:00:10.700
+and you have a volume. The error shrinks like one over the square root of n.
+
+00:00:10.700 --> 00:00:13.586
+In one dimension a regular grid is far better.
+
+00:00:14.086 --> 00:00:20.095
+But add dimensions. With three, the grid needs a million points, and chance needs ten thousand.
+
+00:00:20.095 --> 00:00:21.993
+With six, there is no contest.
+
+00:00:24.600 --> 00:00:29.541
+There is a weak spot. Suppose that the function is large only inside a disc.
+
+00:00:29.541 --> 00:00:33.896
+With a wide disc, the estimates stay close to one, the exact value.
+
+00:00:34.396 --> 00:00:38.935
+Now shrink it, and throw. Again. Most points land where nothing happens.
+
+00:00:38.935 --> 00:00:44.861
+The estimate is zero, and now and then it is enormous. Blind points do not know where to look.
+
+00:00:44.861 --> 00:00:48.391
+A walk could: the next point depends on the current one.
+

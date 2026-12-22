@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.547
+A hundred iterations may be too many, or too few. It is better to stop when the slope is almost
+
+00:00:06.547 --> 00:00:11.366
+zero, below a threshold. With ten to the minus three it stops at ninety-four.
+
+00:00:11.366 --> 00:00:14.997
+With ten to the minus six, at two hundred and twenty-four.
+
+00:00:16.600 --> 00:00:22.049
+The maximum number of iterations is only an emergency brake. If it stops the run,
+
+00:00:22.049 --> 00:00:24.941
+the function must say so: converged, false.
+

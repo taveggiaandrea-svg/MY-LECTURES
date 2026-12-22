@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.612
+In lesson eight we built a chain for any distribution. So we choose one that likes low costs.
+
+00:00:06.612 --> 00:00:12.171
+Physics has it ready. The probability of a state is the exponential of minus its cost,
+
+00:00:12.171 --> 00:00:13.916
+divided by the temperature.
+
+00:00:14.416 --> 00:00:18.685
+Z is only the constant that makes everything add up to one. Remember it:
+
+00:00:18.685 --> 00:00:19.990
+we will get rid of it.
+
+00:00:21.600 --> 00:00:26.332
+Five states, and their costs. When it is very hot, the costs hardly matter:
+
+00:00:26.332 --> 00:00:28.793
+everybody has about one chance in five.
+
+00:00:30.600 --> 00:00:36.723
+As it cools down, the expensive states disappear. And when it is cold, only the cheapest one is
+
+00:00:36.723 --> 00:00:38.657
+left, with ninety-six percent.
+
+00:00:41.700 --> 00:00:47.630
+At middling temperatures there is a surprise. In grey, how many configurations have each cost.
+
+00:00:47.630 --> 00:00:52.550
+In yellow, how likely each one is. In green, the product: what you really see.
+
+00:00:53.050 --> 00:00:58.110
+The best single configuration costs zero, but what you see most often costs seven,
+
+00:00:58.110 --> 00:01:03.294
+because there are so many more like that. You must cool it, to see the best one win.
+

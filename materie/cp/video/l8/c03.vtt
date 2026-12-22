@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.698
+You are almost free to choose the proposals. Almost. Here you move by two at a time.
+
+00:00:05.698 --> 00:00:11.584
+However long you wait, states one, three and five are never reached. The chain must be connected.
+
+00:00:13.100 --> 00:00:18.745
+One at a time, everything is reachable, but the walker is on even states at even times,
+
+00:00:18.745 --> 00:00:23.482
+and on odd states at odd times. That is a cycle, and he never forgets it.
+
+00:00:23.482 --> 00:00:27.181
+If he may propose any other state, five steps are enough.
+

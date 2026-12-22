@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.089
+If you also have the second derivative, you can do more. Replace the curve with a parabola,
+
+00:00:06.089 --> 00:00:11.337
+and jump straight to its lowest point. This is Newton. There is no step size to choose,
+
+00:00:11.337 --> 00:00:13.207
+and five iterations are enough.
+
+00:00:14.700 --> 00:00:19.377
+But it looks for a flat point, not for a minimum. Start near the top of the hill,
+
+00:00:19.377 --> 00:00:22.900
+where the parabola opens downwards, and it climbs to the top.
+
+00:00:27.800 --> 00:00:33.831
+When is a valley the only one? When the function is convex: the segment between any two points
+
+00:00:33.831 --> 00:00:38.514
+never passes below the curve. Then every local minimum is the global one.
+
+00:00:38.514 --> 00:00:43.775
+The function of the lecture is not convex. Here a part of the segment is below it.
+
+00:00:45.900 --> 00:00:52.150
+To sum up. One step on each side, with delta small, but not tiny. Wrap the derivative in a closure,
+
+00:00:52.150 --> 00:00:57.832
+and hand it to the algorithm. Stop when the slope is almost zero, and say whether you did.
+
+00:00:57.832 --> 00:01:02.377
+In the next lesson the knobs become two, and the slope becomes an arrow.
+

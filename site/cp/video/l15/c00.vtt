@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.735
+Lesson fifteen. What is the shortest route between every pair of nodes?
+
+00:00:07.100 --> 00:00:12.363
+Four towns, and some one-way roads, each with a cost. Some costs are negative:
+
+00:00:12.363 --> 00:00:17.693
+on those roads somebody pays you. From zero to one, the direct road costs nine.
+
+00:00:17.693 --> 00:00:21.337
+But go to two first, and then to one: six point three.
+
+00:00:23.100 --> 00:00:28.751
+We want the best route for every pair. Sixteen trips here, a million with a thousand towns.
+
+00:00:28.751 --> 00:00:34.961
+The algorithm of Floyd and Warshall solves them all together, with three loops and one line of code.
+
+00:00:36.567 --> 00:00:41.340
+One thing would ruin everything: a loop that pays. With this road at two,
+
+00:00:41.340 --> 00:00:46.439
+going round costs three more each time. At minus one it is free. At minus two,
+
+00:00:46.439 --> 00:00:53.370
+every lap earns one, and the cheapest trip does not exist. So we assume that there are no negative cycles.
+

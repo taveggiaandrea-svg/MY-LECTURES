@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.958
+Now remove a node. Is it enough that its parent forgets it? Cut one hundred and thirty-nine:
+
+00:00:05.958 --> 00:00:11.665
+eight other nodes are lost with it. They hung only from there, and nobody can reach them any more.
+
+00:00:14.300 --> 00:00:19.130
+So somebody must take its place. The basic operation is called transplant:
+
+00:00:19.130 --> 00:00:25.200
+take a subtree, and hang it in the place of another. Find the parent. Was the old node on its
+
+00:00:25.200 --> 00:00:30.030
+left? Then the left reference changes. And the new node gets a new parent.
+
+00:00:30.030 --> 00:00:33.359
+Every arrow is two references, one down and one up.
+

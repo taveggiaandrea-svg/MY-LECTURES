@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.341
+The program hardly changes. Now x and p are arrays, and numpy adds them.
+
+00:00:05.341 --> 00:00:11.464
+Create a new array each time: if you modified the same one, the list of the points would hold
+
+00:00:11.464 --> 00:00:17.588
+the same object a hundred times. And you stop when the length of the gradient is almost zero.
+
+00:00:19.200 --> 00:00:24.998
+Every step leaves perpendicular to the contour. With this step size it arrives after eighty-two.
+
+00:00:25.498 --> 00:00:28.353
+With a longer step it arrives sooner: twenty-three.
+
+00:00:30.098 --> 00:00:34.743
+A little longer still, and it jumps from side to side of the valley, and runs away.
+
+00:00:37.200 --> 00:00:43.272
+To sum up. The gradient collects one partial derivative for each knob. It points where the ground
+
+00:00:43.272 --> 00:00:49.031
+rises fastest, so go the other way. Use arrays of floats, and create a new one at each step.
+
+00:00:49.031 --> 00:00:54.789
+In the next lesson the valley becomes long and narrow, and gradient descent wastes its time.
+
+00:00:54.789 --> 00:00:56.229
+We will make it faster.
+

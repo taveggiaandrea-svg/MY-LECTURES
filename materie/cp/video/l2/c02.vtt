@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.352
+In an array the elements are next to each other, all of the same size. In a Python list you can
+
+00:00:06.352 --> 00:00:11.620
+replace an element with anything, even with an enormous number that needs twenty bytes.
+
+00:00:11.620 --> 00:00:15.980
+If the values were side by side, everything after it would have to move.
+
+00:00:16.480 --> 00:00:22.137
+So Python does something else. The list contains only addresses, all of the same length,
+
+00:00:22.137 --> 00:00:27.280
+and each one leads to an object that lives somewhere else. Whatever you replace,
+
+00:00:27.280 --> 00:00:28.887
+only one address changes.
+
+00:00:29.388 --> 00:00:34.640
+Total freedom, then. The price is that for each element you have to follow a pointer,
+
+00:00:34.640 --> 00:00:37.111
+find out its type, and only then use it.
+
+00:00:38.700 --> 00:00:43.945
+This is where the speed comes from. In an array the next element is in the next box,
+
+00:00:43.945 --> 00:00:49.315
+and its type is already known. Adding a million random numbers, with the sum of numpy,
+
+00:00:49.315 --> 00:00:52.125
+takes about nine times less than with a list.
+

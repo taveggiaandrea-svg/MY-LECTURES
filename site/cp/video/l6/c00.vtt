@@ -1,0 +1,11 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.693
+Lesson six. How do you write an optimizer that works for any problem?
+
+00:00:07.100 --> 00:00:12.434
+The optimizer of lesson five works. But cities and routes are everywhere in the code.
+
+00:00:12.434 --> 00:00:17.015
+Tomorrow you have a timetable to optimize. Do you write everything again?
+

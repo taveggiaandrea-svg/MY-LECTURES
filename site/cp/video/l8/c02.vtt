@@ -1,0 +1,50 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.798
+Which coins give the right distribution? The probabilities must stay as they are,
+
+00:00:05.798 --> 00:00:11.895
+so each state must receive as much as it gives. The simplest way: ask that every pair of states
+
+00:00:11.895 --> 00:00:13.371
+exchange equal amounts.
+
+00:00:13.871 --> 00:00:20.930
+This is detailed balance. Here it holds: zero point one each way, zero point zero eight each way,
+
+00:00:20.930 --> 00:00:26.607
+zero point zero five each way. If every pair is even, every state is even too.
+
+00:00:28.200 --> 00:00:34.294
+Solve the balance for a pair, and make the larger coin equal to one, so that you waste as few
+
+00:00:34.294 --> 00:00:39.078
+moves as possible. This is the rule. It compares the state you may go to,
+
+00:00:39.078 --> 00:00:41.175
+i, with the state you are in, j.
+
+00:00:41.675 --> 00:00:47.470
+If the proposals are symmetric, they cancel, and only the ratio of the target remains.
+
+00:00:47.470 --> 00:00:53.130
+Towards a more likely state, always go. Towards a less likely one, go in proportion.
+
+00:00:54.733 --> 00:00:59.080
+Let us find the two numbers of the museum with the formula. The proposals:
+
+00:00:59.080 --> 00:01:03.661
+from the ends there is only one way to go, from the middle one half each side.
+
+00:01:04.161 --> 00:01:09.724
+From one to two: a half times a quarter, divided by one times a half. One quarter.
+
+00:01:09.724 --> 00:01:16.371
+The way back is the same fraction upside down: four, so one. The other pair gives one, and a half.
+
+00:01:17.861 --> 00:01:23.193
+Multiply proposal and acceptance. On the diagonal, put what is missing to one.
+
+00:01:23.193 --> 00:01:25.858
+Check: the target comes back unchanged.
+

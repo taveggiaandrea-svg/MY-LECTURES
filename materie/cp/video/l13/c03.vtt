@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.481
+It works for length five. But look at how many calls: thirty-two, for only six different lengths.
+
+00:00:06.481 --> 00:00:10.847
+In red, the ones that ask something again. Every unit more doubles them.
+
+00:00:10.847 --> 00:00:13.272
+With length thirty, more than a billion.
+
+00:00:13.772 --> 00:00:18.652
+The remedy is the notebook. In Python, a dictionary: the key is the length,
+
+00:00:18.652 --> 00:00:23.206
+the value is the best revenue. The branches that ask again never open.
+

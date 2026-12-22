@@ -1,0 +1,8 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.139
+Lesson two. How does an array live in memory?
+
+00:00:07.100 --> 00:00:10.570
+You write a list of four numbers, and press Enter. Where do they go?
+

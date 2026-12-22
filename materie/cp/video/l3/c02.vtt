@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.992
+And if the shapes are different? With a single number, numpy behaves as if it were repeated in every position.
+
+00:00:07.492 --> 00:00:13.600
+With a row of three, the row is repeated for each row of the table. And with a column and a row,
+
+00:00:13.600 --> 00:00:19.326
+both are stretched: two by one and one by three become two by three. This is broadcasting.
+
+00:00:19.826 --> 00:00:23.628
+The copies are not really made. They cost neither memory nor time.
+
+00:00:25.233 --> 00:00:29.767
+The rule: write the two shapes one under the other, aligned on the right.
+
+00:00:29.767 --> 00:00:34.426
+If one is shorter, put ones in front. On each axis the sizes must be equal,
+
+00:00:34.426 --> 00:00:37.717
+or one of them must be one, and then it is stretched.
+
+00:00:38.217 --> 00:00:43.433
+Here, instead, on one axis the sizes are different and neither is one: error.
+
+00:00:43.433 --> 00:00:47.226
+Nine times out of ten, a mysterious numpy error is this.
+

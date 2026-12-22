@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.306
+Lesson seven. What can a drunk walker compute?
+
+00:00:07.100 --> 00:00:11.910
+A drunk man stands on a grid. At every tick he takes one step, up, down,
+
+00:00:11.910 --> 00:00:17.922
+left or right, all equally likely. Where will he be after a hundred steps? Nobody can say.
+
+00:00:19.100 --> 00:00:22.150
+Now a thousand of them, all from the centre. Watch.
+
+00:00:29.100 --> 00:00:34.934
+A round cloud, about nine steps away on average. Start again, and you get the same cloud.
+
+00:00:34.934 --> 00:00:41.751
+A single path is unpredictable. The distribution of many paths is not, and today we learn to compute it.
+

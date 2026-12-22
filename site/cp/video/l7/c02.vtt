@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.922
+To compute a crowd we need one property. In general, where you go next may depend on your whole history.
+
+00:00:07.422 --> 00:00:12.439
+In a Markov chain it depends only on where you are now. The past is forgotten.
+
+00:00:12.439 --> 00:00:17.200
+The drunk walker is one. Cards drawn from a deck and not put back are not:
+
+00:00:17.200 --> 00:00:19.644
+you must remember which ones are gone.
+

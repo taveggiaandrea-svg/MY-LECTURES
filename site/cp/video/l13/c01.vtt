@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.317
+The key is to decide only the first piece, and to trust that somebody will deal well with the
+
+00:00:06.317 --> 00:00:10.682
+rest. Sell a first piece of length i. What is left is the same problem,
+
+00:00:10.682 --> 00:00:17.076
+in a smaller size. You do not know the right i, so try them all. And a rod of length zero earns nothing.
+
+00:00:18.667 --> 00:00:23.642
+Length seven. A first piece of one: one plus seventeen, eighteen. Of two:
+
+00:00:23.642 --> 00:00:29.026
+five plus thirteen, eighteen as well. Of three: eight plus ten. Leave it whole:
+
+00:00:29.026 --> 00:00:34.069
+seventeen. The best is eighteen, and there is more than one way to get it.
+

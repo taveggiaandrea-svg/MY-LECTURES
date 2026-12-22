@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.079
+How do you print all the keys in order? The rule already says it. First everything on the left,
+
+00:00:06.079 --> 00:00:11.039
+then the node, then everything on the right. And everything on the left is a tree too,
+
+00:00:11.039 --> 00:00:12.596
+so the method calls itself.
+
+00:00:14.200 --> 00:00:19.082
+Go as far left as you can, and then come back. Each key comes out in its turn,
+
+00:00:19.082 --> 00:00:22.337
+from the smallest to the largest. No sorting at all.
+

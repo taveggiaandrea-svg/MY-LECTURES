@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.221
+There is one more thing. In the code of the lecture, when the deleted node is the root,
+
+00:00:06.221 --> 00:00:10.873
+the new root keeps its old parent. The printout is right, searches work.
+
+00:00:10.873 --> 00:00:15.913
+But ask for the successor of the largest key. Eighty, seventy, sixty, seventy,
+
+00:00:15.913 --> 00:00:17.722
+sixty: the climb never ends.
+
+00:00:20.600 --> 00:00:25.632
+One line is missing: the parent of the new root must be None. Now the climb stops,
+
+00:00:25.632 --> 00:00:27.105
+and the answer is right.
+
+00:00:31.100 --> 00:00:36.311
+Here it is. If the old node was the top of the tree, the new one becomes the root,
+
+00:00:36.311 --> 00:00:42.412
+and a root has no parent. In a test with three thousand random trees, without this line the root
+
+00:00:42.412 --> 00:00:45.589
+was wrong in six trees out of ten. With it, never.
+
+00:00:47.200 --> 00:00:53.143
+To sum up. The next key is one step right and then always left, or up, until you arrive from the
+
+00:00:53.143 --> 00:00:58.901
+left. Never just cut: hang something in its place. With two children, the successor inherits.
+
+00:00:58.901 --> 00:01:04.226
+And this was the last topic. In the final lesson you find the map of the whole course,
+
+00:01:04.226 --> 00:01:07.445
+and seventy-two questions to get ready for the exam.
+

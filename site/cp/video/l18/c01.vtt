@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.210
+Then why not make delta tiny? Here is the error, for each delta. At ten to the minus six,
+
+00:00:06.210 --> 00:00:08.983
+the centred version is right to nine digits.
+
+00:00:10.500 --> 00:00:15.893
+But go on, and the error climbs back up. The computer keeps about sixteen digits.
+
+00:00:15.893 --> 00:00:22.152
+When the two values are almost equal, their digits cancel, and what is left is rounding noise,
+
+00:00:22.152 --> 00:00:27.478
+divided by a tiny number. At ten to the minus fifteen the result is meaningless.
+
+00:00:27.478 --> 00:00:29.076
+So: small, but not tiny.
+

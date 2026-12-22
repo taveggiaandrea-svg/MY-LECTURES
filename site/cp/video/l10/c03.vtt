@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.392
+To solve something new, you do not touch the optimizer. You write a class,
+
+00:00:05.392 --> 00:00:11.673
+with seven methods. Start, and give the cost. Propose a small change. Say how much the cost would
+
+00:00:11.673 --> 00:00:14.069
+change. Carry it out. Copy, and draw.
+
+00:00:15.667 --> 00:00:21.674
+An exam asked this one. Three colours for a map: two countries with a border must be different.
+
+00:00:21.674 --> 00:00:26.860
+The cost is the number of borders with the same colour on both sides, here in red.
+
+00:00:27.360 --> 00:00:32.469
+A move is a pair: which point, and its new colour. Tap this one: some conflicts go,
+
+00:00:32.469 --> 00:00:38.133
+others may come. The annealer does the same thing, thousands of times, until there are none.
+

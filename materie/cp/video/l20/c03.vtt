@@ -1,0 +1,47 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.740
+With millions of parameters even an estimate is too large. A cheaper idea comes from physics.
+
+00:00:06.740 --> 00:00:12.945
+Gradient descent has no memory. A real ball has a velocity, and it keeps a part of it at every
+
+00:00:12.945 --> 00:00:16.642
+step. With one half, it still stops in the first valley.
+
+00:00:17.600 --> 00:00:21.953
+With nine tenths, it crosses the hill, and goes down into the deep one.
+
+00:00:21.953 --> 00:00:23.425
+This is called momentum.
+
+00:00:28.100 --> 00:00:33.181
+But the ball arrives too fast, and passes the bottom. Nesterov changes one thing:
+
+00:00:33.181 --> 00:00:38.638
+you know where the inertia will carry you, so measure the slope there. Near the bottom,
+
+00:00:38.638 --> 00:00:42.088
+momentum still pushes forward. Nesterov already brakes.
+
+00:00:44.200 --> 00:00:50.109
+Put them in the same narrow valley. Gradient descent: a hundred and seventy-one iterations.
+
+00:00:52.000 --> 00:00:56.784
+Then momentum. The pushes across the valley cancel, those along it add up:
+
+00:00:56.784 --> 00:01:00.081
+twenty-one. Newton: one, but it needed the Hessian.
+
+00:01:02.700 --> 00:01:09.003
+To sum up. A narrow valley makes the steepest descent slow. Newton knows the curvature and pays
+
+00:01:09.003 --> 00:01:13.780
+for it, quasi-Newton guesses it. Momentum keeps a part of the last step,
+
+00:01:13.780 --> 00:01:18.822
+and costs almost nothing. In the next lesson we use all this for a real job:
+
+00:01:18.822 --> 00:01:20.812
+finding a curve in noisy data.
+

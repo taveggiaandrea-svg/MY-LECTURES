@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.291
+December twenty twenty-three. Three, seven, two and ten, each used at most once.
+
+00:00:06.291 --> 00:00:13.191
+Can you make fifteen? The table contains only yes or no. Fifteen: yes. Ten, plus two, plus three.
+
+00:00:14.600 --> 00:00:20.448
+Fourteen: no. It looks like the coins, but here using a number sends you to the row above,
+
+00:00:20.448 --> 00:00:26.232
+because each number exists only once. One index of difference, and it is another problem.
+
+00:00:27.833 --> 00:00:32.635
+Every exercise can be told with three sentences. What the small question is.
+
+00:00:32.635 --> 00:00:37.438
+Which cases are immediate. And how an answer is built from the smaller ones.
+
+00:00:37.438 --> 00:00:39.712
+Then the loops follow by themselves.
+
+00:00:41.300 --> 00:00:46.165
+To sum up. Loop in the order of the dependencies, from the smallest problem up.
+
+00:00:46.165 --> 00:00:50.660
+Store the decision next to the value, and walk back. And before any code,
+
+00:00:50.660 --> 00:00:56.448
+fill those three boxes. In the next lesson we look for all the shortest routes between all the
+
+00:00:56.448 --> 00:00:57.926
+towns, at the same time.
+

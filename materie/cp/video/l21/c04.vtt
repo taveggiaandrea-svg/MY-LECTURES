@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.447
+The more knobs you give to the model, the more noise it can follow. The white points are the data,
+
+00:00:06.447 --> 00:00:11.100
+the grey ones are new. With a cubic, the errors on the two are about the same.
+
+00:00:12.800 --> 00:00:18.266
+With eleven, the curve passes through every white point: the error on the data is zero.
+
+00:00:18.266 --> 00:00:25.051
+And on the new points it explodes. This is called overfitting. A small error is not enough to trust a model.
+

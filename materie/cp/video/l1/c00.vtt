@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.261
+Lesson one. What does numpy add to Python?
+
+00:00:07.100 --> 00:00:13.052
+Open Python and compute three to the power of one hundred. You get a number with forty-eight digits.
+
+00:00:13.552 --> 00:00:19.989
+Now do the same with a numpy integer. The answer is negative. And no power of three is negative.
+
+00:00:21.600 --> 00:00:26.829
+Let us look at all the exponents, one by one. Each dot is what numpy stores.
+
+00:00:26.829 --> 00:00:32.884
+As long as it is blue, the number is right. Two, three, ten, thirty: everything is fine.
+
+00:00:33.384 --> 00:00:39.033
+Up to thirty-nine. At forty the dot falls out of the band, and from there on the numbers jump
+
+00:00:39.033 --> 00:00:41.098
+up and down, with no sense at all.
+
+00:00:42.384 --> 00:00:48.351
+No warning, no error. By the end of this lesson you will know why it happens exactly there.
+
+00:00:48.351 --> 00:00:51.499
+First, a simpler question. Why does numpy exist?
+

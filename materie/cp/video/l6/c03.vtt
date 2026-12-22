@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.077
+One last detail, which looks harmless. To propose a move you draw two roads at random.
+
+00:00:06.077 --> 00:00:10.726
+The second cannot be the same as the first, or one of its two neighbours.
+
+00:00:10.726 --> 00:00:13.273
+There are ten roads, and seven are good.
+
+00:00:13.773 --> 00:00:19.303
+So: from the first road jump forward by two, plus a random number from zero to six.
+
+00:00:19.303 --> 00:00:25.365
+Whatever comes out, you always land on a valid road, and each one has the same probability.
+
+00:00:26.967 --> 00:00:32.814
+This other version seems equivalent: draw the first number, then the second among the larger ones.
+
+00:00:32.814 --> 00:00:34.783
+Let us draw a few thousand pairs.
+
+00:00:35.967 --> 00:00:41.069
+It is not fair at all: the pairs at the bottom come out up to ten times more often.
+
+00:00:41.069 --> 00:00:46.970
+For greedy it is a small defect. For the method we will see soon, it would be a serious mistake.
+

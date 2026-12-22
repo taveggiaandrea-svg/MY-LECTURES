@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.249
+The usual choice is the mean squared error. For each point take the distance from the curve,
+
+00:00:06.249 --> 00:00:11.836
+square it, and average. Here the curve is just a constant. Move it, and the squares change.
+
+00:00:11.836 --> 00:00:14.599
+The bottom is exactly the mean of the points.
+
+00:00:16.100 --> 00:00:21.176
+Look at the two pictures together. One curve on the data is one point of the landscape.
+
+00:00:21.176 --> 00:00:25.727
+So finding the best curve means finding a minimum, and we know how to do that.
+

@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.814
+Here is the idea. At the beginning no stop is allowed: the best you can do is the direct road.
+
+00:00:06.814 --> 00:00:12.169
+Then you open one town at a time. Each trip has two choices: ignore the new town,
+
+00:00:12.169 --> 00:00:17.457
+or pass through it once. And both halves use only towns that were opened before.
+
+00:00:19.067 --> 00:00:25.069
+Open town zero: one trip gets cheaper. Open town one: nothing changes. Town two:
+
+00:00:25.069 --> 00:00:32.123
+two trips improve. Town three: nothing. Finished. Every table depended only on the one before.
+

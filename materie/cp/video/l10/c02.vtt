@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.288
+You watch the acceptance rate, the fraction of the moves that were accepted.
+
+00:00:05.288 --> 00:00:11.087
+It is the thermometer of the run. Here, up to the last step, about half of the moves are still
+
+00:00:11.087 --> 00:00:13.184
+accepted. Too hot: raise beta one.
+
+00:00:14.600 --> 00:00:19.851
+This one starts by accepting more than half, comes down smoothly, and ends near zero,
+
+00:00:19.851 --> 00:00:22.013
+while the cost follows. Well tuned.
+
+00:00:23.500 --> 00:00:29.576
+And this one accepts almost nothing from the beginning. It is greedy in disguise: lower beta zero.
+

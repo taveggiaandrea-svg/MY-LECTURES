@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.817
+Lesson five. How do you search for a short route of the travelling salesman?
+
+00:00:07.100 --> 00:00:12.899
+Forty cities, and a route that visits them at random. A disaster. Now let us change two roads
+
+00:00:12.899 --> 00:00:16.765
+at a time, and keep the change only if the route gets shorter.
+
+00:00:18.300 --> 00:00:23.586
+The knots come undone by themselves. The yellow curve is the length: it falls at once,
+
+00:00:23.586 --> 00:00:27.459
+and then slows down. From nineteen and a half to less than six.
+
+00:00:27.959 --> 00:00:33.173
+It is the simplest optimizer there is, and in this lesson we build it, piece by piece.
+

@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.625
+The trick is to change the question. Not, what is the best path. But: given a node,
+
+00:00:05.625 --> 00:00:07.925
+what is the minimum cost to get there?
+
+00:00:08.425 --> 00:00:13.747
+Suppose that you already know the answer for the nodes just before. Then try them all,
+
+00:00:13.747 --> 00:00:18.512
+add the last link, and keep the smallest sum. At the start, the cost is zero.
+
+00:00:20.100 --> 00:00:26.342
+Let us do it by hand. Under each node, the minimum cost found. To reach C you can come from S
+
+00:00:26.342 --> 00:00:31.242
+one, with zero point five, or from S two, with one point two. From S one.
+
+00:00:32.700 --> 00:00:39.644
+To reach E, better from C. H, from F. I, from D. And the finish, from H: one point six in all.
+
+00:00:41.100 --> 00:00:46.097
+Now walk back. Each node remembers where its minimum came from. H, F, C,
+
+00:00:46.097 --> 00:00:48.526
+and S one. The best path, for sure.
+

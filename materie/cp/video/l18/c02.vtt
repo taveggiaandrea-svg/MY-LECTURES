@@ -1,0 +1,11 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.190
+The algorithm wants a derivative with one argument. What you have takes two:
+
+00:00:05.190 --> 00:00:10.988
+the function, and the point. So you build a new function, in which k has already been filled in.
+
+00:00:10.988 --> 00:00:17.149
+It is called a closure, and lambda creates it on the fly. Then you hand it over, like any other value.
+

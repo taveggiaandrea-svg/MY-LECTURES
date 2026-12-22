@@ -58,6 +58,7 @@
 </div></section>
 
 <section><div class="col">
+  <div class="lvid" data-video='{"id":"cp-1","dir":"video/l1/","title":"What does numpy add to Python?","lang":"en","ch":[["Introduction","c00.mp4",52.5],["Easy to write, slow to run","c01.mp4",46.03],["A number with a fixed size","c02.mp4",72.7],["The array","c03.mp4",64.8]]}'></div>
   <p>Type the same power twice in the console: once with an ordinary Python integer, once with a numpy integer. This is the lecture's first experiment.</p>
 <pre class="code">In [2]: a = 3                # python integer
 In [3]: a**100
@@ -216,6 +217,7 @@ Out[5]: numpy.int64</pre>
 </div></section>
 
 <section><div class="col">
+  <div class="lvid" data-video='{"id":"cp-2","dir":"video/l2/","title":"How does an array live in memory?","lang":"en","ch":[["Introduction","c00.mp4",11.57],["A line of bytes","c01.mp4",71.97],["Why a list is different","c02.mp4",53.13],["A table is a line","c03.mp4",80.27]]}'></div>
   <p>Lesson 1 claimed that numpy is fast because its numbers have a fixed number of bits, and that an ndarray has one type and a fixed size. To see why those restrictions buy speed, you need a picture of where data actually sit.</p>
   <h2>A line of bytes with no labels</h2>
   <p>The computer must write everything it processes or stores somewhere: in the <strong>RAM</strong> (random access memory), which behaves like a linear container. It is a long row of slots of 1 <strong>byte</strong> each, where a byte is 8 bits. Every slot has a number, its <strong>address</strong>: 0, 1, 2, 3 and so on, for billions of slots, since a gigabyte (GB) is \(10^9\) bytes. All computers are organized this way nowadays.</p>
@@ -368,6 +370,7 @@ plt.plot(xs, ys, color="red")</pre>
 </div></section>
 
 <section><div class="col">
+  <div class="lvid" data-video='{"id":"cp-3","dir":"video/l3/","title":"How do you compute on a whole array at once?","lang":"en","ch":[["Introduction","c00.mp4",37.43],["From a loop to one line","c01.mp4",50.97],["When the shapes differ","c02.mp4",48.23],["Choosing pieces","c03.mp4",64.73]]}'></div>
   <p>Lesson 2 ended with the quarter circle drawn from 100 equally spaced angles, and with the plan: throw random points into the unit square and count how many fall inside the quarter circle. That method is called <strong>Monte Carlo</strong>: estimating a quantity by drawing many random samples. Here is the experiment.</p>
   <figure>
     <div class="w" id="c3mc"></div>
@@ -569,6 +572,7 @@ Out[10]: True</pre>
 </div></section>
 
 <section><div class="col">
+  <div class="lvid" data-video='{"id":"cp-4","dir":"video/l4/","title":"What makes an optimization problem hard?","lang":"en","ch":[["Introduction","c00.mp4",24.1],["Too many to try","c01.mp4",26.13],["Always go downhill","c02.mp4",54.67],["Two ways out","c03.mp4",34.17],["Look only at what changes","c04.mp4",67.97]]}'></div>
   <p>Lessons 1 to 3 built the numpy toolbox. From here on, the course uses it for its main thread: optimization, finding the best option among very many. The slides open with a small world of 13 options, each with a cost, where some options are "close" to each other.</p>
   <figure>
     <div class="w" id="c4walk"></div>
@@ -685,6 +689,7 @@ Out[10]: True</pre>
 </div></section>
 
 <section><div class="col">
+  <div class="lvid" data-video='{"id":"cp-5","dir":"video/l5/","title":"How do you search for a short TSP route?","lang":"en","ch":[["Introduction","c00.mp4",34.17],["The travelling salesman","c01.mp4",49.4],["A route is an array","c02.mp4",62.2],["All the distances at once","c03.mp4",62.43]]}'></div>
   <p>Lesson 4 described random-search greedy in the abstract and listed what it needs: a representation, a cost, a random start, a move and a delta-cost. The lectures then wrote all of it for one concrete problem. This is the result at work.</p>
   <figure>
     <div class="w" id="c5anim"></div>
@@ -850,6 +855,7 @@ for i in range(restarts):
 </div></section>
 
 <section><div class="col">
+  <div class="lvid" data-video='{"id":"cp-6","dir":"video/l6/","title":"How do you write an optimizer that works for any problem?","lang":"en","ch":[["Introduction","c00.mp4",18.0],["Two halves that do not know each other","c01.mp4",33.97],["Two names for one array","c02.mp4",44.87],["A fair move","c03.mp4",47.97],["Another problem, the same optimizer","c04.mp4",38.6]]}'></div>
   <p>Lesson 5 ended with a working greedy for the TSP, but written as loose functions: <code>greedy(cities, ...)</code> calls <code>init_config(cities)</code>, <code>cost(cities, route)</code>, <code>propose_move(route)</code>. Look at what the main loop needs to know. Nothing in it is about cities: it proposes, measures, accepts. The lectures' next step is to make that explicit, so that the same <code>greedy</code> can solve any problem.</p>
   <h2>Disentangling the problem from the optimizer</h2>
   <p>The refactored code (version 3) puts everything that is specific to the TSP inside a class, <code>TSP</code>, as <strong>methods</strong>: functions that belong to an object and receive it as their first argument, <code>self</code>. The optimizer receives an object <code>probl</code> and only calls its methods. Any class that provides the same methods can be optimized by the same code. The list of methods is the <strong>interface</strong> between the two.</p>
@@ -1004,6 +1010,7 @@ if e1 &gt; e2: e1, e2 = e2, e1</pre>
 </div></section>
 
 <section><div class="col">
+  <div class="lvid" data-video='{"id":"cp-7","dir":"video/l7/","title":"What can a drunk walker compute?","lang":"en","ch":[["Introduction","c00.mp4",42.77],["Random points, and their limit","c01.mp4",49.4],["Only the present counts","c02.mp4",20.63],["Probability flows like water","c03.mp4",34.23],["One step is one product","c04.mp4",35.0],["Where it settles","c05.mp4",62.77]]}'></div>
   <p>Lesson 6 ended with a generic optimizer that only goes downhill. To let it climb out of a trap we need randomness with a memory: draws where each one starts from where the last one ended. The lecture's picture is a drunk man on a grid. At every tick he takes one step in one of the four directions, all equally likely.</p>
   <figure>
     <div class="w" id="c7walk"></div>
@@ -1151,6 +1158,7 @@ def evolve(p, Q, steps=20):
 </div></section>
 
 <section><div class="col">
+  <div class="lvid" data-video='{"id":"cp-8","dir":"video/l8/","title":"How do you build a chain that samples what you want?","lang":"en","ch":[["Introduction","c00.mp4",43.13],["Propose, then decide","c01.mp4",30.83],["Balance the flows","c02.mp4",87.87],["Which proposals?","c03.mp4",28.6],["In code","c04.mp4",62.7]]}'></div>
   <p>A museum has three rooms in a row, and a guard who must spend half of his time in room 1 and a quarter in each of the other two. He has no plan and no memory: at every tick he considers walking to a neighbouring room, and then decides whether to go. From room 2 he looks at both sides with equal probability and always goes. In rooms 1 and 3 he hesitates, and how much he hesitates is up to you.</p>
   <figure>
     <div class="w" id="c8rooms"></div>
@@ -1286,6 +1294,7 @@ def evolve(p, Q, steps=20):
 </div></section>
 
 <section><div class="col">
+  <div class="lvid" data-video='{"id":"cp-9","dir":"video/l9/","title":"How do you climb out of a local minimum?","lang":"en","ch":[["Introduction","c00.mp4",58.47],["A distribution that prefers low costs","c01.mp4",65.57],["The constant nobody can compute","c02.mp4",68.07],["Cool slowly","c03.mp4",48.97]]}'></div>
   <p>Take a piece of metal, heat it until its atoms move freely, and cool it. If you do it slowly, the atoms settle into one regular crystal. If you plunge it into cold water, each region freezes the way it happened to be, and the metal is full of defects. The atoms of a perfect crystal have less energy; to get there they need time.</p>
   <figure>
     <div class="w" id="c9metal"></div>
@@ -1414,6 +1423,7 @@ return x</pre>
 </div></section>
 
 <section><div class="col">
+  <div class="lvid" data-video='{"id":"cp-10","dir":"video/l10/","title":"How do you teach the annealer a new problem?","lang":"en","ch":[["Introduction","c00.mp4",34.9],["An optimizer that knows nothing","c01.mp4",56.7],["One number to watch","c02.mp4",31.9],["Seven functions, any problem","c03.mp4",40.17],["The change, not the cost","c04.mp4",55.5]]}'></div>
   <p>Here is a tangled tour of 80 cities. In lesson 5 you gave tours like this one to the greedy optimizer, which refused every move that made them longer and stopped in a local minimum. Now give the same tour, and the same number of proposals, to simulated annealing.</p>
   <figure>
     <div class="w" id="c10tsp"></div>
@@ -1538,6 +1548,7 @@ betas[-1] = np.inf</pre>
 </div></section>
 
 <section><div class="col">
+  <div class="lvid" data-video='{"id":"cp-11","dir":"video/l11/","title":"What if you never solved the same subproblem twice?","lang":"en","ch":[["Introduction","c00.mp4",33.5],["Ask a smaller question","c01.mp4",51.6],["Recursion forgets","c02.mp4",59.73],["Bottom-up: fill the table in order","c03.mp4",67.43]]}'></div>
   <p>A network of roads goes from left to right in layers. At each layer you choose the next node, and every link has a cost. Which path is the cheapest? Try to count them first.</p>
   <figure>
     <div class="w" id="c11count"></div>
@@ -1659,6 +1670,7 @@ betas[-1] = np.inf</pre>
 </div></section>
 
 <section><div class="col">
+  <div class="lvid" data-video='{"id":"cp-12","dir":"video/l12/","title":"How do you shrink a picture without squashing it?","lang":"en","ch":[["Introduction","c00.mp4",43.03],["Where is nothing happening?","c01.mp4",49.53],["The same scheme","c02.mp4",63.73],["One row at a time","c03.mp4",57.1]]}'></div>
   <p>You have a wide picture and a narrow space. You can squash it, and everybody gets thin. You can cut off a side, and lose whatever was there. Or you can take away, one after another, the lines of pixels where nothing is happening.</p>
   <figure>
     <div class="w" id="c12carve"></div>
@@ -1805,6 +1817,7 @@ def seam_carve(img, to_be_removed=1):
 </div></section>
 
 <section><div class="col">
+  <div class="lvid" data-video='{"id":"cp-13","dir":"video/l13/","title":"Where should you cut the rod?","lang":"en","ch":[["Introduction","c00.mp4",44.37],["Decide the first piece only","c01.mp4",36.17],["A function that calls itself","c02.mp4",40.07],["The tree explodes","c03.mp4",25.27],["Two bugs","c04.mp4",70.53]]}'></div>
   <p>You have an iron rod and a price list. You may cut the rod into pieces of whole length, for free, and sell the pieces. A long piece is not always worth more than two short ones, so where do you cut to earn the most?</p>
   <figure>
     <div class="w" id="c13rod"></div>
@@ -1932,6 +1945,7 @@ best_cuts = cuts_j_i</pre>
 </div></section>
 
 <section><div class="col">
+  <div class="lvid" data-video='{"id":"cp-14","dir":"video/l14/","title":"Can you fill the table from the bottom up?","lang":"en","ch":[["Introduction","c00.mp4",67.93],["Jumping with little energy","c01.mp4",36.1],["How many ways to pay?","c02.mp4",42.07],["Does it come out exact?","c03.mp4",58.93]]}'></div>
   <p>In lesson 13 the function asked for \(\rv_7\), which asked for \(\rv_6\), and so on down to \(\rv_0\). But you already know that you will need all of them, from 0 to \(\Npts\). So do not wait to be asked. Start from the smallest rod and work your way up: when you reach length \(j\), everything it needs is already on the table.</p>
   <figure>
     <div class="w" id="c14fill"></div>
@@ -2073,6 +2087,7 @@ for coin in coins:                       # coins outside
 </div></section>
 
 <section><div class="col">
+  <div class="lvid" data-video='{"id":"cp-15","dir":"video/l15/","title":"What is the shortest route between every pair of nodes?","lang":"en","ch":[["Introduction","c00.mp4",55.07],["Good routes are made of good pieces","c01.mp4",33.87],["Open one town at a time","c02.mp4",34.17],["Three loops","c03.mp4",63.4]]}'></div>
   <p>Four towns and some one-way roads, each with a cost. Some costs are negative: on those roads somebody pays you. The cheapest way from one town to another may be the direct road, or a detour. Look for the detours.</p>
   <figure>
     <div class="w" id="c15graph"></div>
@@ -2186,6 +2201,7 @@ for coin in coins:                       # coins outside
 </div></section>
 
 <section><div class="col">
+  <div class="lvid" data-video='{"id":"cp-16","dir":"video/l16/","title":"How do you remember the route and lose the loops?","lang":"en","ch":[["Introduction","c00.mp4",30.0],["Update two tables together","c01.mp4",32.2],["All the pairs at once","c02.mp4",63.57],["Catch a negative cycle","c03.mp4",55.17]]}'></div>
   <p>Lesson 15 told you that the best trip from 0 to 5 costs 83, but not where it goes. Writing down the whole route for each pair would be a waste. It is enough to know, for each trip, <strong>the last town before the destination</strong>. If somebody tells you that before 5 comes 1, you only have to ask the same question again: from 0 to 1, which one comes last?</p>
   <figure>
     <div class="w" id="c16pred"></div>
@@ -2319,6 +2335,7 @@ pred[w == np.inf] = -1</pre>
 </div></section>
 
 <section><div class="col">
+  <div class="lvid" data-video='{"id":"cp-17","dir":"video/l17/","title":"How do you walk downhill on a curve?","lang":"en","ch":[["Introduction","c00.mp4",27.37],["What are we looking for?","c01.mp4",39.2],["Gradient descent","c02.mp4",36.5],["The step size","c03.mp4",74.7]]}'></div>
   <p>You are on a mountain in thick fog, and you want to go down. You do not see where the valley is. You know only two things: how high you are, and how steep the ground is where you stand.</p>
   <figure>
     <div class="w" id="c17fog"></div>
@@ -2435,6 +2452,7 @@ def grad_desc1d(f, df, x0, max_iters=100, alpha=0.01):
 </div></section>
 
 <section><div class="col">
+  <div class="lvid" data-video='{"id":"cp-18","dir":"video/l18/","title":"Can a computer take derivatives?","lang":"en","ch":[["Introduction","c00.mp4",46.97],["Why not make it tiny?","c01.mp4",30.07],["A function that makes functions","c02.mp4",18.13],["When to stop","c03.mp4",27.1],["Follow the parabola","c04.mp4",63.37]]}'></div>
   <p>In lesson 17 somebody had worked out the derivative of \(\gg\) by hand. Now take \(k(x) = \log\big(1 + e^{\gg(x)}\big)\), the second example of the lecture. You could do it with the chain rule, and make a mistake. Or you could go back to the definition: the derivative is the slope of the line through two very close points of the curve.</p>
   <figure>
     <div class="w" id="c18sec"></div>
@@ -2568,6 +2586,7 @@ grad_k = lambda x: grad(k, x)       # on the fly</pre>
 </div></section>
 
 <section><div class="col">
+  <div class="lvid" data-video='{"id":"cp-19","dir":"video/l19/","title":"Which way is down when there are two knobs?","lang":"en","ch":[["Introduction","c00.mp4",33.7],["Freeze all the knobs but one","c01.mp4",44.6],["The arrow is perpendicular to the contour","c02.mp4",22.6],["A gradient computed by the machine","c03.mp4",33.5],["Gradient descent on a map","c04.mp4",57.23]]}'></div>
   <p>A machine has two knobs, and its cost depends on both. With one knob you could go left or right. Now you can change the first, the second, or both together in any proportion. Try to find the bottom by turning one knob at a time.</p>
   <figure>
     <div class="w" id="c19knobs"></div>
@@ -2693,6 +2712,7 @@ for k in range(max_iters):
 </div></section>
 
 <section><div class="col">
+  <div class="lvid" data-video='{"id":"cp-20","dir":"video/l20/","title":"How do you get to the bottom faster?","lang":"en","ch":[["Introduction","c00.mp4",35.5],["Newton: one step","c01.mp4",53.67],["Guess the curvature","c02.mp4",37.37],["Give it a mass","c03.mp4",81.8]]}'></div>
   <p>Imagine a long mountain valley: very steep on the two sides, almost flat along the river. You are on one side and want to reach the lake at the end. The steepest descent takes you straight across, to the river and up the other side. The lake is in a completely different direction.</p>
   <figure>
     <div class="w" id="c20zig"></div>
@@ -2828,6 +2848,7 @@ for k in range(max_iters):
 </div></section>
 
 <section><div class="col">
+  <div class="lvid" data-video='{"id":"cp-21","dir":"video/l21/","title":"How do you fit a curve to noisy data?","lang":"en","ch":[["Introduction","c00.mp4",30.13],["One number for thirty errors","c01.mp4",26.73],["From three arguments to one","c02.mp4",17.1],["Two engines, same road","c03.mp4",36.7],["It fits, but not to zero","c04.mp4",27.3],["The wrong valley","c05.mp4",46.73]]}'></div>
   <p>You have measured something thirty times, and every measurement is a bit wrong. You suspect that behind the points there is a wave, \(a + b\,\sin(c\,x)\), but you do not know its height, its amplitude or its frequency. Try to find them by hand.</p>
   <figure>
     <div class="w" id="c21hand"></div>
@@ -2948,6 +2969,7 @@ r = minimize(f, z_guess, callback=lambda zk: traj.append(zk))</pre>
 </div></section>
 
 <section><div class="col">
+  <div class="lvid" data-video='{"id":"cp-22","dir":"video/l22/","title":"How do you keep data sorted while it keeps changing?","lang":"en","ch":[["Introduction","c00.mp4",32.7],["One rule","c01.mp4",29.67],["Go down until there is room","c02.mp4",39.93],["Sorted, for free","c03.mp4",26.1],["The shape depends on the order of arrival","c04.mp4",60.2]]}'></div>
   <p>A tournament keeps its scores in order, and a new score arrives every minute. In a sorted array, finding where it goes is quick: you halve the interval each time. Putting it there is the problem, because the cells are next to each other in memory, as you saw in lesson 2. Somebody has to move.</p>
   <figure>
     <div class="w" id="c22list"></div>
@@ -3099,6 +3121,7 @@ class BST:
 </div></section>
 
 <section><div class="col">
+  <div class="lvid" data-video='{"id":"cp-23","dir":"video/l23/","title":"Who comes next, and how do you remove a node?","lang":"en","ch":[["Introduction","c00.mp4",22.6],["The next one","c01.mp4",29.2],["You cannot just cut","c02.mp4",34.37],["Five cases","c03.mp4",44.27],["A missing line","c04.mp4",68.43]]}'></div>
   <p>In the tree of lesson 22 the keys are in order, but not written in a row. If you are on 97, who comes right before? In a sorted array you would look at the cell next to it. Here you have to walk, and before learning how, you need the simplest walk of all.</p>
 </div></section>
 

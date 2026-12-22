@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.429
+Until now we chose among many configurations. Now the unknown is a number,
+
+00:00:05.429 --> 00:00:10.194
+and we want the point where the curve is lowest. There the slope is zero.
+
+00:00:10.194 --> 00:00:15.676
+But a flat point can be a valley that is not the deepest, or even the top of a hill.
+
+00:00:15.676 --> 00:00:18.025
+Only this one is the global minimum.
+
+00:00:19.700 --> 00:00:25.779
+What does the slope know about the neighbourhood? Near the point, the curve looks like its tangent.
+
+00:00:25.779 --> 00:00:31.121
+Three tenths away, the tangent is still good. Nine tenths away, it promises minus nine,
+
+00:00:31.121 --> 00:00:35.972
+and the truth is minus six. The slope is local information: the further you go,
+
+00:00:35.972 --> 00:00:37.569
+the less you can trust it.
+

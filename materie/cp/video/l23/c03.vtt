@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.712
+There are five cases, but only three ideas. No children: nobody takes its place.
+
+00:00:05.712 --> 00:00:10.824
+It is the cheapest case. One child: the child does. Two children: the successor.
+
+00:00:10.824 --> 00:00:16.191
+It is larger than everything on the left, smaller than everything else on the right,
+
+00:00:16.191 --> 00:00:19.578
+and it never has a left child, so it is easy to move.
+
+00:00:21.167 --> 00:00:26.146
+The delicate case. We remove fifty, and its successor is sixty, further down.
+
+00:00:26.146 --> 00:00:31.642
+The order of the operations matters. First sixty leaves its place to its right child.
+
+00:00:31.642 --> 00:00:36.233
+Then it takes the two subtrees. And then it goes to the place of fifty.
+
+00:00:37.167 --> 00:00:40.812
+In the other order, sixty-five is lost, and then you have a circle.
+

@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.477
+Put each value in a node, and let it point to at most two others. This is a binary search tree,
+
+00:00:06.477 --> 00:00:11.241
+and it has one rule. Everything in the left subtree is smaller than the node.
+
+00:00:11.241 --> 00:00:15.572
+Everything in the right one is larger. Everything, not only the child.
+
+00:00:17.167 --> 00:00:22.476
+Look at this tree. Something is wrong. It is fifty-five: it is larger than its parent,
+
+00:00:22.476 --> 00:00:27.415
+thirty, but it is in the left subtree of fifty. This is the most common mistake.
+
