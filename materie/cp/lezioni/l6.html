@@ -9,6 +9,11 @@
   <p>Lesson 5 ended with a working greedy for the TSP, but written as loose functions: <code>greedy(cities, ...)</code> calls <code>init_config(cities)</code>, <code>cost(cities, route)</code>, <code>propose_move(route)</code>. Look at what the main loop needs to know. Nothing in it is about cities: it proposes, measures, accepts. The lectures' next step is to make that explicit, so that the same <code>greedy</code> can solve any problem.</p>
   <h2>Disentangling the problem from the optimizer</h2>
   <p>The refactored code (version 3) puts everything that is specific to the TSP inside a class, <code>TSP</code>, as <strong>methods</strong>: functions that belong to an object and receive it as their first argument, <code>self</code>. The optimizer receives an object <code>probl</code> and only calls its methods. Any class that provides the same methods can be optimized by the same code. The list of methods is the <strong>interface</strong> between the two.</p>
+  <p>Where does each piece of the work belong?</p>
+  <figure>
+    <div class="w" id="c6chi"></div>
+    <figcaption>Eight jobs from the greedy solver of lesson 5. Decide who has to know how to do each one. Added on this page.</figcaption>
+  </figure>
   <p>The final version of the interface, as written at the top of <code>Greedy.py</code>, has seven methods.</p>
   <div class="scroll"><table><thead><tr><th>Method</th><th>What it does</th><th>Cost for the TSP (estimated here)</th></tr></thead><tbody>
     <tr><td><code>init_config()</code></td><td>sets a random initial configuration inside the object</td><td>O(n)</td></tr>
@@ -57,7 +62,7 @@
   <p>Inside the methods the code often writes <code>route = self.route</code> to keep lines short. The commented version of the course warns about what that line means: <code>route</code> and <code>self.route</code> share the same data, but they are not the same variable.</p>
   <figure>
     <div class="w" id="c6alias"></div>
-    <figcaption>Drawn on this page: what a method sees after <code>route = self.route</code>: two names, one array (pink arrows). In the second panel, writing into the array through <code>route</code>, with a slice, changes what <code>self.route</code> sees too: this is what <code>accept_move</code> relies on. In the third, assigning a new array to the name <code>route</code> only moves that name; <code>self.route</code> keeps the old data.</figcaption>
+    <figcaption>Drawn on this page: what a method sees after <code>route = self.route</code>. Writing into the array through <code>route</code>, with a slice or an index, changes what <code>self.route</code> sees too: this is what <code>accept_move</code> relies on. Assigning a new array to the name <code>route</code> only moves that name; <code>self.route</code> keeps the old data. Run the statements in any order.</figcaption>
   </figure>
   <p>The same applies to the local copies of the coordinates, <code>x</code> next to <code>self.x</code>: as the comments of the constructor put it, writing <code>x = something</code> would not affect <code>self.x</code>. <strong>Writing into a shared array (<code>a[...] = ...</code>) changes it for everyone; assigning to a name (<code>a = ...</code>) changes only that name.</strong></p>
   <div class="quiz inq" data-quiz="6b"></div>
@@ -69,7 +74,7 @@
   <p>A <strong>shallow copy</strong>, <code>copy.copy(probl)</code>, makes a new object whose attributes are the same values as the old one's: for an attribute that is an array, the new object points to the same array. A <strong>deep copy</strong>, <code>copy.deepcopy(probl)</code> from the module <code>copy</code>, duplicates everything recursively, arrays included.</p>
   <figure>
     <div class="w" id="c6copy"></div>
-    <figcaption>Drawn on this page: three ways to save the best object, followed by the next restart, which calls <code>init_config()</code> and overwrites the current route in place. In the first panel there is only one object, so the saved route changes. In the second, the shallow copy is a new object, but its <code>route</code> attribute points to the same array, so the saved route changes too. Only the deep copy, in the third panel, keeps its own route (green).</figcaption>
+    <figcaption>Drawn on this page: three ways to save the best object, followed by the next restart, which calls <code>init_config()</code> and overwrites the current route in place. Try each of them: save, then restart. The routes are drawn at random.</figcaption>
   </figure>
   <p>That is why the course writes <code>return deepcopy(self)</code> in <code>copy</code>, with the comment that it "could be optimized (specialized for the problem)": a problem class could copy only the parts that change, here the route. The shallow copy fails precisely because the code changes arrays in place, the efficient choice of the previous section. The two decisions go together.</p>
   <div class="quiz inq" data-quiz="6c"></div>
@@ -84,12 +89,12 @@ if e1 &gt; e2: e1, e2 = e2, e1</pre>
   <p>Going around the ring of \(n\) edges, <code>e2</code> lands anywhere from 2 to \(n-2\) steps after <code>e1</code>: never on <code>e1</code> itself or on either of its two neighbours, the invalid cases, and on each valid edge with the same probability.</p>
   <figure>
     <div class="w" id="c6ring"></div>
-    <figcaption>The n = 10 edges of a route as a ring, with e1 = 8. The three red edges are the invalid partners: e1 itself and the two adjacent edges 7 and 9. Each of the seven teal edges is reached by exactly one value r of <code>np.random.randint(n-3)</code>, written next to its arrow: e2 = (8 + 2 + r) % 10. The modulus wraps 10 to 0. Drawn on this page.</figcaption>
+    <figcaption>The n = 10 edges of a route as a ring. The invalid partners of <code>e1</code> are <code>e1</code> itself and the two edges next to it (red). Each of the other seven is reached by exactly one value <code>r</code> of <code>np.random.randint(n-3)</code>, and the modulus takes care of the wrap. Drawn on this page.</figcaption>
   </figure>
   <p>Exercise 2 of the course, "The wrong move", warns that a shortcut can look right and still be wrong. To draw two different indices with <code>e1 &lt; e2</code>, its first method, like the lecture's code, redraws until the indices are acceptable and sorts them. (As printed on the sheet, that loop has lost its exit condition: without an <code>if ...: break</code> it would never stop. The official solution has <code>if i != j: break</code>.) A tempting alternative avoids the loop: <code>e1 = np.random.randint(n-1)</code>, then <code>e2 = np.random.randint(e1+1, n)</code>. Every pair it produces is valid, but not every pair is equally likely.</p>
   <figure>
     <div class="w" id="c6wrong"></div>
-    <figcaption>The exact probability of each pair (e1, e2) with n = 10, for the two methods of exercise 2: row e1, column e2, only e1 &lt; e2 possible. In the first panel, draw and reject: all 45 pairs have probability 1/45 ≈ 2.2%. In the second, the shortcut: e1 is uniform over 9 values, then e2 is uniform over what is left, so the pairs with a large e1 come out far more often. The exercise asks you to see this with a histogram; the exact values are computed here.</figcaption>
+    <figcaption>The two methods of exercise 2 with n = 10, tried for real: row e1, column e2, only e1 &lt; e2 possible. With draw and reject every one of the 45 pairs has probability 1/45 ≈ 2.2%. With the shortcut, e1 is uniform over 9 values, then e2 is uniform over what is left, so the pairs with a large e1 come out far more often: from 1.2% in row 0 to 11.1% for the pair (8, 9). The exercise asks you to see this with a histogram; the draws here change at every visit, the exact values are computed on this page.</figcaption>
   </figure>
   <p>For greedy the bias only makes some moves come up more often than others. For simulated annealing, the exercise adds, the second code is "definitely wrong": the method assumes the moves are proposed with the right probabilities (the detailed balance condition, which the course meets with Markov chains). The exercise's rule of thumb: <strong>keep extracting moves randomly with a flat measure, and reject the invalid ones, until you get a good one</strong>.</p>
   <p>Exercise 3 tries a different move for the TSP, swapping two cities along the route instead of crossing two edges (the sheet's "Call the indices 1 and j" means i and j). Its delta-cost is harder: more edges are involved, and the cases depend on whether the two cities are adjacent.</p>
@@ -101,7 +106,7 @@ if e1 &gt; e2: e1, e2 = e2, e1</pre>
   <p>The payoff of the interface is that a new problem needs only a new class. The exercise sheet's longest sequence uses <strong>Latin squares</strong>: an \(n \times n\) table in which every row and every column contains each number from 0 to \(n-1\) exactly once, like a Sudoku without the sub-squares. The configuration is the table; the cost counts the rows and columns that violate the rule, so the goal is cost 0.</p>
   <figure>
     <div class="w" id="c6latin"></div>
-    <figcaption>In the first panel, the exercise's example with n = 3: row 1 and columns 0 and 2 contain a repeated number (red), so the cost is 3. In the second, two rows of length 5 from exercise 6 under two cost functions: counting a row as simply wrong (1) or right (0), as in exercises 4 and 5, versus counting how many values are missing, n minus the number of distinct values, as in exercise 6.</figcaption>
+    <figcaption>First the exercise's example with n = 3: row 1 and columns 0 and 2 contain a repeated number (red), so the cost is 3. Tap a cell to change its number. Below, two rows of length 5 from exercise 6 under two cost functions: counting a row as simply wrong (1) or right (0), as in exercises 4 and 5, versus counting how many values are missing, n minus the number of distinct values, as in exercise 6.</figcaption>
   </figure>
   <p>Exercise 4 makes the obvious choices: a random table, and a move that changes one entry to a different value; the delta-cost only needs the affected row and column, checked with <code>np.unique</code>. It works for very small n, but at n = 15 it is very unlikely to succeed in any reasonable time.</p>
   <p>Exercise 5 shrinks the search space instead. Start from a table in which every column already contains 0 to n−1 in order (cost n: every row is wrong), and move only by swapping two entries of the same column, so the columns stay valid and only two rows change. Exercise 6 changes a single line, the cost of a row: from "wrong or right" to "how many values are missing". Now the solver can tell an almost-correct row from a hopeless one, and performance improves dramatically, especially at larger n.</p>

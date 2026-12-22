@@ -67,6 +67,7 @@ function show(n,scroll){
     renderMath(art);
     try{if(INIT[n])INIT[n]()}catch(e){console.error(e)}
     try{if(LAB[n])LAB[n]()}catch(e){console.error(e)}
+    try{if(VIVO[n])VIVO[n]()}catch(e){console.error(e)}
     art.querySelectorAll('[data-quiz]').forEach(q=>{const f=QZ[q.dataset.quiz];if(f)quiz(q,f())});
     art.querySelectorAll('[data-mappa]').forEach(q=>{const m=MAPPA[q.dataset.mappa];if(m)try{mappa(q,m)}catch(e){console.error(e)}});
     art.querySelectorAll('[data-ex]').forEach(q=>{const f=EX[q.dataset.ex];if(f)try{esercizio(q,f())}catch(e){console.error(e)}});

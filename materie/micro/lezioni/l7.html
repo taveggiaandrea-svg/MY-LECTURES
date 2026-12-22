@@ -62,7 +62,7 @@
   <p class="stmt">Il bene \(i\) è <strong>di Giffen</strong> in \((\pp,\wl)\) se \(\partial \dx_i(\pp,\wl)/\partial \pp_i \gt 0\): quando rincara, se ne compra di più.</p>
   <figure>
     <div class="w" id="paths7"></div>
-    <figcaption>A sinistra i prezzi sono fermi e la ricchezza sale: i panieri scelti tracciano il sentiero di espansione della ricchezza. A destra sono fermi \(\wl\) e \(\pu\) e scende \(\pd\): la retta ruota attorno a \(\wl/\pu\) e i panieri scelti tracciano la curva di offerta. Le due curve sono ridisegnate dalle slide: sono qualitative, non calcolate da un'utilità precisa.</figcaption>
+    <figcaption>Nel primo riquadro i prezzi sono fermi e la ricchezza sale: i panieri scelti tracciano il sentiero di espansione della ricchezza. Nel secondo sono fermi \(\wl\) e \(\pu\) e scende \(\pd\): la retta ruota attorno a \(\wl/\pu\) e i panieri scelti tracciano la curva di offerta. Muovi i cursori: il punto giallo è il paniere scelto, la retta bianca il bilancio da cui viene scelto. Le due curve sono ridisegnate dalle slide: sono qualitative, non calcolate da un'utilità precisa.</figcaption>
   </figure>
   <p>La storia classica è quella delle patate. Un consumatore povero ne mangia molte perché sono il modo meno caro di non avere fame. Se il prezzo delle patate scende, di fatto è più ricco: può permettersi cibi migliori, e di patate ne compra <em>meno</em>. C'entra la ricchezza, non solo il prezzo: teniamolo a mente.</p>
   <div class="quiz inq" data-quiz="7c"></div>
@@ -95,7 +95,7 @@
   <p class="stmt"><strong>Assioma debole (forma delle slide).</strong> Per ogni \((\pp,\wl)\) e \((\pp',\wl')\): se \(\pp \cdot \dx(\pp',\wl') \le \wl\) e \(\dx(\pp',\wl') \ne \dx(\pp,\wl)\), allora \(\pp' \cdot \dx(\pp,\wl) \gt \wl'\).</p>
   <figure>
     <div class="w" id="warpEx7"></div>
-    <figcaption>Gli stessi due insiemi di bilancio in cinque situazioni, come nella figura delle slide (dal manuale citato, fig. 2.F.1). \(x'\) è il paniere scelto dal bilancio verde, \(x''\) quello scelto dal viola. L'assioma è violato quando ciascuno dei due panieri era acquistabile nel bilancio da cui è stato scelto l'altro.</figcaption>
+    <figcaption>Gli stessi due insiemi di bilancio in cinque situazioni, come nella figura delle slide (dal manuale citato, fig. 2.F.1). \(x'\) è il paniere scelto dal bilancio verde, \(x''\) quello scelto dal viola. Rispondi tu prima di leggere il verdetto: l'assioma è violato quando ciascuno dei due panieri era acquistabile nel bilancio da cui è stato scelto l'altro.</figcaption>
   </figure>
   <p class="stmt"><strong>Ogni funzione di domanda razionalizzata da una preferenza monotona soddisfa l'assioma debole.</strong></p>
   <p>Il viceversa non vale: l'assioma debole è necessario per essere razionalizzabili, ma non sufficiente. Per i problemi di scelta generali la proprietà α era entrambe le cose. Qui la condizione sufficiente esiste, si chiama assioma forte delle preferenze rivelate, e il corso non la tratta.</p>
@@ -114,13 +114,13 @@
   <p class="stmt"><strong>Compensazione di Slutsky.</strong> Si parte da \((\pp,\wl)\) con scelta \(\dx(\pp,\wl)\). I prezzi diventano \(\pp'\) e la ricchezza diventa \(\wl' = \pp' \cdot \dx(\pp,\wl)\). La variazione di ricchezza è \(\Delta \wl = \Delta\pp \cdot \dx(\pp,\wl)\), con \(\Delta \pp = \pp' - \pp\).</p>
   <figure>
     <div class="w" id="slut7"></div>
-    <figcaption>Un consumatore che spende metà della ricchezza per bene, con prezzi \((1,1)\) e ricchezza 12, sceglie \(a = (6,6)\). Il prezzo del bene 1 sale a 2 e la ricchezza viene portata a \(2\cdot 6 + 1\cdot 6 = 18\): la nuova retta passa per \(a\) ed è più ripida. La nuova scelta è \(b = (4{,}5;\,9)\).</figcaption>
+    <figcaption>Con prezzi \((1,1)\) e ricchezza 12 il consumatore ha scelto \(a = (6,6)\). Il primo cursore cambia il prezzo del bene 1, e la ricchezza viene sempre aggiustata perché possa ricomprare \(a\): la retta gira attorno a quel punto. Il secondo cursore sposta la nuova scelta \(b\) lungo la retta. All'apertura il prezzo è 2, la ricchezza 18 e \(b = (4{,}5;\,9)\), la scelta di chi spende metà per bene.</figcaption>
   </figure>
-  <p>Il tratto rosso della nuova retta sta dentro il vecchio insieme di bilancio. Un paniere scelto lì sarebbe stato acquistabile quando è stato scelto \(a\); ma \(a\) è acquistabile adesso. L'assioma debole lo vieta: la nuova scelta sta a sinistra di \(a\).</p>
+  <p>Con il prezzo a 2, come all'apertura, il tratto rosso della nuova retta sta dentro il vecchio insieme di bilancio. Un paniere scelto lì sarebbe stato acquistabile quando è stato scelto \(a\); ma \(a\) è acquistabile adesso. L'assioma debole lo vieta: la nuova scelta sta a sinistra di \(a\).</p>
   <p class="stmt"><strong>Proposizione.</strong> Se \(\dx\) è omogenea di grado zero e soddisfa la legge di Walras, allora soddisfa l'assioma debole se e solo se, per ogni variazione compensata da \((\pp,\wl)\) a \((\pp',\wl') = (\pp', \pp'\cdot \dx(\pp,\wl))\),</p>
   <div class="eq">\[ (\pp' - \pp) \cdot [\,\dx(\pp',\wl') - \dx(\pp,\wl)\,] \;\le\; 0, \]</div>
   <p class="stmt">con disuguaglianza stretta quando \(\dx(\pp',\wl') \ne \dx(\pp,\wl)\).</p>
-  <p>In breve \(\Delta \pp \cdot \Delta \dx \le 0\): a ricchezza compensata, prezzi e quantità si muovono in direzioni opposte. È la <strong>legge della domanda compensata</strong>. Nella figura \(\Delta\pp = (1, 0)\) e \(\Delta \dx = (-1{,}5;\ 3)\): il prodotto è \(-1{,}5\). Se cambia un prezzo solo, per esempio \(\Delta \pp_1 \lt 0\), la disuguaglianza dice \(\Delta \pp_1\, \Delta \dx_1 \lt 0\), cioè \(\Delta \dx_1 \gt 0\).</p>
+  <p>In breve \(\Delta \pp \cdot \Delta \dx \le 0\): a ricchezza compensata, prezzi e quantità si muovono in direzioni opposte. È la <strong>legge della domanda compensata</strong>. Nella figura, com'è all'apertura, \(\Delta\pp = (1, 0)\) e \(\Delta \dx = (-1{,}5;\ 3)\): il prodotto è \(-1{,}5\). Se cambia un prezzo solo, per esempio \(\Delta \pp_1 \lt 0\), la disuguaglianza dice \(\Delta \pp_1\, \Delta \dx_1 \lt 0\), cioè \(\Delta \dx_1 \gt 0\).</p>
   <details class="reveal">
     <summary>Perché l'assioma debole implica la disuguaglianza</summary>
     <div class="in">
@@ -139,9 +139,13 @@
   <p>Primo risultato: il 95,7% delle famiglie supera il test di razionalità. Sembra un trionfo, e altri studi trovano lo stesso per allevatori di New York, consumatori danesi, bambini e scimmie cappuccine. Ma gli autori fanno un passo in più: simulano al computer famiglie finte, con gli stessi insiemi di bilancio, che comprano a caso.</p>
   <figure>
     <div class="w" id="bc7"></div>
-    <figcaption>Sopra: quota di famiglie che supera il test, vere e simulate (Beatty e Crawford, 2011; 3 134 famiglie, Spagna, dal 1985 al 1997). Le slide dicono che la quota delle famiglie simulate è «solo il 4,5% più bassa»: la barra la mostra come 4,5 punti in meno. Sotto: perché succede.</figcaption>
+    <figcaption>Prima fai la tua stima. Poi vedi la quota di famiglie che supera il test, vere e simulate (Beatty e Crawford, 2011; 3 134 famiglie, Spagna, dal 1985 al 1997): le slide dicono che la quota delle famiglie simulate è «solo il 4,5% più bassa», e la barra la mostra come 4,5 punti in meno. Sotto le barre, perché succede.</figcaption>
   </figure>
   <p>Anche chi sceglie a caso supera quasi sempre il test. Il motivo è nei dati: i prezzi cambiano poco e i redditi molto, quindi gli insiemi di bilancio sono quasi sempre uno dentro l'altro. E <strong>quando un insieme di bilancio contiene l'altro, qualunque coppia di scelte sulle rispettive rette rispetta l'assioma</strong>: il test non ha modo di fallire.</p>
+  <figure>
+    <div class="w" id="caso7"></div>
+    <figcaption>Una prova al computer, mia, non dello studio. Ogni segmento unisce le due scelte di una famiglia che compra a caso, il primo anno sulla retta verde e il secondo sulla viola. In rosso le coppie che violano l'assioma. Avvicina i redditi dei due anni: quando le rette si incrociano il test può scoprire qualcuno. Se i redditi sono molto diversi, un bilancio sta dentro l'altro e passano tutti. A redditi uguali bastano prezzi poco diversi: allontanarli ancora fa calare le violazioni.</figcaption>
+  </figure>
   <p>Che cosa se ne ricava? Che leggere i dati con questa teoria funziona, ma dice poco sulla «vera» razionalità delle persone. Allora perché non usare un modello di scelta casuale? Perché l'approccio economico permette di attribuire preferenze alle persone, e con quelle di valutare quanto bene il mercato le soddisfa: è ciò che serve per ragionare di politiche pubbliche. Resta il dubbio che le preferenze attribuite siano davvero quelle rivelate dalle scelte. Ma è difficile dire con che cos'altro lavorare.</p>
 </div></section>
 

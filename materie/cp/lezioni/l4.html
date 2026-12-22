@@ -9,9 +9,9 @@
   <p>Lessons 1 to 3 built the numpy toolbox. From here on, the course uses it for its main thread: optimization, finding the best option among very many. The slides open with a small world of 13 options, each with a cost, where some options are "close" to each other.</p>
   <figure>
     <div class="w" id="c4walk"></div>
-    <figcaption>The slides' example, redrawn with the same costs. Each circle is a configuration with its cost (yellow); a line joins two configurations that are neighbours. A greedy search starts at 12 and tries neighbours one at a time, moving only if the cost does not increase: green arrows are accepted moves, red ones rejected, numbered in order. It stops at 6, a local minimum (purple), although the best configuration, 9 (pink), is only two steps away.</figcaption>
+    <figcaption>The slides' example, redrawn with the same costs. Each circle is a configuration with its cost (yellow); a line joins two neighbours. A greedy search moves to a neighbour only if the cost does not increase. In the slides it starts at 12, moves to 10, tries 5 (rejected), moves to 6 and stops there, a local minimum (purple), although the best configuration, 9 (pink), is only two steps away. Here you play its part: each proposal is a neighbour drawn at random.</figcaption>
   </figure>
-  <p>The search never made a bad decision: every step it took went downhill. Yet it ended at 0.5 instead of 0.2. This lesson explains why, and what can be done about it.</p>
+  <p>The search never made a bad decision: every step it took went downhill. Yet in the slides it ended at 0.5 instead of 0.2, and here you may have ended there too. This lesson explains why, and what can be done about it.</p>
 </div></section>
 
 <section><div class="col">
@@ -23,7 +23,7 @@
   <p>Things get interesting when \(X\) is very large. Its elements are usually made of pieces: a path is made of edges, and the number of paths grows exponentially with the size of the graph. Another simple case is the set of binary strings of length \(n\), a sequence of \(n\) true or false decisions, which has \(2^n\) elements.</p>
   <figure>
     <div class="w" id="c4grow"></div>
-    <figcaption>How long checking all \(2^n\) binary strings would take at a billion strings per second, on a logarithmic time axis: each step up is ten times longer. The speed is an assumption made on this page, but changing it only shifts every bar by the same factor.</figcaption>
+    <figcaption>How long checking all \(2^n\) binary strings would take, on a logarithmic time line. The speed is an assumption: a billion strings per second to begin with. Change it and see how little it helps.</figcaption>
   </figure>
   <p><strong>Checking every configuration often scales like O(2<sup>n</sup>): adding one piece doubles the work.</strong> Exhaustive search is out of the question; something smarter is needed.</p>
   <div class="quiz inq" data-quiz="4a"></div>
@@ -34,7 +34,7 @@
   <p>Suppose you have a notion of <strong>neighbourhood</strong> in \(X\): given two configurations, you can tell whether they are "close". In the graph example, two paths from A to B are neighbours if they differ only by one intermediate node. In the binary string example, two strings are neighbours if they differ in one bit.</p>
   <figure>
     <div class="w" id="c4cube"></div>
-    <figcaption>The eight binary strings of length 3, with a line between any two that differ in one bit. Every string has exactly three neighbours; those of 010 are highlighted, with the flipped bit in pink. Drawn on this page to illustrate the slides' definition.</figcaption>
+    <figcaption>The eight binary strings of length 3, with a line between any two that differ in one bit. Every string has exactly three neighbours, with the flipped bit in pink. Tap one to move there. Drawn on this page to illustrate the slides' definition.</figcaption>
   </figure>
   <p>A greedy approach then goes like this. Pick an initial guess \(x_0\), maybe at random. At every time step, pick a neighbour \(y\) of the current \(x_t\), maybe at random. If \(c(y) \le c(x_t)\), move there: \(x_{t+1} = y\); otherwise stay: \(x_{t+1} = x_t\). Keep going until you reach an \(x\) whose neighbours are all worse.</p>
   <p class="stmt"><strong>Local minimum.</strong> A configuration whose neighbours all have a higher cost. The configuration with the lowest cost of all is the <strong>global minimum</strong>.</p>
@@ -46,7 +46,7 @@
         if cost(y) &lt;= cost(x):     # accept it if it does not worsen the cost
             x = y
     return x</pre>
-  <p>In the opening graph, 6 and 4 are local minima and 9 is the global minimum. From 10 the search could have gone to 9, but the neighbour it drew at random was 6, which was also downhill. Once at 6, every neighbour is worse, and greedy is stuck. <strong>A greedy approach is quick and relatively easy to implement, and it often gives very poor results.</strong></p>
+  <p>In the opening graph, 6 and 4 are local minima and 9 is the global minimum. In the slides' run, from 10 the search could have gone to 9, but the neighbour it drew at random was 6, which was also downhill. Once at 6, every neighbour is worse, and greedy is stuck. <strong>A greedy approach is quick and relatively easy to implement, and it often gives very poor results.</strong></p>
   <div class="quiz inq" data-quiz="4b"></div>
 </div></section>
 
@@ -55,7 +55,7 @@
   <p>The slides suggest one easy fix: <strong>multiple attempts</strong>, or restarts. Run greedy many times from different random starting points and keep the best result. In the opening graph, where greedy ends depends on the start and on the luck of the draws, and some starts can never reach 9.</p>
   <figure>
     <div class="w" id="c4restart"></div>
-    <figcaption>Computed exactly on the slides' graph, assuming each proposal picks a neighbour uniformly at random. In the first drawing each configuration shows the probability that greedy started there ends at the global minimum 9: the deeper the pink, the higher. In the second, the probability that at least one of k restarts, each from a random configuration, finds 9. The calculation is added on this page.</figcaption>
+    <figcaption>Computed exactly on the slides' graph, assuming each proposal picks a neighbour uniformly at random. In the first drawing each configuration shows the probability that greedy started there ends at the global minimum 9: the deeper the pink, the higher. In the second, the probability that at least one of k restarts, each from a random configuration, finds 9. The calculation is added on this page. The last part runs real restarts, with random numbers that change at every visit.</figcaption>
   </figure>
   <p>From 1, 4, 6 or 8 the answer is never; from 13 it is certain. Averaged over the 13 starts, one run succeeds with probability 5/13, about 38%, and \(k\) independent runs fail together with probability \((8/13)^k\). Ten restarts already give 99%. A comment added here: on real problems the number of local minima typically grows with the size, and restarts become a lottery with very long odds.</p>
   <p>The slides' second idea is the deeper one: <strong>things might need to get worse before they get better</strong>. To go from 6 to 9 you must first accept a step uphill, to 5 or 10; from the other local minimum, 4, the way to 9 passes through 7, uphill again. Greedy never does. The course will build a method that sometimes does, simulated annealing.</p>
@@ -67,7 +67,7 @@
   <p>Why not just compute the new cost and compare it with the old? You can, but it is often much more efficient to compute only the difference. In the path example, change one intermediate node of a route from A to B.</p>
   <figure>
     <div class="w" id="c4delta"></div>
-    <figcaption>The slides' example of a local move: the route A → … → X → Y → Z → … → B becomes A → … → X → W → Z → … → B. Only four pieces are involved: the two removed (red) and the two added (teal). Everything else, however long, cancels out in the difference.</figcaption>
+    <figcaption>The slides' example of a local move: the route A → … → X → Y → Z → … → B becomes A → … → X → W → Z → … → B. Only four pieces are involved: the two removed (red) and the two added (teal). Everything else, however long, cancels out in the difference. The two bars were added on this page.</figcaption>
   </figure>
   <p>Removing an intermediate node, or adding one, works the same way. In general you want a local move to cost O(1) to evaluate: a constant amount of work, however large the configuration. The lecture implements exactly this in lesson 5.</p>
 </div></section>
@@ -78,7 +78,7 @@
   <p>Then you can build a solution one piece at a time, each time taking the option with the lowest cost so far: <strong>partial buildup</strong>. In the graph, take the shortest edge out of A, then the shortest out of the next node (without going back), and so on, hoping to reach B. With strings, choose the first bit; say 0 is better. Then choose between 00 and 01; say 01. Then between 010 and 011, and so on.</p>
   <figure>
     <div class="w" id="c4layer"></div>
-    <figcaption>The slides' left-to-right example, redrawn with the same edge costs (yellow): one whole path from a start node on the left to a finish node on the right is a configuration. In the first panel partial buildup takes the cheapest available edge at every step (orange), starting with the 0.3. In the second, the optimal path (blue). Both totals are computed from the edges.</figcaption>
+    <figcaption>The slides' left-to-right example, redrawn with the same edge costs (yellow): one whole path from a start node on the left to a finish node on the right is a configuration. Build your own path one node at a time, then let partial buildup play: it takes the cheapest available edge at every step, starting with the 0.3.</figcaption>
   </figure>
   <p>The cheap first step leads into an expensive neighbourhood: 0.3 + 0.8 + 0.3 + 1.2 = 2.6, against 0.5 + 0.3 + 0.5 + 0.3 = 1.6 for the best path. Same verdict as before: very quick, usually easy to implement, often very poor results.</p>
   <div class="quiz inq" data-quiz="4c"></div>

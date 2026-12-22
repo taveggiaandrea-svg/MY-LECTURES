@@ -23,6 +23,7 @@ materie/<id>/
   js/macro.js        (facoltativo) macro KaTeX della materia: Object.assign(MAC,{...}); per una materia in un'altra lingua anche Object.assign(UI,{...}) con i testi fissi dell'interfaccia
   js/thumbs.js       miniature: THUMB[n] = SVG 108x72
   js/lN.js           INIT[N]=function(){...} per le figure; QZ['Na']=()=>[...] per i quiz
+  js/vivo.js         (facoltativo) figure da toccare nel corpo delle lezioni e missioni con la stella: VIVO[N], STELLE[N] (vedi «Figure vive e stelle»)
   js/shared.js       (facoltativo) componenti della materia usati da più lezioni, caricati dopo thumbs.js
   video/lN/          (facoltativo) video della lezione N: cNN.mp4 e cNN.vtt, uno per capitolo, e poster.jpg; build.py li copia in site/<id>/video/
   style.css          (facoltativo) stile proprio della materia, caricato dopo shared/style.css: solo ciò che manca, mai una copia
@@ -83,6 +84,21 @@ Nell'HTML stanno in una sezione propria, subito prima di «Mettiti alla prova»,
 ### Microeconomia: sfide ed esercizi (dicembre 2026)
 
 Le lezioni 1-5 di Microeconomia hanno la stessa sezione «Ora tocca a te: ...» di ML, subito prima di «Mettiti alla prova». Il codice sta in `materie/micro/js/labs.js` (dentro una funzione propria, così i suoi nomi non si scontrano con quelli di `js/lN.js`): ogni sfida è un `LAB[N]`, che parte dopo `INIT[N]` e si monta in `<div class="w" id="labN">` (nella lezione 5 anche `#lab5s`, un gioco di smistamento), con la riga «Sfida · ...» e la stella salvata in `localStorage` con chiave `sfida|micro|id`; gli esercizi sono `EX['1a']` ... `EX['5b']`. Le sfide sono: dare un'utilità a tre persone di cui si conoscono pochi confronti (lezione 1), spillare dollari a un cliente con la pompa di denaro (2), trovare con al più 7 domande il v(b) di una persona con utilità attesa e prevederne una scelta (3), vendere polizze a tre clienti con v(z) uguale a ln z, √z e z (4), spostare le convinzioni di Elena nel triangolo per compiere tre missioni (5). Persone e numeri sono inventati o estratti a caso con un seme fisso, e le didascalie lo dicono. Lo stile delle sfide è in `materie/micro/style.css`, che `build.py` collega alla pagina della materia. Le lezioni 6-12 hanno la stessa sezione, con `LAB[6]` ... `LAB[12]` ed `EX['6a']` ... `EX['12b']` nello stesso file: indovinare quale dei sei consumatori della lezione si nasconde con al più quattro confronti fra panieri (lezione 6), trovare la coppia di scelte che viola l'assioma debole o dire che non c'è (7), compensare tre consumatori dopo un rincaro, alla Slutsky e alla Hicks (8), le tre missioni sulle caverne: equilibrio della giungla, miglioramento di Pareto, un'altra allocazione Pareto stabile (9), fare il moderatore che cerca il prezzo di equilibrio di tre economie di scambio (10), riempire la forma normale di tre alberi (11), trovare la miglior risposta a tre avversari a sasso, carta, forbici, l'ultima mista (12). I casi delle sfide 7 e 9 sono estratti a caso con un seme fisso, quindi sempre gli stessi; gli esercizi usano gli esempi della lezione, del libro e della simulazione del primo parziale (10a).
+
+### Figure vive e stelle (dicembre 2026)
+
+Microeconomia (lezioni 1-12) e Computer Programming (lezioni 1-6) hanno quasi tutte le figure del corpo della lezione da toccare, e in ogni lezione alcune **missioni**: piccoli obiettivi scritti sotto la figura, che accendono una stella quando riescono. L'apertura della lezione mostra quante stelle sono state prese. Il codice sta in `materie/<id>/js/vivo.js`, dentro una funzione propria:
+- `VIVO[N]=function(){...}` gira dopo `INIT[N]` e `LAB[N]`. Una figura **sostituita** comincia con `prendi('id')`, che svuota il disegno fermo fatto da `lN.js` e ne monta uno da toccare nello stesso posto; una figura **nuova** si monta in un `<div class="w" id="...">` che esiste solo nell'HTML della lezione. I disegni fermi restano in `lN.js`: per Microeconomia li usano ancora i video, che si filmano su una copia della pagina senza `vivo.js` (lo toglie `video/render.py`);
+- una figura che esiste solo in `vivo.js` non entra nella copia da filmare (`senza_vivo` in `video/render.py`), così i numeri dei riquadri nei copioni, `V.pg(4)`, non cambiano;
+- `STELLE[N]=['id', ...]` elenca le stelle della lezione N, e serve a contarle prima che la lezione sia aperta. Un id che contiene «|» è già la chiave intera, per esempio quella di una sfida (`'sfida|micro|elena'`). Ogni id deve avere una missione che si può davvero vincere.
+
+Gli attrezzi comuni sono in `shared/gioco.js`:
+- `const m=missione(host,'id','testo')`, poi `m(condizione)` a ogni gesto: alla prima volta vera la stella si accende (chiave `mis|<materia>|<id>` in `localStorage`), con coriandoli e un avviso. Mentre si trascina un cursore o un disegno la missione aspetta, e conta dove ci si ferma. Alla prima apertura la missione non deve essere già vinta, nemmeno toccando a vuoto il riquadro;
+- `toccabile(svg,f)` per i disegni con elementi `data-t` da toccare: funziona anche con Tab, Invio e Spazio, e anche se il disegno viene riscritto a ogni gesto;
+- `missioneSu('#id','id','testo',prova)` per una figura che esiste già: `prova` riceve i valori dei cursori, i pulsanti premuti e il testo delle righe di risultato;
+- `primaTu(host,{id,q,o,p,dopo,fatto})` per gli esperimenti con persone vere: prima si risponde, poi compaiono le percentuali. In `micro/js/vivo.js` c'è anche `scommetti`, dove si stima una percentuale con un cursore prima di vedere quella vera (`stima`, in `cp/js/vivo.js`, fa lo stesso con «quante volte»). Finché non si risponde restano nascosti anche la didascalia e le tabelle della figura, che altrimenti direbbero la risposta.
+
+Nei testi dell'interfaccia (`UI`) una materia in un'altra lingua traduce anche `stelle`, `stella`, `misTag`, `tuQui`.
 
 ### Video delle lezioni (dicembre 2026)
 

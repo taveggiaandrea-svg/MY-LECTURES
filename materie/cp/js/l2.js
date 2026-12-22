@@ -156,7 +156,7 @@ QZ['2b']=()=>[
   {q:'A theory question of the course: why is a Python list more flexible about the types of its elements than an ndarray, and what does the array gain by giving that up?',
    o:['A list stores its values side by side with one type in the header; the array uses pointers and is slower','A list stores pointers to objects that each carry their own type; the array stores same-sized values in one contiguous block, so it needs no type checks and no jumps','A list converts all elements to strings; the array keeps them as numbers','There is no difference in memory, only in syntax'],a:1,
    e:'Each list element is a separate object reached through a pointer, so any type fits and assignment is O(1). The ndarray stores raw values of one type behind one header: faster to read and process in bulk, but homogeneous and of fixed size.',
-   h:'Think of the second panel of the figure above, and of what the header of an ndarray holds.'}
+   h:'Think of how the list and the compact layout differ in the figure above, and of what the header of an ndarray holds.'}
 ];
 QZ['2c']=()=>[
   {q:'An array has shape (2, 3) and is stored in row-major order. At which position of the data block, counting from 0, is <code>a[1,2]</code>?',

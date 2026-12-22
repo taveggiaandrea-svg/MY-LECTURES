@@ -13,7 +13,7 @@ Il documento è diviso in 14 parti. Le parti 0 e 1 sono quelle che contano di pi
 Sono le correzioni che un utente esigente ha dovuto chiedere più volte. Vanno rispettate dalla prima stesura.
 
 1. **Una figura mostra un meccanismo, non ridice una frase.** Niente schemi a scatole e frecce che equivalgono al testo accanto. Prova di utilità: «che cosa vede il lettore qui che la frase vicina non gli dà?». Se la risposta è «niente», la figura si toglie o si rifà.
-2. **Le figure devono essere leggibili a colpo d'occhio.** Preferire diagrammi statici che fanno capire il meccanismo senza toccare nulla: il lettore deve capire guardando, non premendo tasti. I pulsanti e i selettori si usano solo quando l'interazione insegna davvero qualcosa che un disegno fermo non può mostrare (trascinare un punto per vedere come cambia un risultato). Un confronto fra due o tre casi si mostra con due o tre riquadri affiancati, non con un selettore.
+2. **Le figure devono essere leggibili a colpo d'occhio, e poi da toccare.** Una figura si apre su uno stato che si capisce già guardando; da lì il lettore la muove (richiesta esplicita dell'utente, dicembre 2026: più figure, e più figure interattive, in tutte le lezioni; vedi §12 bis). L'interazione deve insegnare: il gesto cambia qualcosa del meccanismo e la riga di risultato dice che cosa è successo. Un disegno resta fermo solo quando non c'è niente da provare, per esempio lo schema di una definizione.
 3. **Niente muri di testo.** Al massimo circa 150 parole per figura; mai più di tre o quattro paragrafi di fila senza una figura, una formula in blocco o un quiz. Ma le figure devono essere utili e coerenti con il testo sopra e sotto: mai aggiunte per fare numero.
 4. **Mai elenchi puntati o numerati nelle lezioni.** Solo prosa. Le tabelle sono ammesse per riepiloghi e confronti.
 5. **Ogni termine, simbolo o sigla si spiega prima di usarlo**, in una riga, anche se è stato definito in una lezione precedente (lo si richiama). Nomi propri e riferimenti storici: una riga di spiegazione, oppure si tolgono.
@@ -186,7 +186,7 @@ Le figure interattive (trascinare un punto, uno slider) vanno bene quando muover
 - **Didascalia completa**: insieme al testo vicino deve spiegare tutta la figura (assi, colori, che cosa notare, che cosa fare). Per figure a più riquadri scrivere «nel primo riquadro... nel secondo...», **mai** «a sinistra / a destra»: su telefono i riquadri vanno uno sotto l'altro.
 - **Stesso esempio, più figure**: lo stesso caso numerico torna in più figure della lezione con un elemento in più. Per questo conviene scrivere funzioni riutilizzabili con opzioni (un piano cartesiano, un riquadro con titolo, un albero, una matrice) invece di una funzione per figura.
 
-### 7.3 Interazione, quando serve
+### 7.3 Interazione
 
 - Slider con etichetta a sinistra che dice che cosa sono e valore a destra.
 - Trascinamento con Pointer Events, `setPointerCapture`, `touch-action:none`; coordinate da `getBoundingClientRect` rapportate al `viewBox`; con due punti si prende il più vicino al `pointerdown`; valori arrotondati e scatto ai bordi per raggiungere i casi limite.
@@ -296,6 +296,16 @@ Restano le regole di fondo:
 
 **Palestre SQL** nelle lezioni con SQL: compiti graduati sulle tabelle della lezione, dal SELECT alle funzioni analitiche.
 
+**Figure vive e stelle lungo tutta la lezione** (seconda richiesta: «ci sono poche grafiche e poche sono interattive, un po' in tutte le lezioni; rendi più interattivo e più appagante l'apprendimento»). Il gioco non sta solo nella sezione «Ora tocca a te», ma in tutta la lezione:
+- la maggior parte delle figure si tocca: si trascina, si sposta un cursore, si tocca una cella, si fa avanzare un algoritmo;
+- da quattro a sette figure per lezione hanno una missione, un obiettivo in una riga che si raggiunge capendo il meccanismo, non premendo a caso. Deve bastare il testo letto fino a lì. La stella resta salvata, e l'apertura della lezione dice quante ne mancano;
+- quando il testo racconta un esperimento o una percentuale sorprendente, prima risponde il lettore e poi vede il risultato;
+- dove il testo va avanti a lungo senza figure se ne aggiunge una, con la prova di utilità del principio 1;
+- la riga di risultato deve essere vera in ogni stato raggiungibile, compresi gli estremi dei cursori, e dopo la vittoria dice che cosa si è imparato;
+- in ogni lezione le missioni si vincono tutte almeno una volta con un programma, a larghezza piena e a larghezza telefono, prima di pubblicare.
+
+Il codice e gli attrezzi sono spiegati nel README, «Figure vive e stelle».
+
 **Stile.** Sono ammessi, perché li ha chiesti l'utente:
 - macchie di colore morbide dietro il titolo;
 - il segno colorato sotto i titoli di sezione;
@@ -326,7 +336,7 @@ In cima a una lezione può stare un video che la spiega per intero, nello stesso
 
 Elementi tipici delle pagine generate automaticamente: etichette in maiuscolo monospaziato, schede con bordo e angoli arrotondati attorno a ogni blocco, barre colorate sul lato delle definizioni, «pillole», emoji come segnaposto, font come Inter o IBM Plex, tavolozze grigio-blu smorzate, didascalie in corsivo, gradienti decorativi, animazioni che non spiegano nulla.
 
-Nelle lezioni: elenchi puntati; schemi che ridicono il testo; paragrafi lunghi senza figure; pulsanti «Rivela» per le domande; selettori in cima alle figure per passare da uno stato all'altro quando bastano due riquadri; animazioni veloci o a scatti; termini usati senza spiegazione; figure con troppi elementi; numeri disegnati a occhio; un nuovo file a ogni modifica.
+Nelle lezioni: elenchi puntati; schemi che ridicono il testo; paragrafi lunghi senza figure; pulsanti «Rivela» per le domande; selettori in cima alle figure che cambiano solo disegno, senza che il lettore debba decidere qualcosa; animazioni veloci o a scatti; termini usati senza spiegazione; figure con troppi elementi; numeri disegnati a occhio; un nuovo file a ogni modifica.
 
 ---
 

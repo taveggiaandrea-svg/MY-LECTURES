@@ -96,7 +96,7 @@ simplex($('#simEU'),'eu');
     const mix=al>=1?'[a]':al<=0?'[c]':tn(al)+'\\cdot a \\oplus '+tn(1-al)+'\\cdot c';
     const rel=cmp>0?'\\spf':cmp<0?'\\wpf':'\\ind';
     o.innerHTML=K(mix+'\\ '+rel+'\\ [b]')+'<br>'+(kind==='eu'
-      ?(cmp===0?'<span class="ok">Ecco il punto di indifferenza:</span> '+K('\\alf = \\vv(b) = 0{,}6')+'.':'Avvicinati a '+K('\\alf=0{,}6')+'.')
+      ?(cmp===0?'<span class="ok">Ecco il punto di indifferenza:</span> '+K('\\alf = \\vv(b) = 0{,}6')+'.':cmp<0?'La miscela è ancora peggio di '+K('[b]')+': alza il peso.':'La miscela è già meglio di '+K('[b]')+': abbassa il peso.')
       :(al>=1?'Solo con '+K('\\alf=1')+' la miscela supera '+K('[b]')+': si salta da peggio a meglio senza passare per l\'indifferenza.':'<span class="bad">Nessun punto di indifferenza:</span> finché '+K('c')+' è possibile, il peggior premio è '+K('c')+'.'));
   }
   draw();

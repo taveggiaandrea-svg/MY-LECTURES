@@ -11,7 +11,7 @@
   <p>Nella lezione 11 un gioco era un albero o una matrice. Ora entriamo nella testa di chi gioca. Prendi la battaglia dei sessi: tu sei il giocatore 1, io il 2. Se sei sicuro che sceglierò \(B\), che cosa scegli? E se sei sicuro che sceglierò \(A\)? E se non sei sicuro di niente?</p>
   <figure>
     <div class="w" id="bos12"></div>
-    <figcaption>La battaglia dei sessi, con i payoff del libro di Watson (vedi la lezione 11). Nel secondo riquadro il payoff del giocatore 1 da ciascuna sua strategia, al variare della probabilità \(q\) che lui attribuisce alla scelta \(A\) del giocatore 2. Le due rette si incrociano in \(q = 1/3\).</figcaption>
+    <figcaption>La battaglia dei sessi, con i payoff del libro di Watson (vedi la lezione 11). Il grafico mostra il payoff atteso del giocatore 1 da ciascuna sua strategia, al variare della probabilità \(q\) che lui attribuisce alla scelta \(A\) del giocatore 2. Muovi la tua convinzione: sullo sfondo arancione conviene \(B\), su quello rosa conviene \(A\).</figcaption>
   </figure>
   <p>Se sei sicuro di \(B\), scegli \(B\) (1 contro 0). Se sei sicuro di \(A\), scegli \(A\) (2 contro 0). In mezzo dipende da quanto credi all'una o all'altra: \(A\) ti dà in media \(2q\), \(B\) ti dà \(1 - q\), e conviene \(A\) quando \(q \gt 1/3\); a \(q = 1/3\) è indifferente. <strong>La tua scelta dipende da che cosa credi della scelta altrui.</strong></p>
 </div></section>
@@ -21,6 +21,10 @@
   <p class="stmt">Una <strong>convinzione</strong> (in inglese <em>belief</em>) del giocatore \(i\) è una distribuzione di probabilità \(\bel_{-i} \in \Delta \sS_{-i}\) sulle strategie degli altri giocatori. \(\Delta \sS_{-i}\) è l'insieme di tutte queste distribuzioni.</p>
   <p>Che cosa vuol dire \(\bel_{-1} = (1/3,\ 2/3)\), con le azioni nell'ordine \((A, B)\)? Non che il giocatore 1 pensi che l'altro tiri una moneta. Vuol dire che è incerto su che cosa farà l'altro, e misura la sua incertezza con delle probabilità. La convinzione può anche essere sbagliata: si può essere certi di \(A\) e vedersi arrivare \(B\). È quindi una probabilità <em>soggettiva</em>, come le \(\ppi\) della lezione 5. Nella battaglia dei sessi \((1/3, 2/3)\) è proprio il punto in cui il giocatore 1 è indifferente fra \(A\) e \(B\).</p>
   <p>Le strategie non devono essere poche. Nel gioco «chi dice il numero più grande» i due giocatori annunciano insieme un numero fra 0 e 1; vince il più grande (1), perde l'altro (−1), parità 0. Qui \(\sS_i = [0,1]\). Una convinzione del giocatore 1 è per esempio «l'altro dice un numero a caso, uniforme fra 0 e 1»; l'insieme di tutte le sue convinzioni, \(\Delta \sS_{-1}\), è l'insieme di tutte le distribuzioni di probabilità su \([0,1]\).</p>
+  <figure>
+    <div class="w" id="numero12"></div>
+    <figcaption>Il gioco del numero più grande contro un avversario che, secondo la tua convinzione, dice un numero a caso fra 0 e 1. La parte verde sono i suoi numeri con cui vinci. Le partite sono simulate.</figcaption>
+  </figure>
   <h2>Strategie miste</h2>
   <p>Parente della convinzione è la strategia mista: scegliere una strategia a caso, con probabilità decise in anticipo. Per esempio tirare una moneta e giocare \(A\) se esce testa, \(B\) se esce croce.</p>
   <p class="stmt">Una <strong>strategia mista</strong> del giocatore \(i\) è una distribuzione di probabilità \(\sig_i \in \Delta \sS_i\) sulle sue strategie.</p>
@@ -33,7 +37,7 @@
   <div class="eq">\[ \uu_i(\sig_i, \bel_{-i}) \;=\; \sum_{s_i \in \sS_i}\ \sum_{s_{-i} \in \sS_{-i}} \sig_i(s_i)\, \bel_{-i}(s_{-i})\, \uu_i(s_i, s_{-i}). \]</div>
   <figure>
     <div class="w" id="eu12"></div>
-    <figcaption>I tre casi delle slide, nella battaglia dei sessi. In ogni matrice l'intensità di una cella è il suo peso \(\sig_1(s_1)\,\bel_{-1}(s_2)\); il numero rosa è il payoff del giocatore 1. Sotto, la somma pesata.</figcaption>
+    <figcaption>La battaglia dei sessi vista dal giocatore 1. La larghezza delle colonne è ciò che crede dell'altro, l'altezza delle righe ciò che fa lui: l'area di ogni cella è il suo peso \(\sig_1(s_1)\,\bel_{-1}(s_2)\), e il payoff atteso è la media pesata. I tre casi delle slide: \(\sig_1 = (\tfrac12, \tfrac12)\) con \(\bel_{-1} = (1, 0)\) dà 1; \(\sig_1 = (1, 0)\) con \(\bel_{-1} = (\tfrac12, \tfrac12)\) dà 1; metà e metà per entrambi dà 0,75.</figcaption>
   </figure>
   <p>È utilità attesa o utilità attesa soggettiva? La strategia mista è una lotteria vera, con probabilità oggettive, ma la convinzione sugli altri è soggettiva. Per questo la teoria dei giochi descrive un giocatore razionale come uno che <strong>massimizza il suo payoff atteso soggettivo</strong>, come nella lezione 5.</p>
   <div class="quiz inq" data-quiz="12a"></div>
@@ -53,7 +57,7 @@
   <p>Un giorno uno straniero con gli occhi azzurri, ospite molto stimato, ringrazia la tribù e commenta: «che strano vedere un'altra persona con gli occhi azzurri, da queste parti». Che effetto ha questa gaffe?</p>
   <figure>
     <div class="w" id="eyes12"></div>
-    <figcaption>Il ragionamento per induzione con 1, 2 e 3 persone dagli occhi azzurri. Ogni colonna è un'isola; ogni riga, un giorno dopo l'annuncio. In azzurro il giorno in cui compiono il rito, a mezzogiorno: l'hanno capito la sera prima. La soluzione non è nelle slide, che pongono solo la domanda: è quella standard dell'enigma.</figcaption>
+    <figcaption>Dieci abitanti dell'isola; quello con il punto interrogativo sei tu, e hai gli occhi azzurri ma non lo sai. Scegli quante persone li hanno, poi fai passare i giorni. Prova anche senza l'annuncio dello straniero. La soluzione non è nelle slide, che pongono solo la domanda: è quella standard dell'enigma.</figcaption>
   </figure>
   <p>Lo straniero non ha detto niente che qualcuno non sapesse: ognuno vede almeno 99 persone con gli occhi azzurri. Ma ora «c'è almeno una persona con gli occhi azzurri» è diventato conoscenza comune. Con un'unica persona dagli occhi azzurri, lei capirebbe subito di essere lei, e il primo giorno compirebbe il rito. Con due, ciascuna aspetta: se il primo giorno a mezzogiorno l'altra non compie il rito, vuol dire che vede qualcuno con gli occhi azzurri, e quel qualcuno è lei; il secondo giorno lo compiono entrambe. Con 100, il ragionamento si ripete: <strong>al centesimo giorno tutte e 100 le persone dagli occhi azzurri compiono il rito insieme.</strong></p>
   <details class="reveal"><summary>Perché senza l'annuncio non succede niente</summary><div class="in">

@@ -14,7 +14,7 @@
   <p>Con la Cobb-Douglas si spende una quota fissa della ricchezza su ogni bene. La ricchezza di Ann è il valore delle sue mele, \(6r\); quella di Bob è 6. Quindi Ann chiede \((4,\ 2r)\) e Bob chiede \((2/r,\ 4)\).</p>
   <figure>
     <div class="w" id="edge10"></div>
-    <figcaption>La scatola di Edgeworth: il lato orizzontale sono le 6 mele, quello verticale le 6 banane. Le quantità di Ann si leggono dall'angolo in basso a sinistra, quelle di Bob dall'angolo in alto a destra, quindi ogni punto della scatola è un modo di dividere tutto fra i due. Il punto bianco è la dotazione; la retta passa per lì con pendenza \(-r\). Nel primo riquadro, con \(r = 2\), i due chiedono punti diversi; nel secondo, con \(r = 1\), lo stesso punto.</figcaption>
+    <figcaption>La scatola di Edgeworth: il lato orizzontale sono le 6 mele, quello verticale le 6 banane. Le quantità di Ann si leggono dall'angolo in basso a sinistra, quelle di Bob dall'angolo in alto a destra, quindi ogni punto della scatola è un modo di dividere tutto fra i due. Il punto bianco è la dotazione; la retta passa per lì con pendenza \(-r\). Muovi il prezzo: con \(r = 2\) i due chiedono punti diversi.</figcaption>
   </figure>
   <p>Con \(r = 2\) Ann vuole 4 mele e Bob una: in tutto 5, ne avanza una. Di banane ne vogliono 8, ma sono 6. Con \(r = 1\) Ann chiede \((4, 2)\), Bob \((2, 4)\): le richieste sommano esattamente a \((6, 6)\). <strong>Ann cede due mele per due banane, e nessuno dei due vorrebbe fare diversamente a quel prezzo.</strong></p>
   <p>Due condizioni, quindi: ognuno sceglie il meglio che può permettersi, e le scelte si possono realizzare tutte insieme. Mettersi semplicemente d'accordo per scambiare non basterebbe a garantire la prima.</p>
@@ -45,6 +45,10 @@
   <p>Per calcolare un equilibrio, quindi, basta trovare un prezzo a cui un mercato torna. Con \(L\) beni vale lo stesso: se tutti spendono tutta la ricchezza e \(L - 1\) mercati tornano, torna anche l'ultimo, purché il suo prezzo sia positivo.</p>
   <h3>Un esercizio delle slide</h3>
   <p>Stesse utilità, ma dotazioni \(e(1) = (1, 0)\) ed \(e(2) = (0, 100)\), con \(\pd = 1\). Le domande di mele sono \(2/3\) per l'individuo 1 e \(100/(3\pu)\) per il 2. Il mercato delle mele torna se \(2/3 + 100/(3\pu) = 1\), cioè \(\pu = 100\). L'allocazione di equilibrio è \(\aA(1) = (2/3,\ 100/3)\) e \(\aA(2) = (1/3,\ 200/3)\). La mela, rarissima, vale cento banane: nel gioco ne valeva una.</p>
+  <figure>
+    <div class="w" id="scarse10"></div>
+    <figcaption>Le mele sono tutte di Ann, le banane tutte di Bob, con le utilità del gioco. Il prezzo di equilibrio è il rapporto fra banane e mele. Le dotazioni diverse da \((6, 6)\) e \((1, 100)\) sono un mio esempio.</figcaption>
+  </figure>
 </div></section>
 
 <section><div class="col">
@@ -54,7 +58,7 @@
   <p>L'idea è il teorema dei valori intermedi della lezione 3. \(\zd\) è continua, positiva per prezzi bassi e negativa per prezzi alti: da qualche parte vale zero. A quel prezzo \(\pu^*\) il mercato del bene 1 torna, e per la proposizione di prima torna anche l'altro. L'ottimalità vale per costruzione, perché ognuno sta scegliendo la sua domanda.</p>
   <figure>
     <div class="w" id="z10"></div>
-    <figcaption>La domanda in eccesso di mele nel gioco, al variare del prezzo relativo \(r\). Quella di Ann è sempre \(4 - 6 = -2\), quella di Bob è sempre \(2/r - 0\), positiva. La somma, \(2/r - 2\), passa per zero in \(r = 1\).</figcaption>
+    <figcaption>La domanda in eccesso di mele nel gioco, al variare del prezzo relativo \(r\). Quella di Ann è sempre \(4 - 6 = -2\), quella di Bob è sempre \(2/r - 0\), positiva. La somma, \(2/r - 2\), passa per zero in \(r = 1\). Muovi il prezzo: il segmento misura quante mele mancano (rosso) o avanzano (azzurro).</figcaption>
   </figure>
   <p>Il gioco soddisfa le ipotesi? No: Ann non chiede mai più mele di quante ne ha, e Bob non ne chiede mai meno. Eppure un equilibrio c'è. <strong>Le ipotesi sono sufficienti, non necessarie</strong>; e sono forti, perché insieme alla continuità garantiscono già che la domanda in eccesso totale attraversi lo zero.</p>
 </div></section>
@@ -63,6 +67,10 @@
   <h2>La mano invisibile non spreca</h2>
   <p class="stmt"><strong>Proposizione.</strong> Ogni allocazione di equilibrio concorrenziale di un'economia di scambio è Pareto stabile.</p>
   <p>È il <strong>primo teorema fondamentale dell'economia del benessere</strong>: in equilibrio non esiste un'altra allocazione che faccia stare meglio qualcuno senza far stare peggio nessuno. La «mano invisibile», l'immagine con cui Adam Smith descriveva il mercato che coordina interessi privati, è efficiente nel senso di Pareto della lezione 9.</p>
+  <figure>
+    <div class="w" id="lente10"></div>
+    <figcaption>La scatola di Ann e Bob. Per ogni divisione dei beni, la curva gialla raccoglie i panieri che per Ann valgono uguale, la viola quelli che valgono uguale per Bob. La zona verde contiene le divisioni che entrambi preferiscono: dove sparisce, la divisione è Pareto stabile. Il punto arancione è l'equilibrio del mercato.</figcaption>
+  </figure>
   <details class="reveal"><summary>La dimostrazione</summary><div class="in">
     <p>Sia \((\pp,\aA)\) un equilibrio e supponi che un'allocazione \(y\) lo domini: \(y(i) \pf_i \aA(i)\) per tutti, \(y(j) \spf_j \aA(j)\) per qualcuno.</p>
     <p>Per ogni \(i\), \(\pp\cdot y(i) \ge \pp\cdot e(i)\). Se no, aggiungendo un pochino di entrambi i beni a \(y(i)\) si otterrebbe un paniere ancora acquistabile, strettamente migliore di \(y(i)\) per la monotonia, e quindi di \(\aA(i)\): contro l'ottimalità. Per \(j\) vale anzi \(\pp\cdot y(j) \gt \pp\cdot e(j)\), altrimenti \(y(j)\), che è strettamente migliore, sarebbe stato acquistabile.</p>
@@ -71,7 +79,12 @@
   <p>Una conseguenza: se la dotazione iniziale non è Pareto stabile, ogni equilibrio comporta degli scambi. Il contrario non vale: che in equilibrio ci sia scambio non implica che la dotazione non fosse Pareto stabile. Se ognuno ha \(\uu_i = x_1 + x_2\), con \(e(1) = (1,0)\) ed \(e(2) = (0,1)\), la dotazione è già Pareto stabile (la somma delle utilità è sempre 2). Eppure ai prezzi \((1,1)\) scambiarsi i panieri è un equilibrio: ognuno resta indifferente, e lo scambio avviene lo stesso.</p>
   <h3>Quando non vale: le esternalità</h3>
   <p>Il teorema dipende da un'ipotesi: ognuno si cura solo del proprio paniere. Se il consumo di uno tocca il benessere di un altro, c'è un'<strong>esternalità</strong>, e il risultato può cadere.</p>
-  <p>Due individui, dotazioni \((1,0)\) e \((0,1)\). Il primo è danneggiato dal consumo di bene 2 del secondo: la sua utilità è \(\aA_1(1) + \aA_2(1) - 2\aA_2(2)\). Il secondo ha utilità \(2\aA_1(2) + 3\aA_2(2)\). Se ciascuno prende come dato il consumo dell'altro, i prezzi \((1,1)\) senza scambi sono un equilibrio. Ma l'allocazione con \(b(1) = (0;\ 0{,}5)\) e \(b(2) = (1;\ 0{,}5)\) è preferita da entrambi.</p>
+  <p>Due individui, dotazioni \((1,0)\) e \((0,1)\). Il primo è danneggiato dal consumo di bene 2 del secondo: la sua utilità è \(\aA_1(1) + \aA_2(1) - 2\aA_2(2)\). Il secondo ha utilità \(2\aA_1(2) + 3\aA_2(2)\). Se ciascuno prende come dato il consumo dell'altro, i prezzi \((1,1)\) senza scambi sono un equilibrio. </p>
+  <figure>
+    <div class="w" id="ester10"></div>
+    <figcaption>Quanto cambia l'utilità di ciascuno rispetto all'equilibrio senza scambi. Il primo può cedere bene 1, il secondo bene 2: cerca una combinazione in cui entrambe le barre diventano verdi.</figcaption>
+  </figure>
+  <p>L'allocazione con \(b(1) = (0;\ 0{,}5)\) e \(b(2) = (1;\ 0{,}5)\) è preferita da entrambi.</p>
   <div class="quiz inq" data-quiz="10c"></div>
   <h3>Dalla giungla al mercato</h3>
   <p>Nella giungla il potere decideva chi prendeva che cosa, e la dittatura seriale dava l'unico equilibrio. Nel mercato ognuno possiede una dotazione e sceglie ai prezzi comuni, e l'equilibrio chiede in più che i mercati tornino. In entrambi i modelli gli equilibri sono Pareto stabili. In nessuno dei due questo dice che l'esito sia equo, né che le allocazioni Pareto stabili siano tutte uguali.</p>

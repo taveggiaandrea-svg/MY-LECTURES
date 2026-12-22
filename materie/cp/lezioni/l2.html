@@ -22,7 +22,7 @@
   <p>First, how does a number become bits? In <strong>binary representation</strong> each of the 8 positions of a byte stands for a power of 2, from \(2^7 = 128\) on the left down to \(2^0 = 1\) on the right. A number is the sum of the powers whose bit is 1. All four numbers of the list fit in one byte.</p>
   <figure>
     <div class="w" id="c2bin"></div>
-    <figcaption>The notes' place-value table, extended to the four numbers of the list. Each row is one byte; a yellow cell is a bit set to 1, and the number is the sum of the place values above the yellow cells. The notes work out 14 = 8 + 4 + 2.</figcaption>
+    <figcaption>The notes' place-value table, for one byte. A yellow cell is a bit set to 1, and the number is the sum of the place values above the yellow cells. It opens on the notes' example, 14 = 8 + 4 + 2. Tap a bit to flip it.</figcaption>
   </figure>
   <div class="eq">\[ 14 = 0\cdot 2^7 + 0\cdot 2^6 + 0\cdot 2^5 + 0\cdot 2^4 + 1\cdot 2^3 + 1\cdot 2^2 + 1\cdot 2^1 + 0\cdot 2^0 \]</div>
   <p>The natural idea is then to use consecutive slots of the RAM, one byte per number. But, as the opening figure shows, consecutive bytes alone don't answer two questions: where does the sequence start, and where does it end?</p>
@@ -35,9 +35,9 @@
   <p>Why does the header need the type? Because the type fixes how many bytes each element takes: in a <code>uint8</code> array each element takes 1 byte, in a <code>uint32</code> array 4 bytes. The same bits read with a different type give different numbers.</p>
   <figure>
     <div class="w" id="c2hdr"></div>
-    <figcaption>The variable <code>a</code> (pink) points to the header (orange), followed by the data. The four data bytes are identical in the two panels. In the first, the header says uint8 and length 4, so the CPU reads four numbers of one byte each. In the second, it says uint32 and length 1, so it reads the same bytes as a single 4-byte number. Each cell shows one byte as its value from 0 to 255.</figcaption>
+    <figcaption>The variable <code>a</code> (pink) points to the header (orange), followed by the data. The four bytes never change when you change the type in the header: what changes is how the CPU groups them. Tap a byte to add 1 to it and see how much its number grows.</figcaption>
   </figure>
-  <p>The second panel is added on this page; the notes only state that a uint32 element takes 4 bytes. Its number assumes the byte order of common PCs, called little endian: the first byte is the least significant, so the value is 2 + 14 · 256 + 3 · 256² + 8 · 256³ = 134,417,922.</p>
+  <p>The types uint16 and uint32 are added on this page; the notes only state that a uint32 element takes 4 bytes. With uint32 the four bytes become one number, which assumes the byte order of common PCs, called little endian: the first byte is the least significant, so the value is 2 + 14 · 256 + 3 · 256² + 8 · 256³ = 134,417,922.</p>
   <p><strong>Homogeneous entries, plus the length and the type in the header: now the CPU knows how to read the content.</strong> As a consequence (spelled out here, not in the notes), element number <em>i</em> starts exactly <em>i</em> times the element size after the start of the data, so the CPU can compute where it is instead of searching for it.</p>
 </div></section>
 
@@ -48,7 +48,7 @@
   <p>Python's solution adds a layer: a list is an array of pointers, 64 bits each, and every pointer leads to an object stored elsewhere, with its own small header saying what it is (an <code>int</code>, a <code>str</code>, and so on).</p>
   <figure>
     <div class="w" id="c2list"></div>
-    <figcaption>Replacing 3 with 3**100, redrawn from the notes. In the first panel, the compact layout: the new value needs 20 bytes, so 8 and every later entry must shift right (red). In the second, Python's list: an array of pointers (pink), each leading to an object with its own type. The new value is written somewhere else and only one pointer changes; the old object (faded) is no longer reached.</figcaption>
+    <figcaption>The notes' example of replacing an element with <code>3**100</code>, on a list of eight. In the compact layout the new value needs 20 bytes, so every later entry must shift right (red). In Python's list only one pointer changes: the new object is written somewhere else, and the old one (faded) is no longer reached. The four extra numbers were added on this page. Widths are not to scale.</figcaption>
   </figure>
   <p>The price: <strong>fetching an element of a list takes two jumps</strong>, one to the array of pointers and one to the object, while assignment becomes O(1): write the new content somewhere else and update the pointer. The type travels with each object, so any mix of types is allowed.</p>
   <p>The notes end with a last argument for fixed types. In int64 + float64, as in 1 + 2.5, the CPU must first convert the integer to a float; in 1.0 + 2.5 it adds directly. Same result, but not the same operation. When every element has the same type, the operation is known once for all of them.</p>
@@ -66,7 +66,7 @@
   <p><strong>Row-major order</strong> goes row by row: the whole first row, then the second. C, C++ and Python (numpy's default) use it. <strong>Column-major order</strong> goes column by column, as in Fortran, MATLAB and Julia. One is the other applied to the transposed matrix (rows and columns swapped).</p>
   <figure>
     <div class="w" id="c2order"></div>
-    <figcaption>The same matrix flattened in the two orders. The path through the matrix shows the order in which the values are written; the strip below is the resulting data block, with the position of each value counted from 0. In row-major order, element (i, j) of a matrix with 3 columns sits at position 3i + j.</figcaption>
+    <figcaption>The same matrix flattened in the two orders. Under each data block, the positions counted from 0. In row-major order, element (i, j) of a matrix with 3 columns sits at position 3i + j; in column-major order, with 2 rows, at 2j + i. Tap an entry, in the matrix or in a block.</figcaption>
   </figure>
   <div class="quiz inq" data-quiz="2c"></div>
 </div></section>
@@ -86,7 +86,7 @@ s_list = sum(l)
 s_array = a.sum()</pre>
   <figure>
     <div class="w" id="c2time"></div>
-    <figcaption>The demo's four timings with n = 1,000,000, measured for this page by running the course script seven times on one machine (Python 3.13, numpy 2.5) and taking the median. Each panel has its own time axis. Your own numbers will differ (a second run, on another occasion, gave 66, 5.1, 6.2 and 1.1 ms); the ratio between the bars is what matters.</figcaption>
+    <figcaption>First your guess, then the measurement. The demo's four timings with n = 1,000,000, measured for this page by running the course script seven times on one machine (Python 3.13, numpy 2.5) and taking the median. Each panel has its own time axis. Your own numbers will differ, and so will the ratios: a second run, on another occasion, gave 66, 5.1, 6.2 and 1.1 ms, about 13 and 6 times.</figcaption>
   </figure>
 </div></section>
 
@@ -104,7 +104,7 @@ s_array = a.sum()</pre>
   <p>The <code>axis</code> argument is the one that needs a picture.</p>
   <figure>
     <div class="w" id="c2axis"></div>
-    <figcaption>The slides' example <code>a = np.array([[1,2],[3,4]])</code>. In the first panel <code>a.sum()</code> adds everything, 10. In the second <code>a.sum(axis=0)</code> adds along axis 0, down each column, so axis 0 disappears: [4, 6]. In the third <code>a.sum(axis=1)</code> adds along each row: [3, 7].</figcaption>
+    <figcaption>It opens with the slides' example <code>a = np.array([[1,2],[3,4]])</code> summed along axis 0. The arrows show the direction of the sum: the axis you name is the one that disappears from the shape. Add columns to tell the two axes apart.</figcaption>
   </figure>
   <p>The lecture also showed an example of overflow in the console. The plan does not record which; one you can try is an array of type <code>np.uint8</code> pushed past 255.</p>
   <div class="quiz inq" data-quiz="2d"></div>
@@ -122,7 +122,7 @@ plt.clf()
 plt.plot(xs, ys, color="red")</pre>
   <figure>
     <div class="w" id="c2arc"></div>
-    <figcaption>The quarter circle drawn as in the script, with 5 angles in the first panel and 100 (the script's choice) in the second. <code>plt.plot</code> joins consecutive points with straight segments: with few angles you see the polygon, with 100 it looks round. The script draws the curve in red; here it is yellow, the colour of π on this page.</figcaption>
+    <figcaption>The quarter circle drawn as in the script, which uses 100 points. <code>plt.plot</code> joins consecutive points with straight segments: with few angles you see the polygon, with many it looks round. The script draws the curve in red; here it is yellow, the colour of π on this page. The comparison of the lengths was added here.</figcaption>
   </figure>
   <p>Notice that <code>np.cos(theta)</code> computes 100 cosines in one call: the function is applied to every element. Lesson 3 turns that habit into a rule.</p>
 </div></section>

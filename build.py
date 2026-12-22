@@ -195,7 +195,7 @@ def build_page(mid, meta, src, out, up, cur, langs):
     trp = os.path.join(src, 'tr.txt')
     tr, res = load_tr(trp) if src != main and os.path.exists(trp) else ({}, [])
     used = set()
-    for f in ('macro.js', 'thumbs.js', 'shared.js', 'labs.js'):
+    for f in ('macro.js', 'thumbs.js', 'shared.js', 'labs.js', 'vivo.js'):
         p = pick('js', f)
         if os.path.exists(p):
             t = rf(p)

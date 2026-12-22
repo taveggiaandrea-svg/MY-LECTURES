@@ -405,8 +405,17 @@
 '<span class="ok">Ecco il punto di indifferenza:</span> '
 '<span class="ok">Here is the indifference point:</span> '
 
-'Avvicinati a '
-'Get close to '
+'La miscela è ancora peggio di '
+'The mixture is still worse than '
+
+': alza il peso.'
+': raise the weight.'
+
+'La miscela è già meglio di '
+'The mixture is already better than '
+
+': abbassa il peso.'
+': lower the weight.'
 
 'Solo con '
 'Only with '

@@ -54,7 +54,7 @@ Out[6]: True</pre>
   <p>Repeat the experiment for every power from 3<sup>1</sup> to 3<sup>100</sup> and the pattern appears.</p>
   <figure>
     <div class="w" id="c1pow"></div>
-    <figcaption>Added on this page: the value of <code>np.int64(3)**k</code> for k = 1 to 100, computed exactly, as a fraction of the largest int64 value (about 9.2 · 10<sup>18</sup>). Up to k = 39 it equals the true power, which grows (blue). From k = 40 the true power is too large and the numpy result jumps around between the two limits, sometimes negative (purple). The pink dot is k = 100, the opening's result.</figcaption>
+    <figcaption>The value of <code>np.int64(base)**k</code> for k = 1 to 100, computed exactly in your browser, as a fraction of the largest int64 value (about 9.2 · 10<sup>18</sup>). It opens on the experiment above, 3<sup>100</sup>. Blue dots equal the true power; purple ones have wrapped around, and some are negative. Move k and change the base: 10 and 2 were added on this page.</figcaption>
   </figure>
   <p>The break happens exactly where the true power passes the largest value an int64 can hold. By the end of this lesson you will know why. First, a simpler question: why does numpy exist at all?</p>
 </div></section>
@@ -82,6 +82,10 @@ free(l);   /* need to clean up */</pre>
 # use l, no clean up needed</pre>
   <p>In C you declare every variable in advance and manage memory yourself: you work close to the hardware, with a lot of control and a lot of work. Python manages these things for you and has many common operations built in; the slides single out text strings as a case where C is horrible and Python is great.</p>
   <p>The price is speed. Python is a <strong>general purpose</strong> language, meant for anything from computations to web servers to small scripts that tidy your files, and it was never designed to be particularly fast. Its design relieves the programmer of work, not the program. For most tasks that is fine, since a few hundredths of a second don't matter. In data science they do: the data are large and the algorithms take time.</p>
+  <figure>
+    <div class="w" id="c1tempo"></div>
+    <figcaption>The first n squares computed with the Python line above, with a C loop and with numpy, which the next section introduces (<code>np.arange(n)**2</code>). Medians measured for this page on one machine (Python 3.13, numpy 2.5, gcc -O2, with 64-bit integers instead of the slide's <code>int</code>). Your own numbers will differ; the ratios are what matters.</figcaption>
+  </figure>
 </div></section>
 
 <section><div class="col">
@@ -97,7 +101,7 @@ np.log(4 + np.exp(3))      # numpy functions carry the np prefix</pre>
   <p><strong>matplotlib</strong> draws plots. The slide's example calls <code>plt.plot</code> twice; in Spyder the plot appears at once, otherwise you call <code>plt.show()</code>.</p>
   <figure>
     <div class="w" id="c1plot"></div>
-    <figcaption>The two calls of the slide, redrawn. Each call takes the x values first and the y values second and joins the points with straight segments. The second call draws on top of the first; <code>plt.clf()</code> (clear figure) would wipe both.</figcaption>
+    <figcaption>The two calls of the slide. Each one takes the x values first and the y values second and joins the points with straight segments. Drag a point up or down: the numbers in the call change with it. The second call draws on top of the first; <code>plt.clf()</code> (clear figure) would wipe both.</figcaption>
   </figure>
   <div class="quiz inq" data-quiz="1a"></div>
 </div></section>
@@ -110,7 +114,7 @@ np.log(4 + np.exp(3))      # numpy functions carry the np prefix</pre>
   <p>Now go one step past the largest value. There is no pattern left, so the count wraps around to the other end, like a car's odometer.</p>
   <figure>
     <div class="w" id="c1wheel"></div>
-    <figcaption>The slides' table of a hypothetical 4-bit type, redrawn as a wheel: each of the 16 bit patterns sits on the ring, with the signed value (int4) in the first panel and the unsigned value (uint4) in the second. The red line is where adding 1 jumps from the largest value to the smallest. In the second panel the pink dot marks where 5 · 4 = 20 lands: 20 steps from 0000 is once around plus 4.</figcaption>
+    <figcaption>The slides' table of a hypothetical 4-bit type, redrawn as a wheel: each of the 16 bit patterns sits on the ring with the value it stands for. The red line is where adding 1 jumps from the largest value to the smallest. Add numbers and watch the pink ring turn. To repeat the slides' 5 · 4, choose uint4, go back to 0 and add 5 four times.</figcaption>
   </figure>
   <p>This is <strong>overflow</strong>: past the maximum or below the minimum, the numbers cycle around. In the 4-bit example you get bizarre results like 7 + 1 → −8 for the signed type, and 15 + 1 → 0 and 5 · 4 → 4 for the unsigned one, where everything is computed modulo 16 (the remainder after dividing by 16).</p>
   <p><strong>Overflow is not an error in the arithmetic: the result is right modulo \(2^{\bits}\), but read with the wrong sign or size.</strong> That is exactly what happened to <code>b**100</code>: the true result has 48 digits, numpy kept only its last 64 bits, and those bits, read as a signed number, start with a 1, so the value is negative.</p>
@@ -129,6 +133,11 @@ np.log(4 + np.exp(3))      # numpy functions carry the np prefix</pre>
     <tr><td><code>np.int64</code></td><td class="n">64</td><td class="n">−9,223,372,036,854,775,808</td><td class="n">9,223,372,036,854,775,807</td></tr>
     <tr><td><code>np.uint64</code></td><td class="n">64</td><td class="n">0</td><td class="n">18,446,744,073,709,551,615</td></tr>
   </tbody></table></div>
+  <p>With 8 bits you leave the range quickly. Try both types.</p>
+  <figure>
+    <div class="w" id="c1byte"></div>
+    <figcaption>Two 8-bit numbers and their sum. If the true sum (orange) falls outside the blue range, the type prints the value 256 away that lies inside it (pink). Added on this page.</figcaption>
+  </figure>
   <p>With 64 bits overflow is rare, but it still happens, and the slides add that "YouTube knows something about it". The reference, explained here because the slide leaves it implicit: in 2014 the view counter of the music video <em>Gangnam Style</em> passed 2,147,483,647, the maximum of a signed 32-bit integer, and YouTube had to move its counters to 64 bits.</p>
   <p>The course's first exercise asks you to test the boundaries yourself: store 100 as <code>np.int16</code> and as <code>np.uint16</code>, compute their ranges from the formulas, then push past them with arithmetic, such as <code>np.int16(32767) + np.int16(1)</code>, and watch the numbers cycle. One caution: the official solution also converts out-of-range Python integers directly, as in <code>np.int16(32768)</code>. That printed a wrapped value in older numpy, but numpy 2 raises an OverflowError instead.</p>
   <div class="quiz inq" data-quiz="1c"></div>
@@ -147,12 +156,12 @@ Out[5]: numpy.int64</pre>
   <p>The element <code>a[0]</code> prints as 4 but is a <code>numpy.int64</code>, the same kind of integer as <code>b</code> in the opening, with the same 64-bit limit. And if the list mixes types? The course's second exercise tries it, and numpy picks one type that can hold every element.</p>
   <figure>
     <div class="w" id="c1dtype"></div>
-    <figcaption>Three lists from the official solution of exercise 2, turned into arrays. Under each list element is its Python type; an orange outline marks an element that numpy converted. The array always ends up with a single <code>dtype</code> (the attribute that names the element type): int64, then float64, then a string type, <code>&lt;U32</code> (Unicode text of up to 32 characters), where even the numbers have become text.</figcaption>
+    <figcaption>A list of four elements, and the array numpy builds from it. An orange outline marks an element that numpy converted. The array always ends up with a single dtype, the attribute that names the element type: <code>&lt;U21</code>, for example, is Unicode text of up to 21 characters. Exercise 2 does the same with three lists: four integers, integers and floats, and numbers with <code>'hello'</code>. The mixes with <code>True</code> were added on this page; all results were checked in numpy.</figcaption>
   </figure>
   <p>A 2-dimensional array needs two indices per element, row first and column second, and carries three attributes that describe its form.</p>
   <figure>
     <div class="w" id="c1nd"></div>
-    <figcaption>The slides' 2-d array <code>a = np.array([[4,5,6],[2,3,1]])</code>. Rows run along axis 0 and columns along axis 1, both numbered from 0; <code>a[0,1]</code> picks row 0, column 1 (pink). <code>ndim</code> counts the axes (also called the rank), <code>shape</code> gives the size along each axis, <code>size</code> the total number of elements, 2 × 3 = 6.</figcaption>
+    <figcaption>It opens with the slides' 2-d array <code>a = np.array([[4,5,6],[2,3,1]])</code>. Rows run along axis 0 and columns along axis 1, both numbered from 0. Tap a cell to index it, and change the number of rows and columns to see <code>shape</code> and <code>size</code> follow. The number of axes, <code>ndim</code>, is also called the rank. The other rows and columns hold numbers made up for this page.</figcaption>
   </figure>
   <p>Fixed type and fixed size are restrictions compared with a list. Lesson 2 shows what they buy: because every element takes the same number of bytes, the computer can find any element without searching.</p>
 </div></section>
@@ -193,7 +202,7 @@ Out[5]: numpy.int64</pre>
   <p>First, how does a number become bits? In <strong>binary representation</strong> each of the 8 positions of a byte stands for a power of 2, from \(2^7 = 128\) on the left down to \(2^0 = 1\) on the right. A number is the sum of the powers whose bit is 1. All four numbers of the list fit in one byte.</p>
   <figure>
     <div class="w" id="c2bin"></div>
-    <figcaption>The notes' place-value table, extended to the four numbers of the list. Each row is one byte; a yellow cell is a bit set to 1, and the number is the sum of the place values above the yellow cells. The notes work out 14 = 8 + 4 + 2.</figcaption>
+    <figcaption>The notes' place-value table, for one byte. A yellow cell is a bit set to 1, and the number is the sum of the place values above the yellow cells. It opens on the notes' example, 14 = 8 + 4 + 2. Tap a bit to flip it.</figcaption>
   </figure>
   <div class="eq">\[ 14 = 0\cdot 2^7 + 0\cdot 2^6 + 0\cdot 2^5 + 0\cdot 2^4 + 1\cdot 2^3 + 1\cdot 2^2 + 1\cdot 2^1 + 0\cdot 2^0 \]</div>
   <p>The natural idea is then to use consecutive slots of the RAM, one byte per number. But, as the opening figure shows, consecutive bytes alone don't answer two questions: where does the sequence start, and where does it end?</p>
@@ -206,9 +215,9 @@ Out[5]: numpy.int64</pre>
   <p>Why does the header need the type? Because the type fixes how many bytes each element takes: in a <code>uint8</code> array each element takes 1 byte, in a <code>uint32</code> array 4 bytes. The same bits read with a different type give different numbers.</p>
   <figure>
     <div class="w" id="c2hdr"></div>
-    <figcaption>The variable <code>a</code> (pink) points to the header (orange), followed by the data. The four data bytes are identical in the two panels. In the first, the header says uint8 and length 4, so the CPU reads four numbers of one byte each. In the second, it says uint32 and length 1, so it reads the same bytes as a single 4-byte number. Each cell shows one byte as its value from 0 to 255.</figcaption>
+    <figcaption>The variable <code>a</code> (pink) points to the header (orange), followed by the data. The four bytes never change when you change the type in the header: what changes is how the CPU groups them. Tap a byte to add 1 to it and see how much its number grows.</figcaption>
   </figure>
-  <p>The second panel is added on this page; the notes only state that a uint32 element takes 4 bytes. Its number assumes the byte order of common PCs, called little endian: the first byte is the least significant, so the value is 2 + 14 · 256 + 3 · 256² + 8 · 256³ = 134,417,922.</p>
+  <p>The types uint16 and uint32 are added on this page; the notes only state that a uint32 element takes 4 bytes. With uint32 the four bytes become one number, which assumes the byte order of common PCs, called little endian: the first byte is the least significant, so the value is 2 + 14 · 256 + 3 · 256² + 8 · 256³ = 134,417,922.</p>
   <p><strong>Homogeneous entries, plus the length and the type in the header: now the CPU knows how to read the content.</strong> As a consequence (spelled out here, not in the notes), element number <em>i</em> starts exactly <em>i</em> times the element size after the start of the data, so the CPU can compute where it is instead of searching for it.</p>
 </div></section>
 
@@ -219,7 +228,7 @@ Out[5]: numpy.int64</pre>
   <p>Python's solution adds a layer: a list is an array of pointers, 64 bits each, and every pointer leads to an object stored elsewhere, with its own small header saying what it is (an <code>int</code>, a <code>str</code>, and so on).</p>
   <figure>
     <div class="w" id="c2list"></div>
-    <figcaption>Replacing 3 with 3**100, redrawn from the notes. In the first panel, the compact layout: the new value needs 20 bytes, so 8 and every later entry must shift right (red). In the second, Python's list: an array of pointers (pink), each leading to an object with its own type. The new value is written somewhere else and only one pointer changes; the old object (faded) is no longer reached.</figcaption>
+    <figcaption>The notes' example of replacing an element with <code>3**100</code>, on a list of eight. In the compact layout the new value needs 20 bytes, so every later entry must shift right (red). In Python's list only one pointer changes: the new object is written somewhere else, and the old one (faded) is no longer reached. The four extra numbers were added on this page. Widths are not to scale.</figcaption>
   </figure>
   <p>The price: <strong>fetching an element of a list takes two jumps</strong>, one to the array of pointers and one to the object, while assignment becomes O(1): write the new content somewhere else and update the pointer. The type travels with each object, so any mix of types is allowed.</p>
   <p>The notes end with a last argument for fixed types. In int64 + float64, as in 1 + 2.5, the CPU must first convert the integer to a float; in 1.0 + 2.5 it adds directly. Same result, but not the same operation. When every element has the same type, the operation is known once for all of them.</p>
@@ -237,7 +246,7 @@ Out[5]: numpy.int64</pre>
   <p><strong>Row-major order</strong> goes row by row: the whole first row, then the second. C, C++ and Python (numpy's default) use it. <strong>Column-major order</strong> goes column by column, as in Fortran, MATLAB and Julia. One is the other applied to the transposed matrix (rows and columns swapped).</p>
   <figure>
     <div class="w" id="c2order"></div>
-    <figcaption>The same matrix flattened in the two orders. The path through the matrix shows the order in which the values are written; the strip below is the resulting data block, with the position of each value counted from 0. In row-major order, element (i, j) of a matrix with 3 columns sits at position 3i + j.</figcaption>
+    <figcaption>The same matrix flattened in the two orders. Under each data block, the positions counted from 0. In row-major order, element (i, j) of a matrix with 3 columns sits at position 3i + j; in column-major order, with 2 rows, at 2j + i. Tap an entry, in the matrix or in a block.</figcaption>
   </figure>
   <div class="quiz inq" data-quiz="2c"></div>
 </div></section>
@@ -257,7 +266,7 @@ s_list = sum(l)
 s_array = a.sum()</pre>
   <figure>
     <div class="w" id="c2time"></div>
-    <figcaption>The demo's four timings with n = 1,000,000, measured for this page by running the course script seven times on one machine (Python 3.13, numpy 2.5) and taking the median. Each panel has its own time axis. Your own numbers will differ (a second run, on another occasion, gave 66, 5.1, 6.2 and 1.1 ms); the ratio between the bars is what matters.</figcaption>
+    <figcaption>First your guess, then the measurement. The demo's four timings with n = 1,000,000, measured for this page by running the course script seven times on one machine (Python 3.13, numpy 2.5) and taking the median. Each panel has its own time axis. Your own numbers will differ, and so will the ratios: a second run, on another occasion, gave 66, 5.1, 6.2 and 1.1 ms, about 13 and 6 times.</figcaption>
   </figure>
 </div></section>
 
@@ -275,7 +284,7 @@ s_array = a.sum()</pre>
   <p>The <code>axis</code> argument is the one that needs a picture.</p>
   <figure>
     <div class="w" id="c2axis"></div>
-    <figcaption>The slides' example <code>a = np.array([[1,2],[3,4]])</code>. In the first panel <code>a.sum()</code> adds everything, 10. In the second <code>a.sum(axis=0)</code> adds along axis 0, down each column, so axis 0 disappears: [4, 6]. In the third <code>a.sum(axis=1)</code> adds along each row: [3, 7].</figcaption>
+    <figcaption>It opens with the slides' example <code>a = np.array([[1,2],[3,4]])</code> summed along axis 0. The arrows show the direction of the sum: the axis you name is the one that disappears from the shape. Add columns to tell the two axes apart.</figcaption>
   </figure>
   <p>The lecture also showed an example of overflow in the console. The plan does not record which; one you can try is an array of type <code>np.uint8</code> pushed past 255.</p>
   <div class="quiz inq" data-quiz="2d"></div>
@@ -293,7 +302,7 @@ plt.clf()
 plt.plot(xs, ys, color="red")</pre>
   <figure>
     <div class="w" id="c2arc"></div>
-    <figcaption>The quarter circle drawn as in the script, with 5 angles in the first panel and 100 (the script's choice) in the second. <code>plt.plot</code> joins consecutive points with straight segments: with few angles you see the polygon, with 100 it looks round. The script draws the curve in red; here it is yellow, the colour of π on this page.</figcaption>
+    <figcaption>The quarter circle drawn as in the script, which uses 100 points. <code>plt.plot</code> joins consecutive points with straight segments: with few angles you see the polygon, with many it looks round. The script draws the curve in red; here it is yellow, the colour of π on this page. The comparison of the lengths was added here.</figcaption>
   </figure>
   <p>Notice that <code>np.cos(theta)</code> computes 100 cosines in one call: the function is applied to every element. Lesson 3 turns that habit into a rule.</p>
 </div></section>
@@ -321,7 +330,7 @@ plt.plot(xs, ys, color="red")</pre>
   <p>Lesson 2 ended with the quarter circle drawn from 100 equally spaced angles, and with the plan: throw random points into the unit square and count how many fall inside the quarter circle. That method is called <strong>Monte Carlo</strong>: estimating a quantity by drawing many random samples. Here is the experiment.</p>
   <figure>
     <div class="w" id="c3mc"></div>
-    <figcaption>Points drawn uniformly in the unit square, the same random sequence at every visit (simulated in your browser). A point is blue if x² + y² ≤ 1, so it lies inside the quarter circle (yellow), and grey otherwise. Drag the slider to change the number of points n: the estimate below the drawing wanders for small n and settles near π as n grows.</figcaption>
+    <figcaption>Points drawn uniformly in the unit square (simulated in your browser). A point is blue if x² + y² ≤ 1, so it lies inside the quarter circle (yellow), and grey otherwise. The curve below follows the estimate while the points fall: it wanders for small n and settles near π as n grows. Add points, then start a new sample: the path changes, the destination does not.</figcaption>
   </figure>
   <p>A uniform point lands inside with probability equal to the area of the quarter circle, π/4, divided by the area of the square, 1. So the fraction of points inside estimates π/4, and four times that fraction estimates π:</p>
   <div class="eq">\[ \piest = 4\,\frac{\Nin}{\Npts} \]</div>
@@ -345,7 +354,7 @@ print(f"estimated pi = {4 * ninside / n_mc} real pi = {np.pi}")</pre>
   <p>Read the third line from the inside. <code>pxs**2</code> squares every element. The <code>+</code> adds the two arrays element by element. <code>&lt;= 1</code> compares every element with 1 and returns an array of booleans. <code>np.sum</code> adds the booleans, where True counts as 1 and False as 0, so it counts the points inside.</p>
   <figure>
     <div class="w" id="c3mask"></div>
-    <figcaption>The vectorized line on eight points, one per column. Each row is one intermediate array; the last two lines are the count and the estimate. Eight points are far too few for a good estimate: the point here is the mechanism, not the value. The eight coordinates are made up for this page.</figcaption>
+    <figcaption>The vectorized line on eight points. Drag a point in the square: its column changes in every intermediate array, down to the count and the estimate. Eight points are far too few for a good estimate: what matters here is the mechanism. The coordinates are made up for this page.</figcaption>
   </figure>
   <div class="quiz inq" data-quiz="3a"></div>
 </div></section>
@@ -356,7 +365,7 @@ print(f"estimated pi = {4 * ninside / n_mc} real pi = {np.pi}")</pre>
   <p>Take two arrays <code>a</code> and <code>b</code> of the same shape. <code>a + b</code> gives the element-wise sum: not what happens with Python lists, where <code>+</code> concatenates. <code>a * b</code> gives the element-wise product, which is <em>not</em> the matrix product of linear algebra (unlike MATLAB). The same holds for every operator, such as <code>a**b</code>, and for numpy's versions of <code>sin</code>, <code>log</code>, <code>exp</code>: they return an array of the same shape, with the function applied to each element.</p>
   <figure>
     <div class="w" id="c3same"></div>
-    <figcaption>The slides' two basic examples. In the first panel two arrays of shape (2, 3) are multiplied cell by cell: each pink result is the product of the two numbers in the same position. In the second, <code>np.log2</code> is applied to each cell separately. The function <code>math.log2</code> from the standard library would refuse an array.</figcaption>
+    <figcaption>The slides' two arrays of shape (2, 3), combined cell by cell. Change the operator and tap a result to see the two numbers it comes from. Functions behave the same way: <code>np.log2(a)</code> is applied to each cell separately, while <code>math.log2</code> from the standard library would refuse an array.</figcaption>
   </figure>
 <pre class="code">In [2]: a = np.linspace(1.0, 2.0, 6)    # [1. , 1.2, 1.4, 1.6, 1.8, 2. ]
 In [4]: b = np.ones(6)
@@ -378,7 +387,7 @@ Out[11]: False</pre>
   <p>With a 2-d array of shape (<em>n</em>, <em>p</em>) and a 1-d array of shape (<em>p</em>,), the 1-d array is expanded into a 2-d array with identical rows. A shape (3,) is equivalent to (1, 3), or (1, 1, 3), and so on. A column of shape (2, 1) is expanded along the other direction, so (2, 1) and (1, 3) together become (2, 3).</p>
   <figure>
     <div class="w" id="c3bc"></div>
-    <figcaption>The slides' three cases, one per row, all with the same <code>a</code>. Solid cells are the data actually stored; dashed grey cells are the copies broadcasting pretends to make, so that both operands have shape (2, 3). In the third row both operands are expanded. The expansion is never actually performed: numpy works as if it were, without wasting time or memory.</figcaption>
+    <figcaption>The slides' three cases. Solid cells are the data actually stored; dashed grey cells are the copies broadcasting pretends to make, so that both operands have shape (2, 3). In <code>c * b</code> both operands are expanded. The expansion is never actually performed: numpy works as if it were, without wasting time or memory.</figcaption>
   </figure>
 <pre class="code">In [3]: a = np.array([[3,4,0],[1,2,2]])
 In [4]: b = np.array([2,4,0])
@@ -390,7 +399,7 @@ Out[5]: array([[ 6, 16,  0],
   <p class="stmt"><strong>Broadcasting rules.</strong> First, arrays with fewer dimensions are padded with extra dimensions of size 1 at the beginning, until all have the same number of dimensions. Second, along each axis take the largest size <em>n</em>: every array must have either size <em>n</em> or size 1 there, and a size 1 is repeated <em>n</em> times. Third, the operation is applied element-wise.</p>
   <figure>
     <div class="w" id="c3rules"></div>
-    <figcaption>The rules applied to two pairs of shapes, aligned on the right. In the first panel, the slides' example: (2, 4) is padded to (1, 2, 4) (orange), then each size 1 is stretched to the largest size on its axis (teal), giving (3, 2, 4). In the second panel, a pair added on this page: on the last axis the sizes are 3 and 2, neither is 1, and numpy raises an error.</figcaption>
+    <figcaption>Two shapes, aligned on the right. A missing axis counts as a 1 (orange), and each size 1 is stretched to the largest size on its axis (teal). Tap a size to change it. The slides' example is (3, 2, 1) with (2, 4): <code>b</code> is padded to (1, 2, 4), and the result is (3, 2, 4). The pair it opens on was added on this page.</figcaption>
   </figure>
   <p><strong>Broadcasting never copies data: it lines the shapes up from the right and stretches the sizes equal to 1.</strong> The same idea works in assignment. <code>a[:,:] = 2.0</code> sets every element, like <code>fill</code>; <code>a[0:2, 0:3] = [1,2,3]</code> writes the row <code>[1,2,3]</code> into both rows of a 2 × 3 block. You can even operate with an array and a list: the list is treated as a 1-d array.</p>
   <div class="quiz inq" data-quiz="3c"></div>
@@ -416,6 +425,10 @@ ninside = ((ps**2).sum(axis=0) &lt;= 1).sum()     # squared length of each point
 <section><div class="col">
   <h2>Picking pieces: four ways to index</h2>
   <p>An ndarray can be indexed with the same syntax as Python lists. You can use slices, such as <code>0:5:2</code> or just <code>:</code>, and negative indices that count from the end, along each dimension: if <code>a</code> is 2-d, <code>a[0, 0:5]</code> gives row 0 and columns 0 to 4, and <code>a[1:3, :]</code> gives the sub-matrix of rows 1 and 2 with all columns.</p>
+  <figure>
+    <div class="w" id="c3idx"></div>
+    <figcaption>The array <code>a = [6, 2, 8, 1, 7, 3]</code> of the slides and a slice <code>start:stop:step</code>. The stop is excluded, and a negative step walks backwards. Here you always set all three numbers. In Python you can leave some out: with a positive step, a missing start means "from the beginning" and a missing stop "to the end"; with a negative step the two swap.</figcaption>
+  </figure>
   <p>Two more ways are not available for lists. Take <code>a = np.array([6, 2, 8, 1, 7, 3])</code>. Indexing with a <strong>list</strong> of positions, <code>a[[0, 2, 3]]</code>, gives <code>[6, 8, 1]</code>. Indexing with a <strong>boolean mask</strong>, one True or False per element, picks the elements marked True: <code>a[np.array([1,0,1,1,0,0], dtype=bool)]</code> gives the same <code>[6, 8, 1]</code>. You can mix any method along any dimension, as in <code>a[1:3, [2,4,5]]</code>.</p>
   <p>A note on the source: the slide's mask is <code>[1,0,1,1,0,0,0]</code>, with seven entries for a six-element array. Real numpy refuses it with an IndexError: a boolean mask must have exactly as many entries as the axis it indexes. The six-entry mask above is the corrected version.</p>
   <p>The four kinds of index do not behave the same way when you write into the result. That difference is the most important point of the lecture.</p>
@@ -426,7 +439,7 @@ ninside = ((ps**2).sum(axis=0) &lt;= 1).sum()     # squared length of each point
   <p>When you index with slices, what you get is a <span class="k-teal">view</span>: an ndarray that shares the same data as the original. In the language of lesson 2 (a picture added here): a view is a new header that points into the same block of data, possibly reading it in strides, for example every second element; the slides note that different ndarrays can share data, or just part of it. Writing into a view writes into the original.</p>
   <figure>
     <div class="w" id="c3view"></div>
-    <figcaption>Three ways to take the elements 0, 2 and 4 of <code>a = np.arange(5)</code>, followed by the same write <code>b[1] = 999</code>. In the first panel <code>b</code> is a view: its cells are windows onto the data of <code>a</code> (teal lines), so <code>a[2]</code> changes. In the second and third, indexing with a list or with a mask builds a new, independent array, and <code>a</code> is untouched (<code>%</code> is the remainder, so <code>a % 2 == 0</code> marks the even numbers). The first panel is the slides' example.</figcaption>
+    <figcaption>Three ways to take the elements 0, 2 and 4 of <code>a = np.arange(5)</code>. With a slice, <code>b</code> is a view: its cells are windows onto the data of <code>a</code> (teal lines). With a list or a mask, numpy builds a new, independent array (% is the remainder, so <code>a % 2 == 0</code> marks the even numbers). The slice with <code>b[1] = 999</code> is the slides' example.</figcaption>
   </figure>
 <pre class="code">In [4]: b = a[0:5:2]           # view of a, every other element
 In [6]: b[1] = 999             # this changes both a and b!
@@ -507,9 +520,9 @@ Out[10]: True</pre>
   <p>Lessons 1 to 3 built the numpy toolbox. From here on, the course uses it for its main thread: optimization, finding the best option among very many. The slides open with a small world of 13 options, each with a cost, where some options are "close" to each other.</p>
   <figure>
     <div class="w" id="c4walk"></div>
-    <figcaption>The slides' example, redrawn with the same costs. Each circle is a configuration with its cost (yellow); a line joins two configurations that are neighbours. A greedy search starts at 12 and tries neighbours one at a time, moving only if the cost does not increase: green arrows are accepted moves, red ones rejected, numbered in order. It stops at 6, a local minimum (purple), although the best configuration, 9 (pink), is only two steps away.</figcaption>
+    <figcaption>The slides' example, redrawn with the same costs. Each circle is a configuration with its cost (yellow); a line joins two neighbours. A greedy search moves to a neighbour only if the cost does not increase. In the slides it starts at 12, moves to 10, tries 5 (rejected), moves to 6 and stops there, a local minimum (purple), although the best configuration, 9 (pink), is only two steps away. Here you play its part: each proposal is a neighbour drawn at random.</figcaption>
   </figure>
-  <p>The search never made a bad decision: every step it took went downhill. Yet it ended at 0.5 instead of 0.2. This lesson explains why, and what can be done about it.</p>
+  <p>The search never made a bad decision: every step it took went downhill. Yet in the slides it ended at 0.5 instead of 0.2, and here you may have ended there too. This lesson explains why, and what can be done about it.</p>
 </div></section>
 
 <section><div class="col">
@@ -521,7 +534,7 @@ Out[10]: True</pre>
   <p>Things get interesting when \(X\) is very large. Its elements are usually made of pieces: a path is made of edges, and the number of paths grows exponentially with the size of the graph. Another simple case is the set of binary strings of length \(n\), a sequence of \(n\) true or false decisions, which has \(2^n\) elements.</p>
   <figure>
     <div class="w" id="c4grow"></div>
-    <figcaption>How long checking all \(2^n\) binary strings would take at a billion strings per second, on a logarithmic time axis: each step up is ten times longer. The speed is an assumption made on this page, but changing it only shifts every bar by the same factor.</figcaption>
+    <figcaption>How long checking all \(2^n\) binary strings would take, on a logarithmic time line. The speed is an assumption: a billion strings per second to begin with. Change it and see how little it helps.</figcaption>
   </figure>
   <p><strong>Checking every configuration often scales like O(2<sup>n</sup>): adding one piece doubles the work.</strong> Exhaustive search is out of the question; something smarter is needed.</p>
   <div class="quiz inq" data-quiz="4a"></div>
@@ -532,7 +545,7 @@ Out[10]: True</pre>
   <p>Suppose you have a notion of <strong>neighbourhood</strong> in \(X\): given two configurations, you can tell whether they are "close". In the graph example, two paths from A to B are neighbours if they differ only by one intermediate node. In the binary string example, two strings are neighbours if they differ in one bit.</p>
   <figure>
     <div class="w" id="c4cube"></div>
-    <figcaption>The eight binary strings of length 3, with a line between any two that differ in one bit. Every string has exactly three neighbours; those of 010 are highlighted, with the flipped bit in pink. Drawn on this page to illustrate the slides' definition.</figcaption>
+    <figcaption>The eight binary strings of length 3, with a line between any two that differ in one bit. Every string has exactly three neighbours, with the flipped bit in pink. Tap one to move there. Drawn on this page to illustrate the slides' definition.</figcaption>
   </figure>
   <p>A greedy approach then goes like this. Pick an initial guess \(x_0\), maybe at random. At every time step, pick a neighbour \(y\) of the current \(x_t\), maybe at random. If \(c(y) \le c(x_t)\), move there: \(x_{t+1} = y\); otherwise stay: \(x_{t+1} = x_t\). Keep going until you reach an \(x\) whose neighbours are all worse.</p>
   <p class="stmt"><strong>Local minimum.</strong> A configuration whose neighbours all have a higher cost. The configuration with the lowest cost of all is the <strong>global minimum</strong>.</p>
@@ -544,7 +557,7 @@ Out[10]: True</pre>
         if cost(y) &lt;= cost(x):     # accept it if it does not worsen the cost
             x = y
     return x</pre>
-  <p>In the opening graph, 6 and 4 are local minima and 9 is the global minimum. From 10 the search could have gone to 9, but the neighbour it drew at random was 6, which was also downhill. Once at 6, every neighbour is worse, and greedy is stuck. <strong>A greedy approach is quick and relatively easy to implement, and it often gives very poor results.</strong></p>
+  <p>In the opening graph, 6 and 4 are local minima and 9 is the global minimum. In the slides' run, from 10 the search could have gone to 9, but the neighbour it drew at random was 6, which was also downhill. Once at 6, every neighbour is worse, and greedy is stuck. <strong>A greedy approach is quick and relatively easy to implement, and it often gives very poor results.</strong></p>
   <div class="quiz inq" data-quiz="4b"></div>
 </div></section>
 
@@ -553,7 +566,7 @@ Out[10]: True</pre>
   <p>The slides suggest one easy fix: <strong>multiple attempts</strong>, or restarts. Run greedy many times from different random starting points and keep the best result. In the opening graph, where greedy ends depends on the start and on the luck of the draws, and some starts can never reach 9.</p>
   <figure>
     <div class="w" id="c4restart"></div>
-    <figcaption>Computed exactly on the slides' graph, assuming each proposal picks a neighbour uniformly at random. In the first drawing each configuration shows the probability that greedy started there ends at the global minimum 9: the deeper the pink, the higher. In the second, the probability that at least one of k restarts, each from a random configuration, finds 9. The calculation is added on this page.</figcaption>
+    <figcaption>Computed exactly on the slides' graph, assuming each proposal picks a neighbour uniformly at random. In the first drawing each configuration shows the probability that greedy started there ends at the global minimum 9: the deeper the pink, the higher. In the second, the probability that at least one of k restarts, each from a random configuration, finds 9. The calculation is added on this page. The last part runs real restarts, with random numbers that change at every visit.</figcaption>
   </figure>
   <p>From 1, 4, 6 or 8 the answer is never; from 13 it is certain. Averaged over the 13 starts, one run succeeds with probability 5/13, about 38%, and \(k\) independent runs fail together with probability \((8/13)^k\). Ten restarts already give 99%. A comment added here: on real problems the number of local minima typically grows with the size, and restarts become a lottery with very long odds.</p>
   <p>The slides' second idea is the deeper one: <strong>things might need to get worse before they get better</strong>. To go from 6 to 9 you must first accept a step uphill, to 5 or 10; from the other local minimum, 4, the way to 9 passes through 7, uphill again. Greedy never does. The course will build a method that sometimes does, simulated annealing.</p>
@@ -565,7 +578,7 @@ Out[10]: True</pre>
   <p>Why not just compute the new cost and compare it with the old? You can, but it is often much more efficient to compute only the difference. In the path example, change one intermediate node of a route from A to B.</p>
   <figure>
     <div class="w" id="c4delta"></div>
-    <figcaption>The slides' example of a local move: the route A → … → X → Y → Z → … → B becomes A → … → X → W → Z → … → B. Only four pieces are involved: the two removed (red) and the two added (teal). Everything else, however long, cancels out in the difference.</figcaption>
+    <figcaption>The slides' example of a local move: the route A → … → X → Y → Z → … → B becomes A → … → X → W → Z → … → B. Only four pieces are involved: the two removed (red) and the two added (teal). Everything else, however long, cancels out in the difference. The two bars were added on this page.</figcaption>
   </figure>
   <p>Removing an intermediate node, or adding one, works the same way. In general you want a local move to cost O(1) to evaluate: a constant amount of work, however large the configuration. The lecture implements exactly this in lesson 5.</p>
 </div></section>
@@ -576,7 +589,7 @@ Out[10]: True</pre>
   <p>Then you can build a solution one piece at a time, each time taking the option with the lowest cost so far: <strong>partial buildup</strong>. In the graph, take the shortest edge out of A, then the shortest out of the next node (without going back), and so on, hoping to reach B. With strings, choose the first bit; say 0 is better. Then choose between 00 and 01; say 01. Then between 010 and 011, and so on.</p>
   <figure>
     <div class="w" id="c4layer"></div>
-    <figcaption>The slides' left-to-right example, redrawn with the same edge costs (yellow): one whole path from a start node on the left to a finish node on the right is a configuration. In the first panel partial buildup takes the cheapest available edge at every step (orange), starting with the 0.3. In the second, the optimal path (blue). Both totals are computed from the edges.</figcaption>
+    <figcaption>The slides' left-to-right example, redrawn with the same edge costs (yellow): one whole path from a start node on the left to a finish node on the right is a configuration. Build your own path one node at a time, then let partial buildup play: it takes the cheapest available edge at every step, starting with the 0.3.</figcaption>
   </figure>
   <p>The cheap first step leads into an expensive neighbourhood: 0.3 + 0.8 + 0.3 + 1.2 = 2.6, against 0.5 + 0.3 + 0.5 + 0.3 = 1.6 for the best path. Same verdict as before: very quick, usually easy to implement, often very poor results.</p>
   <div class="quiz inq" data-quiz="4c"></div>
@@ -631,6 +644,10 @@ Out[10]: True</pre>
     <tr><td class="n">200 (the lecture's run)</td><td class="n">about 2 · 10<sup>372</sup></td></tr>
   </tbody></table></div>
   <p>The slides also show a map of a large TSP instance over the United States, a picture not reproduced here. The table makes the same point: checking every route is hopeless already for a few dozen cities.</p>
+  <figure>
+    <div class="w" id="c5tour"></div>
+    <figcaption>A TSP with 9 cities, few enough to check all 20,160 routes in your browser and know the shortest one. Tap the cities in the order you want to visit them. Cities generated on this page.</figcaption>
+  </figure>
   <div class="quiz inq" data-quiz="5a"></div>
 </div></section>
 
@@ -640,7 +657,7 @@ Out[10]: True</pre>
   <p>The second is random-search greedy, the one the lectures implement. It needs two decisions. How do you represent a route? A permutation of the cities' indices works fine. When are two routes neighbours? There are several possibilities; the course uses the <strong>swap-paths</strong> rule: from any route, pick two edges i → j and l → k and swap them to i → l and j → k.</p>
   <figure>
     <div class="w" id="c5nn"></div>
-    <figcaption>The 40 cities of the opening, solved twice. In the first panel the nearest neighbour heuristic, starting from city 0 (ringed): it is fine at the beginning, but the last cities are left scattered and must be fetched with long edges. In the second the final route of the random-search greedy run of the opening. Both computed in your browser; the comparison is added on this page.</figcaption>
+    <figcaption>The 40 cities of the opening, solved twice. With the nearest neighbour heuristic the route is fine at the beginning, but the last cities are left scattered and must be fetched with long edges: tap a city to start from there. The other route is the final one of the random-search greedy run of the opening. Both computed in your browser; the comparison is added on this page.</figcaption>
   </figure>
 </div></section>
 
@@ -660,7 +677,7 @@ def init_config(cities):
   <p>A route is an array that lists the cities in the order they are visited. The <em>e</em>-th edge joins <code>route[e]</code> and <code>route[e+1]</code>, and the last one, edge \(n-1\), joins the last city back to the first. A single formula covers both cases with the modulus: edge <em>e</em> joins <code>route[e]</code> and <code>route[(e+1) % n]</code>, because \((n-1+1) \bmod n = 0\).</p>
   <figure>
     <div class="w" id="c5perm"></div>
-    <figcaption>A route through 6 cities, <code>route = [3, 0, 4, 1, 5, 2]</code>. The top row is the array with its positions; on the map each edge is labelled with its index <em>e</em>. Edge 5, from <code>route[5]</code> = 2 back to <code>route[0]</code> = 3, is the comeback edge (dashed), the one that needs the modulus. Example added on this page.</figcaption>
+    <figcaption>A route through 6 cities, <code>route = [3, 0, 4, 1, 5, 2]</code>. The array lists the cities in the order of the visit; on the map each edge carries its index e. Edge 5 goes from <code>route[5]</code> back to <code>route[0]</code>: it is the comeback edge (dashed), the one that needs the modulus. Example added on this page.</figcaption>
   </figure>
   <p>The <code>display</code> function needs the coordinates in route order: <code>x[route[0]], x[route[1]], …</code>, which is exactly <code>x[route]</code>, indexing with an array as in lesson 3. The comeback edge is drawn separately at first; the task left in the code, solved in <code>09_TSP.py</code>, uses the modulus to draw everything in one call: <code>plt.plot(x[route[np.arange(n+1) % n]], y[route[np.arange(n+1) % n]])</code>. The index array is 0, 1, …, n−1, 0.</p>
   <div class="quiz inq" data-quiz="5b"></div>
@@ -671,7 +688,7 @@ def init_config(cities):
   <p>Picking edges i → j and l → k and reconnecting them as i → l and j → k has a side effect, noted on the slide: the piece of route from j to l gets reversed. In the array, that piece is a contiguous block, so the move is a reversed slice.</p>
   <figure>
     <div class="w" id="c5swap"></div>
-    <figcaption>The slides' swap-paths move, redrawn on a small route with a crossing. The move is the pair of edge indices (e1, e2) = (1, 5). The two old edges (red) are replaced by the two new ones (teal); the cities between them (orange in the array) are visited in reverse order. Only these 4 edges enter the delta-cost. Example added on this page.</figcaption>
+    <figcaption>The slides' swap-paths move, to play by hand. It opens with (e1, e2) = (1, 5) selected: the two old edges (red) would be replaced by the two new ones (teal), and the cities between them (orange in the array) visited in reverse order. Only these 4 edges enter the delta-cost Δc, new minus old. Like greedy, the figure accepts a move only if Δc is not positive. Example added on this page.</figcaption>
   </figure>
 <pre class="code">new_route = route.copy()
 new_route[e1+1:e2+1] = new_route[e2:e1:-1]   # reverse the block between the two edges</pre>
@@ -712,7 +729,7 @@ self.dist = np.sqrt((xT - x)**2 + (yT - y)**2)   # (n,1) with (n,) broadcasts to
   <p>(The commented final copy writes <code>x - xT</code>: the sign of each difference flips, the squares do not.)</p>
   <figure>
     <div class="w" id="c5dist"></div>
-    <figcaption>Eight random cities (first panel) and their distance matrix (second panel), built exactly like <code>self.dist</code>: row i, column j holds the distance between city i and city j. Brighter means farther. The matrix mirrors itself across the diagonal of zeros, since d<sub>ij</sub> = d<sub>ji</sub>. Cities generated on this page.</figcaption>
+    <figcaption>Eight random cities and their distance matrix, built exactly like <code>self.dist</code>: row i, column j holds the distance between city i and city j. Brighter means farther. The matrix mirrors itself across the diagonal of zeros, since d<sub>ij</sub> = d<sub>ji</sub>. Values shown without the leading 0; cities generated on this page.</figcaption>
   </figure>
   <p>With the matrix, <code>self.dist(city1, city2)</code> becomes the lookup <code>self.dist[city1, city2]</code>: the lecture calls this "using the memory to speed up even further".</p>
 </div></section>
@@ -734,7 +751,7 @@ for i in range(restarts):
         best_c, best_x = c, x</pre>
   <figure>
     <div class="w" id="c5restart"></div>
-    <figcaption>The second course script re-run in your browser on its own random cities: 100 cities, 30 restarts of 50,000 iterations each. The first panel is the best final route; the second shows the final cost of every restart, sorted, with the best one in pink. No two restarts end at the same route: each stops at its own local minimum (one of the 30, re-checked, still had an improving move left after 50,000 iterations).</figcaption>
+    <figcaption>The second course script, run in your browser on its own random cities: 100 cities, 50,000 iterations per restart. The course uses 30 restarts; here you run them one at a time. Each stops at a different route, its own local minimum (or very close to one). The orange line is the best cost so far: it can only go down, and it goes down less and less often.</figcaption>
   </figure>
   <p>One detail in the lecture's version 2: the function ends with <code>return x</code>, the last restart's route, rather than the best one, <code>best_x</code>. The later versions return the best object, as they should.</p>
 </div></section>
@@ -762,6 +779,11 @@ for i in range(restarts):
   <p>Lesson 5 ended with a working greedy for the TSP, but written as loose functions: <code>greedy(cities, ...)</code> calls <code>init_config(cities)</code>, <code>cost(cities, route)</code>, <code>propose_move(route)</code>. Look at what the main loop needs to know. Nothing in it is about cities: it proposes, measures, accepts. The lectures' next step is to make that explicit, so that the same <code>greedy</code> can solve any problem.</p>
   <h2>Disentangling the problem from the optimizer</h2>
   <p>The refactored code (version 3) puts everything that is specific to the TSP inside a class, <code>TSP</code>, as <strong>methods</strong>: functions that belong to an object and receive it as their first argument, <code>self</code>. The optimizer receives an object <code>probl</code> and only calls its methods. Any class that provides the same methods can be optimized by the same code. The list of methods is the <strong>interface</strong> between the two.</p>
+  <p>Where does each piece of the work belong?</p>
+  <figure>
+    <div class="w" id="c6chi"></div>
+    <figcaption>Eight jobs from the greedy solver of lesson 5. Decide who has to know how to do each one. Added on this page.</figcaption>
+  </figure>
   <p>The final version of the interface, as written at the top of <code>Greedy.py</code>, has seven methods.</p>
   <div class="scroll"><table><thead><tr><th>Method</th><th>What it does</th><th>Cost for the TSP (estimated here)</th></tr></thead><tbody>
     <tr><td><code>init_config()</code></td><td>sets a random initial configuration inside the object</td><td>O(n)</td></tr>
@@ -810,7 +832,7 @@ for i in range(restarts):
   <p>Inside the methods the code often writes <code>route = self.route</code> to keep lines short. The commented version of the course warns about what that line means: <code>route</code> and <code>self.route</code> share the same data, but they are not the same variable.</p>
   <figure>
     <div class="w" id="c6alias"></div>
-    <figcaption>Drawn on this page: what a method sees after <code>route = self.route</code>: two names, one array (pink arrows). In the second panel, writing into the array through <code>route</code>, with a slice, changes what <code>self.route</code> sees too: this is what <code>accept_move</code> relies on. In the third, assigning a new array to the name <code>route</code> only moves that name; <code>self.route</code> keeps the old data.</figcaption>
+    <figcaption>Drawn on this page: what a method sees after <code>route = self.route</code>. Writing into the array through <code>route</code>, with a slice or an index, changes what <code>self.route</code> sees too: this is what <code>accept_move</code> relies on. Assigning a new array to the name <code>route</code> only moves that name; <code>self.route</code> keeps the old data. Run the statements in any order.</figcaption>
   </figure>
   <p>The same applies to the local copies of the coordinates, <code>x</code> next to <code>self.x</code>: as the comments of the constructor put it, writing <code>x = something</code> would not affect <code>self.x</code>. <strong>Writing into a shared array (<code>a[...] = ...</code>) changes it for everyone; assigning to a name (<code>a = ...</code>) changes only that name.</strong></p>
   <div class="quiz inq" data-quiz="6b"></div>
@@ -822,7 +844,7 @@ for i in range(restarts):
   <p>A <strong>shallow copy</strong>, <code>copy.copy(probl)</code>, makes a new object whose attributes are the same values as the old one's: for an attribute that is an array, the new object points to the same array. A <strong>deep copy</strong>, <code>copy.deepcopy(probl)</code> from the module <code>copy</code>, duplicates everything recursively, arrays included.</p>
   <figure>
     <div class="w" id="c6copy"></div>
-    <figcaption>Drawn on this page: three ways to save the best object, followed by the next restart, which calls <code>init_config()</code> and overwrites the current route in place. In the first panel there is only one object, so the saved route changes. In the second, the shallow copy is a new object, but its <code>route</code> attribute points to the same array, so the saved route changes too. Only the deep copy, in the third panel, keeps its own route (green).</figcaption>
+    <figcaption>Drawn on this page: three ways to save the best object, followed by the next restart, which calls <code>init_config()</code> and overwrites the current route in place. Try each of them: save, then restart. The routes are drawn at random.</figcaption>
   </figure>
   <p>That is why the course writes <code>return deepcopy(self)</code> in <code>copy</code>, with the comment that it "could be optimized (specialized for the problem)": a problem class could copy only the parts that change, here the route. The shallow copy fails precisely because the code changes arrays in place, the efficient choice of the previous section. The two decisions go together.</p>
   <div class="quiz inq" data-quiz="6c"></div>
@@ -837,12 +859,12 @@ if e1 &gt; e2: e1, e2 = e2, e1</pre>
   <p>Going around the ring of \(n\) edges, <code>e2</code> lands anywhere from 2 to \(n-2\) steps after <code>e1</code>: never on <code>e1</code> itself or on either of its two neighbours, the invalid cases, and on each valid edge with the same probability.</p>
   <figure>
     <div class="w" id="c6ring"></div>
-    <figcaption>The n = 10 edges of a route as a ring, with e1 = 8. The three red edges are the invalid partners: e1 itself and the two adjacent edges 7 and 9. Each of the seven teal edges is reached by exactly one value r of <code>np.random.randint(n-3)</code>, written next to its arrow: e2 = (8 + 2 + r) % 10. The modulus wraps 10 to 0. Drawn on this page.</figcaption>
+    <figcaption>The n = 10 edges of a route as a ring. The invalid partners of <code>e1</code> are <code>e1</code> itself and the two edges next to it (red). Each of the other seven is reached by exactly one value <code>r</code> of <code>np.random.randint(n-3)</code>, and the modulus takes care of the wrap. Drawn on this page.</figcaption>
   </figure>
   <p>Exercise 2 of the course, "The wrong move", warns that a shortcut can look right and still be wrong. To draw two different indices with <code>e1 &lt; e2</code>, its first method, like the lecture's code, redraws until the indices are acceptable and sorts them. (As printed on the sheet, that loop has lost its exit condition: without an <code>if ...: break</code> it would never stop. The official solution has <code>if i != j: break</code>.) A tempting alternative avoids the loop: <code>e1 = np.random.randint(n-1)</code>, then <code>e2 = np.random.randint(e1+1, n)</code>. Every pair it produces is valid, but not every pair is equally likely.</p>
   <figure>
     <div class="w" id="c6wrong"></div>
-    <figcaption>The exact probability of each pair (e1, e2) with n = 10, for the two methods of exercise 2: row e1, column e2, only e1 &lt; e2 possible. In the first panel, draw and reject: all 45 pairs have probability 1/45 ≈ 2.2%. In the second, the shortcut: e1 is uniform over 9 values, then e2 is uniform over what is left, so the pairs with a large e1 come out far more often. The exercise asks you to see this with a histogram; the exact values are computed here.</figcaption>
+    <figcaption>The two methods of exercise 2 with n = 10, tried for real: row e1, column e2, only e1 &lt; e2 possible. With draw and reject every one of the 45 pairs has probability 1/45 ≈ 2.2%. With the shortcut, e1 is uniform over 9 values, then e2 is uniform over what is left, so the pairs with a large e1 come out far more often: from 1.2% in row 0 to 11.1% for the pair (8, 9). The exercise asks you to see this with a histogram; the draws here change at every visit, the exact values are computed on this page.</figcaption>
   </figure>
   <p>For greedy the bias only makes some moves come up more often than others. For simulated annealing, the exercise adds, the second code is "definitely wrong": the method assumes the moves are proposed with the right probabilities (the detailed balance condition, which the course meets with Markov chains). The exercise's rule of thumb: <strong>keep extracting moves randomly with a flat measure, and reject the invalid ones, until you get a good one</strong>.</p>
   <p>Exercise 3 tries a different move for the TSP, swapping two cities along the route instead of crossing two edges (the sheet's "Call the indices 1 and j" means i and j). Its delta-cost is harder: more edges are involved, and the cases depend on whether the two cities are adjacent.</p>
@@ -854,7 +876,7 @@ if e1 &gt; e2: e1, e2 = e2, e1</pre>
   <p>The payoff of the interface is that a new problem needs only a new class. The exercise sheet's longest sequence uses <strong>Latin squares</strong>: an \(n \times n\) table in which every row and every column contains each number from 0 to \(n-1\) exactly once, like a Sudoku without the sub-squares. The configuration is the table; the cost counts the rows and columns that violate the rule, so the goal is cost 0.</p>
   <figure>
     <div class="w" id="c6latin"></div>
-    <figcaption>In the first panel, the exercise's example with n = 3: row 1 and columns 0 and 2 contain a repeated number (red), so the cost is 3. In the second, two rows of length 5 from exercise 6 under two cost functions: counting a row as simply wrong (1) or right (0), as in exercises 4 and 5, versus counting how many values are missing, n minus the number of distinct values, as in exercise 6.</figcaption>
+    <figcaption>First the exercise's example with n = 3: row 1 and columns 0 and 2 contain a repeated number (red), so the cost is 3. Tap a cell to change its number. Below, two rows of length 5 from exercise 6 under two cost functions: counting a row as simply wrong (1) or right (0), as in exercises 4 and 5, versus counting how many values are missing, n minus the number of distinct values, as in exercise 6.</figcaption>
   </figure>
   <p>Exercise 4 makes the obvious choices: a random table, and a move that changes one entry to a different value; the delta-cost only needs the affected row and column, checked with <code>np.unique</code>. It works for very small n, but at n = 15 it is very unlikely to succeed in any reasonable time.</p>
   <p>Exercise 5 shrinks the search space instead. Start from a table in which every column already contains 0 to n−1 in order (cost n: every row is wrong), and move only by swapping two entries of the same column, so the columns stay valid and only two rows change. Exercise 6 changes a single line, the cost of a row: from "wrong or right" to "how many values are missing". Now the solver can tell an almost-correct row from a hopeless one, and performance improves dramatically, especially at larger n.</p>

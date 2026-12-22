@@ -13,6 +13,10 @@
     <div class="w" id="ab4"></div>
     <figcaption>Sulla linea, i pagamenti in euro dei due titoli: l'azione \(\Lp\) dà 1 o 9 con probabilità un mezzo, l'obbligazione \(\Lq = [5]\) dà 5 con certezza. Sotto, come li ordinano tre persone con atteggiamenti diversi verso il rischio.</figcaption>
   </figure>
+  <figure>
+    <div class="w" id="tira4"></div>
+    <figcaption>Che cosa vuol dire «valore atteso 5» lo si capisce lanciando. La curva è la media di tutto ciò che l'azione ti ha pagato fino a quel lancio, la linea tratteggiata sono i 5 euro dell'obbligazione. I lanci sono casuali: cambiano a ogni visita.</figcaption>
+  </figure>
   <p>Ad Alice il rischio non piace, a Bianca piace, a Carlo non importa. Hanno davanti le stesse due lotterie, con lo stesso valore atteso, e le ordinano in tre modi diversi. La lezione serve a dare un nome preciso a queste tre persone, e poi a misurare <em>quanto</em> Alice è avversa al rischio.</p>
 </div></section>
 
@@ -58,11 +62,15 @@
   <p>Ma ha un difetto. Nella lezione 3 abbiamo visto che \(k\vv + h\), con \(k \gt 0\), rappresenta le stesse preferenze di \(\vv\): e la sua derivata seconda è \(k\vv''\), un numero diverso per la stessa persona. Dividendo per \(\vv'\) il fattore \(k\) si cancella. Cambiando segno, il numero è positivo per una \(\vv\) crescente e concava.</p>
   <p class="stmt">Il <strong>coefficiente di avversione assoluta al rischio di Arrow-Pratt</strong> in \(z\), per una \(\vv\) derivabile due volte, è \(r_A(z) = -\vv''(z)/\vv'(z)\).</p>
   <p>Per esempio, con \(\vv(z) = \ln z\) si ha \(\vv' = 1/z\) e \(\vv'' = -1/z^2\), quindi \(r_A(z) = 1/z\). Con \(\vv(z) = \sqrt z\) viene \(r_A(z) = 1/(2z)\): la metà, a ogni livello di ricchezza. Con \(\vv(z) = z\) viene zero.</p>
+  <figure>
+    <div class="w" id="curva4"></div>
+    <figcaption>Una famiglia di funzioni con \(r_A(z) = \rho/z\): il cursore decide quanto la curva si piega. La freccia arancione costruisce l'equivalente certo della lotteria «1 o 9 alla pari», come nella figura precedente. La famiglia l'ho aggiunta io: contiene come casi particolari le funzioni della lezione.</figcaption>
+  </figure>
   <p>Ora si possono confrontare due persone. Quando \(\vv_2\) è, senza ambiguità, più avversa al rischio di \(\vv_1\)? Tre definizioni plausibili: \(r_A(z,\vv_2) \ge r_A(z,\vv_1)\) per ogni \(z\); \(\vv_2\) è «più concava» di \(\vv_1\), cioè \(\vv_2(z) = \varphi(\vv_1(z))\) per una \(\varphi\) crescente e concava; \(\ceq(\Lp,\vv_2) \le \ceq(\Lp,\vv_1)\) per ogni lotteria.</p>
   <p class="stmt"><strong>Proposizione.</strong> Le tre definizioni di «più avversa al rischio» sono equivalenti.</p>
   <figure>
     <div class="w" id="ap4"></div>
-    <figcaption>Gli equivalenti certi della lotteria «1 o 9 alla pari» per quattro funzioni di Bernoulli, sulla linea del denaro. Più la funzione è concava, più l'equivalente certo si allontana dal valore atteso verso sinistra. Le funzioni \(\ln z\), \(z\) e \(z^2\) sono quelle delle slide; \(\sqrt z\) l'ho aggiunta per avere due avverse da confrontare.</figcaption>
+    <figcaption>Gli equivalenti certi della lotteria «1 o 9» per quattro persone, sulla linea del denaro. Più la funzione è concava, più l'equivalente certo si allontana dal valore atteso verso sinistra. Offri una somma sicura e guarda chi accetta; poi cambia la probabilità del premio da 9. Le funzioni \(\ln z\), \(z\) e \(z^2\) sono quelle delle slide; \(\sqrt z\), cioè Dino, l'ho aggiunta per avere due avverse da confrontare.</figcaption>
   </figure>
   <p>Le tre definizioni si vedono tutte nel confronto fra \(\ln z\) e \(\sqrt z\): \(1/z \ge 1/(2z)\); \(\ln z = 2\ln(\sqrt z)\), e \(\varphi(t) = 2\ln t\) è crescente e concava; e l'equivalente certo scende da 4 a 3.</p>
   <div class="quiz inq" data-quiz="4b"></div>
@@ -78,9 +86,13 @@
   <p>A prima vista il verso sembra sbagliato, ma \(\FF\) più bassa vuol dire meno probabilità sui premi piccoli. L'esempio delle slide: premi 1, 10 e 100 dollari, \(\Lp = (0;\ 0{,}5;\ 0{,}5)\) e \(\Lq = (0{,}1;\ 0{,}6;\ 0{,}3)\).</p>
   <figure>
     <div class="w" id="fosd4"></div>
-    <figcaption>A sinistra l'esempio delle slide: la funzione di ripartizione di \(\Lp\) non supera mai quella di \(\Lq\), quindi \(\Lp\) domina. A destra l'azione e l'obbligazione dell'apertura: le due curve si incrociano, e nessuna delle due domina. L'asse orizzontale è il premio (a sinistra in scala logaritmica), quello verticale la probabilità di ottenere al più quel premio. La figura delle slide mostra due curve lisce; qui ci sono i due esempi numerici.</figcaption>
+    <figcaption>Nel primo riquadro l'esempio delle slide: la funzione di ripartizione di \(\Lp\) non supera mai quella di \(\Lq\), quindi \(\Lp\) domina. Nel secondo l'azione e l'obbligazione dell'apertura: le due curve si incrociano, e nessuna delle due domina. L'asse orizzontale è il premio (nel primo in scala logaritmica), quello verticale la probabilità di ottenere al più quel premio. La figura delle slide mostra due curve lisce; qui ci sono i due esempi numerici.</figcaption>
   </figure>
   <p>Il secondo riquadro risponde a una domanda delle slide: la dominanza stocastica non è una relazione completa. <strong>Molte coppie di lotterie non sono confrontabili</strong>, ed è proprio lì che conta l'atteggiamento verso il rischio: Alice e Bianca possono essere in disaccordo sull'azione e l'obbligazione perché nessuna delle due domina. È invece transitiva: se \(\FF \le \GG\) e \(\GG \le H\) ovunque, allora \(\FF \le H\).</p>
+  <figure>
+    <div class="w" id="dom4"></div>
+    <figcaption>Gli stessi premi dell'esempio, 1, 10 e 100 dollari. La lotteria \(\Lq\) è quella delle slide, \(\Lp\) la costruisci tu spostando probabilità da un premio all'altro. Dove la curva \(\FF\) sale sopra \(\GG\) compare il rosso: finché ce n'è, \(\Lp\) non domina.</figcaption>
+  </figure>
   <div class="quiz inq" data-quiz="4c"></div>
 </div></section>
 

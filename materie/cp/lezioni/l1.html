@@ -21,7 +21,7 @@ Out[6]: True</pre>
   <p>Repeat the experiment for every power from 3<sup>1</sup> to 3<sup>100</sup> and the pattern appears.</p>
   <figure>
     <div class="w" id="c1pow"></div>
-    <figcaption>Added on this page: the value of <code>np.int64(3)**k</code> for k = 1 to 100, computed exactly, as a fraction of the largest int64 value (about 9.2 · 10<sup>18</sup>). Up to k = 39 it equals the true power, which grows (blue). From k = 40 the true power is too large and the numpy result jumps around between the two limits, sometimes negative (purple). The pink dot is k = 100, the opening's result.</figcaption>
+    <figcaption>The value of <code>np.int64(base)**k</code> for k = 1 to 100, computed exactly in your browser, as a fraction of the largest int64 value (about 9.2 · 10<sup>18</sup>). It opens on the experiment above, 3<sup>100</sup>. Blue dots equal the true power; purple ones have wrapped around, and some are negative. Move k and change the base: 10 and 2 were added on this page.</figcaption>
   </figure>
   <p>The break happens exactly where the true power passes the largest value an int64 can hold. By the end of this lesson you will know why. First, a simpler question: why does numpy exist at all?</p>
 </div></section>
@@ -49,6 +49,10 @@ free(l);   /* need to clean up */</pre>
 # use l, no clean up needed</pre>
   <p>In C you declare every variable in advance and manage memory yourself: you work close to the hardware, with a lot of control and a lot of work. Python manages these things for you and has many common operations built in; the slides single out text strings as a case where C is horrible and Python is great.</p>
   <p>The price is speed. Python is a <strong>general purpose</strong> language, meant for anything from computations to web servers to small scripts that tidy your files, and it was never designed to be particularly fast. Its design relieves the programmer of work, not the program. For most tasks that is fine, since a few hundredths of a second don't matter. In data science they do: the data are large and the algorithms take time.</p>
+  <figure>
+    <div class="w" id="c1tempo"></div>
+    <figcaption>The first n squares computed with the Python line above, with a C loop and with numpy, which the next section introduces (<code>np.arange(n)**2</code>). Medians measured for this page on one machine (Python 3.13, numpy 2.5, gcc -O2, with 64-bit integers instead of the slide's <code>int</code>). Your own numbers will differ; the ratios are what matters.</figcaption>
+  </figure>
 </div></section>
 
 <section><div class="col">
@@ -64,7 +68,7 @@ np.log(4 + np.exp(3))      # numpy functions carry the np prefix</pre>
   <p><strong>matplotlib</strong> draws plots. The slide's example calls <code>plt.plot</code> twice; in Spyder the plot appears at once, otherwise you call <code>plt.show()</code>.</p>
   <figure>
     <div class="w" id="c1plot"></div>
-    <figcaption>The two calls of the slide, redrawn. Each call takes the x values first and the y values second and joins the points with straight segments. The second call draws on top of the first; <code>plt.clf()</code> (clear figure) would wipe both.</figcaption>
+    <figcaption>The two calls of the slide. Each one takes the x values first and the y values second and joins the points with straight segments. Drag a point up or down: the numbers in the call change with it. The second call draws on top of the first; <code>plt.clf()</code> (clear figure) would wipe both.</figcaption>
   </figure>
   <div class="quiz inq" data-quiz="1a"></div>
 </div></section>
@@ -77,7 +81,7 @@ np.log(4 + np.exp(3))      # numpy functions carry the np prefix</pre>
   <p>Now go one step past the largest value. There is no pattern left, so the count wraps around to the other end, like a car's odometer.</p>
   <figure>
     <div class="w" id="c1wheel"></div>
-    <figcaption>The slides' table of a hypothetical 4-bit type, redrawn as a wheel: each of the 16 bit patterns sits on the ring, with the signed value (int4) in the first panel and the unsigned value (uint4) in the second. The red line is where adding 1 jumps from the largest value to the smallest. In the second panel the pink dot marks where 5 · 4 = 20 lands: 20 steps from 0000 is once around plus 4.</figcaption>
+    <figcaption>The slides' table of a hypothetical 4-bit type, redrawn as a wheel: each of the 16 bit patterns sits on the ring with the value it stands for. The red line is where adding 1 jumps from the largest value to the smallest. Add numbers and watch the pink ring turn. To repeat the slides' 5 · 4, choose uint4, go back to 0 and add 5 four times.</figcaption>
   </figure>
   <p>This is <strong>overflow</strong>: past the maximum or below the minimum, the numbers cycle around. In the 4-bit example you get bizarre results like 7 + 1 → −8 for the signed type, and 15 + 1 → 0 and 5 · 4 → 4 for the unsigned one, where everything is computed modulo 16 (the remainder after dividing by 16).</p>
   <p><strong>Overflow is not an error in the arithmetic: the result is right modulo \(2^{\bits}\), but read with the wrong sign or size.</strong> That is exactly what happened to <code>b**100</code>: the true result has 48 digits, numpy kept only its last 64 bits, and those bits, read as a signed number, start with a 1, so the value is negative.</p>
@@ -96,6 +100,11 @@ np.log(4 + np.exp(3))      # numpy functions carry the np prefix</pre>
     <tr><td><code>np.int64</code></td><td class="n">64</td><td class="n">−9,223,372,036,854,775,808</td><td class="n">9,223,372,036,854,775,807</td></tr>
     <tr><td><code>np.uint64</code></td><td class="n">64</td><td class="n">0</td><td class="n">18,446,744,073,709,551,615</td></tr>
   </tbody></table></div>
+  <p>With 8 bits you leave the range quickly. Try both types.</p>
+  <figure>
+    <div class="w" id="c1byte"></div>
+    <figcaption>Two 8-bit numbers and their sum. If the true sum (orange) falls outside the blue range, the type prints the value 256 away that lies inside it (pink). Added on this page.</figcaption>
+  </figure>
   <p>With 64 bits overflow is rare, but it still happens, and the slides add that "YouTube knows something about it". The reference, explained here because the slide leaves it implicit: in 2014 the view counter of the music video <em>Gangnam Style</em> passed 2,147,483,647, the maximum of a signed 32-bit integer, and YouTube had to move its counters to 64 bits.</p>
   <p>The course's first exercise asks you to test the boundaries yourself: store 100 as <code>np.int16</code> and as <code>np.uint16</code>, compute their ranges from the formulas, then push past them with arithmetic, such as <code>np.int16(32767) + np.int16(1)</code>, and watch the numbers cycle. One caution: the official solution also converts out-of-range Python integers directly, as in <code>np.int16(32768)</code>. That printed a wrapped value in older numpy, but numpy 2 raises an OverflowError instead.</p>
   <div class="quiz inq" data-quiz="1c"></div>
@@ -114,12 +123,12 @@ Out[5]: numpy.int64</pre>
   <p>The element <code>a[0]</code> prints as 4 but is a <code>numpy.int64</code>, the same kind of integer as <code>b</code> in the opening, with the same 64-bit limit. And if the list mixes types? The course's second exercise tries it, and numpy picks one type that can hold every element.</p>
   <figure>
     <div class="w" id="c1dtype"></div>
-    <figcaption>Three lists from the official solution of exercise 2, turned into arrays. Under each list element is its Python type; an orange outline marks an element that numpy converted. The array always ends up with a single <code>dtype</code> (the attribute that names the element type): int64, then float64, then a string type, <code>&lt;U32</code> (Unicode text of up to 32 characters), where even the numbers have become text.</figcaption>
+    <figcaption>A list of four elements, and the array numpy builds from it. An orange outline marks an element that numpy converted. The array always ends up with a single dtype, the attribute that names the element type: <code>&lt;U21</code>, for example, is Unicode text of up to 21 characters. Exercise 2 does the same with three lists: four integers, integers and floats, and numbers with <code>'hello'</code>. The mixes with <code>True</code> were added on this page; all results were checked in numpy.</figcaption>
   </figure>
   <p>A 2-dimensional array needs two indices per element, row first and column second, and carries three attributes that describe its form.</p>
   <figure>
     <div class="w" id="c1nd"></div>
-    <figcaption>The slides' 2-d array <code>a = np.array([[4,5,6],[2,3,1]])</code>. Rows run along axis 0 and columns along axis 1, both numbered from 0; <code>a[0,1]</code> picks row 0, column 1 (pink). <code>ndim</code> counts the axes (also called the rank), <code>shape</code> gives the size along each axis, <code>size</code> the total number of elements, 2 × 3 = 6.</figcaption>
+    <figcaption>It opens with the slides' 2-d array <code>a = np.array([[4,5,6],[2,3,1]])</code>. Rows run along axis 0 and columns along axis 1, both numbered from 0. Tap a cell to index it, and change the number of rows and columns to see <code>shape</code> and <code>size</code> follow. The number of axes, <code>ndim</code>, is also called the rank. The other rows and columns hold numbers made up for this page.</figcaption>
   </figure>
   <p>Fixed type and fixed size are restrictions compared with a list. Lesson 2 shows what they buy: because every element takes the same number of bytes, the computer can find any element without searching.</p>
 </div></section>

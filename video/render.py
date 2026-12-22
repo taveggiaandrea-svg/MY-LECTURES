@@ -40,6 +40,17 @@ CORE_EN = [('font-size="14" text-anchor="middle">quantità del bene 1</text>', '
 
 MICRO_LESSONS = list(range(1, 13))  # lezioni con le figure tradotte in video/micro/tr.txt
 
+def senza_vivo(h, n):
+    """Toglie dalla copia da filmare i contenitori che solo materie/micro/js/vivo.js riempie, e le figure intere che contengono solo quelli:
+    così i numeri dei riquadri usati nei copioni, V.pg(3), restano quelli delle figure ferme di lN.js."""
+    noti = ''.join(open('%s/materie/micro/js/%s' % (REPO, f), encoding='utf-8').read() for f in ('l%d.js' % n, 'labs.js'))
+    solo_vivo = lambda i: not re.search(r"['\"#]%s['\"]" % re.escape(i), noti)
+    W = re.compile(r'[ \t]*<div class="w" id="([\w-]+)"></div>\n')
+    def fig(m):
+        t = W.sub(lambda w: '' if solo_vivo(w.group(1)) else w.group(0), m.group(0))
+        return '' if t != m.group(0) and not re.search(r'<(div|table|svg|p)\b', t.split('<figcaption>')[0]) else t
+    return re.sub(r'[ \t]*<figure>.*?</figure>\n', fig, h, flags=re.S)
+
 def build_micro_video():
     """La pagina di Microeconomia da filmare: le lezioni con il video in lavorazione, figure in inglese, numeri con il punto,
     e gli aiuti che il palco usa (video/micro/expose.js) esposti in window.__ML. Non è pubblicata: sta in video/.work/site/."""
@@ -56,6 +67,7 @@ def build_micro_video():
         h = open('%s/materie/micro/lezioni/l%d.html' % (REPO, n), encoding='utf-8').read()
         for a, b in MICRO_HTML: h = h.replace(a, b)
         h = re.sub(r'[ \t]*<div class="lvid"[^\n]*\n', '', h)  # i video già pubblicati non servono nella copia da filmare
+        h = senza_vivo(h, n)
         open('%s/lezioni/l%d.html' % (src, n), 'w', encoding='utf-8').write(h)
         t, u = B.translate_js(open('%s/materie/micro/js/l%d.js' % (REPO, n), encoding='utf-8').read(), tr, res); used |= u
         open('%s/js/l%d.js' % (src, n), 'w', encoding='utf-8').write(t)
@@ -72,6 +84,8 @@ def build_micro_video():
         if a not in js: raise SystemExit('build_micro_video: non trovo in core.js ' + a)
         js = js.replace(a, b)
     tg = open(REPO + '/shared/topgrid.js', encoding='utf-8').read()
+    vv = REPO + '/materie/micro/js/vivo.js'
+    if os.path.exists(vv): js = js.replace(open(vv, encoding='utf-8').read(), '')  # i video usano le figure ferme di lN.js, non quelle interattive che le sostituiscono nella pagina
     js = js.replace(tg, '')  # la griglia animata della barra non serve, e con l'orologio virtuale andrebbe in errore
     k = js.rstrip().rfind('})();')
     js = js[:k] + open(ROOT + '/micro/expose.js', encoding='utf-8').read() + '\n})();\n'

@@ -49,6 +49,10 @@
   <p>Con \(\uu(x_1,x_2) = x_1^{\alf} x_2^{1-\alf}\), per un \(\alf\) fra 0 e 1, la soluzione è</p>
   <div class="eq">\[ \dx_1(\pp,\wl) = \frac{\alf\,\wl}{\pu}, \qquad \dx_2(\pp,\wl) = \frac{(1-\alf)\,\wl}{\pd}. \]</div>
   <p>La spesa per ciascun bene è una quota fissa della ricchezza, \(\alf\) e \(1-\alf\), qualunque siano i prezzi. Con \(\alf = 1/2\) è la regola «metà per bene» della lezione 7, e il caso \(\uu = x_1x_2\) dell'apertura dà lo stesso paniere: è una trasformazione crescente di \(x_1^{1/2}x_2^{1/2}\).</p>
+  <figure>
+    <div class="w" id="cobb8"></div>
+    <figcaption>La barra in alto è la ricchezza, divisa fra i due beni; sotto, quante unità ci compra. Il bene 2 costa sempre 1. Il prezzo del bene 1 cambia le unità, mai la spesa: è la firma della Cobb-Douglas.</figcaption>
+  </figure>
   <details class="reveal"><summary>Da dove viene la formula</summary><div class="in">
     <p>Per la legge di Walras il vincolo vale con l'uguale, quindi \(x_2 = (\wl - \pu x_1)/\pd\). Sostituendo, e togliendo la costante \(\pd^{-(1-\alf)}\) che non sposta il massimo, resta da massimizzare \(x_1^{\alf}(\wl - \pu x_1)^{1-\alf}\) in una sola variabile.</p>
     <p>Derivata uguale a zero: \(\alf x_1^{\alf-1}(\wl-\pu x_1)^{1-\alf} = \pu (1-\alf)\, x_1^{\alf}(\wl-\pu x_1)^{-\alf}\). Semplificando, \(\alf(\wl - \pu x_1) = (1-\alf)\pu x_1\), cioè \(x_1 = \alf\wl/\pu\). Il resto della ricchezza, \((1-\alf)\wl\), va nel bene 2.</p>
@@ -120,7 +124,7 @@
   <p>Obiettivo e vincolo si scambiano i ruoli, ma lo scopo è lo stesso: usare bene il potere d'acquisto. Riprendi l'esempio di prima e rovescialo: \(\min 2x_1 + x_2\) con \(x_1x_2 \ge 2\).</p>
   <figure>
     <div class="w" id="dual8"></div>
-    <figcaption>Prezzi \((2,1)\) e \(\uu = x_1x_2\). A sinistra la retta di bilancio è fissa (ricchezza 4) e si cerca la curva di indifferenza più alta che la tocca. A destra è fissa la curva (utilità 2) e si cerca la retta di spesa più bassa che la tocca. Il punto è lo stesso, \((1, 2)\).</figcaption>
+    <figcaption>Con prezzi \((2, 1)\) e \(\uu = x_1x_2\). Nel primo riquadro è fissata la ricchezza e si cerca la curva più alta che tocca il triangolo; nel secondo è fissata l'utilità e si cerca la retta di spesa più bassa che tocca la regione. Con ricchezza 4 e utilità 2 la soluzione è per tutti e due \((1, 2)\), l'esempio di prima. Muovi i cursori e falli tornare a coincidere.</figcaption>
   </figure>
   <p class="stmt"><strong>Proposizione (dualità).</strong> Sia \(\uu\) continua, la preferenza monotona e \(\pp \gg 0\). Se \(x^*\) è ottimo nell'UMP con ricchezza \(\wl \gt 0\), allora è ottimo nell'EMP con utilità richiesta \(\uu(x^*)\), e la spesa minima è proprio \(\wl\). Se \(x^*\) è ottimo nell'EMP con utilità richiesta \(\ub \gt \uu(0)\), allora è ottimo nell'UMP con ricchezza \(\pp \cdot x^*\), e l'utilità massima è proprio \(\ub\).</p>
   <div class="quiz inq" data-quiz="8d"></div>
@@ -160,7 +164,7 @@
   <p>La prima dice perché \(\hh\) si chiama compensata. Quando i prezzi cambiano, \(\hh(\pp,\ub)\) è ciò che il consumatore comprerebbe se la sua ricchezza venisse aggiustata quanto basta per restare all'utilità \(\ub\). È la <strong>compensazione di Hicks</strong>: \(\Delta \wl_{\text{Hicks}} = \ee(\pp',\ub) - \wl\). La domanda walrasiana tiene ferma la ricchezza in denaro e lascia variare l'utilità; quella hicksiana fa il contrario.</p>
   <figure>
     <div class="w" id="hicks8"></div>
-    <figcaption>Un consumatore con \(\uu = x_1x_2\), prezzi \((1,1)\) e ricchezza 12 sceglie \((6,6)\), con utilità 36. Il prezzo del bene 2 sale a 4. Senza compensazione compra \((6;\,1{,}5)\). Con la compensazione di Hicks la ricchezza sale a \(\ee(\pp',36) = 24\) e compra \((12, 3)\): di nuovo sulla curva di utilità 36. La figura delle slide è qualitativa; i numeri di questa sono miei.</figcaption>
+    <figcaption>\(\uu = x_1x_2\), prezzi di partenza \((1,1)\) e ricchezza 12: la scelta è \((6,6)\), con utilità 36. Il bene 2 rincara, e tu decidi se e come compensare. Con prezzo 4 e compensazione di Hicks la ricchezza sale a 24 e il consumatore compra \((12, 3)\), di nuovo sulla curva di partenza.</figcaption>
   </figure>
   <p>Nella lezione 7 la compensazione era quella di Slutsky: abbastanza ricchezza per ricomprare il vecchio <em>paniere</em>, qui \(1\cdot 6 + 4 \cdot 6 = 30\). Quella di Hicks ridà la vecchia <em>utilità</em>, e ne bastano 24.</p>
   <p class="stmt"><strong>Proposizione (legge della domanda compensata).</strong> Se \(\uu\) è continua, la preferenza monotona e \(\hh(\pp,\ub)\) contiene un solo paniere per ogni \(\pp \gg 0\), allora per ogni \(\pp'\) e \(\pp''\)</p>

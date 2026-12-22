@@ -7,7 +7,7 @@
 function sfida(host,id,goal){
   const tag=el('div','labtag','Sfida · '+goal),star=el('b','sfok');tag.append(star);host.append(tag);
   const key='sfida|micro|'+id;try{if(localStorage.getItem(key)==='1')star.textContent='★'}catch(e){}
-  return ()=>{star.textContent='★';try{localStorage.setItem(key,'1')}catch(e){}coriandoli(host)};
+  return ()=>{star.textContent='★';try{localStorage.setItem(key,'1')}catch(e){}festaStella(host)};
 }
 /* generatore pseudo-casuale con seme: a ogni visita le stesse partite, nello stesso ordine */
 const rnd=seed=>{let s=seed>>>0||1;return ()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296}};

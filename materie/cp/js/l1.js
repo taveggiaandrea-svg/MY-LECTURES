@@ -91,7 +91,7 @@ QZ['1b']=()=>[
   {q:'In the hypothetical signed 4-bit type, what is 6 + 3?',
    o:['9','−8','−7','1'],a:2,
    e:'The true sum is 9, which is past the maximum 7. The pattern of 9 is 1001, which the signed type reads as 9 − 16 = −7: two steps past the red line on the wheel.',
-   h:'Count 3 steps clockwise from 6 on the first wheel. What happens after 7?'}
+   h:'Count 3 steps clockwise from 6 on the wheel, read as signed. What happens after 7?'}
 ];
 QZ['1c']=()=>[
   {q:'In the spirit of exercise 1 of the course: <code>x = np.int16(32767)</code>. What does <code>x + np.int16(1)</code> give?',

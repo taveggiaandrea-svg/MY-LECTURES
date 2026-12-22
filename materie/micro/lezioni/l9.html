@@ -25,10 +25,10 @@
   <p>La forza decide <em>a chi</em> puoi togliere la caverna, non <em>quando</em> tocca a te. Niente scambi, niente pagamenti.</p>
   <figure>
     <div class="w" id="junPlay"></div>
-    <figcaption>Ogni riga è lo stato dopo una mossa: in quale caverna sta ciascun giocatore e chi è rimasto fuori. In aula metà dei gruppi partiva da \((D, A, C, B)\) e metà da \((A, B, D, C)\). L'ordine dei turni qui è uno dei tanti possibili: l'ho scelto io.</figcaption>
+    <figcaption>Le quattro caverne e chi le occupa; sotto, chi è rimasto fuori. Ogni volta che scegli un giocatore, lui prende la caverna migliore fra quelle vuote o di qualcuno più debole, oppure passa. In aula metà dei gruppi partiva da \((D, A, C, B)\) e metà da \((A, B, D, C)\).</figcaption>
   </figure>
-  <p>Le due partite si fermano nello stesso punto, \((B, D, A, C)\), e si fermano per lo stesso motivo: <strong>nessuno può più prendersi una caverna che preferisce alla sua</strong>.</p>
-  <p>Due partite non dimostrano niente: non sappiamo ancora se ogni sequenza di turni finisce lì, né se un punto del genere esiste sempre. Per saperlo serve un modello.</p>
+  <p>Da qualunque parte tu sia partito, sei finito in \((B, D, A, C)\), e per lo stesso motivo: <strong>nessuno può più prendersi una caverna che preferisce alla sua</strong>.</p>
+  <p>Qualche partita non dimostra niente: non sappiamo ancora se ogni sequenza di turni finisce lì, né se un punto del genere esiste sempre. Per saperlo serve un modello.</p>
 </div></section>
 
 <section><div class="col">
@@ -65,7 +65,7 @@
   <p>Questa procedura si chiama <strong>dittatura seriale</strong>. Si fissa un ordine degli individui, \(i_1, i_2, \dots, i_n\). Il primo riceve la casa che preferisce fra tutte. Ogni individuo successivo \(i_k\) riceve la casa che preferisce fra quelle non ancora assegnate, cioè in \(\sH \setminus \{h_1, \dots, h_{k-1}\}\).</p>
   <figure>
     <div class="w" id="junSerial"></div>
-    <figcaption>La dittatura seriale nell'ordine di forza \(1 \pw 2 \pw 3 \pw 4\). Ogni colonna è la classifica di un individuo; le case barrate sono già state prese. Il risultato è \((B, D, A, C)\).</figcaption>
+    <figcaption>Ogni colonna è la classifica di un individuo; le case barrate sono già state prese da chi ha scelto prima. All'apertura l'ordine è quello di forza, \(1 \pw 2 \pw 3 \pw 4\), e il risultato è \((B, D, A, C)\). Ricomincia e prova altri ordini.</figcaption>
   </figure>
   <p class="stmt"><strong>Proposizione (esistenza).</strong> In ogni giungla, l'allocazione generata dalla dittatura seriale nell'ordine dato da \(\pw\) è un equilibrio.</p>
   <details class="reveal"><summary>Perché è un equilibrio</summary><div class="in">
@@ -97,12 +97,12 @@
   <p>Primo round: sono ammessi solo scambi fra due giocatori.</p>
   <figure>
     <div class="w" id="clanSwap"></div>
-    <figcaption>I sei scambi a due possibili da \((D, A, C, B)\). Per ogni giocatore: la caverna che lascia, quella che riceve e se per lui è un guadagno. In ogni riga almeno uno dei due ci perde: nessuno scambio viene accettato.</figcaption>
+    <figcaption>I sei scambi a due possibili da \((D, A, C, B)\). Per ogni giocatore: la caverna che lascia, quella che riceve e se per lui è un guadagno. Basta che uno dei due ci perda e lo scambio viene rifiutato.</figcaption>
   </figure>
   <p>Secondo round: valgono anche le proposte che coinvolgono tre o quattro giocatori.</p>
   <figure>
     <div class="w" id="clanCycle"></div>
-    <figcaption>Una rotazione a tre: ciascuno passa nella caverna del giocatore verso cui punta la freccia. Il giocatore 4 non si muove, e chi non si muove non blocca la proposta. Il risultato è \((C, D, A, B)\).</figcaption>
+    <figcaption>Ogni colonna è la classifica di un giocatore. Il bordo bianco segna la caverna che occupa in \((D, A, C, B)\), la casella piena quella che avrebbe con la tua proposta. Chi non si muove non blocca la proposta. Quando ne trovi una che passa, compare la rotazione: ciascuno va nella caverna del giocatore verso cui punta la freccia.</figcaption>
   </figure>
   <p>Da \((C, D, A, B)\) non si va oltre. I giocatori 3 e 4 hanno già la caverna preferita, quindi non si possono spostare. Restano 1 e 2 con C e D: scambiandole, 1 passerebbe a una caverna che gli piace meno.</p>
   <div class="quiz inq" data-quiz="9c"></div>
@@ -150,6 +150,11 @@
     </tbody>
   </table>
   </div>
+  <p>Quante sono, in tutto, le allocazioni Pareto stabili? Quattro caverne si possono dividere fra quattro giocatori in 24 modi. Eccoli tutti.</p>
+  <figure>
+    <div class="w" id="tutte24"></div>
+    <figcaption>Ogni casella è un'allocazione, scritta nell'ordine dei giocatori 1, 2, 3, 4. Toccane una: in verde quelle che la dominano, in viola quelle che lei domina. Se non si accende nessun verde, è Pareto stabile.</figcaption>
+  </figure>
   <p>La stabilità di Pareto, quindi, non sceglie un'allocazione sola e non dice niente sull'equità. Esclude soltanto i miglioramenti che non costano niente a nessuno.</p>
 </div></section>
 

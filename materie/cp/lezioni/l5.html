@@ -28,6 +28,10 @@
     <tr><td class="n">200 (the lecture's run)</td><td class="n">about 2 · 10<sup>372</sup></td></tr>
   </tbody></table></div>
   <p>The slides also show a map of a large TSP instance over the United States, a picture not reproduced here. The table makes the same point: checking every route is hopeless already for a few dozen cities.</p>
+  <figure>
+    <div class="w" id="c5tour"></div>
+    <figcaption>A TSP with 9 cities, few enough to check all 20,160 routes in your browser and know the shortest one. Tap the cities in the order you want to visit them. Cities generated on this page.</figcaption>
+  </figure>
   <div class="quiz inq" data-quiz="5a"></div>
 </div></section>
 
@@ -37,7 +41,7 @@
   <p>The second is random-search greedy, the one the lectures implement. It needs two decisions. How do you represent a route? A permutation of the cities' indices works fine. When are two routes neighbours? There are several possibilities; the course uses the <strong>swap-paths</strong> rule: from any route, pick two edges i → j and l → k and swap them to i → l and j → k.</p>
   <figure>
     <div class="w" id="c5nn"></div>
-    <figcaption>The 40 cities of the opening, solved twice. In the first panel the nearest neighbour heuristic, starting from city 0 (ringed): it is fine at the beginning, but the last cities are left scattered and must be fetched with long edges. In the second the final route of the random-search greedy run of the opening. Both computed in your browser; the comparison is added on this page.</figcaption>
+    <figcaption>The 40 cities of the opening, solved twice. With the nearest neighbour heuristic the route is fine at the beginning, but the last cities are left scattered and must be fetched with long edges: tap a city to start from there. The other route is the final one of the random-search greedy run of the opening. Both computed in your browser; the comparison is added on this page.</figcaption>
   </figure>
 </div></section>
 
@@ -57,7 +61,7 @@ def init_config(cities):
   <p>A route is an array that lists the cities in the order they are visited. The <em>e</em>-th edge joins <code>route[e]</code> and <code>route[e+1]</code>, and the last one, edge \(n-1\), joins the last city back to the first. A single formula covers both cases with the modulus: edge <em>e</em> joins <code>route[e]</code> and <code>route[(e+1) % n]</code>, because \((n-1+1) \bmod n = 0\).</p>
   <figure>
     <div class="w" id="c5perm"></div>
-    <figcaption>A route through 6 cities, <code>route = [3, 0, 4, 1, 5, 2]</code>. The top row is the array with its positions; on the map each edge is labelled with its index <em>e</em>. Edge 5, from <code>route[5]</code> = 2 back to <code>route[0]</code> = 3, is the comeback edge (dashed), the one that needs the modulus. Example added on this page.</figcaption>
+    <figcaption>A route through 6 cities, <code>route = [3, 0, 4, 1, 5, 2]</code>. The array lists the cities in the order of the visit; on the map each edge carries its index e. Edge 5 goes from <code>route[5]</code> back to <code>route[0]</code>: it is the comeback edge (dashed), the one that needs the modulus. Example added on this page.</figcaption>
   </figure>
   <p>The <code>display</code> function needs the coordinates in route order: <code>x[route[0]], x[route[1]], …</code>, which is exactly <code>x[route]</code>, indexing with an array as in lesson 3. The comeback edge is drawn separately at first; the task left in the code, solved in <code>09_TSP.py</code>, uses the modulus to draw everything in one call: <code>plt.plot(x[route[np.arange(n+1) % n]], y[route[np.arange(n+1) % n]])</code>. The index array is 0, 1, …, n−1, 0.</p>
   <div class="quiz inq" data-quiz="5b"></div>
@@ -68,7 +72,7 @@ def init_config(cities):
   <p>Picking edges i → j and l → k and reconnecting them as i → l and j → k has a side effect, noted on the slide: the piece of route from j to l gets reversed. In the array, that piece is a contiguous block, so the move is a reversed slice.</p>
   <figure>
     <div class="w" id="c5swap"></div>
-    <figcaption>The slides' swap-paths move, redrawn on a small route with a crossing. The move is the pair of edge indices (e1, e2) = (1, 5). The two old edges (red) are replaced by the two new ones (teal); the cities between them (orange in the array) are visited in reverse order. Only these 4 edges enter the delta-cost. Example added on this page.</figcaption>
+    <figcaption>The slides' swap-paths move, to play by hand. It opens with (e1, e2) = (1, 5) selected: the two old edges (red) would be replaced by the two new ones (teal), and the cities between them (orange in the array) visited in reverse order. Only these 4 edges enter the delta-cost Δc, new minus old. Like greedy, the figure accepts a move only if Δc is not positive. Example added on this page.</figcaption>
   </figure>
 <pre class="code">new_route = route.copy()
 new_route[e1+1:e2+1] = new_route[e2:e1:-1]   # reverse the block between the two edges</pre>
@@ -109,7 +113,7 @@ self.dist = np.sqrt((xT - x)**2 + (yT - y)**2)   # (n,1) with (n,) broadcasts to
   <p>(The commented final copy writes <code>x - xT</code>: the sign of each difference flips, the squares do not.)</p>
   <figure>
     <div class="w" id="c5dist"></div>
-    <figcaption>Eight random cities (first panel) and their distance matrix (second panel), built exactly like <code>self.dist</code>: row i, column j holds the distance between city i and city j. Brighter means farther. The matrix mirrors itself across the diagonal of zeros, since d<sub>ij</sub> = d<sub>ji</sub>. Cities generated on this page.</figcaption>
+    <figcaption>Eight random cities and their distance matrix, built exactly like <code>self.dist</code>: row i, column j holds the distance between city i and city j. Brighter means farther. The matrix mirrors itself across the diagonal of zeros, since d<sub>ij</sub> = d<sub>ji</sub>. Values shown without the leading 0; cities generated on this page.</figcaption>
   </figure>
   <p>With the matrix, <code>self.dist(city1, city2)</code> becomes the lookup <code>self.dist[city1, city2]</code>: the lecture calls this "using the memory to speed up even further".</p>
 </div></section>
@@ -131,7 +135,7 @@ for i in range(restarts):
         best_c, best_x = c, x</pre>
   <figure>
     <div class="w" id="c5restart"></div>
-    <figcaption>The second course script re-run in your browser on its own random cities: 100 cities, 30 restarts of 50,000 iterations each. The first panel is the best final route; the second shows the final cost of every restart, sorted, with the best one in pink. No two restarts end at the same route: each stops at its own local minimum (one of the 30, re-checked, still had an improving move left after 50,000 iterations).</figcaption>
+    <figcaption>The second course script, run in your browser on its own random cities: 100 cities, 50,000 iterations per restart. The course uses 30 restarts; here you run them one at a time. Each stops at a different route, its own local minimum (or very close to one). The orange line is the best cost so far: it can only go down, and it goes down less and less often.</figcaption>
   </figure>
   <p>One detail in the lecture's version 2: the function ends with <code>return x</code>, the last restart's route, rather than the best one, <code>best_x</code>. The later versions return the best object, as they should.</p>
 </div></section>
