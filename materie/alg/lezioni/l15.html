@@ -1,0 +1,123 @@
+<article class="lesson" data-n="15" id="lezione-15" data-title="Come si decide bene senza conoscere il futuro?" data-docente="M. Eliáš" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lezione 15 · slide <em>Lecture 15, Online algorithms</em></p>
+  <h1>Come si decide bene senza conoscere il futuro?</h1>
+  <p class="desc">Noleggiare o comprare, tenere acceso o spegnere, servire questo cliente o il prossimo. Non serve indovinare: serve una regola che non possa andare troppo male.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Nella lezione 13 i costi erano tutti sul tavolo prima di cominciare. Adesso arrivano un pezzo alla volta, e a ogni pezzo bisogna decidere subito.</p>
+  <p>Vai a sciare. Noleggiare costa 1 al giorno. Comprare costa 8, e poi non paghi più. Quanti giorni scierai? Dipende dalla neve, dal lavoro, dal ginocchio. Non lo sai.</p>
+  <figure>
+    <div class="w" id="a15sci"></div>
+    <figcaption>Ogni mattina scegli: noleggi per oggi, o compri. La stagione può finire in qualunque momento, da 1 a 20 giorni. Alla fine confronti quanto hai speso con il minimo possibile a saperlo prima.</figcaption>
+  </figure>
+  <p>Un <strong>online algorithm</strong> riceve l'input un pezzo alla volta e decide senza vedere il resto. Il confronto è con \(\opt\), che conosce tutto l'input \(\sigma\) in anticipo. Se paga sempre al massimo \(\rho\) volte tanto, a meno di una costante fissa,</p>
+  <div class="eq">\[ \alg(\sigma) \;\le\; \rho \cdot \opt(\sigma) + \al \qquad \text{per ogni } \sigma \]</div>
+  <p>si dice \(\rho\)<strong>-competitive</strong>, e \(\rho\) è la sua <strong>competitive ratio</strong>. «Per ogni» è la parte importante: nessuna ipotesi sulla neve. È come se il futuro lo scegliesse un avversario che conosce la tua regola.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Quando hai speso quasi quanto comprare, compra</h2>
+  <p>Finché noleggi vieni solo a sapere che stai ancora sciando. Quindi una regola senza monete è un numero solo: il giorno in cui compri. Chi sa tutto paga \(\min(T, B)\), dove \(T\) sono i giorni e \(B\) il prezzo.</p>
+  <figure>
+    <div class="w" id="a15giorno"></div>
+    <figcaption>Per ogni durata della stagione, quante volte il minimo paghi. Scegli in che giorno comprare. La barra rossa è la stagione che sceglierebbe l'avversario.</figcaption>
+  </figure>
+  <p>Comprare presto è un disastro se smetti subito. Comprare tardi è un disastro se avevi già speso abbastanza. L'avversario fa sempre la stessa cosa: <em>chiude la stagione il giorno in cui compri</em>. In mezzo c'è il punto giusto.</p>
+  <p class="stmt"><strong>Best deterministic algorithm.</strong> Noleggia per i primi \(B - 1\) giorni, e compra il giorno \(B\) se stai ancora sciando. È \((2 - 1/B)\)-competitive senza costante, cioè con \(\al = 0\), e a questa condizione nessuna regola senza monete fa meglio.</p>
+  <p>Perché insistere sulla costante? Perché comprare subito costa sempre \(B\): con \(\al = B\) sembrerebbe una regola perfetta.</p>
+  <details class="reveal">
+    <summary>Perché nessuna regola fissa può fare meglio</summary>
+    <div class="in">
+      <p>Se la regola non compra mai, il rapporto \(T/B\) cresce senza limite. Altrimenti compra un certo giorno \(\dd\). L'avversario sceglie \(T = \dd\): paghi \(\dd - 1\) di noleggio più \(B\).</p>
+      <p>Se \(\dd \le B\), il minimo era \(\dd\), e il rapporto è \(1 + \frac{B-1}{\dd} \ge 2 - \frac{1}{B}\). Se \(\dd \ge B\), il minimo era \(B\), e il rapporto è \(1 + \frac{\dd - 1}{B} \ge 2 - \frac{1}{B}\).</p>
+      <p>I due casi si incontrano proprio in \(\dd = B\). Lì, per \(T \lt B\) paghi il minimo, e per \(T \ge B\) paghi \(2B - 1\) contro \(B\).</p>
+    </div>
+  </details>
+  <div class="quiz inq" data-quiz="15a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Una moneta confonde l'avversario</h2>
+  <p>L'avversario vince perché sa in che giorno comprerai. Allora non farglielo sapere: <strong>scegli il giorno a caso</strong>. Conosce le tue probabilità, ma non l'esito. Conta quanto paghi in media.</p>
+  <figure>
+    <div class="w" id="a15dadi"></div>
+    <figcaption>Nel primo riquadro il peso che dai a ciascun giorno di acquisto: tocca più in alto per dargliene di più. Nel secondo quante volte il minimo paghi in media, per ogni durata. In rosso la peggiore.</figcaption>
+  </figure>
+  <p>Con una moneta sola, metà delle volte il giorno 6 e metà il giorno 8, si passa da 1,875 a 1,75. In generale, con \(B\) divisibile per 4 e una moneta fra il giorno \(3B/4\) e il giorno \(B\), da \(2 - 1/B\) a \(15/8 - 1/B\).</p>
+  <p>La ricetta migliore dà a ogni giorno un po' più di probabilità del precedente, sempre nello stesso rapporto, finché <em>tutte</em> le durate diventano ugualmente cattive:</p>
+  <div class="eq">\[ \mathbb{P}(D = d) = \frac{q^{\,B-d}}{B(1 - q^B)}, \quad q = 1 - \tfrac{1}{B}, \qquad \rho_B = \frac{1}{1 - (1 - 1/B)^B} \;\lt\; \frac{e}{e-1} \approx 1{,}58 \]</div>
+  <p>Con \(B = 8\) fa 1,52. La garanzia vale in media, e solo se la durata non dipende dalla tua moneta.</p>
+  <div class="quiz inq" data-quiz="15b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Lo stesso problema, dentro il telefono</h2>
+  <p>Uno schermo acceso consuma 1 al secondo. Spento non consuma, ma riaccenderlo costa \(B\). Quando lo spegni, se non sai quando arriverà il prossimo tocco? È il <strong>dynamic power management</strong>.</p>
+  <figure>
+    <div class="w" id="a15schermo"></div>
+    <figcaption>Dieci pause fra un tocco e l'altro, a caso; riaccendere costa 6. In giallo lo schermo resta acceso, in grigio è spento, il cerchio rosso è una riaccensione. Scegli dopo quanto si spegne. Qui il tempo è continuo: la pausa può finire un istante dopo.</figcaption>
+  </figure>
+  <p>Con i giorni interi si comprava un giorno prima di pareggiare; con i secondi si pareggia esattamente, e la garanzia diventa 2. Ogni pausa è una settimana bianca: restare acceso è noleggiare, spegnere è comprare. <strong>La garanzia su una pausa vale per la somma di tutte.</strong> È la ragione per cui lo schermo si spegne dopo un po', e non subito.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Clienti uno alla volta</h2>
+  <p>Torniamo ai matching. Le risorse sono note, i clienti arrivano uno per volta, e ognuno dice quali gli andrebbero bene. Gliene dai una libera subito, o lo mandi via. Vuoi servirne il più possibile. L'ingordo, <em>greedy</em>, dà la prima libera.</p>
+  <figure>
+    <div class="w" id="a15clienti"></div>
+    <figcaption>Stavolta l'avversario sei tu. Ogni riga è un cliente, nell'ordine di arrivo; tocca le caselle per decidere che cosa accetta. In rosa la scelta dell'ingordo, con il cerchio verde quella di chi sa tutto.</figcaption>
+  </figure>
+  <p>Di più della metà non gli porti via. Se l'ottimo serve un cliente con una risorsa, l'ingordo o ha servito quel cliente, o aveva già dato via quella risorsa: altrimenti gliel'avrebbe data. <strong>Ogni coppia dell'ingordo rovina al massimo due coppie dell'ottimo.</strong></p>
+  <p>Qui si guadagna invece di spendere, quindi la garanzia si rovescia: \(\alg(\sigma) \ge \rho \cdot \opt(\sigma) - \al\), con \(\rho\) sotto 1. L'ingordo ha competitive ratio 1/2.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Una classifica, non una moneta a testa</h2>
+  <p>Con le monete si può fare meglio? L'idea più ovvia, scegliere a caso fra le libere, non basta. Ecco una trappola, costruita per questa pagina: i primi clienti accettano una risorsa tutta loro e anche tutte quelle comuni; gli ultimi accettano solo una comune.</p>
+  <figure>
+    <div class="w" id="a15classifica"></div>
+    <figcaption>Clienti serviti sulla trappola, in percentuale dell'ottimo. Media di molte prove simulate. Le due linee sono 1/2 e \(1 - 1/e\).</figcaption>
+  </figure>
+  <p>Più clienti ci sono, più la scelta a caso finisce sulle comuni, e scivola verso 1/2. L'algoritmo di <strong>Karp, Vazirani e Vazirani</strong> tira a sorte una volta sola: mette le risorse in una classifica casuale, e dà a ogni cliente la libera più in alto. La stessa per tutti.</p>
+  <p>Su ogni input serve in media almeno \(1 - 1/e \approx 63\%\) dell'ottimo. La dimostrazione è lunga, ma il punto decisivo è uno: <strong>la classifica è a caso e l'input non dipende da lei</strong>.</p>
+</div></section>
+
+<section><div class="col recap">
+  <h2>In breve</h2>
+  <div class="w" data-mappa="15"></div>
+  <div class="scroll"><table class="tight"><thead><tr><th>problema</th><th>algoritmo</th><th>competitive ratio</th></tr></thead><tbody>
+    <tr><td rowspan="3">ski rental</td><td>compra il giorno B</td><td>2 − 1/B, la migliore senza monete</td></tr>
+    <tr><td>moneta fra 3B/4 e B</td><td>15/8 − 1/B, in media</td></tr>
+    <tr><td>giorno a caso, sempre più probabile</td><td>meno di e/(e − 1) ≈ 1,58, in media</td></tr>
+    <tr><td rowspan="3">matching online</td><td>greedy</td><td>1/2</td></tr>
+    <tr><td>una libera a caso</td><td>1/2, più qualcosa che svanisce</td></tr>
+    <tr><td>classifica a caso (KVV)</td><td>1 − 1/e ≈ 0,63, in media</td></tr>
+  </tbody></table></div>
+  <p>Attenzione al verso: dove si paga il rapporto sta sopra 1, dove si guadagna sta sotto.</p>
+</div></section>
+
+<!-- sfida -->
+<section><div class="col">
+  <h2>Ora tocca a te: fai l'avversario</h2>
+  <p>Hai davanti uno sciatore con una regola fissa, ma segreta. Vedi solo che cosa fa ogni mattina. Chiudi la stagione nel momento in cui gli fa più male, tre volte di fila.</p>
+  <figure>
+    <div class="w" id="lab15"></div>
+    <figcaption>Vinci il turno se lo sciatore paga almeno \(2 - 1/B\) volte il minimo: il teorema dice che ci riesci sempre. Prezzo e regola nuovi a ogni turno.</figcaption>
+  </figure>
+  <div class="ex" data-ex="15a"></div>
+  <div class="ex" data-ex="15b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="15"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>quando non conosci il futuro, non cercare di indovinarlo: tieni in pari quello che hai già speso con quello che ti costerebbe cambiare idea</strong>.</p>
+  <p>Resta una prova generale. Nel ripasso si passa dal mock d'esame, un esercizio dopo l'altro, con tutto quello che abbiamo visto.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>

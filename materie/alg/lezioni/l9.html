@@ -1,0 +1,130 @@
+<article class="lesson" data-n="9" id="lezione-9" data-title="La moltiplicazione delle elementari è la più veloce?" data-docente="J. Błasiok" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lezione 9 · slide <em>Lecture 9, Saving One Multiplication</em></p>
+  <h1>La moltiplicazione delle elementari è la più veloce?</h1>
+  <p class="desc">Risparmiare una moltiplicazione su quattro sembra poca cosa. Se lo fai a ogni livello, cambia l'esponente. E con lui i triangoli, i gruppi di amici, le distanze.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Dalla lezione 5 alla 8 ci ha aiutato una moneta. Oggi niente caso: nessuna risposta è approssimata, nessuna è sbagliata. Si contano le moltiplicazioni, e se ne fa una di meno.</p>
+  <p>Per calcolare 1234 × 5678 a mano moltiplichi ogni cifra per ogni cifra: 16 prodottini. Con \(\nn\) cifre sono \(\nn^2\), per ottenere un risultato di sole \(2\nn\) cifre. Il conto sembra salato. Serve davvero?</p>
+  <p>Spezza ogni numero in due metà: 12 e 34, 56 e 78. Il risultato è fatto di tre parti: \(12 \cdot 56\), \(34 \cdot 78\), e la somma dei due prodotti incrociati.</p>
+  <figure>
+    <div class="w" id="a9tre"></div>
+    <figcaption>Le quattro caselle sono i quattro prodotti fra metà. Scegli quali moltiplicazioni fare: quelle esatte si accendono in verde. Il prodotto delle somme, \((12+34) \cdot (56+78)\), vale tutte e quattro le caselle insieme.</figcaption>
+  </figure>
+  <p>Il prodotto delle somme contiene già i due incrociati, più due caselle che calcoli comunque. <strong>Basta sottrarre: tre moltiplicazioni invece di quattro.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Un ramo in meno, a ogni livello</h2>
+  <p>Una moltiplicazione su quattro: il 25% di sconto. La vera sorpresa è che le tre moltiplicazioni rimaste sono fra numeri più corti, e anche su quelle si può rifare lo stesso trucco. E poi di nuovo, fino alle singole cifre.</p>
+  <figure>
+    <div class="w" id="a9frattale"></div>
+    <figcaption>Ogni quadratino è un prodottino fra cifre. Nel primo riquadro il metodo della scuola. Nel secondo Karatsuba: a ogni livello un quarto sparisce, e un quarto di ciò che resta, e così via. Il disegno è un'aggiunta di questa pagina.</figcaption>
+  </figure>
+  <p>È l'algoritmo di <strong>Karatsuba</strong> (1960). Le addizioni in più costano poco, perché sommare è proporzionale alle cifre. Quello che conta è quanti pezzi genera ogni divisione: con \(a\) pezzi grandi la metà,</p>
+  <div class="eq">\[ T(\nn) = a\, T(\nn/2) + O(\nn) \quad\Longrightarrow\quad T(\nn) = \Theta(\nn^{\log_2 a}) \qquad (a \gt 2) \]</div>
+  <p>Con \(a = 4\) si torna a \(\nn^2\): dividere e basta non fa guadagnare nulla. Con \(a = 3\) si scende a \(\nn^{1{,}585}\). <strong>L'esponente lo decide il numero di rami.</strong></p>
+  <p>Non è un gioco. Una chiave di sicurezza RSA da 2.048 bit occupa 32 registri del processore: 1.024 moltiplicazioni a scuola, 243 con Karatsuba. E oggi si sa fare ancora meglio, fino a circa \(\nn \log \nn\).</p>
+  <div class="quiz inq" data-quiz="9a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Lo stesso trucco con le matrici</h2>
+  <p>Moltiplicare due matrici con \(\nn\) righe vuol dire riempire \(\nn^2\) caselle, e ognuna costa \(\nn\) prodotti: \(\nn^3\). Tagliale in quattro blocchi: servono otto prodotti fra blocchi grandi la metà, e \(\log_2 8 = 3\). Di nuovo, nessun guadagno.</p>
+  <p>Nel 1969 Volker Strassen trova sette prodotti, stranissimi, da cui si ricavano tutti e quattro i blocchi del risultato. Nessuno dei sette sembra utile da solo.</p>
+  <figure>
+    <div class="w" id="a9sette"></div>
+    <figcaption>La griglia contiene i 16 possibili prodotti fra un blocco di \(\mA\) e uno di \(\mB\). Tocca un prodotto di Strassen una volta per sommarlo, due per sottrarlo, tre per toglierlo; \(M_1\) è già sommato. I riquadri gialli sono quello che vuoi ottenere: lì deve restare +1, altrove niente.</figcaption>
+  </figure>
+  <p>Sette invece di otto: \(\log_2 7 = 2{,}807\). Con \(\nn = 1.024\) sono 282 milioni di prodotti invece di un miliardo. <strong>Il guadagno per livello è solo un ottavo, ma è nell'esponente, e non smette mai di crescere.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Cinquant'anni a limare un numero</h2>
+  <p>Se si può con sette, quale sarà il minimo? L'esponente migliore possibile si chiama \(\omega\). Sotto 2 non si scende, perché le caselle da riempire sono \(\nn^2\).</p>
+  <figure>
+    <div class="w" id="a9omega"></div>
+    <figcaption>I limiti superiori su \(\omega\) elencati nelle slide. Tocca un punto per sapere di chi è. L'asse verticale parte da 2, dove finirebbe la corsa.</figcaption>
+  </figure>
+  <p>Strassen si usa davvero, da qualche centinaio di righe in su. I record successivi no: diventano convenienti solo per matrici così grandi che non esisteranno mai. Si chiamano algoritmi <em>galattici</em>. Ma \(\omega\) interessa lo stesso, perché <strong>decine di altri problemi costano \(\nn^{\omega}\)</strong>. Ecco come.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>La potenza di una matrice conta le passeggiate</h2>
+  <p>Scrivi un grafo come nella lezione 4: 1 dove c'è un arco, 0 dove non c'è. Poi moltiplica la matrice per sé stessa. La casella \((i, j)\) di \(\mA^2\) somma, su tutti i vertici \(k\), il prodotto \(\mA_{ik} \mA_{kj}\): vale 1 solo se da \(i\) si va a \(k\) e da \(k\) a \(j\).</p>
+  <figure>
+    <div class="w" id="a9passeggiate"></div>
+    <figcaption>Il grafo delle slide. Tocca una casella della matrice: si vedono le passeggiate di quella lunghezza dalla riga alla colonna. Lo stesso vertice si può ripetere.</figcaption>
+  </figure>
+  <p class="stmt">La casella \((i, j)\) di \(\mA^k\) è il numero di <strong>walk</strong>, passeggiate, lunghe esattamente \(k\) da \(i\) a \(j\).</p>
+  <p>Una passeggiata può tornare sui suoi passi, quindi contare passeggiate non è contare percorsi. C'è però un caso in cui coincidono: tre passi, tornando al punto di partenza. <strong>È per forza un triangolo.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Triangoli senza guardare i triangoli</h2>
+  <p>Somma i numeri sulla diagonale di \(\mA^3\): si chiama <em>traccia</em>, \(\mathrm{tr}\). Ogni triangolo viene contato da ciascuno dei suoi tre vertici, nei due versi: sei volte.</p>
+  <div class="eq">\[ \text{triangoli} = \frac{\mathrm{tr}(\mA^3)}{6} \]</div>
+  <figure>
+    <div class="w" id="a9triangoli"></div>
+    <figcaption>Sei vertici. Tocca una linea per aggiungere o togliere l'arco. A destra la diagonale di \(\mA^3\), un numero per vertice; i triangoli presenti sono colorati.</figcaption>
+  </figure>
+  <p>Controllare tutte le terne costa \(\nn^3\). Così costa due prodotti di matrici, circa \(\nn^{2{,}37}\). Lo stesso vale per i gruppi più grandi: sei persone che si conoscono tutte sono tre coppie compatibili a due a due, cioè un triangolo in un grafo i cui vertici sono le coppie di amici.</p>
+  <div class="quiz inq" data-quiz="9b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Tutte le distanze in un colpo</h2>
+  <p>Ultima domanda: quanto distano fra loro <em>tutte</em> le coppie di vertici? L'idea di Seidel (1995) è fare due passi per volta. Costruisci un grafo nuovo, unendo chi era a distanza 1 o 2: basta un prodotto di matrici. Tutte le distanze si dimezzano, arrotondate per eccesso. Ripeti, e in pochi giri sono tutti vicini. Vale per grafi connessi, non orientati e senza pesi, e dà le distanze, non i percorsi.</p>
+  <figure>
+    <div class="w" id="a9seidel"></div>
+    <figcaption>Il grafo delle slide e la sua versione a passi doppi. Accanto a ogni vertice \(D'\), la sua distanza da 1 già dimezzata. Tocca un vertice \(j\) per ricostruire la sua distanza vera da quella dimezzata \(D'\).</figcaption>
+  </figure>
+  <p>Il difficile è tornare indietro. Se la distanza dimezzata è 2, quella vera era 3 o 4? Manca un bit. <strong>Lo sanno i vicini di \(j\)</strong>: se la distanza era dispari, almeno un vicino ha una distanza dimezzata più piccola di 1. Si sommano quelle di tutti i vicini, \(S\), e si confrontano con \(\dg(j) \cdot D'\), cioè con quanto farebbero se fossero tutte uguali a \(D'\). Il numero \(\dg(j)\) è quanti vicini ha \(j\).</p>
+  <details class="reveal">
+    <summary>Perché il confronto funziona</summary>
+    <div class="in">
+      <p>Chiama \(d\) la distanza vera e \(d'\) quella dimezzata. Un vicino di \(j\) è a distanza \(d-1\), \(d\) o \(d+1\).</p>
+      <p>Se \(d = 2d'\) è pari, ogni vicino è almeno a \(2d' - 1\), che dimezzato per eccesso fa \(d'\). Tutti i pezzi della somma sono almeno \(d'\), quindi \(S \ge \dg(j) \cdot d'\).</p>
+      <p>Se \(d = 2d' - 1\) è dispari, nessun vicino supera \(2d'\), quindi nessun pezzo supera \(d'\). E il vicino che sta sulla strada più corta è a \(2d' - 2\), che dimezzato fa \(d' - 1\). La somma è strettamente minore.</p>
+      <p>\(S\) per tutte le coppie è un solo prodotto di matrici. Due prodotti per livello, \(\log \nn\) livelli: \(O(\nn^{\omega} \log \nn)\).</p>
+    </div>
+  </details>
+</div></section>
+
+<section><div class="col recap">
+  <h2>In breve</h2>
+  <div class="w" data-mappa="9"></div>
+  <div class="scroll"><table class="tight"><thead><tr><th></th><th>Karatsuba, 1960</th><th>Strassen, 1969</th></tr></thead><tbody>
+    <tr><td>oggetti</td><td>numeri, in due metà</td><td>matrici, in quattro blocchi</td></tr>
+    <tr><td>pezzi, a prima vista</td><td>4</td><td>8</td></tr>
+    <tr><td>pezzi, con il trucco</td><td>3</td><td>7</td></tr>
+    <tr><td>addizioni</td><td>4</td><td>18</td></tr>
+    <tr><td>esponente</td><td>da 2 a 1,585</td><td>da 3 a 2,807</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<!-- sfida -->
+<section><div class="col">
+  <h2>Ora tocca a te: il grafo misterioso</h2>
+  <p>Di un grafo ti mostrano solo \(\mA^2\), cioè quante passeggiate da due passi ci sono fra ogni coppia. Ricostruisci il grafo.</p>
+  <figure>
+    <div class="w" id="lab9"></div>
+    <figcaption>Tocca una linea per mettere o togliere un arco. Ogni casella mostra il numero da ottenere, ed è verde quando il tuo grafo lo produce. La diagonale è un buon punto di partenza: conta i vicini. Grafo nuovo a ogni visita.</figcaption>
+  </figure>
+  <div class="ex" data-ex="9a"></div>
+  <div class="ex" data-ex="9b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="9"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>in un algoritmo che divide e richiama sé stesso, guarda quanti pezzi escono: toglierne uno vale più di qualsiasi altra ottimizzazione</strong>.</p>
+  <p>Karatsuba fa a ogni passo la cosa furba. Nella lezione 10 proviamo a fare a ogni passo la cosa più <em>ovvia</em>, quella che conviene subito. A volte è perfetta. A volte è un disastro.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>

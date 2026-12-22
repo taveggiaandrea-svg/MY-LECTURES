@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>30768 Algorithmic Thinking</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231b2a3a'/%3E%3Cstop offset='1' stop-color='%230b0f14'/%3E%3C/linearGradient%3E%3ClinearGradient id='l' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%233fa9c9'/%3E%3Cstop offset='1' stop-color='%237fd6ea'/%3E%3C/linearGradient%3E%3ClinearGradient id='r' x1='1' y1='0' x2='0' y2='0'%3E%3Cstop offset='0' stop-color='%23b8559f'/%3E%3Cstop offset='1' stop-color='%23ea95dc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23bg)'/%3E%3Crect x='.75' y='.75' width='62.5' height='62.5' rx='14.3' fill='none' stroke='%23fff' stroke-opacity='.12' stroke-width='1.5'/%3E%3Cpath d='M31 25Q22 19 11 22V49Q22 46 31 51Z' fill='url(%23l)'/%3E%3Cpath d='M33 25Q42 19 53 22V49Q42 46 33 51Z' fill='url(%23r)'/%3E%3Cpath d='M15 29Q22 27.5 27 30M15 35Q22 33.5 27 36M15 41Q22 39.5 27 42M37 30Q42 27.5 49 29M37 36Q42 33.5 49 35M37 42Q42 39.5 49 41' stroke='%230b0f14' stroke-opacity='.35' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='13' r='7' fill='%23FFFF00' opacity='.18'/%3E%3Ccircle cx='32' cy='13' r='4.2' fill='%23FFFF00'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&display=swap">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('lp')</script>
+<script>try{if(localStorage.getItem('tema')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="name" href="../" title="Tutte le materie"><span class="home">Le mie lezioni</span><span class="rest"> · Algoritmi</span></a>
+  <div class="right">
+  <nav aria-label="Lezioni">
+    <a href="#lezione-1" data-go="1">1 · Pensare</a>
+    <a href="#lezione-2" data-go="2">2 · Grafi</a>
+    <a href="#lezione-3" data-go="3">3 · Reti a caso</a>
+    <a href="#lezione-4" data-go="4">4 · Espansione</a>
+    <a href="#lezione-5" data-go="5">5 · Karger</a>
+    <a href="#lezione-6" data-go="6">6 · 2-SAT</a>
+    <a href="#lezione-7" data-go="7">7 · Impronte</a>
+    <a href="#lezione-8" data-go="8">8 · Determinanti</a>
+    <a href="#lezione-9" data-go="9">9 · Karatsuba</a>
+    <a href="#lezione-10" data-go="10">10 · Alberi e TSP</a>
+    <a href="#lezione-11" data-go="11">11-12 · Streaming</a>
+    <a href="#lezione-13" data-go="13">13 · Matching</a>
+    <a href="#lezione-15" data-go="15">15 · Online</a>
+    <a href="#lezione-115" data-go="115">Ripasso</a>
+  </nav>
+  <button class="tog" id="tog" type="button"></button>
+  </div>
+</header>
+<main>
+<!-- ===================== LEZIONE 1 ===================== -->
+<article class="lesson" data-n="1" id="lezione-1" data-title="Che cosa vuol dire pensare per algoritmi?" data-docente="M. Eliáš">
+<section class="hero"><div class="col">
+  <p class="chap">Lezione 1 · slide <em>Lecture 1</em></p>
+  <h1>Che cosa vuol dire pensare per algoritmi?</h1>
+  <p class="desc">Due programmi di poche righe fanno la stessa cosa. Uno finisce in un'ora, l'altro in due giorni e mezzo.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Hai una lista di numeri e vuoi sapere quante volte compare ciascuno. Il primo metodo prende i numeri uno alla volta e, per ognuno, rilegge tutta la lista contando gli uguali. Il secondo la legge una volta sola, e tiene un foglio con un conteggio per ogni valore già visto.</p>
+  <figure>
+    <div class="w" id="a1conta"></div>
+    <figcaption>Una lista di 12 numeri. Ogni scatto è uno sguardo a una casella: nella prima riga lavora il metodo che rilegge tutto, nella seconda quello con il foglio. Prima di farli partire, scommetti sul numero di sguardi del primo.</figcaption>
+  </figure>
+  <p>Con 12 numeri non te ne accorgi nemmeno. Ma il primo metodo fa 12 letture di 12 caselle, e in generale \(\nn \cdot \nn = \nn^2\) sguardi; il secondo ne fa \(\nn\). <strong>Un algoritmo si giudica da come cresce il suo lavoro quando cresce il problema.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Un'ora contro due giorni e mezzo</h2>
+  <p>L'esempio viene da un post su LinkedIn mostrato a lezione: sugli stessi dati, un programma aveva impiegato un'ora e l'altro due giorni e mezzo. Eccoli in Python, tutti e due corretti.</p>
+<pre class="code">for v in arr:                    # primo metodo
+    d[v] = arr.count(v)          # count rilegge tutta la lista
+
+for v in arr:                    # secondo metodo
+    d[v] = d.get(v, 0) + 1       # il dizionario trova v in un colpo</pre>
+  <p>Nell'esercizio di riscaldamento li hai cronometrati sul tuo computer, su liste lunghe da 100 a 1.000. I punti qui sotto sono quelle misure. Le curve prolungano la tendenza: se \(\nn\) raddoppia, il primo tempo si moltiplica per quattro e il secondo per due.</p>
+  <figure>
+    <div class="w" id="a1tempi"></div>
+    <figcaption>Tempo di calcolo (in verticale) contro lunghezza della lista (in orizzontale). I due assi vanno di dieci in dieci: ogni tacca vale dieci volte la precedente. In rosa il primo metodo, in azzurro il secondo. I punti fino a 1.000 sono misurati, le linee tratteggiate sono una previsione.</figcaption>
+  </figure>
+  <p>Per dire «cresce come \(\nn^2\)» senza occuparsi delle costanti si scrive \(O(\nn^2)\), e si legge «dell'ordine di enne quadro». Il secondo metodo è \(O(\nn)\). Un computer dieci volte più veloce non cambia la storia: sposta soltanto un po' più in là il punto in cui il primo metodo diventa inutilizzabile.</p>
+  <div class="quiz inq" data-quiz="1a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Non manca sempre il tempo</h2>
+  <p>La velocità è la prima cosa a cui si pensa, ma non è l'unica risorsa che può mancare. A volte manca la memoria: i dati passano una volta e non puoi tenerli tutti. A volte manca il futuro: devi decidere oggi senza sapere che cosa succederà domani. A volte i dati ci sono, ma appartengono a qualcuno che non vuole mostrarteli.</p>
+  <figure>
+    <div class="w" id="a1manca"></div>
+    <figcaption>Sei situazioni. Per ciascuna di' quale risorsa scarseggia di più. Gli esempi sono di questa pagina, le categorie sono quelle della lezione.</figcaption>
+  </figure>
+  <p>La lezione aggiunge altre tre difficoltà: strumenti che sbagliano, dati che cambiano mentre lavori, più persone che decidono insieme e si influenzano. <strong>Lo stesso problema chiede algoritmi diversi a seconda di ciò che ti manca.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Togliere i dettagli finché resta il problema</h2>
+  <p>Il corso comincia da problemi molto concreti: appaiare i calzini di un cassetto, dare il resto con meno monete possibile, collegare delle isole con dei ponti. Prova l'ultimo.</p>
+  <figure>
+    <div class="w" id="a1isole"></div>
+    <figcaption>Otto isole. Tocca un'isola e poi un'altra per costruire un ponte (o per toglierlo). Ogni ponte costa quanto è lungo, e alla fine si deve poter andare a piedi da ogni isola a ogni altra. Disposizione inventata per questa pagina.</figcaption>
+  </figure>
+  <p>Se al posto delle isole ci fossero computer da cablare, o città da allacciare alla rete elettrica, il ragionamento non cambierebbe di una virgola. È questo il primo passo del pensare per algoritmi: <strong>si toglie tutto quello che non serve, e il metodo trovato vale per mille problemi insieme.</strong> Il metodo per le isole arriva nella lezione 10.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>I sette ponti</h2>
+  <p>Königsberg, 1736. La città è tagliata dal fiume in quattro terre, unite da sette ponti. Gli abitanti si chiedono se esista una passeggiata che attraversi ogni ponte una volta sola.</p>
+  <figure>
+    <div class="w" id="a1ponti"></div>
+    <figcaption>Nel primo disegno la mappa: due rive e due isole. Nel secondo lo stesso problema ridotto all'osso: un punto per ogni terra, una linea per ogni ponte. Tocca un ponte che parte da dove sei per attraversarlo.</figcaption>
+  </figure>
+  <p>Per la passeggiata non conta quanto è larga un'isola né dove sta il duomo. Conta solo quali terre sono unite, e da quanti ponti. Eulero cancellò il resto, e gli rimase un <strong>grafo</strong>: dei punti, detti <em>vertici</em>, e delle linee che li collegano, dette <em>archi</em>. Le amicizie su un social, le strade fra città, i collegamenti fra pagine web sono tutti grafi.</p>
+  <div class="quiz inq" data-quiz="1b"></div>
+  <p>Hai provato? A sei ponti ci si arriva, al settimo no. Ma aver fallito dieci volte non dimostra che sia impossibile: serve un argomento. Lo trovi nella lezione 2, e sta in due righe.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Perché non lasciarlo fare all'AI</h2>
+  <p>Durante il corso il codice si può scrivere con l'aiuto dell'AI. Perché allora studiare gli algoritmi? Il corso dà due risposte. La prima: anche un modello di AI è un algoritmo, non una magia, e deve fare i conti con gli stessi limiti di tempo, di memoria e di informazione.</p>
+  <p>La seconda: <strong>puoi chiedere solo quello che sai essere possibile.</strong> Se non sai che si possono contare gli elementi diversi di una lista tenendo in memoria pochissimi numeri (lezione 11), non ti verrà in mente di chiederlo.</p>
+</div></section>
+
+<section><div class="col recap">
+  <h2>In breve</h2>
+  <div class="w" data-mappa="1"></div>
+  <div class="scroll"><table class="tight"><thead><tr><th>Se \(\nn\) raddoppia</th><th>il lavoro si moltiplica per</th><th>esempio</th></tr></thead><tbody>
+    <tr><td>\(O(\nn)\)</td><td>2</td><td>contare con il dizionario</td></tr>
+    <tr><td>\(O(\nn^2)\)</td><td>4</td><td>contare rileggendo tutto</td></tr>
+    <tr><td>\(O(\nn^3)\)</td><td>8</td><td>tre cicli uno dentro l'altro</td></tr>
+    <tr><td>\(O(2^{\nn})\)</td><td>\(2^{\nn}\): il lavoro di prima, al quadrato</td><td>provare tutti i sottoinsiemi</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<!-- sfida -->
+<section><div class="col">
+  <h2>Ora tocca a te: finirà in tempo?</h2>
+  <p>Il tuo computer fa cento milioni di operazioni al secondo, e hai un secondo. Data la grandezza del problema, qual è il metodo più pesante che puoi ancora permetterti?</p>
+  <figure>
+    <div class="w" id="lab1"></div>
+    <figcaption>Le barre mostrano le operazioni richieste da ciascun metodo, in scala: ogni tacca vale cento volte la precedente. La linea gialla è il limite di un secondo. Le barre compaiono dopo la risposta.</figcaption>
+  </figure>
+  <div class="ex" data-ex="1a"></div>
+  <div class="ex" data-ex="1b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="1"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>prima di scrivere codice, chiediti che cosa succede al lavoro quando il problema raddoppia, e quale risorsa ti manca davvero</strong>.</p>
+  <p>Resta aperta la passeggiata di Königsberg. Nella lezione 2 mettiamo ordine nel vocabolario dei grafi, e i sette ponti si risolvono contando.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>
+<!-- ===================== LEZIONE 2 ===================== -->
+<article class="lesson" data-n="2" id="lezione-2" data-title="Quando si può passare da ogni arco una volta sola?" data-docente="M. Eliáš" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lezione 2 · slide <em>Lecture 02</em></p>
+  <h1>Quando si può passare da ogni arco una volta sola?</h1>
+  <p class="desc">Una casetta da disegnare senza staccare la penna, delle strette di mano da contare, e la risposta ai sette ponti.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Nella lezione 1 i ponti di Königsberg sono diventati un grafo: punti e linee, nient'altro. La domanda era rimasta aperta: c'è una passeggiata che usa ogni linea una volta sola? Comincia da un disegno che forse hai già fatto a scuola.</p>
+  <figure>
+    <div class="w" id="a2casa"></div>
+    <figcaption>La casetta: cinque punti e otto linee. Tocca il punto da cui parti, poi il successivo, e così via, senza mai ripassare su una linea già tracciata. È il grafo del primo esercizio del mock d'esame.</figcaption>
+  </figure>
+  <p>Da certi angoli riesce, da altri mai. <strong>Che cosa hanno di speciale gli angoli buoni?</strong> Per rispondere servono poche parole precise.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Conta chi è legato a chi</h2>
+  <p class="stmt">Un <strong>grafo</strong> è una coppia \(G = (V, E)\): un insieme \(V\) di <strong>vertici</strong> e un insieme \(E\) di <strong>archi</strong>, cioè di coppie di vertici. L'arco fra \(u\) e \(v\) si scrive \(uv\).</p>
+  <p>Nella definizione non c'è traccia di posizioni. Due disegni che sembrano diversi possono essere lo stesso grafo, e certi disegni lo nascondono meglio di altri.</p>
+  <figure>
+    <div class="w" id="a2disegni"></div>
+    <figcaption>Un grafo con sei vertici e nove archi. Trascina i vertici: gli archi li seguono. L'elenco degli archi sotto il disegno non cambia mai, cambia solo quello che vedi. Grafo scelto per questa pagina.</figcaption>
+  </figure>
+  <p>In questo corso, se non si dice altro, i grafi sono <em>semplici</em> e <em>non orientati</em>: al massimo un arco per coppia, percorribile nei due sensi. Quando serve si allarga la definizione. In un <strong>multigrafo</strong> due vertici possono avere più archi (i ponti doppi di Königsberg). In un grafo <strong>orientato</strong> ogni arco ha un verso, come una strada a senso unico. E un arco può avere un <strong>peso</strong> \(\ww(e)\): una distanza, un costo, una capacità.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Quattro modi di andare in giro</h2>
+  <p>Una <strong>walk</strong> è una sequenza di vertici in cui ciascuno è unito al successivo: si può ripassare dove si vuole. Se nessun vertice si ripete è un <strong>path</strong>, un cammino. Se finisce dove è cominciata è un <strong>tour</strong>. E un tour di almeno tre archi in cui si ripete solo il punto di partenza è un <strong>cycle</strong>, un ciclo.</p>
+  <figure>
+    <div class="w" id="a2passi"></div>
+    <figcaption>Tocca i vertici uno dopo l'altro, seguendo gli archi. In basso si accendono i nomi che il percorso si merita in quel momento. Grafo scelto per questa pagina.</figcaption>
+  </figure>
+  <p>Un grafo è <strong>connesso</strong> se fra due vertici qualsiasi c'è sempre un path. Se non lo è si divide in pezzi, le <em>componenti connesse</em>.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Le strette di mano</h2>
+  <p>Il <strong>grado</strong> di un vertice, \(\dg(v)\), è il numero di archi che lo toccano. Immagina una festa: i vertici sono gli invitati, gli archi le strette di mano. Il grado dice quante mani ha stretto ciascuno.</p>
+  <figure>
+    <div class="w" id="a2strette"></div>
+    <figcaption>Sei invitati. Tocca prima uno e poi l'altro per una stretta di mano, di nuovo per annullarla. Il numero dentro il cerchio è il grado; il bordo è rosso quando è dispari.</figcaption>
+  </figure>
+  <p>La somma dei gradi è sempre il doppio degli archi. Il motivo è che una stretta occupa due mani, e quindi aggiunge 1 al grado di due persone.</p>
+  <div class="eq">\[ \sum_{v \in V} \dg(v) \;=\; 2\,|E| \]</div>
+  <p>Si chiama <strong>handshaking lemma</strong>, e nelle slide è l'enunciato da ricordare. La sua conseguenza si vede provandoci: <strong>i vertici di grado dispari sono sempre in numero pari.</strong> Se fossero tre, la somma di tutti i gradi sarebbe dispari, e un doppio non può esserlo.</p>
+  <div class="quiz inq" data-quiz="2a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Il disordine totale non esiste</h2>
+  <p>Prima di tornare ai ponti, una sorpresa. Una <strong>clique</strong> è un gruppo di vertici tutti uniti fra loro: tre persone che si conoscono a due a due. Un <strong>independent set</strong> è il contrario: tre persone che non si conoscono affatto. Prova a organizzare una cena in cui non ci sia né un terzetto del primo tipo né uno del secondo.</p>
+  <figure>
+    <div class="w" id="a2ramsey"></div>
+    <figcaption>Ogni coppia è unita da una linea azzurra (si conoscono) o da una tratteggiata grigia (non si conoscono). Tocca una linea per cambiarla. Se c'è un terzetto tutto azzurro o tutto grigio, si colora di giallo.</figcaption>
+  </figure>
+  <p>Con cinque persone ci si riesce. Con sei mai, comunque si mettano le amicizie. È il primo esempio della teoria di Ramsey: <strong>un grafo abbastanza grande contiene per forza un pezzo tutto pieno o tutto vuoto</strong>, di qualsiasi dimensione si voglia.</p>
+  <details class="reveal">
+    <summary>Perché con sei persone il terzetto c'è sempre</summary>
+    <div class="in">
+      <p>Prendi una persona, Ada. Le altre sono cinque, quindi fra conosciuti e sconosciuti uno dei due gruppi ne ha almeno tre. Supponi che Ada ne conosca tre (l'altro caso è uguale, scambiando i ruoli).</p>
+      <p>Se due di quei tre si conoscono fra loro, insieme ad Ada formano una clique. Se nessuno di loro conosce gli altri, sono tutti e tre un independent set. In un modo o nell'altro il terzetto c'è. Le slide lasciano la dimostrazione come esercizio.</p>
+    </div>
+  </details>
+</div></section>
+
+<section><div class="col">
+  <h2>Chi entra deve uscire</h2>
+  <p>Torniamo alla passeggiata. Un <strong>Eulerian tour</strong> è un giro chiuso che usa ogni arco esattamente una volta e passa da ogni vertice; un grafo che ne ha uno si dice <strong>euleriano</strong>.</p>
+  <p>Guarda un vertice mentre il giro lo attraversa. Ogni volta che entri da un arco, esci da un altro: gli archi si consumano a coppie. Vale anche per il punto di partenza, dove la prima uscita fa coppia con l'ultimo arrivo. Quindi, per tornare alla partenza, ogni grado deve essere pari. Se non pretendi di tornare, possono essere dispari solo due gradi: quello da cui parti e quello in cui arrivi. A Königsberg sono dispari tutti e quattro, 5, 3, 3 e 3: <strong>la passeggiata non esiste, e non serve provarle tutte.</strong></p>
+  <figure>
+    <div class="w" id="a2ponti"></div>
+    <figcaption>Il grafo di Königsberg con i gradi scritti nei vertici. Tocca due terre per costruire un ponte nuovo, tratteggiato in arancione. In rosso i gradi dispari.</figcaption>
+  </figure>
+  <p>E se i gradi sono tutti pari, il giro c'è di sicuro? Eulero dice di sì.</p>
+  <p class="stmt"><strong>Teorema di Eulero.</strong> Un grafo è euleriano se e solo se è connesso e tutti i suoi vertici hanno grado pari.</p>
+  <div class="quiz inq" data-quiz="2b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Cucire insieme i cicli</h2>
+  <p>La dimostrazione è anche un algoritmo. Se tutti i gradi sono pari, cammina a caso: ogni volta che arrivi in un vertice c'è un arco per uscire, quindi prima o poi torni su un vertice già visto, e hai trovato un ciclo. Toglilo. I gradi rimasti sono ancora pari, perché ogni vertice del ciclo ha perso due archi. Ricomincia, finché gli archi finiscono.</p>
+  <figure>
+    <div class="w" id="a2euler"></div>
+    <figcaption>Prima il grafo si scompone in tre cicli, uno per colore. Poi si cuciono: si percorre il primo e, quando si passa da un vertice in comune, si fa una deviazione lungo tutto il secondo. I numeri danno l'ordine degli archi. Grafo scelto per questa pagina.</figcaption>
+  </figure>
+  <p><strong>Due giri che si toccano in un punto sono un giro solo.</strong> La connessione serve qui: garantisce che c'è sempre un ciclo rimasto che tocca il giro già costruito.</p>
+  <details class="reveal">
+    <summary>I due passaggi, con più precisione</summary>
+    <div class="in">
+      <p><em>Scomposizione in cicli.</em> Per induzione sul numero di archi. Se non ce ne sono, è vero. Altrimenti parti da un arco \(v_0v_1\) e allunga il path. Arrivato in \(v_i\), il suo grado è pari, quindi non è 1: c'è un altro arco. Se porta a un vertice già nel path hai chiuso un ciclo; se no il path si allunga. Il grafo è finito, quindi il ciclo arriva. Toglilo: i gradi restano pari, e si applica l'ipotesi induttiva a ciò che resta.</p>
+      <p><em>Cucitura.</em> Ogni ciclo è un giro chiuso. Se due giri chiusi hanno in comune \(v\), percorri il primo fino a \(v\), fai tutto il secondo, poi finisci il primo. Finché restano cicli fuori, la connessione assicura che almeno uno tocchi il giro costruito. Alla fine c'è un giro solo con tutti gli archi.</p>
+    </div>
+  </details>
+  <p>E la casetta? Ha due vertici di grado dispari, i due angoli in basso. Aggiungi con il pensiero un arco fra quei due: i gradi diventano tutti pari e il giro chiuso esiste. Togli l'arco aggiunto, e il giro si apre in un percorso che va da un angolo in basso all'altro. Ecco perché partendo dal tetto non riesce mai.</p>
+</div></section>
+
+<section><div class="col recap">
+  <h2>In breve</h2>
+  <div class="w" data-mappa="2"></div>
+  <div class="scroll"><table class="tight"><thead><tr><th>Parola</th><th>Che cosa vuol dire</th></tr></thead><tbody>
+    <tr><td>walk</td><td>ogni vertice è unito al successivo; tutto si può ripetere</td></tr>
+    <tr><td>path</td><td>walk senza vertici ripetuti</td></tr>
+    <tr><td>tour</td><td>walk che torna al punto di partenza</td></tr>
+    <tr><td>cycle</td><td>tour di almeno tre archi, senza altre ripetizioni</td></tr>
+    <tr><td>Eulerian tour</td><td>tour che usa ogni arco una volta sola e visita tutti</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<!-- sfida -->
+<section><div class="col">
+  <h2>Ora tocca a te: un giro perfetto</h2>
+  <p>Un grafo nuovo a ogni visita, con tutti i gradi pari: il giro esiste di sicuro. Percorri ogni arco una volta sola e torna al punto di partenza. Non si torna indietro.</p>
+  <figure>
+    <div class="w" id="lab2"></div>
+    <figcaption>Tocca il vertice di partenza e poi i successivi. Gli archi già percorsi diventano tratteggiati. Se resti bloccato puoi ricominciare lo stesso grafo.</figcaption>
+  </figure>
+  <div class="ex" data-ex="2a"></div>
+  <div class="ex" data-ex="2b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="2"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>la somma dei gradi è il doppio degli archi, e un grafo connesso si percorre tutto in un giro solo esattamente quando ogni grado è pari</strong>.</p>
+  <p>Qui i grafi li avevamo davanti. Ma il grafo delle amicizie di un'università non te lo consegna nessuno. Nella lezione 3 lo costruiamo lanciando monete, e qualcosa si può dire lo stesso.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>
+<!-- ===================== LEZIONE 3 ===================== -->
+<article class="lesson" data-n="3" id="lezione-3" data-title="Quando una rete a caso diventa una rete sola?" data-docente="M. Eliáš" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lezione 3 · slide <em>Lecture 03, Erdős-Rényi random graphs</em></p>
+  <h1>Quando una rete a caso diventa una rete sola?</h1>
+  <p class="desc">Nessuno conosce il grafo delle amicizie di una classe. Costruiamolo con una moneta, e vediamo fin dove arriva un pettegolezzo.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Nella lezione 2 il grafo era lì, da percorrere. Ora prendi una classe di sessanta studenti: qualcuno sa una notizia, e chi la sa la racconta a tutti i suoi amici. Arriverà a tutti? Dipende da chi è amico di chi, e questo non lo sai. Chiederlo a ciascuno sarebbe lungo, e un po' invadente.</p>
+  <p>Allora si fa un modello: ogni coppia è amica <em>a caso</em>, con la stessa probabilità. Alza il numero medio di amici e guarda che cosa succede ai gruppi.</p>
+  <figure>
+    <div class="w" id="a3festa"></div>
+    <figcaption>Sessanta studenti. In giallo il gruppo più grande, in cui una notizia può circolare; in grigio chi non ha nessun amico; in azzurro tutti gli altri. Il cursore aggiunge amicizie senza togliere quelle già fatte. Grafo simulato.</figcaption>
+  </figure>
+  <p>Fino a circa un amico a testa ci sono solo gruppetti. Poi, in pochissimo spazio, se ne forma uno che inghiotte quasi tutti. <strong>Aggiungendo archi a caso, la rete non cresce piano: cambia natura di colpo.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Una moneta per ogni coppia</h2>
+  <p class="stmt">Il <strong>grafo casuale di Erdős-Rényi</strong> \(G(\nn, \prb)\) ha \(\nn\) vertici. Ogni coppia di vertici è unita da un arco con probabilità \(\prb\), indipendentemente da tutte le altre.</p>
+  <p>Le coppie sono \(\binom{\nn}{2} = \nn(\nn-1)/2\). Se ognuna diventa arco con probabilità \(\prb\), in media gli archi sono</p>
+  <div class="eq">\[ \mathbb{E}\big[|E|\big] \;=\; \prb \binom{\nn}{2} \]</div>
+  <figure>
+    <div class="w" id="a3moneta"></div>
+    <figcaption>Venti studenti, quindi 190 coppie. Ogni lancio costruisce 500 grafi e conta gli archi di ciascuno: l'istogramma dice quante volte è uscito ogni numero di archi. La linea gialla è la media prevista dalla formula.</figcaption>
+  </figure>
+  <p>Gli archi effettivi restano quasi sempre vicini alla media. La media dice quanti sono, però, non come sono messi. Per quello serve guardare la connessione.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Quanto in fretta si sparge una notizia</h2>
+  <p>La domanda «arriva a tutti?» è: il grafo è <strong>connesso</strong>? La domanda «in quanto tempo?» ha un nome anche lei. Il <strong>diametro</strong> è il numero massimo di passi che servono per andare da un vertice a un altro, scegliendo ogni volta la strada più corta. Se il grafo non è connesso, si dice che è infinito.</p>
+  <figure>
+    <div class="w" id="a3voce"></div>
+    <figcaption>Quaranta studenti con circa quattro amici a testa. Tocca chi sa la notizia per primo: i colori dicono dopo quanti passaparola la sa ciascuno, dal giallo (subito) al viola (per ultimi). Grafo simulato.</figcaption>
+  </figure>
+  <p>Con così pochi amici per persona, bastano pochi passi: a ogni giro il numero di informati si moltiplica. Nella lezione 4 questa osservazione diventa un teorema.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Le tre età di un grafo casuale</h2>
+  <p>Con sessanta studenti il salto è un po' confuso. Con duemila diventa nitido. Scrivi \(\prb = c/\nn\): allora \(c\) è, all'incirca, il numero medio di amici.</p>
+  <figure>
+    <div class="w" id="a3soglia"></div>
+    <figcaption>Duemila vertici, archi aggiunti uno alla volta. In orizzontale il numero medio di amici \(c\). In giallo la parte di vertici nel gruppo più grande, in azzurro nel secondo, in rosso quella di vertici isolati. Le due linee tratteggiate segnano \(c = 1\) e \(c = \ln \nn\). Dati simulati.</figcaption>
+  </figure>
+  <p>Con \(c \lt 1\) i gruppi restano minuscoli, dell'ordine di \(\log \nn\). A \(c = 1\) il più grande è sull'ordine di \(\nn^{2/3}\). Con \(c \gt 1\) c'è una sola <strong>giant component</strong>, che contiene una frazione fissa di tutti i vertici. Ma per avere <em>tutti</em> bisogna aspettare molto di più: \(\prb\) deve arrivare vicino a \(\ln \nn / \nn\).</p>
+  <div class="quiz inq" data-quiz="3a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>L'ultimo ostacolo è chi non ha amici</h2>
+  <p>Che cosa tiene fuori gli ultimi? La linea rossa lo suggerisce: gli isolati. Calcoliamo. Un vertice è isolato se mancano tutti i suoi \(\nn-1\) possibili archi, e questo succede con probabilità \((1-\prb)^{\nn-1}\).</p>
+  <p>Questa potenza è scomoda. Per fortuna c'è una disuguaglianza che in questo corso tornerà sempre: \(1 - x \le e^{-x}\). La retta sta sotto la curva.</p>
+  <figure>
+    <div class="w" id="a3retta"></div>
+    <figcaption>Nel primo riquadro la retta \(1-x\) in azzurro e la curva \(e^{-x}\) in rosa. Nel secondo che cosa resta della differenza quando si eleva tutto a una potenza: \((1-x)^{50}\) contro \(e^{-50x}\). Sposta \(x\).</figcaption>
+  </figure>
+  <p>Quindi un dato vertice è isolato con probabilità al massimo \(e^{-\prb(\nn-1)}\). Ma i vertici sono \(\nn\), e ne basta uno per rovinare tutto. Qui entra il secondo attrezzo, lo <strong>union bound</strong>: la probabilità che succeda <em>almeno una</em> fra tante cose brutte non supera la somma delle loro probabilità. Vale sempre, anche se le cose brutte sono legate fra loro.</p>
+  <div class="eq">\[ \Pr[\text{c'è un isolato}] \;\le\; \nn \cdot e^{-\prb(\nn-1)} \]</div>
+  <p>Se scegli \(\prb = \dfrac{\ln \nn + c}{\nn - 1}\), il fattore \(\nn\) si semplifica con \(e^{-\ln \nn}\) e resta \(e^{-c}\). <strong>Il \(\ln \nn\) è il prezzo per proteggere \(\nn\) vertici invece di uno.</strong></p>
+  <figure>
+    <div class="w" id="a3isolati"></div>
+    <figcaption>Cento vertici. Per ogni \(c\) si costruiscono 300 grafi e si conta in quanti c'è almeno un isolato (barra rossa). La barra gialla è il limite \(e^{-c}\) garantito dal calcolo. Dati simulati: con 300 grafi la barra rossa oscilla, e per \(c\) grande può superare di poco il limite.</figcaption>
+  </figure>
+  <div class="quiz inq" data-quiz="3b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Nessun gruppo resta tagliato fuori</h2>
+  <p>Non avere isolati non basta: potrebbero restare fuori una coppia, o un terzetto. Un grafo è sconnesso quando esiste un gruppo di \(k\) vertici, con \(k \le \nn/2\), senza nemmeno un arco verso gli altri. Gli archi possibili verso l'esterno sono \(k(\nn-k)\), e devono mancare tutti. I gruppi possibili di quella grandezza sono \(\binom{\nn}{k}\). Di nuovo, union bound: si sommano tutti.</p>
+  <figure>
+    <div class="w" id="a3tagli"></div>
+    <figcaption>Cento vertici. Per ogni grandezza \(k\) del gruppo, la barra mostra \(\binom{100}{k}(1-\prb)^{k(100-k)}\): il contributo di quei gruppi alla probabilità di sconnessione. La scala va di mille in mille. Il cursore cambia \(\prb\) in multipli di \(\ln \nn/\nn\).</figcaption>
+  </figure>
+  <p>I gruppi grandi sono tantissimi, ma hanno così tanti archi possibili verso fuori che nessuno resta isolato. Sopra la soglia comanda la prima barra: i vertici soli.</p>
+  <p class="stmt"><strong>Teorema.</strong> Se \(\prb \ge \dfrac{\ln \nn + c}{\nn-1}\), allora \(G(\nn,\prb)\) non ha vertici isolati con probabilità almeno \(1 - e^{-c}\). Se \(\prb \ge \dfrac{3\ln \nn}{\nn}\), è connesso con probabilità almeno \(1 - \dfrac{e-1}{\sqrt{\nn}}\).</p>
+  <details class="reveal">
+    <summary>Il calcolo per la connessione</summary>
+    <div class="in">
+      <p>Con \(k \le \nn/2\) si ha \(\nn - k \ge \nn/2\), quindi gli archi possibili verso fuori sono almeno \(k\nn/2\). Con \(\prb = 3\ln \nn/\nn\), la probabilità che manchino tutti è al massimo \(e^{-\prb k \nn/2} = \nn^{-3k/2}\).</p>
+      <p>Sommando su tutti i gruppi: \(\sum_{k=1}^{\lfloor \nn/2 \rfloor} \binom{\nn}{k} \nn^{-3k/2} \le (1 + \nn^{-3/2})^{\nn} - 1 \le e^{1/\sqrt{\nn}} - 1\). Il primo passaggio riconosce lo sviluppo di \((1+x)^{\nn}\) con \(x = \nn^{-3/2}\).</p>
+      <p>Per chiudere si usa \(e^x - 1 \le (e-1)x\) per \(x\) fra 0 e 1: la curva sta sotto la corda che unisce i suoi estremi. Resta \((e-1)/\sqrt{\nn}\). La costante 3 non è la migliore: ne basta una qualsiasi maggiore di 1, ma dimostrarlo è più difficile.</p>
+    </div>
+  </details>
+  <p>E nell'altro verso: se \(\prb \le \dfrac{\ln \nn}{2\nn-2}\) e \(\nn\) è abbastanza grande, un isolato c'è con probabilità almeno \(1 - \nn^{-0{,}3}\). La soglia è davvero lì.</p>
+  <details class="reveal">
+    <summary>Perché sotto la soglia un isolato c'è quasi sempre</summary>
+    <div class="in">
+      <p>Sia \(X\) il numero di isolati. In media sono \(\mathbb{E}[X] = \nn(1-\prb)^{\nn-1}\), che sotto la soglia è grande. Ma una media grande non basta: \(X\) potrebbe valere quasi sempre 0 e ogni tanto moltissimo. Serve sapere che \(X\) non si allontana troppo dalla sua media, e questo lo dice la varianza.</p>
+      <p>Due vertici sono isolati insieme quando mancano \(2\nn-3\) archi (quello fra loro si conta una volta sola), quindi gli isolati sono quasi indipendenti. Il conto dà \(\mathrm{Var}[X] \le \max\{1, \prb\nn\}\,\mathbb{E}[X]\).</p>
+      <p>La disuguaglianza di Chebyshev dice che la probabilità di essere lontani dalla media almeno quanto la media stessa è al massimo \(\mathrm{Var}[X]/\mathbb{E}[X]^2\). Se \(X = 0\) siamo proprio in quel caso. Usando \(1 - \prb \ge 4^{-\prb}\) per \(\prb \le 1/2\), il tutto è al massimo \(\max\{1,\prb\nn\}\, \nn^{\ln 2 - 1}\), che per \(\nn\) grande scende sotto \(\nn^{-0{,}3}\).</p>
+    </div>
+  </details>
+</div></section>
+
+<section><div class="col recap">
+  <h2>In breve</h2>
+  <div class="w" data-mappa="3"></div>
+  <div class="scroll"><table class="tight"><thead><tr><th>\(\prb\)</th><th>Che cosa succede, con alta probabilità</th></tr></thead><tbody>
+    <tr><td>\(c/\nn\), con \(c \lt 1\)</td><td>solo gruppetti, al massimo dell'ordine di \(\log \nn\)</td></tr>
+    <tr><td>\(1/\nn\)</td><td>il più grande è sull'ordine di \(\nn^{2/3}\)</td></tr>
+    <tr><td>\(c/\nn\), con \(c \gt 1\)</td><td>una giant component, gli altri dell'ordine di \(\log \nn\)</td></tr>
+    <tr><td>sotto \(\ln \nn/\nn\)</td><td>restano vertici isolati: sconnesso</td></tr>
+    <tr><td>sopra \(\ln \nn/\nn\)</td><td>connesso</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<!-- sfida -->
+<section><div class="col">
+  <h2>Ora tocca a te: la rete più economica</h2>
+  <p>Devi collegare dei sensori sparsi nel bosco. Ogni coppia riesce a parlarsi con probabilità \(\prb\), che scegli tu regolando la potenza. Troppo bassa, e qualcuno resta muto. Troppo alta, e sfori il consumo. Servono almeno 18 reti connesse su 20.</p>
+  <figure>
+    <div class="w" id="lab3"></div>
+    <figcaption>Scegli \(\prb\) e lancia venti reti. Un punto verde è una rete connessa, uno rosso no. Il consumo è il numero medio di archi, e ha un tetto. A ogni nuova partita cambia il numero di sensori. Situazione inventata per questa pagina.</figcaption>
+  </figure>
+  <div class="ex" data-ex="3a"></div>
+  <div class="ex" data-ex="3b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="3"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>un grafo casuale ha una giant component appena ogni vertice ha in media più di un arco, ma diventa connesso solo quando ne ha circa \(\ln \nn\), perché gli ultimi a entrare sono gli isolati</strong>.</p>
+  <p>Connesso, però, non vuol dire ben collegato: due folle unite da un solo ponte sono connesse. Nella lezione 4 misuriamo quanto è facile spezzare una rete.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>
+<!-- ===================== LEZIONE 4 ===================== -->
+<article class="lesson" data-n="4" id="lezione-4" data-title="Quanto è facile spezzare una rete?" data-docente="M. Eliáš" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lezione 4 · slide <em>Lecture 04, Expansion properties of random graphs</em></p>
+  <h1>Quanto è facile spezzare una rete?</h1>
+  <p class="desc">Due folle unite da un solo filo sono connesse, ma per poco. Un numero misura quel «per poco», e un vettore trova il filo.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Nella lezione 3 la domanda era: la rete è connessa, sì o no? Prendi però due gruppi di amici affiatatissimi, uniti da una sola conoscenza in comune. La risposta è sì. Ma se quella persona oggi non risponde al telefono, la notizia non passa.</p>
+  <p>Vogliamo un numero che distingua questa rete da una robusta. L'idea: scegli un gruppo di vertici e conta quanti vicini ha <em>fuori</em>. Un gruppo con pochi vicini fuori è un punto debole.</p>
+  <figure>
+    <div class="w" id="a4spezza"></div>
+    <figcaption>Due gruppi da cinque in cui tutti si conoscono, uniti da un arco solo. Tocca i vertici per comporre il gruppo \(\Ss\), in verde, con al massimo metà dei vertici. In arancione i suoi vicini esterni. Il rapporto fra i due numeri dice quanto \(\Ss\) è aperto verso il resto.</figcaption>
+  </figure>
+  <p><strong>Una rete vale quanto il suo gruppo più isolato</strong>, come una catena vale quanto il suo anello più debole.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>L'espansione: il caso peggiore fra tutti i gruppi</h2>
+  <p class="stmt">Per un gruppo \(\Ss\) non vuoto, con al massimo \(\nn/2\) vertici, chiama \(\delta(\Ss)\) l'insieme dei vicini esterni. La <strong>vertex expansion</strong> di \(\Ss\) e del grafo sono</p>
+  <div class="eq">\[ \PhiS(\Ss) = \frac{|\delta(\Ss)|}{|\Ss|}, \qquad \PhiS(G) = \min_{\Ss} \PhiS(\Ss) \]</div>
+  <p>Se \(\PhiS(G) \ge \al\) il grafo si chiama un <strong>\(\al\)-expander</strong>: qualsiasi gruppo tu scelga, fuori ha almeno \(\al\) vicini per ogni membro. Perché fermarsi a metà dei vertici? Perché un gruppo che contiene quasi tutti ha per forza pochi vicini fuori: non ne è rimasto nessuno.</p>
+  <figure>
+    <div class="w" id="a4quattro"></div>
+    <figcaption>Quattro reti con otto vertici. Per ciascuna cerca il gruppo più isolato, con al massimo quattro vertici: quando lo trovi, la rete prende il suo voto. Reti scelte per questa pagina; il cammino è quello del mock d'esame.</figcaption>
+  </figure>
+  <p>Il cammino è una rete pessima: tagliato a metà, un gruppo di quattro ha un solo vicino, \(1/4\). E allungandolo peggiora, perché il taglio in mezzo costa sempre un vertice solo.</p>
+  <div class="quiz inq" data-quiz="4a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Chi si espande si incontra presto</h2>
+  <p>A che cosa serve un buon voto? A essere veloci. Parti da un vertice e guarda chi raggiungi in un passo, in due, in tre. Finché sei sotto la metà della rete, a ogni passo il gruppo dei raggiunti cresce almeno di un fattore \(1 + \al\). È la crescita degli interessi composti.</p>
+  <figure>
+    <div class="w" id="a4palla"></div>
+    <figcaption>Quanti vertici si raggiungono, almeno, dopo ogni passo in un \(\al\)-expander. La scala verticale va di dieci in dieci. La linea gialla è metà della rete: se due persone l'hanno superata entrambe, c'è per forza qualcuno raggiunto da tutte e due. Oltre la metà la garanzia si ferma.</figcaption>
+  </figure>
+  <p>Se da \(u\) e da \(v\) si raggiunge in \(r\) passi più di metà della rete, i due gruppi si sovrappongono: due metà abbondanti non possono essere separate. Quindi da \(u\) a \(v\) si va in \(2r\) passi al massimo.</p>
+  <div class="eq">\[ \mathrm{diam}(G) \;\le\; 2 \left\lceil \frac{\ln \nn}{\ln(1+\al)} \right\rceil \]</div>
+  <p><strong>Buona espansione vuol dire diametro logaritmico</strong>: mille volte più persone, solo qualche decina di passaparola in più. E i grafi casuali della lezione 3? Sono ottimi: se \(\prb \ge 7 \ln \nn/\nn\), \(G(\nn, \prb)\) è un \(\tfrac12\)-expander con probabilità che tende a 1.</p>
+  <details class="reveal">
+    <summary>Perché i grafi casuali si espandono</summary>
+    <div class="in">
+      <p>Se la rete non è un \(\tfrac12\)-expander, c'è un gruppo \(\Ss\) con meno di \(|\Ss|/2\) vicini esterni. Metti insieme il gruppo e i suoi vicini, e chiama \(T\) il risultato. La coppia \(\Ss \subseteq T\) è «cattiva»: nessun arco va da \(\Ss\) a fuori di \(T\), e \(\Ss\) è più di due terzi di \(T\).</p>
+      <p>Con \(|T| = k\) e \(|\Ss| = \ell\), devono mancare \(\ell(\nn-k)\) archi, che sono più di \(k\nn/6\). Con \(\prb = 7\ln \nn/\nn\) questo ha probabilità al massimo \(\nn^{-7k/6}\).</p>
+      <p>Ora si contano le coppie possibili: \(\binom{\nn}{k}\) scelte per \(T\) e al massimo \(2^k\) per \(\Ss\). Il numero medio di coppie cattive è \(\sum_k \binom{\nn}{k} 2^k \nn^{-7k/6} \le (1 + 2\nn^{-7/6})^{\nn} - 1\), al massimo \(2(e-1)/\nn^{1/6}\), che tende a zero. È lo stesso ragionamento della lezione 3: union bound su tutti i gruppi.</p>
+    </div>
+  </details>
+</div></section>
+
+<section><div class="col">
+  <h2>Contare gli archi invece dei vicini</h2>
+  <p>C'è una seconda misura, più comoda per i conti. Si guarda quanti <em>archi</em> escono dal gruppo, in rapporto alla somma dei gradi dei suoi vertici. Quella somma si chiama <strong>volume</strong>, \(\mathrm{vol}(\Ss)\): un arco interno ci entra due volte, una per estremo, un arco che esce una sola.</p>
+  <div class="eq">\[ \phiS(\Ss) = \frac{|\partial_E(\Ss)|}{\mathrm{vol}(\Ss)} \]</div>
+  <p>È la <strong>conductance</strong>: la probabilità di uscire dal gruppo, se scegli un suo vertice in proporzione al grado e poi segui un suo arco a caso. Il voto del grafo, \(\phiS(G)\), è ancora il minimo, fra i gruppi con al massimo metà del volume totale.</p>
+  <p>Il caso tipico in cui è piccola sono le comunità. Nello <strong>stochastic block model</strong> i vertici sono divisi in blocchi: dentro un blocco ogni coppia è un arco con probabilità \(\prb\), fra blocchi diversi con probabilità \(q\), molto più piccola.</p>
+  <figure>
+    <div class="w" id="a4sbm"></div>
+    <figcaption>Una rete con due comunità da 30. Ogni quadratino è un arco: riga e colonna sono le due persone. Nel primo riquadro le persone sono in ordine alfabetico, nel secondo sono riordinate da un algoritmo che non sa nulla delle comunità. Rete simulata.</figcaption>
+  </figure>
+  <p>Nel primo riquadro sembra rumore. Nel secondo compaiono due quadrati. Come ha fatto l'algoritmo a mettere vicini i membri della stessa comunità?</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Il secondo autovettore sa dov'è il taglio</h2>
+  <p>La tabella di quadratini è la <strong>matrice di adiacenza</strong> \(\mA\): vale 1 dove c'è un arco, 0 altrove. Moltiplicarla per un vettore ha un significato semplice: ogni vertice sostituisce il suo numero con la somma dei numeri dei vicini. Un <em>autovettore</em> è un vettore che da questa operazione esce uguale a prima, solo moltiplicato per un fattore, l'<em>autovalore</em>.</p>
+  <p>Prendi due blocchi da \(m\) vertici, tutti uniti dentro il blocco, e con archi di peso \(\varepsilon\) fra un blocco e l'altro: è la matrice media del modello di prima. Assegna \(+1\) a tutti. Ogni vertice riceve \(m - 1\) dai compagni e \(\varepsilon m\) dagli altri. Ora assegna \(+1\) a un blocco e \(-1\) all'altro.</p>
+  <figure>
+    <div class="w" id="a4auto"></div>
+    <figcaption>Due blocchi da \(m = 10\) vertici (ne sono disegnati quattro per parte). Nel primo riquadro tutti valgono +1, nel secondo un blocco vale +1 e l'altro −1. Le barre sono i fattori per cui la moltiplicazione allunga ciascun vettore.</figcaption>
+  </figure>
+  <p>Il primo autovalore è \(m - 1 + \varepsilon m\) e non dice nulla: il suo vettore è uguale per tutti. Il secondo è \(m - 1 - \varepsilon m\), e <strong>il suo vettore ha segno più su una comunità e meno sull'altra: contiene già la risposta.</strong> Gli altri \(\nn - 2\) valgono \(-1\).</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Un algoritmo per tagliare</h2>
+  <p>Le reti vere non sono così regolari: c'è chi ha mille amici e chi due. Si corregge dividendo per i gradi. Se \(D\) è la matrice con i gradi sulla diagonale, il <strong>normalized Laplacian</strong> è \(\mathcal{L} = I - D^{-1/2} \mA D^{-1/2}\). Qui conta il secondo autovalore dal basso, \(\lam_2\): più è vicino a zero, più la rete è vicina a spezzarsi.</p>
+  <p>L'algoritmo di <strong>spectral partitioning</strong> mette i vertici in fila secondo il secondo autovettore (diviso per \(\sqrt{\dg(v)}\)), poi prova i \(\nn-1\) tagli possibili della fila e tiene il migliore.</p>
+  <figure>
+    <div class="w" id="a4fila"></div>
+    <figcaption>Tredici vertici, già messi in fila dall'algoritmo: il cursore decide quanti ne prendi. Sopra, la rete divisa in due; sotto, la conductance di ogni taglio. Le linee tratteggiate sono i due limiti della disuguaglianza di Cheeger. Rete scelta per questa pagina.</figcaption>
+  </figure>
+  <p>Provare tutti i gruppi di 13 vertici ne chiederebbe migliaia; qui i tagli da guardare sono 12. E c'è una garanzia, la <strong>disuguaglianza di Cheeger</strong>:</p>
+  <div class="eq">\[ \frac{\lam_2}{2} \;\le\; \phiS(G) \;\le\; \sqrt{2 \lam_2} \]</div>
+  <p>Il gruppo trovato dall'algoritmo ha conductance al massimo \(2\sqrt{\phiS(G)}\): magari non è il taglio perfetto, ma se la rete ha un punto debole lui ne trova uno.</p>
+  <div class="quiz inq" data-quiz="4b"></div>
+</div></section>
+
+<section><div class="col recap">
+  <h2>In breve</h2>
+  <div class="w" data-mappa="4"></div>
+  <div class="scroll"><table class="tight"><thead><tr><th></th><th>vertex expansion \(\PhiS\)</th><th>conductance \(\phiS\)</th></tr></thead><tbody>
+    <tr><td>conta</td><td>i vicini esterni</td><td>gli archi che escono</td></tr>
+    <tr><td>divide per</td><td>il numero di vertici del gruppo</td><td>la somma dei gradi del gruppo</td></tr>
+    <tr><td>gruppi ammessi</td><td>fino a \(\nn/2\) vertici</td><td>fino a metà del volume, cioè \(|E|\)</td></tr>
+    <tr><td>serve per</td><td>limitare il diametro</td><td>trovare comunità con gli autovettori</td></tr>
+  </tbody></table></div>
+  <p>Se tutti i vertici hanno lo stesso grado \(d\), le due misure sono parenti strette: \(\PhiS(G) \le d\,\phiS(G) \le d\,\PhiS(G)\).</p>
+</div></section>
+
+<!-- sfida -->
+<section><div class="col">
+  <h2>Ora tocca a te: il punto debole</h2>
+  <p>Una rete nuova a ogni visita. Trova il gruppo con la conductance più bassa, quello che si stacca con meno strappi in rapporto al suo volume.</p>
+  <figure>
+    <div class="w" id="lab4"></div>
+    <figcaption>Tocca i vertici per metterli nel gruppo \(\Ss\) (in verde) o toglierli. In arancione gli archi che il gruppo taglierebbe. Se il gruppo supera metà del volume, si conta l'altra parte.</figcaption>
+  </figure>
+  <div class="ex" data-ex="4a"></div>
+  <div class="ex" data-ex="4b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="4"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>una rete è robusta se ogni gruppo ha molti vicini fuori in proporzione alla sua grandezza; il gruppo peggiore si trova, con buona approssimazione, guardando il secondo autovettore</strong>.</p>
+  <p>«Con buona approssimazione», però. Se quello che vuoi è il minimo numero esatto di archi che spezza la rete, nella lezione 5 c'è un algoritmo che non usa nemmeno una matrice: pizzica archi a caso, e spera.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>
+<!-- ===================== LEZIONE 5 ===================== -->
+<article class="lesson" data-n="5" id="lezione-5" data-title="Si può risolvere un problema tirando a caso?" data-docente="J. Błasiok" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lezione 5 · slide <em>Lecture 5, Randomness as a Resource</em></p>
+  <h1>Si può risolvere un problema tirando a caso?</h1>
+  <p class="desc">Un algoritmo di due righe che sbaglia quasi sempre. E perché, nonostante questo, è affidabile più del computer su cui gira.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Nelle lezioni 3 e 4 il caso stava nel mondo: la rete era casuale, i nostri algoritmi no. Oggi si inverte. La rete è quella che è, magari scelta da chi ci vuole male, e <strong>a lanciare i dadi è l'algoritmo</strong>.</p>
+  <p>Il problema: colora alcuni vertici, non tutti e non nessuno. Gli archi con un estremo colorato e uno no formano un <strong>taglio</strong> (<em>cut</em>): sono i cavi da recidere per staccare le due parti. Quanti ne bastano, al minimo, per spezzare la rete?</p>
+  <figure>
+    <div class="w" id="a5taglio"></div>
+    <figcaption>La rete della lezione, con 8 vertici e 14 archi. Tocca i vertici per metterli nel gruppo \(\Ss\), in verde. In arancione gli archi del taglio.</figcaption>
+  </figure>
+  <p>Il <strong>minimum cut</strong> misura la robustezza: quanti cavi devono saltare prima che la rete elettrica si divida. Non è la conductance della lezione 4, che divideva per la grandezza del gruppo per trovare le comunità. Qui un vertice solo, attaccato con un filo, è già un taglio perfetto.</p>
+  <p>Provare tutti i gruppi? Sono \(2^{\nn} - 2\). Con 100 vertici sono più di \(10^{30}\): a un miliardo al secondo servirebbero quarantamila miliardi di anni. (Le slide dicono «più degli atomi della galassia», ma quelli sono circa \(10^{68}\).)</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Come si faceva prima: l'acqua nei tubi</h2>
+  <p>La strada classica, degli anni Cinquanta, cambia domanda. Fissa due vertici, \(s\) e \(t\), e fai scorrere acqua da uno all'altro. Ogni arco è un tubo che porta al massimo un'unità. Quanta acqua passa?</p>
+  <figure>
+    <div class="w" id="a5acqua"></div>
+    <figcaption>Apri le strade una alla volta, in azzurro. Poi tocca i vertici per decidere chi sta dalla parte di \(s\), in verde: gli archi arancioni sono quelli che il confine attraversa.</figcaption>
+  </figure>
+  <p>Ogni goccia deve attraversare il confine, dovunque tu lo disegni. Quindi l'acqua non supera mai il numero di tubi attraversati. Il teorema di Ford e Fulkerson (1956) dice che la quantità massima di acqua è <em>esattamente</em> il taglio più piccolo fra \(s\) e \(t\): <strong>max flow = min cut</strong>. Qui non lo dimostriamo.</p>
+  <p>Funziona sempre, ma costa: va ripetuto per \(\nn - 1\) scelte di \(t\), e trovare il flusso massimo richiede di saper anche rimandare indietro l'acqua già spinta. Nel 1993 David Karger butta via tutto.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Pizzicare un arco</h2>
+  <p>L'unica mossa è la <strong>contrazione</strong>: prendi un arco e fondi i suoi due estremi in un vertice solo. Gli archi paralleli che nascono si tengono tutti, perché stiamo contando archi. Quelli che finiscono dentro il vertice fuso si buttano: non separano più niente.</p>
+  <figure>
+    <div class="w" id="a5pizzica"></div>
+    <figcaption>La stessa rete di prima. Tocca un arco: i suoi estremi si fondono. Ogni pallino porta i nomi dei vertici che contiene. Quando ne restano due, gli archi fra loro sono un taglio della rete di partenza.</figcaption>
+  </figure>
+  <p>L'<strong>algoritmo di Karger</strong> è questo, con una moneta al posto del tuo dito: finché ci sono più di due vertici, scegli un arco a caso e contrailo. Alla fine restituisci gli archi rimasti.</p>
+  <p>Contrarre non inventa mai un taglio nuovo: due gruppi alla fine sono due gruppi anche nella rete vera. <strong>La risposta può essere troppo grande, mai troppo piccola.</strong> Si sbaglia in un modo solo: pizzicando un arco che il taglio minimo doveva recidere. Da lì non si torna indietro, e l'algoritmo non se ne accorge.</p>
+  <div class="quiz inq" data-quiz="5a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Quante volte ci prende?</h2>
+  <p class="stmt"><strong>Teorema (Karger).</strong> Su qualsiasi grafo con \(\nn\) vertici, una corsa trova un taglio minimo con probabilità almeno \(\dfrac{2}{\nn(\nn-1)}\).</p>
+  <p>Con 100 vertici è circa una su cinquemila. Sembra una presa in giro. Confrontala però con un altro modo di tirare a caso: una moneta per ogni vertice, testa da una parte e croce dall'altra. Anche questo dà quasi sempre un taglio valido (non lo dà solo se le monete escono tutte uguali), ma tratta tutti i tagli allo stesso modo: se quello minimo è uno solo, lo trova una volta su \(2^{\nn-1}\).</p>
+  <figure>
+    <div class="w" id="a5corse"></div>
+    <figcaption>I due algoritmi sulla rete da 8 vertici. Per ogni grandezza del taglio, la percentuale di corse che l'ha restituita: in azzurro Karger, in grigio le monete. Il teorema promette almeno 1 successo su 28.</figcaption>
+  </figure>
+  <p>Perché Karger è attratto dai tagli piccoli? Perché pizzica gli archi, e gli archi del taglio minimo sono pochi: di solito il caso cade altrove. Sulla nostra rete il minimo garantito è 1 su 28, ma nella pratica va molto meglio.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Ripetere, e tenere il migliore</h2>
+  <p>Ecco il trucco più riutilizzabile del corso. La risposta non è mai più piccola di quella vera, quindi fra tante risposte la migliore è la più piccola. Non serve che la maggior parte delle corse vada bene: <strong>ne basta una</strong>. Si chiama <strong>amplification</strong>.</p>
+  <p>Se una corsa riesce almeno una volta su \(M\), fanne \(M\). La probabilità che falliscano tutte è \((1 - 1/M)^M\), circa \(1/e = 0{,}37\). Fallo per \(r\) giri, e diventa \(e^{-r}\).</p>
+  <figure>
+    <div class="w" id="a5giri"></div>
+    <figcaption>Ogni giro è fatto di \(\nn^2/2\) corse. In verticale la probabilità che nessuna corsa abbia trovato il taglio minimo: la scala scende di dieci in dieci, e la linea è dritta. L'ultima riga conta le corse che servirebbero alle monete.</figcaption>
+  </figure>
+  <p>Fatica che cresce in linea retta, errore che crolla in modo esponenziale. Con 100 vertici bastano 35.000 corse per il 99,9%: a un milione di corse al secondo, 35 millesimi di secondo. Alle monete servirebbero dieci milioni di volte l'età dell'universo.</p>
+  <div class="quiz inq" data-quiz="5b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Perché funziona</h2>
+  <p>Fissa un taglio minimo, con \(\kk\) archi, e dipingilo di rosso. Se nessun arco rosso viene mai pizzicato, alla fine restano proprio quelli. Al momento in cui ci sono \(j\) vertici, qual è il rischio?</p>
+  <p>Una rete il cui taglio minimo è \(\kk\) non può essere rada: ogni vertice ha almeno \(\kk\) archi, altrimenti basterebbe staccare lui. Gli archi sono quindi almeno \(\kk j/2\), e quelli rossi solo \(\kk\). Il rischio è al massimo \(2/j\), e il passo va bene con probabilità almeno</p>
+  <div class="eq">\[ 1 - \frac{2}{j} = \frac{j-2}{j} \]</div>
+  <p>Ora si moltiplicano tutti i passi, da \(\nn\) vertici fino a 3. Un prodotto di numeri minori di 1, uno per passo: dovrebbe essere minuscolo. E invece guarda numeratori e denominatori.</p>
+  <figure>
+    <div class="w" id="a5cancella"></div>
+    <figcaption>I sei passi della rete da 8 vertici. Tocca un numero sopra e poi lo stesso numero sotto: si semplificano.</figcaption>
+  </figure>
+  <p><strong>Quasi tutto si cancella</strong>: restano \(1 \cdot 2\) sopra e \((\nn-1)\,\nn\) sotto, che è il teorema.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Il pericolo è tutto alla fine</h2>
+  <p>Con 100 vertici un passo è sicuro al 98%. Con 3 vertici al 33%. Allora conviene fermarsi prima: fare una volta sola la parte sicura, e ripetere con cura solo quella rischiosa.</p>
+  <figure>
+    <div class="w" id="a5fermati"></div>
+    <figcaption>Una corsa da 100 vertici, da sinistra a destra. In grigio quanto è sicuro ogni passo, in giallo la probabilità che il taglio minimo sia ancora intatto. Il cursore decide a quanti vertici ti fermi.</figcaption>
+  </figure>
+  <p>Buttare via metà della rete costa solo un fattore 4. Buttare via gli ultimi vertici costa un fattore \(\nn\). È l'idea di Karger e Stein (1996), che porta il tempo da circa \(\nn^4\) a circa \(\nn^2\): quasi quanto serve per leggere la rete.</p>
+  <details class="reveal">
+    <summary>Da n⁴ a n², un passo alla volta</summary>
+    <div class="in">
+      <p>Una corsa costa circa \(\nn^2\) operazioni e ne servono circa \(\nn^2\): in tutto \(\nn^4\), a parte i logaritmi. Fermandosi a \(t\) vertici il taglio sopravvive con probabilità \(\frac{t(t-1)}{\nn(\nn-1)} \approx t^2/\nn^2\).</p>
+      <p>Prendi \(t = \sqrt{\nn}\). La parte veloce costa \(\nn^2\) e sopravvive una volta su \(\nn\). Sui \(\sqrt{\nn}\) vertici rimasti l'algoritmo di prima costa \((\sqrt{\nn})^4 = \nn^2\). Ripeti tutto \(\nn\) volte: \(\nn^3\).</p>
+      <p>Nulla vieta di rifarlo partendo dal nuovo algoritmo. Se un metodo costa \(\nn^{a}\), quello migliorato costa \(\nn^{4 - 4/a}\): da 4 a 3, poi \(8/3\), \(5/2\), \(12/5\), sempre più vicino a 2. Karger e Stein lo fanno in un colpo solo, richiamando l'algoritmo due volte su reti da \(\nn/\sqrt{2}\) vertici: \(O(\nn^2 \log^3 \nn)\).</p>
+    </div>
+  </details>
+</div></section>
+
+<section><div class="col recap">
+  <h2>In breve</h2>
+  <div class="w" data-mappa="5"></div>
+  <div class="scroll"><table class="tight"><thead><tr><th>vertici</th><th>una corsa riesce almeno</th><th>corse per il 99,9%</th><th>con le monete</th></tr></thead><tbody>
+    <tr><td>10</td><td>1 su 45</td><td>350</td><td>3.600</td></tr>
+    <tr><td>30</td><td>1 su 435</td><td>3.150</td><td>3,8 miliardi</td></tr>
+    <tr><td>100</td><td>1 su 4.950</td><td>35.000</td><td>\(4{,}4 \cdot 10^{30}\)</td></tr>
+    <tr><td>1.000</td><td>1 su 499.500</td><td>3.500.000</td><td>circa \(10^{301}\)</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<!-- sfida -->
+<section><div class="col">
+  <h2>Ora tocca a te: fai meglio del caso</h2>
+  <p>Una rete nuova. Pizzica gli archi finché restano due gruppi, senza mai toccare un arco del taglio minimo. Karger lo fa a occhi chiusi; tu puoi guardare.</p>
+  <figure>
+    <div class="w" id="lab5"></div>
+    <figcaption>Tocca gli archi per contrarli. Se sbagli, ricomincia dalla stessa rete. La rete cambia a ogni visita.</figcaption>
+  </figure>
+  <div class="ex" data-ex="5a"></div>
+  <div class="ex" data-ex="5b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="5"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>se un algoritmo può sbagliare in una direzione sola, basta che riesca ogni tanto: ripeti, tieni la risposta migliore, e l'errore sparisce in fretta</strong>.</p>
+  <p>Karger ricomincia da capo a ogni corsa. Nella lezione 6 il caso lavora in un altro modo: si parte da una soluzione sbagliata, e la si aggiusta a tentoni, un passo alla volta.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>
+<!-- ===================== LEZIONE 6 ===================== -->
+<article class="lesson" data-n="6" id="lezione-6" data-title="Si arriva alla soluzione barcollando?" data-docente="J. Błasiok" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lezione 6 · slide <em>Lecture 6, A Drunkard's Walk Through a Logic Puzzle</em></p>
+  <h1>Si arriva alla soluzione barcollando?</h1>
+  <p class="desc">Sei invitati, due stanze, otto pretese. Sposta una persona a caso, poi un'altra: prima o poi va tutto bene. E si può dire quando.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Nella lezione 5 l'algoritmo tirava a caso, falliva, e ricominciava da zero. Questa volta non ricomincia: parte da una soluzione sbagliata e la ritocca. Prima però prova tu, a mano.</p>
+  <p>Hai sei invitati a cena e due stanze, la cucina e il giardino. Ognuno sta in una delle due. E ognuno, essendo una persona, ha delle richieste.</p>
+  <figure>
+    <div class="w" id="a6cena"></div>
+    <figcaption>Tocca un invitato per spostarlo nell'altra stanza. In verde le regole rispettate, in rosso quelle violate.</figcaption>
+  </figure>
+  <p>C'è una sola disposizione che funziona. Con sei persone le combinazioni sono \(2^6 = 64\) e si trova. Con sessanta sono più di un miliardo di miliardi, e provarle tutte non è più un metodo.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>La cena, scritta in formule</h2>
+  <p>Rileggi le regole: dicono tutte la stessa cosa, che <em>due particolari sistemazioni non possono capitare insieme</em>. Dai a ogni invitato un interruttore: \(a\) è vero se Ana è in giardino, falso se è in cucina. Lo stesso per \(b, c, d, e, f\).</p>
+  <p>«Almeno uno fra Ana e Dev è in giardino» diventa \(a \lor d\), dove \(\lor\) si legge «oppure». «Dev sta in giardino solo se c'è Elif» diventa \(\lnot d \lor e\): o Dev non c'è, o c'è Elif. Il segno \(\lnot\) si legge «non».</p>
+  <figure>
+    <div class="w" id="a6traduci"></div>
+    <figcaption>Cinque delle otto regole. Per ciascuna scegli la formula che dice la stessa cosa.</figcaption>
+  </figure>
+  <p class="stmt">Ogni regola è una <strong>clausola</strong> con due pezzi, detti <em>letterali</em>. Trovare valori che rendano vere tutte le clausole insieme è il problema <strong>2-SAT</strong>: \(\nn\) variabili, \(\mm\) clausole, due letterali per clausola.</p>
+  <p>Se le regole fossero «stanno insieme» o «stanno separati», sistemato il primo gli altri verrebbero di conseguenza. Ma qui, messa Ana in giardino, la regola \(a \lor d\) è soddisfatta e di Dev non dice nulla. <strong>L'informazione corre in una direzione sola</strong>: è da qui che nascono i tentativi.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>La strada attenta: seguire le conseguenze</h2>
+  <p>Ogni regola nasconde due minacce. \(a \lor d\) dice: se Ana è in cucina, Dev è costretto in giardino; e se Dev è in cucina, è costretta Ana. Due frecce. Otto regole fanno sedici frecce, fra dodici caselle: ogni invitato in ogni stanza.</p>
+  <figure>
+    <div class="w" id="a6frecce"></div>
+    <figcaption>L'<em>implication graph</em> della cena. Tocca una casella per supporla vera: si accende tutto quello che ne segue. Il pulsante aggiunge una nona regola: Ana e Clara non stanno insieme in giardino.</figcaption>
+  </figure>
+  <p>Se da «Ana in cucina» si arriva a «Ana in giardino», Ana non può stare in cucina: supporlo si smentisce da solo. E se esiste anche la strada di ritorno, <strong>nessuna delle due stanze va bene e la cena è impossibile</strong>. Vale anche il contrario: se per nessuno ci sono le due strade, una soluzione esiste.</p>
+  <p>Questo metodo è veloce, \(O(\nn + \mm)\), e non sbaglia. Ma per trovare in fretta tutti i circoli viziosi serve un algoritmo che da solo vale una lezione. C'è qualcosa di più semplice?</p>
+  <div class="quiz inq" data-quiz="6a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>La strada sbadata: sposta qualcuno a caso</h2>
+  <p>L'algoritmo di Papadimitriou (1991) sta in tre righe. Sistema gli invitati come capita. Finché c'è una regola violata, prendine una: nomina due persone. Lancia una moneta e sposta una delle due.</p>
+  <figure>
+    <div class="w" id="a6moneta"></div>
+    <figcaption>La partenza è quella delle slide. In giallo la regola violata del momento: decidi tu chi spostare, oppure lascia fare alla moneta. Sotto, quanti invitati sono nella stanza giusta: l'algoritmo questo numero non lo vede.</figcaption>
+  </figure>
+  <p>Spostare uno dei due aggiusta sempre quella regola, ma può romperne altre. L'algoritmo avanza e scivola indietro senza saperlo. E quale regola violata conviene scegliere? La prima, l'ultima, quella che sceglie un avversario: <strong>non importa</strong>. La garanzia che stiamo per vedere vale comunque.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Perché la moneta è dalla nostra parte</h2>
+  <p>Fissa una soluzione vera e conta quanti invitati sono già al loro posto. Se una regola è violata, le due persone sono sistemate in un modo che la soluzione vera non ammette. Quindi <strong>almeno una delle due è nella stanza sbagliata</strong>, e la moneta la sceglie almeno una volta su due.</p>
+  <p>Il conteggio è una pedina su una fila da 0 a \(\nn\). A ogni mossa va di uno a destra o di uno a sinistra, e verso destra con probabilità almeno \(\tfrac12\). Quanto ci mette una pedina così a fare \(\nn\) passi in avanti?</p>
+  <figure>
+    <div class="w" id="a6radice"></div>
+    <figcaption>Quaranta passeggiate con una moneta equa: un passo su o un passo giù. La curva gialla è \(\sqrt{t}\), la distanza tipica dopo \(t\) passi. Passeggiate simulate.</figcaption>
+  </figure>
+  <p>In media la pedina non va da nessuna parte, ma non sta nemmeno ferma: dopo \(t\) passi è a distanza circa \(\sqrt{t}\). Per andare lontano il doppio serve il quadruplo del tempo. <strong>Per fare \(\nn\) passi di strada ne servono circa \(\nn^2\)</strong>.</p>
+  <details class="reveal">
+    <summary>Perché in media bastano n² mosse</summary>
+    <div class="in">
+      <p>Chiama \(h(j)\) il numero medio di mosse per arrivare a \(\nn\) partendo da \(j\), con una moneta equa. All'arrivo \(h(\nn) = 0\). Da 0 si può solo salire: \(h(0) = 1 + h(1)\). In mezzo, una mossa e poi metà e metà:</p>
+      <div class="eq">\[ h(j) = 1 + \tfrac12 h(j-1) + \tfrac12 h(j+1) \]</div>
+      <p>Prova con \(h(j) = \nn^2 - j^2\). La media fra \((j-1)^2\) e \((j+1)^2\) è \(j^2 + 1\), quindi il lato destro vale \(1 + \nn^2 - j^2 - 1\): torna. Il caso peggiore è partire da 0, e costa \(\nn^2\). Se la moneta è meglio che equa, o se si incontra prima un'altra soluzione, si finisce solo prima.</p>
+    </div>
+  </details>
+</div></section>
+
+<section><div class="col">
+  <h2>Dalla media alla certezza, o quasi</h2>
+  <p>In media \(\nn^2\) mosse. Ma una media non promette nulla sulla singola volta. Un ragionamento semplice la trasforma in una garanzia: se la media è \(\nn^2\), non più della metà delle volte si può superare \(2\nn^2\), altrimenti la media sarebbe più alta. È la <strong>disuguaglianza di Markov</strong>.</p>
+  <p class="stmt"><strong>Teorema (Papadimitriou).</strong> Se una soluzione esiste, la passeggiata la trova entro \(2\nn^2\) mosse con probabilità almeno \(\tfrac12\), da qualunque partenza.</p>
+  <p>Metà è poco? Dalla lezione 5 sappiamo che cosa fare.</p>
+  <figure>
+    <div class="w" id="a6giri"></div>
+    <figcaption>Duemila passeggiate su una fila di 20, tutte dal punto peggiore. In azzurro la parte che non è ancora arrivata, in giallo il limite garantito, che si dimezza a ogni giro da \(2\nn^2\) mosse. Dati simulati.</figcaption>
+  </figure>
+  <p>Come Karger, anche questo algoritmo sbaglia da una parte sola. Se risponde con una disposizione, è giusta: la controlli in un secondo. Se dopo tanti giri non ha trovato nulla, sta tirando a indovinare. <strong>«Non l'ho trovata» non è «non esiste»</strong>.</p>
+  <div class="quiz inq" data-quiz="6b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Una persona in più per regola</h2>
+  <p>Se ogni regola nomina tre persone, il problema si chiama <strong>3-SAT</strong> e cambia natura. Il ragionamento garantisce solo che <em>una su tre</em> sia fuori posto: nel caso peggiore la pedina va avanti con probabilità \(\tfrac13\) e indietro con \(\tfrac23\). Lasciata andare, affonda.</p>
+  <p>Schöning (1999) la salva con una riga: cammina solo per \(3\nn\) mosse, poi ricomincia da una sistemazione nuova. Quasi tutti i tentativi affondano, ma qualcuno parte abbastanza vicino. Ne servono circa \((4/3)^{\nn}\).</p>
+  <figure>
+    <div class="w" id="a6schoning"></div>
+    <figcaption>Quanti tentativi servono con \(\nn\) variabili: provando tutto, in rosso, e con le ripartenze di Schöning, in verde. La scala verticale va di dieci in dieci. Il tempo è a un milione di tentativi al secondo.</figcaption>
+  </figure>
+  <p>È ancora esponenziale, e nessuno si aspetta di meglio: 3-SAT è fra i problemi per cui non si conosce, e quasi nessuno crede che esista, un algoritmo veloce. Ma la base è scesa da 2 a 1,33.</p>
+</div></section>
+
+<section><div class="col recap">
+  <h2>In breve</h2>
+  <div class="w" data-mappa="6"></div>
+  <div class="scroll"><table class="tight"><thead><tr><th></th><th>grafo delle implicazioni</th><th>passeggiata a caso</th></tr></thead><tbody>
+    <tr><td>tempo</td><td>\(O(\nn + \mm)\)</td><td>\(2\nn^2\) mosse per giro</td></tr>
+    <tr><td>se la soluzione c'è</td><td>la trova</td><td>la trova con probabilità almeno \(1 - 2^{-r}\) in \(r\) giri</td></tr>
+    <tr><td>se non c'è</td><td>lo dimostra</td><td>non se ne accorge mai</td></tr>
+    <tr><td>con tre persone per regola</td><td>non funziona più</td><td>si adatta: \((4/3)^{\nn}\)</td></tr>
+  </tbody></table></div>
+  <p>Un ricordo della lezione 3: se le regole sono scelte a caso, c'è una soglia. Sotto una regola per invitato la cena quasi sempre si può fare, sopra quasi mai.</p>
+</div></section>
+
+<!-- sfida -->
+<section><div class="col">
+  <h2>Ora tocca a te: si può fare o no?</h2>
+  <p>Una cena nuova, con cinque invitati. Trova una sistemazione che accontenti tutti, oppure dichiara che non esiste. Attenzione: dichiararlo senza prove è come lanciare una moneta.</p>
+  <figure>
+    <div class="w" id="lab6"></div>
+    <figcaption>Tocca gli invitati per spostarli. Se pensi che la cena sia impossibile, cerca una catena di conseguenze che si smentisce nei due versi, poi premi il pulsante. Regole estratte a caso.</figcaption>
+  </figure>
+  <div class="ex" data-ex="6a"></div>
+  <div class="ex" data-ex="6b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="6"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>una passeggiata a caso che ha anche solo il cinquanta per cento di probabilità di andare avanti arriva in fondo, e ci mette il quadrato della distanza</strong>.</p>
+  <p>Finora abbiamo usato il caso per cercare. Nella lezione 7 lo useremo per <em>controllare</em>: come si verifica che un conto enorme sia giusto, senza rifarlo?</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>
+<!-- ===================== LEZIONE 7 ===================== -->
+<article class="lesson" data-n="7" id="lezione-7" data-title="Come si controlla un conto senza rifarlo?" data-docente="J. Błasiok" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lezione 7 · slide <em>Lecture 7, One Point Is Enough</em></p>
+  <h1>Come si controlla un conto senza rifarlo?</h1>
+  <p class="desc">Un punto scelto a caso basta quasi sempre per distinguere due cose diverse: due matrici, due parole, due mucchi di numeri.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Nelle lezioni 5 e 6 il caso serviva a cercare una risposta. Oggi la risposta ce l'hai già: te l'ha data qualcun altro, e non sai se fidarti.</p>
+  <p>Hai chiesto di moltiplicare due matrici \(\mB\) e \(\mC\), con \(\nn\) righe e \(\nn\) colonne. Ti riconsegnano \(\mA\) e giurano che \(\mA = \mB\mC\). Per controllare potresti rifare la moltiplicazione, ma sono circa \(\nn^3\) conti: tutto il lavoro da capo.</p>
+  <p>Prova invece così. Scegli una colonnina \(\zz\) di zeri e uni. Moltiplicala per \(\mA\). Poi moltiplicala per \(\mC\), e il risultato per \(\mB\). Se \(\mA\) è giusta, i due risultati devono coincidere.</p>
+  <figure>
+    <div class="w" id="a7spia"></div>
+    <figcaption>In \(\mA\) c'è un numero sbagliato. Tocca le tre caselle di \(\zz\), in verde acqua, per cambiarle fra 0 e 1. In fondo i due risultati da confrontare. Numeri scelti per questa pagina.</figcaption>
+  </figure>
+  <p><strong>Se i due risultati sono diversi, la matrice è sbagliata di sicuro. Se sono uguali, forse.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Tre moltiplicazioni piccole al posto di una grande</h2>
+  <p>È il controllo di Freivalds (1979): \(\zz\) si sceglie a caso. Il segreto sono le parentesi. Calcolare \(\mB(\mC\zz)\) vuol dire moltiplicare una matrice per una colonna, due volte; calcolare \((\mB\mC)\zz\) vorrebbe dire rifare il lavoro che volevamo evitare. In tutto, tre prodotti matrice per colonna: \(3\nn^2\) conti.</p>
+  <figure>
+    <div class="w" id="a7conti"></div>
+    <figcaption>Le moltiplicazioni per rifare tutto, in rosso, e per un controllo di Freivalds, in verde. Le barre sono nella stessa scala.</figcaption>
+  </figure>
+  <p>Ma quante volte ci facciamo ingannare? Guarda la prima figura: l'errore sta nella seconda colonna di \(\mA\), e viene fuori solo quando la seconda casella di \(\zz\) vale 1. Metà delle volte.</p>
+  <p class="stmt">Se \(\mA \ne \mB\mC\), un controllo non se ne accorge con probabilità al massimo \(\tfrac12\), qualunque siano le matrici.</p>
+  <details class="reveal">
+    <summary>Perché al massimo metà</summary>
+    <div class="in">
+      <p>Chiama \(\Dd = \mA - \mB\mC\). Se la risposta è sbagliata, \(\Dd\) ha un numero diverso da zero, diciamo nella riga \(i\) e nella colonna \(j\). I due risultati coincidono solo se \(\Dd\zz\) è tutto zero, e in particolare se è zero la sua casella \(i\).</p>
+      <p>Lancia prima le monete di tutte le caselle di \(\zz\) tranne la \(j\). La casella \(i\) vale un certo numero \(y\), più \(\Dd_{ij}\) se \(z_j = 1\). Fra \(y\) e \(y + \Dd_{ij}\) al massimo uno può essere zero, perché sono diversi. L'ultima moneta prende quello sbagliato al massimo una volta su due.</p>
+    </div>
+  </details>
+</div></section>
+
+<section><div class="col">
+  <h2>Due manopole</h2>
+  <p>Metà è troppo, ma sai già il rimedio della lezione 5: ripetere. Con \(t\) controlli indipendenti ci si fa ingannare con probabilità al massimo \(2^{-t}\). C'è una seconda manopola: invece di zeri e uni, scegliere ogni casella fra \(N\) valori, da 0 a \(N-1\). L'inganno scende a \(1/N\), con lo stesso numero di conti.</p>
+  <figure>
+    <div class="w" id="a7manopole"></div>
+    <figcaption>Il caso peggiore, un solo numero sbagliato. In giallo la garanzia, in azzurro quanto succede davvero su 40.000 prove simulate, che oscillano intorno al valore vero. La scala scende di dieci in dieci.</figcaption>
+  </figure>
+  <p>Guarda che cosa abbiamo fatto. Non abbiamo mai confrontato \(\mA\) con \(\mB\mC\). Abbiamo confrontato <em>come si comportano</em> su un ingresso scelto a caso. <strong>Invece di chiedere «sono uguali?», si chiede «danno lo stesso risultato in un punto a caso?»</strong>.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Un polinomio non può annullarsi spesso</h2>
+  <p>La stessa mossa funziona ogni volta che le cose da confrontare si possono trasformare in polinomi. Un <strong>polinomio</strong> è una somma di potenze di \(x\), come \(x^5 - 5x^3 + 4x\). L'esponente più alto è il suo <strong>grado</strong> \(\dd\).</p>
+  <p class="stmt">Un polinomio di grado \(\dd\) che non è sempre zero si annulla in al massimo \(\dd\) punti.</p>
+  <figure>
+    <div class="w" id="a7radici"></div>
+    <figcaption>Il grafico di \(x^5 - 5x^3 + 4x\) e 25 punti candidati. Tocca un punto: se lì la curva vale zero, da quel punto il polinomio sembra nullo, e ci caschi.</figcaption>
+  </figure>
+  <p>Ora prendi due polinomi diversi di grado al massimo \(\dd\). La loro differenza non è nulla, quindi i due coincidono in al massimo \(\dd\) punti. Scegli \(r\) a caso fra \(N\) candidati:</p>
+  <div class="eq">\[ \Pr[\text{sembrano uguali ma non lo sono}] \;\le\; \frac{\dd}{N} \]</div>
+  <p>È il principio dell'<strong>impronta</strong> (<em>fingerprint</em>). Per una garanzia migliore non servono più conti: basta scegliere fra più candidati.</p>
+  <div class="quiz inq" data-quiz="7a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Prima applicazione: una parola in un libro</h2>
+  <p>Dove compare «abra» in un testo? Confrontando lettera per lettera in ogni posizione servono \(\nn k\) confronti, con \(\nn\) lettere di testo e \(k\) di parola. Invece trasforma ogni blocco di \(k\) lettere in un numero solo: le lettere sono i coefficienti di un polinomio, calcolato in un punto \(x\) scelto a caso.</p>
+  <div class="eq">\[ \phiS(s_0 s_1 \cdots s_{k-1}) = s_0 x^{k-1} + s_1 x^{k-2} + \cdots + s_{k-1} \pmod{\pq} \]</div>
+  <p>La scritta «mod \(\pq\)» vuol dire: tieni solo il resto della divisione per il numero primo \(\pq\), così i numeri restano piccoli. Sui resti di un primo la regola delle radici vale ancora.</p>
+  <figure>
+    <div class="w" id="a7finestra"></div>
+    <figcaption>L'impronta di ogni blocco di quattro lettere, con a = 1, b = 2 e così via; il trattino basso vale 27. La linea gialla è l'impronta di «abra». In verde le occorrenze vere, in rosso i falsi allarmi. Il primo è piccolo apposta, per farne vedere qualcuno.</figcaption>
+  </figure>
+  <p>E l'impronta di un blocco si ricava da quella del blocco prima: togli la lettera che esce, moltiplica per \(x\), aggiungi quella che entra. Tre operazioni per lettera. È l'algoritmo di <strong>Karp e Rabin</strong>, e costa \(O(\nn + k)\) invece di \(O(\nn k)\).</p>
+  <p>Con un primo vero, vicino a \(2^{61}\), che sta ancora in un registro del processore, la probabilità di anche un solo falso allarme in tutto il testo è al massimo \(\nn k/\pq\).</p>
+  <figure>
+    <div class="w" id="a7bit"></div>
+    <figcaption>La probabilità di almeno un falso allarme in tutto il testo, secondo il limite \(\nn k/\pq\) con \(\pq\) vicino a \(2^{\text{bit}}\). Le tre situazioni sono quelle delle slide.</figcaption>
+  </figure>
+  <p>Raddoppiare i bit raddoppia il lavoro, ma eleva al quadrato la sicurezza. E cercare cento parole della stessa lunghezza costa quasi come cercarne una: si mettono le loro impronte in una tabella, e la finestra scorre una volta sola.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Seconda applicazione: è lo stesso mucchio?</h2>
+  <p>Passano due lunghe file di numeri. Contengono gli stessi elementi, lo stesso numero di volte, magari in ordine diverso? Non puoi salvarle. Puoi tenere un numero solo per fila. Il primo che viene in mente è la somma, ma si lascia ingannare subito.</p>
+  <figure>
+    <div class="w" id="a7mucchi"></div>
+    <figcaption>Due file con i numeri delle slide, tranne l'ultimo della seconda, che qui parte da 90 invece di 91. Tocca la parte alta di una casella della seconda per aumentare di 1, la parte bassa per diminuire. Sotto, i due registri: la somma e il prodotto \((r - y_1)(r - y_2)\cdots\) con \(\pq = 101\) e \(r = 60\).</figcaption>
+  </figure>
+  <p>Il trucco è trasformare ogni numero in una <em>radice</em>: la fila \(y_1, \ldots, y_m\) diventa il polinomio \((x - y_1)(x - y_2)\cdots(x - y_m)\). <strong>Stesso mucchio, stesso polinomio</strong>, perché in un prodotto l'ordine non conta. E mucchi diversi danno polinomi diversi, che in un punto a caso quasi mai coincidono: l'errore è al massimo \((\mm-1)/\pq\).</p>
+  <div class="quiz inq" data-quiz="7b"></div>
+</div></section>
+
+<section><div class="col recap">
+  <h2>In breve</h2>
+  <div class="w" data-mappa="7"></div>
+  <div class="scroll"><table class="tight"><thead><tr><th>domanda</th><th>che cosa si confronta</th><th>errore al massimo</th></tr></thead><tbody>
+    <tr><td>\(\mA = \mB\mC\)?</td><td>\(\mA\zz\) e \(\mB(\mC\zz)\)</td><td>\(1/N\)</td></tr>
+    <tr><td>due polinomi di grado \(\dd\)</td><td>i valori in un punto \(r\)</td><td>\(\dd/N\)</td></tr>
+    <tr><td>una parola in un testo</td><td>le impronte dei blocchi</td><td>\(\nn k/\pq\)</td></tr>
+    <tr><td>due mucchi di \(\mm\) numeri</td><td>\(\prod (r - y_i)\)</td><td>\((\mm-1)/\pq\)</td></tr>
+  </tbody></table></div>
+  <p>Tutti sbagliano da una parte sola: se dicono «diversi», è vero.</p>
+</div></section>
+
+<!-- sfida -->
+<section><div class="col">
+  <h2>Ora tocca a te: l'ispettore</h2>
+  <p>Cinque pratiche sul tavolo, cinque moltiplicazioni da approvare o respingere. Ogni controllo costa. Alcune sono giuste, altre hanno un solo numero sbagliato, il caso più subdolo.</p>
+  <figure>
+    <div class="w" id="lab7"></div>
+    <figcaption>Ogni pallino è un controllo con zeri e uni a caso: grigio se i due risultati coincidono, rosso se sono diversi. Hai 40 controlli in tutto. Situazione inventata per questa pagina.</figcaption>
+  </figure>
+  <div class="ex" data-ex="7a"></div>
+  <div class="ex" data-ex="7b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="7"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>due oggetti diversi, visti da un punto scelto a caso, quasi mai sembrano uguali</strong>.</p>
+  <p>Finora i polinomi avevano una sola variabile e servivano a confrontare. Nella lezione 8 le variabili diventano tante, una per ogni arco di un grafo, e lo stesso trucco risponde a una domanda che sembra non c'entrare nulla: si può dare a tutti un lavoro?</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>
+<!-- ===================== LEZIONE 8 ===================== -->
+<article class="lesson" data-n="8" id="lezione-8" data-title="Può un determinante trovare lavoro a tutti?" data-docente="J. Błasiok" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lezione 8 · slide <em>Lecture 8, The Determinant Knows</em></p>
+  <h1>Può un determinante trovare lavoro a tutti?</h1>
+  <p class="desc">Metti una variabile su ogni arco di un grafo, calcola un determinante in un punto a caso: il risultato dice se ci si può accoppiare tutti.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Nella lezione 7 bastava un punto a caso per distinguere due polinomi di una variabile. E se le variabili sono due, o duecento? Parti da una formula sospetta: qualcuno sostiene che \((a+b)^3 = a^3 + b^3\).</p>
+  <figure>
+    <div class="w" id="a8griglia"></div>
+    <figcaption>Ogni casella è una scelta di \(a\) (in orizzontale) e \(b\) (in verticale), da −3 a 3. Tocca: si calcolano i due lati. Rosso se coincidono, e quindi ci si casca; verde se la formula è smascherata.</figcaption>
+  </figure>
+  <p>Un solo disaccordo è una prova: la formula è falsa, e la può ricontrollare chiunque. Il problema è l'altro verso. Se i due lati coincidono, è perché la formula è vera, o perché hai avuto sfortuna? Conta le caselle: 19 su 49 ingannano.</p>
+  <p><strong>Per questo il punto va scelto a caso</strong>: chi sa in anticipo dove guarderai può costruirti una formula falsa che lì funziona.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Formule corte, espansioni infinite</h2>
+  <p>Perché non svolgere i conti e confrontare termine per termine? Prova con questa, che è vera:</p>
+  <div class="eq">\[ (1+x_1)^2 (1+x_2)^2 \cdots (1+x_{\nn})^2 = (1+2x_1+x_1^2) \cdots (1+2x_{\nn}+x_{\nn}^2) \]</div>
+  <p>Ogni lato ha circa \(4\nn\) simboli. Ma ogni parentesi ha tre pezzi, e svolgendo tutto i termini diventano \(3^{\nn}\).</p>
+  <figure>
+    <div class="w" id="a8espandi"></div>
+    <figcaption>I simboli della formula, in verde, e i termini dell'espansione, in rosso. La scala verticale va di dieci in dieci. La linea bianca sono i secondi trascorsi dal Big Bang, circa \(4{,}3 \cdot 10^{17}\).</figcaption>
+  </figure>
+  <p>Calcolare la formula in un punto, invece, costa poche centinaia di operazioni. Serve solo sapere quanto si rischia. Il <strong>grado totale</strong> \(\dd\) è la somma di esponenti più grande che compare in un termine: in \(x_1^2 x_2\) è 3.</p>
+  <p class="stmt"><strong>Lemma di Schwartz e Zippel.</strong> Un polinomio di grado totale \(\dd\) che non è sempre zero, calcolato in un punto con coordinate prese a caso da un insieme \(\Ss\), una indipendente dall'altra, dà zero con probabilità al massimo \(\dd/|\Ss|\).</p>
+  <p>Nella griglia di prima il grado è 3 e i valori possibili 7: al massimo \(3/7 = 43\%\). Ne avevamo contati 19 su 49, il 39%. Il numero di termini, anche se astronomico, <strong>nella garanzia non compare: conta solo il grado</strong>. Anche il controllo di Freivalds della lezione 7 è un caso di questo lemma, con grado 1.</p>
+  <details class="reveal">
+    <summary>Perché vale: una variabile alla volta</summary>
+    <div class="in">
+      <p>Con una variabile sola è la regola delle radici. Con di più, raccogli le potenze di \(x_1\): la più alta sia \(x_1^k\), moltiplicata per un polinomio \(q\) nelle altre variabili, di grado al massimo \(\dd - k\).</p>
+      <p>Si può fallire in due modi. O \(q\) si annulla nel punto scelto, e per il caso con una variabile in meno succede al massimo \((\dd-k)/|\Ss|\) delle volte. Oppure \(q\) non si annulla, e allora resta un polinomio in \(x_1\) di grado \(k\), con al massimo \(k\) radici: \(k/|\Ss|\). La somma è \(\dd/|\Ss|\).</p>
+      <p>Il ragionamento usa che se \(u \cdot v = 0\) e \(u \ne 0\), allora \(v = 0\). Facendo i conti con i resti, vale se si divide per un primo. Con 12 no: \(3 \cdot 4\) dà resto 0, e \(3x\) ha tre radici, 0, 4 e 8. Per questo si lavora sempre modulo un primo.</p>
+    </div>
+  </details>
+  <div class="quiz inq" data-quiz="8a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Un lavoro per ciascuno</h2>
+  <p>Adesso il colpo di scena. Tre persone, tre lavori, e gli archi dicono chi sa fare che cosa. Si può dare a tutti un lavoro diverso? Un insieme di archi che tocca ogni vertice esattamente una volta si chiama <strong>perfect matching</strong>.</p>
+  <p>Fai una tabella: una riga per persona, una colonna per lavoro. Dove c'è un arco metti una variabile, tutta sua. Altrove, zero. Del <em>determinante</em> di questa tabella ti serve sapere una cosa sola: è una somma con un pezzo per ogni modo di scegliere una casella per riga e per colonna, e ogni pezzo è il prodotto delle tre caselle, con un segno.</p>
+  <figure>
+    <div class="w" id="a8tabella"></div>
+    <figcaption>Tocca una casella della tabella per aggiungere o togliere l'arco. Sotto, i sei pezzi del determinante: quelli che passano da uno zero spariscono. Tocca un pezzo per vedere da dove viene.</figcaption>
+  </figure>
+  <p>Una casella per riga e per colonna è una persona per ogni lavoro. Il pezzo sopravvive solo se tutte e tre le coppie sono archi veri: cioè se è un perfect matching. E matching diversi usano variabili diverse, quindi non possono cancellarsi fra loro.</p>
+  <p class="stmt">Il determinante della tabella è il polinomio nullo se e solo se il grafo <strong>non</strong> ha un perfect matching.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Chiederlo al determinante</h2>
+  <p>Scrivere quel polinomio è impossibile: con \(\nn\) persone ha fino a \(\nn!\) pezzi. Ma calcolarlo <em>in un punto</em> è facile, perché il determinante di una tabella di numeri costa \(O(\nn^3)\). È l'algoritmo di Lovász (1979): dai a ogni arco un valore a caso modulo un primo \(\pq > 2\nn\), e calcola.</p>
+  <p>Se viene diverso da zero, il matching esiste di sicuro. Se viene zero, probabilmente no: il grado è \(\nn\), quindi l'errore è al massimo \(\nn/\pq\), meno di metà. Con un primo grande diventa trascurabile.</p>
+  <p>Il test dice sì o no. Noi però vogliamo sapere <em>chi</em> fa <em>che cosa</em>. Basta insistere.</p>
+  <figure>
+    <div class="w" id="a8sfronda"></div>
+    <figcaption>Cinque persone e cinque lavori. Tocca un arco per provare a toglierlo: si rifà il determinante, con valori a caso modulo 10.007. Se viene zero, quell'arco serviva e resta. Rete scelta per questa pagina.</figcaption>
+  </figure>
+  <p><strong>Una domanda da sì o no, ripetuta togliendo un pezzo alla volta, costruisce la soluzione.</strong> Il trucco si chiama <em>self-reducibility</em> e funziona con moltissimi problemi.</p>
+  <div class="quiz inq" data-quiz="8b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Senza due squadre, il determinante mente</h2>
+  <p>Togliamo la distinzione fra persone e lavori: un grafo qualsiasi, da dividere in coppie. Righe e colonne della tabella sono gli stessi vertici. La cosa ovvia è mettere la variabile dell'arco in tutte e due le sue caselle, \((i, j)\) e \((j, i)\).</p>
+  <figure>
+    <div class="w" id="a8segni"></div>
+    <figcaption>Quattro grafi. Il primo riquadro è il grafo, il secondo la tabella: grigio dove c'è zero, giallo e rosa per le variabili con segno più e meno. Ogni volta si calcolano tre determinanti con valori a caso modulo 10.007.</figcaption>
+  </figure>
+  <p>Sui due triangoli separati la tabella senza segni sbaglia: tre è dispari, un matching non esiste, eppure il determinante non è zero. La <strong>matrice di Tutte</strong> mette un meno sotto la diagonale, e la bugia sparisce. Come fa un segno a sapere tutto questo?</p>
+</div></section>
+
+<section><div class="col">
+  <h2>I cicli dispari si cancellano</h2>
+  <p>Un pezzo del determinante manda ogni vertice in un altro, e ogni vertice viene raggiunto una volta. Segui le frecce: prima o poi torni da dove sei partito. <strong>Ogni pezzo è un modo di coprire il grafo con dei cicli</strong>. Un ciclo da due è un arco percorso avanti e indietro.</p>
+  <figure>
+    <div class="w" id="a8cicli"></div>
+    <figcaption>Il prisma delle slide e le sue coperture a cicli, venti in tutto. Scegli il tipo e tocca un ciclo per invertirne il verso. Ogni freccia da un numero più grande a uno più piccolo porta un segno meno, e il determinante ne aggiunge uno per ogni ciclo di lunghezza pari.</figcaption>
+  </figure>
+  <p>Inverti un ciclo: gli archi sono gli stessi, ma ogni freccia cambia segno. Se le frecce sono in numero dispari, il pezzo diventa l'opposto di prima, e i due si annullano. Se sono pari, no.</p>
+  <p>I pezzi che restano hanno solo cicli pari. E da un ciclo pari si ricava un matching: prendi un arco sì e uno no. Quindi, se non esiste nessun matching, ogni copertura ha un ciclo dispari. Si inverte sempre quello che contiene il vertice con il numero più piccolo: così ogni pezzo ha una gemella sola, tutto si cancella a coppie, e il determinante è zero.</p>
+  <p class="stmt"><strong>Teorema (Tutte, 1947).</strong> Il determinante della matrice con i segni è il polinomio nullo se e solo se il grafo non ha un perfect matching. Vale per qualsiasi grafo.</p>
+  <details class="reveal">
+    <summary>E se un matching c'è, non può cancellarsi anche lui?</summary>
+    <div class="in">
+      <p>La copertura fatta solo di cicli da due usa ogni suo arco due volte, avanti e indietro: nel pezzo ogni variabile è al quadrato. Un ciclo da tre o più usa ogni arco una volta sola. Quindi nessun'altra copertura può produrre lo stesso prodotto di quadrati.</p>
+      <p>Il segno viene più: \(\nn/2\) scambi danno \((-1)^{\nn/2}\), e gli \(\nn/2\) archi percorsi all'indietro danno un altro \((-1)^{\nn/2}\). Il pezzo resta lì, con coefficiente 1, e il polinomio non è nullo.</p>
+    </div>
+  </details>
+</div></section>
+
+<section><div class="col recap">
+  <h2>In breve</h2>
+  <div class="w" data-mappa="8"></div>
+  <div class="scroll"><table class="tight"><thead><tr><th></th><th>due squadre</th><th>grafo qualsiasi</th></tr></thead><tbody>
+    <tr><td>tabella</td><td>una variabile per arco</td><td>una variabile per arco, meno sotto la diagonale</td></tr>
+    <tr><td>un pezzo è</td><td>un'assegnazione</td><td>una copertura a cicli</td></tr>
+    <tr><td>si cancella</td><td>niente</td><td>tutto ciò che ha un ciclo dispari</td></tr>
+    <tr><td>errore</td><td colspan="2">al massimo \(\nn/\pq\), solo quando risponde «no»</td></tr>
+  </tbody></table></div>
+  <p>Si può fare senza monete? Per il matching sì: l'algoritmo di Edmonds (1965) è deterministico, ma molto più lungo. Per il controllo delle formule non lo sa nessuno, ed è uno dei grandi problemi aperti.</p>
+</div></section>
+
+<!-- sfida -->
+<section><div class="col">
+  <h2>Ora tocca a te: tutti in coppia</h2>
+  <p>Otto persone, e gli archi dicono chi è disposto a lavorare con chi. Trova quattro coppie che non lascino fuori nessuno, oppure dichiara che non si può.</p>
+  <figure>
+    <div class="w" id="lab8"></div>
+    <figcaption>Tocca un arco per formare o sciogliere una coppia. Prima di arrenderti, puoi interrogare il determinante di Tutte. Rete nuova a ogni visita.</figcaption>
+  </figure>
+  <div class="ex" data-ex="8a"></div>
+  <div class="ex" data-ex="8b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="8"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>una domanda su un grafo può diventare «questo polinomio è sempre zero?», e a quella domanda risponde un punto scelto a caso</strong>.</p>
+  <p>Abbiamo usato più volte moltiplicazioni e determinanti come se costassero \(\nn^3\) per legge di natura. Nella lezione 9 si scopre che non è vero: nemmeno la moltiplicazione che hai imparato alle elementari è la più veloce.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>
+<!-- ===================== LEZIONE 9 ===================== -->
+<article class="lesson" data-n="9" id="lezione-9" data-title="La moltiplicazione delle elementari è la più veloce?" data-docente="J. Błasiok" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lezione 9 · slide <em>Lecture 9, Saving One Multiplication</em></p>
+  <h1>La moltiplicazione delle elementari è la più veloce?</h1>
+  <p class="desc">Risparmiare una moltiplicazione su quattro sembra poca cosa. Se lo fai a ogni livello, cambia l'esponente. E con lui i triangoli, i gruppi di amici, le distanze.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Dalla lezione 5 alla 8 ci ha aiutato una moneta. Oggi niente caso: nessuna risposta è approssimata, nessuna è sbagliata. Si contano le moltiplicazioni, e se ne fa una di meno.</p>
+  <p>Per calcolare 1234 × 5678 a mano moltiplichi ogni cifra per ogni cifra: 16 prodottini. Con \(\nn\) cifre sono \(\nn^2\), per ottenere un risultato di sole \(2\nn\) cifre. Il conto sembra salato. Serve davvero?</p>
+  <p>Spezza ogni numero in due metà: 12 e 34, 56 e 78. Il risultato è fatto di tre parti: \(12 \cdot 56\), \(34 \cdot 78\), e la somma dei due prodotti incrociati.</p>
+  <figure>
+    <div class="w" id="a9tre"></div>
+    <figcaption>Le quattro caselle sono i quattro prodotti fra metà. Scegli quali moltiplicazioni fare: quelle esatte si accendono in verde. Il prodotto delle somme, \((12+34) \cdot (56+78)\), vale tutte e quattro le caselle insieme.</figcaption>
+  </figure>
+  <p>Il prodotto delle somme contiene già i due incrociati, più due caselle che calcoli comunque. <strong>Basta sottrarre: tre moltiplicazioni invece di quattro.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Un ramo in meno, a ogni livello</h2>
+  <p>Una moltiplicazione su quattro: il 25% di sconto. La vera sorpresa è che le tre moltiplicazioni rimaste sono fra numeri più corti, e anche su quelle si può rifare lo stesso trucco. E poi di nuovo, fino alle singole cifre.</p>
+  <figure>
+    <div class="w" id="a9frattale"></div>
+    <figcaption>Ogni quadratino è un prodottino fra cifre. Nel primo riquadro il metodo della scuola. Nel secondo Karatsuba: a ogni livello un quarto sparisce, e un quarto di ciò che resta, e così via. Il disegno è un'aggiunta di questa pagina.</figcaption>
+  </figure>
+  <p>È l'algoritmo di <strong>Karatsuba</strong> (1960). Le addizioni in più costano poco, perché sommare è proporzionale alle cifre. Quello che conta è quanti pezzi genera ogni divisione: con \(a\) pezzi grandi la metà,</p>
+  <div class="eq">\[ T(\nn) = a\, T(\nn/2) + O(\nn) \quad\Longrightarrow\quad T(\nn) = \Theta(\nn^{\log_2 a}) \qquad (a \gt 2) \]</div>
+  <p>Con \(a = 4\) si torna a \(\nn^2\): dividere e basta non fa guadagnare nulla. Con \(a = 3\) si scende a \(\nn^{1{,}585}\). <strong>L'esponente lo decide il numero di rami.</strong></p>
+  <p>Non è un gioco. Una chiave di sicurezza RSA da 2.048 bit occupa 32 registri del processore: 1.024 moltiplicazioni a scuola, 243 con Karatsuba. E oggi si sa fare ancora meglio, fino a circa \(\nn \log \nn\).</p>
+  <div class="quiz inq" data-quiz="9a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Lo stesso trucco con le matrici</h2>
+  <p>Moltiplicare due matrici con \(\nn\) righe vuol dire riempire \(\nn^2\) caselle, e ognuna costa \(\nn\) prodotti: \(\nn^3\). Tagliale in quattro blocchi: servono otto prodotti fra blocchi grandi la metà, e \(\log_2 8 = 3\). Di nuovo, nessun guadagno.</p>
+  <p>Nel 1969 Volker Strassen trova sette prodotti, stranissimi, da cui si ricavano tutti e quattro i blocchi del risultato. Nessuno dei sette sembra utile da solo.</p>
+  <figure>
+    <div class="w" id="a9sette"></div>
+    <figcaption>La griglia contiene i 16 possibili prodotti fra un blocco di \(\mA\) e uno di \(\mB\). Tocca un prodotto di Strassen una volta per sommarlo, due per sottrarlo, tre per toglierlo; \(M_1\) è già sommato. I riquadri gialli sono quello che vuoi ottenere: lì deve restare +1, altrove niente.</figcaption>
+  </figure>
+  <p>Sette invece di otto: \(\log_2 7 = 2{,}807\). Con \(\nn = 1.024\) sono 282 milioni di prodotti invece di un miliardo. <strong>Il guadagno per livello è solo un ottavo, ma è nell'esponente, e non smette mai di crescere.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Cinquant'anni a limare un numero</h2>
+  <p>Se si può con sette, quale sarà il minimo? L'esponente migliore possibile si chiama \(\omega\). Sotto 2 non si scende, perché le caselle da riempire sono \(\nn^2\).</p>
+  <figure>
+    <div class="w" id="a9omega"></div>
+    <figcaption>I limiti superiori su \(\omega\) elencati nelle slide. Tocca un punto per sapere di chi è. L'asse verticale parte da 2, dove finirebbe la corsa.</figcaption>
+  </figure>
+  <p>Strassen si usa davvero, da qualche centinaio di righe in su. I record successivi no: diventano convenienti solo per matrici così grandi che non esisteranno mai. Si chiamano algoritmi <em>galattici</em>. Ma \(\omega\) interessa lo stesso, perché <strong>decine di altri problemi costano \(\nn^{\omega}\)</strong>. Ecco come.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>La potenza di una matrice conta le passeggiate</h2>
+  <p>Scrivi un grafo come nella lezione 4: 1 dove c'è un arco, 0 dove non c'è. Poi moltiplica la matrice per sé stessa. La casella \((i, j)\) di \(\mA^2\) somma, su tutti i vertici \(k\), il prodotto \(\mA_{ik} \mA_{kj}\): vale 1 solo se da \(i\) si va a \(k\) e da \(k\) a \(j\).</p>
+  <figure>
+    <div class="w" id="a9passeggiate"></div>
+    <figcaption>Il grafo delle slide. Tocca una casella della matrice: si vedono le passeggiate di quella lunghezza dalla riga alla colonna. Lo stesso vertice si può ripetere.</figcaption>
+  </figure>
+  <p class="stmt">La casella \((i, j)\) di \(\mA^k\) è il numero di <strong>walk</strong>, passeggiate, lunghe esattamente \(k\) da \(i\) a \(j\).</p>
+  <p>Una passeggiata può tornare sui suoi passi, quindi contare passeggiate non è contare percorsi. C'è però un caso in cui coincidono: tre passi, tornando al punto di partenza. <strong>È per forza un triangolo.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Triangoli senza guardare i triangoli</h2>
+  <p>Somma i numeri sulla diagonale di \(\mA^3\): si chiama <em>traccia</em>, \(\mathrm{tr}\). Ogni triangolo viene contato da ciascuno dei suoi tre vertici, nei due versi: sei volte.</p>
+  <div class="eq">\[ \text{triangoli} = \frac{\mathrm{tr}(\mA^3)}{6} \]</div>
+  <figure>
+    <div class="w" id="a9triangoli"></div>
+    <figcaption>Sei vertici. Tocca una linea per aggiungere o togliere l'arco. A destra la diagonale di \(\mA^3\), un numero per vertice; i triangoli presenti sono colorati.</figcaption>
+  </figure>
+  <p>Controllare tutte le terne costa \(\nn^3\). Così costa due prodotti di matrici, circa \(\nn^{2{,}37}\). Lo stesso vale per i gruppi più grandi: sei persone che si conoscono tutte sono tre coppie compatibili a due a due, cioè un triangolo in un grafo i cui vertici sono le coppie di amici.</p>
+  <div class="quiz inq" data-quiz="9b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Tutte le distanze in un colpo</h2>
+  <p>Ultima domanda: quanto distano fra loro <em>tutte</em> le coppie di vertici? L'idea di Seidel (1995) è fare due passi per volta. Costruisci un grafo nuovo, unendo chi era a distanza 1 o 2: basta un prodotto di matrici. Tutte le distanze si dimezzano, arrotondate per eccesso. Ripeti, e in pochi giri sono tutti vicini. Vale per grafi connessi, non orientati e senza pesi, e dà le distanze, non i percorsi.</p>
+  <figure>
+    <div class="w" id="a9seidel"></div>
+    <figcaption>Il grafo delle slide e la sua versione a passi doppi. Accanto a ogni vertice \(D'\), la sua distanza da 1 già dimezzata. Tocca un vertice \(j\) per ricostruire la sua distanza vera da quella dimezzata \(D'\).</figcaption>
+  </figure>
+  <p>Il difficile è tornare indietro. Se la distanza dimezzata è 2, quella vera era 3 o 4? Manca un bit. <strong>Lo sanno i vicini di \(j\)</strong>: se la distanza era dispari, almeno un vicino ha una distanza dimezzata più piccola di 1. Si sommano quelle di tutti i vicini, \(S\), e si confrontano con \(\dg(j) \cdot D'\), cioè con quanto farebbero se fossero tutte uguali a \(D'\). Il numero \(\dg(j)\) è quanti vicini ha \(j\).</p>
+  <details class="reveal">
+    <summary>Perché il confronto funziona</summary>
+    <div class="in">
+      <p>Chiama \(d\) la distanza vera e \(d'\) quella dimezzata. Un vicino di \(j\) è a distanza \(d-1\), \(d\) o \(d+1\).</p>
+      <p>Se \(d = 2d'\) è pari, ogni vicino è almeno a \(2d' - 1\), che dimezzato per eccesso fa \(d'\). Tutti i pezzi della somma sono almeno \(d'\), quindi \(S \ge \dg(j) \cdot d'\).</p>
+      <p>Se \(d = 2d' - 1\) è dispari, nessun vicino supera \(2d'\), quindi nessun pezzo supera \(d'\). E il vicino che sta sulla strada più corta è a \(2d' - 2\), che dimezzato fa \(d' - 1\). La somma è strettamente minore.</p>
+      <p>\(S\) per tutte le coppie è un solo prodotto di matrici. Due prodotti per livello, \(\log \nn\) livelli: \(O(\nn^{\omega} \log \nn)\).</p>
+    </div>
+  </details>
+</div></section>
+
+<section><div class="col recap">
+  <h2>In breve</h2>
+  <div class="w" data-mappa="9"></div>
+  <div class="scroll"><table class="tight"><thead><tr><th></th><th>Karatsuba, 1960</th><th>Strassen, 1969</th></tr></thead><tbody>
+    <tr><td>oggetti</td><td>numeri, in due metà</td><td>matrici, in quattro blocchi</td></tr>
+    <tr><td>pezzi, a prima vista</td><td>4</td><td>8</td></tr>
+    <tr><td>pezzi, con il trucco</td><td>3</td><td>7</td></tr>
+    <tr><td>addizioni</td><td>4</td><td>18</td></tr>
+    <tr><td>esponente</td><td>da 2 a 1,585</td><td>da 3 a 2,807</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<!-- sfida -->
+<section><div class="col">
+  <h2>Ora tocca a te: il grafo misterioso</h2>
+  <p>Di un grafo ti mostrano solo \(\mA^2\), cioè quante passeggiate da due passi ci sono fra ogni coppia. Ricostruisci il grafo.</p>
+  <figure>
+    <div class="w" id="lab9"></div>
+    <figcaption>Tocca una linea per mettere o togliere un arco. Ogni casella mostra il numero da ottenere, ed è verde quando il tuo grafo lo produce. La diagonale è un buon punto di partenza: conta i vicini. Grafo nuovo a ogni visita.</figcaption>
+  </figure>
+  <div class="ex" data-ex="9a"></div>
+  <div class="ex" data-ex="9b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="9"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>in un algoritmo che divide e richiama sé stesso, guarda quanti pezzi escono: toglierne uno vale più di qualsiasi altra ottimizzazione</strong>.</p>
+  <p>Karatsuba fa a ogni passo la cosa furba. Nella lezione 10 proviamo a fare a ogni passo la cosa più <em>ovvia</em>, quella che conviene subito. A volte è perfetta. A volte è un disastro.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>
+<!-- ===================== LEZIONE 10 ===================== -->
+<article class="lesson" data-n="10" id="lezione-10" data-title="Prendere sempre il pezzo migliore funziona?" data-docente="J. Błasiok" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lezione 10 · slide <em>Lecture 10, The Tree Inside the Tour</em></p>
+  <h1>Prendere sempre il pezzo migliore funziona?</h1>
+  <p class="desc">Collegare undici città con meno cavo possibile, dare il resto con poche monete, visitare tutti e tornare a casa. Tre problemi, la stessa mossa istintiva, tre finali diversi.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Finora ogni algoritmo dava la risposta giusta, o la dava con grande probabilità. Oggi proviamo la strategia più semplice che c'è: a ogni passo prendi quello che conviene subito, e non tornare mai indietro. Si chiama <strong>greedy</strong>, ingordo.</p>
+  <p>Primo problema. Undici città da collegare con dei cavi. Ogni cavo costa la sua lunghezza, e si può passare da una città all'altra anche a tappe. Quali cavi posi?</p>
+  <figure>
+    <div class="w" id="a10citta"></div>
+    <figcaption>Le undici città delle slide. Tocca due città per tendere un cavo, toccale di nuovo per toglierlo. Città dello stesso colore sono già collegate fra loro.</figcaption>
+  </figure>
+  <p>Se c'è un ciclo, un cavo è di troppo: si toglie e tutto resta collegato. Quindi la rete migliore è connessa e senza cicli. È uno <strong>spanning tree</strong>, un albero che tocca tutti i vertici, e con \(\nn\) vertici ha sempre \(\nn - 1\) archi. Quello di lunghezza totale minima è il <strong>minimum spanning tree</strong>, MST. Qui misura 19,31.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Kruskal: il più leggero, se non chiude un ciclo</h2>
+  <p>Questo grafo ha solo sette vertici, eppure 144 spanning tree diversi. Provarli tutti non è un metodo. Kruskal, nel 1956, propone la cosa più ovvia: metti gli archi in ordine di peso, e prendi ciascuno a meno che non chiuda un ciclo.</p>
+  <figure>
+    <div class="w" id="a10kruskal"></div>
+    <figcaption>Fai tu la parte dell'algoritmo. L'arco tratteggiato è il prossimo della lista: decidi se prenderlo o saltarlo. I colori dei vertici dicono quali pezzi sono già uniti.</figcaption>
+  </figure>
+  <p>Con i colori il controllo è immediato. <strong>Estremi di colore diverso: prendi, e unisci i colori. Stesso colore: salta.</strong> Il costo è quasi tutto nel mettere in ordine gli archi, \(O(\mm \log \mm)\).</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Quando l'ingordigia sbaglia</h2>
+  <p>È quasi troppo semplice per essere giusto. E il sospetto è sano, perché la stessa mossa altrove fallisce. Un cassiere che deve dare il resto prende sempre la moneta più grande che ci sta. Con gli euro usa sempre il minimo di monete. Con altre monete, no.</p>
+  <figure>
+    <div class="w" id="a10cassiere"></div>
+    <figcaption>Accendi e spegni le monete. Ogni casella è un resto da 1 a 100: rossa se il cassiere ingordo usa più monete del necessario. Tocca una casella per vedere i due pagamenti. La moneta da 1 c'è sempre.</figcaption>
+  </figure>
+  <p>È successo davvero. Fra il 1875 e il 1878 gli Stati Uniti ebbero una moneta da 20 centesimi, accanto a quella da 25: per 40 centesimi l'ingordo dava 25, 10 e 5, ma ne bastavano due da 20. Il sistema più piccolo che sbaglia è 1, 3, 4: per pagare 6 l'ingordo prende 4, 1, 1, ma bastano 3 e 3.</p>
+  <p><strong>Un algoritmo greedy è una promessa, non una dimostrazione.</strong> Per le monete dipende dalle monete. Per gli alberi, invece, è sempre vera. Perché?</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Uno scambio che non peggiora mai</h2>
+  <p>Prendi uno spanning tree qualsiasi, anche pessimo, e aggiungi un arco che non c'era. Fra i suoi due estremi esisteva già una strada, quindi si chiude esattamente un ciclo. Ora togli un arco qualsiasi di quel ciclo: hai di nuovo uno spanning tree.</p>
+  <figure>
+    <div class="w" id="a10scambio"></div>
+    <figcaption>Si parte dallo spanning tree più pesante, 48. Tocca un arco tratteggiato per aggiungerlo: il ciclo si accende. Poi tocca un arco del ciclo per toglierlo.</figcaption>
+  </figure>
+  <p>Se l'arco che aggiungi è il più leggero di tutti, lo scambio non peggiora mai il peso. Quindi <strong>esiste un minimum spanning tree che contiene l'arco più leggero</strong>, e prenderlo è una scelta sicura. Con le monete questo scambio non c'è: nessun modo ottimo di pagare 6 contiene il 4.</p>
+  <details class="reveal">
+    <summary>E gli archi successivi?</summary>
+    <div class="in">
+      <p>Preso l'arco più leggero \(e\), fondi i suoi due estremi in un vertice solo, come nella lezione 5. Il grafo ha un vertice in meno. Gli spanning tree che contengono \(e\) corrispondono uno a uno a quelli del grafo fuso, e il peso cambia sempre della stessa quantità, \(\ww(e)\).</p>
+      <p>Quindi il migliore di qua è il migliore di là. Sul grafo fuso Kruskal fa di nuovo la prima mossa, che è di nuovo sicura. Gli archi che salterebbe sono diventati cappi. Si continua finché resta un vertice: è un'induzione su \(\nn\).</p>
+    </div>
+  </details>
+  <div class="quiz inq" data-quiz="10a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Visitare tutti e tornare a casa</h2>
+  <p>Stesse città, altra domanda: il giro chiuso più corto che passa da ognuna una volta sola. È il <strong>travelling salesman problem</strong>, TSP.</p>
+  <figure>
+    <div class="w" id="a10giro"></div>
+    <figcaption>Tocca le città nell'ordine in cui vuoi visitarle. Quando sono tutte prese il giro si chiude da solo.</figcaption>
+  </figure>
+  <p>Con 11 città i giri possibili sono 1.814.400. Con 60, più o meno quanti gli atomi dell'universo. E nessuno conosce un metodo veloce: il problema è <em>NP-hard</em>, difficile almeno quanto il 3-SAT della lezione 6.</p>
+  <p>Allora cambiamo la richiesta. Non il giro migliore, ma uno che di sicuro non è molto peggiore. Un algoritmo è una <strong>\(\alpha\)-approximation</strong> se è veloce e su ogni input dà \(\alg \le \alpha \cdot \opt\), dove \(\opt\) è la lunghezza del giro migliore. C'è un problema: \(\opt\) non lo conosciamo.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>L'albero nascosto nel giro</h2>
+  <p>Non serve conoscere \(\opt\). Basta qualcosa che sappiamo calcolare e che di sicuro sta sotto. Prendi il giro migliore, qualunque esso sia, e taglia un arco.</p>
+  <figure>
+    <div class="w" id="a10dentro"></div>
+    <figcaption>In verde il giro migliore, 24,22. Tocca un arco per tagliarlo. Sotto, le tre lunghezze sulla stessa scala: \(\mathrm{MST}\), quello che resta del giro, \(\opt\).</figcaption>
+  </figure>
+  <p>Quello che resta tocca tutte le città e non ha cicli: è uno spanning tree. Non può battere il minimo.</p>
+  <div class="eq">\[ \mathrm{MST} \;\le\; \opt - \text{un arco} \;\lt\; \opt \]</div>
+  <p><strong>L'albero si calcola in un attimo, e sta sempre sotto il giro migliore.</strong> Ora basta trasformarlo in un giro senza allungarlo troppo.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Due volte l'albero, poi le scorciatoie</h2>
+  <p>Raddoppia ogni arco dell'albero: è l'algoritmo <strong>double tree</strong>. Adesso tutti i gradi sono pari, e nella lezione 2 abbiamo visto che allora esiste un giro che usa ogni arco una volta. È come camminare tutto intorno all'albero, e misura due volte l'MST: 38,62.</p>
+  <figure>
+    <div class="w" id="a10cammino"></div>
+    <figcaption>In arancione la passeggiata intorno all'albero, che ripassa da città già viste. In rosa il giro vero: quando la prossima città è già stata visitata, si va dritti alla prima nuova.</figcaption>
+  </figure>
+  <p>Saltare non allunga mai, perché andare dritti non è più lungo che passare da un'altra parte. È la <strong>triangle inequality</strong>, e quando vale il problema si chiama <em>metric TSP</em>. Mettendo in fila i tre fatti:</p>
+  <div class="eq">\[ \alg \;\le\; 2 \cdot \mathrm{MST} \;\le\; 2 \cdot \opt \]</div>
+  <p>Qui viene 32,96, cioè 1,36 volte il migliore. Ma la garanzia vale su ogni input, <strong>anche dove nessuno conoscerà mai \(\opt\)</strong>.</p>
+  <details class="reveal">
+    <summary>E se la disuguaglianza triangolare non vale?</summary>
+    <div class="in">
+      <p>Allora nessuna garanzia è possibile. Prendi un grafo e dai lunghezza 1 ai suoi archi, e una lunghezza enorme alle coppie senza arco. Un giro lungo \(\nn\) esiste solo se il grafo ha un ciclo che passa da ogni vertice una volta, e deciderlo è NP-hard.</p>
+      <p>Un algoritmo che resta sempre entro un fattore \(\alpha\) distinguerebbe i due casi: basta che un solo arco enorme costi più di \(\alpha \nn\). Quindi non esiste, a meno che <em>tutti</em> i problemi di questo tipo abbiano un algoritmo veloce: è la domanda aperta «P = NP?». Le lunghezze «1, 1 ed enorme» però violano la disuguaglianza triangolare: è lì che il trucco si rompe.</p>
+    </div>
+  </details>
+  <div class="quiz inq" data-quiz="10b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Da 2 a 3/2</h2>
+  <p>Raddoppiare tutto era uno spreco: serviva solo a rendere pari i gradi, e quasi tutti lo erano già. Quelli dispari sono sempre in numero pari, perché la somma dei gradi è il doppio degli archi. Allora aggiustiamo solo quelli, a coppie.</p>
+  <figure>
+    <div class="w" id="a10dispari"></div>
+    <figcaption>In azzurro l'albero, in arancione le quattro città di grado dispari. Tocca due città arancioni per accoppiarle: le altre due si accoppiano da sole. Poi guarda il giro che ne esce.</figcaption>
+  </figure>
+  <p>Accoppiare tutti con lunghezza minima è un <em>minimum-weight perfect matching</em>, e si trova in tempo polinomiale. È l'algoritmo di <strong>Christofides</strong> (1976). Costa l'albero, al massimo \(\opt\), più il matching, al massimo \(\opt/2\): in tutto \(\tfrac{3}{2}\, \opt\).</p>
+  <details class="reveal">
+    <summary>Perché il matching costa al massimo metà del giro migliore</summary>
+    <div class="in">
+      <p>Prendi il giro migliore e salta tutte le città di grado pari. Resta un ciclo sulle sole città dispari, \(1 \to 5 \to 11 \to 10 \to 1\), lungo 21,38: non più di \(\opt\), per la disuguaglianza triangolare.</p>
+      <p>Colora i suoi archi alternando due colori: sono due matching perfetti, lunghi 7,27 e 14,11. La loro somma è al massimo \(\opt\), quindi il più corto è al massimo \(\opt/2\). E il matching minimo non può essere più lungo di quello.</p>
+    </div>
+  </details>
+  <p>Per 44 anni nessuno ha fatto meglio di 3/2. Nel 2020 Karlin, Klein e Oveis Gharan sono scesi sotto. Di \(10^{-36}\).</p>
+</div></section>
+
+<section><div class="col recap">
+  <h2>In breve</h2>
+  <div class="w" data-mappa="10"></div>
+  <div class="scroll"><table class="tight"><thead><tr><th></th><th>Kruskal</th><th>Double tree</th><th>Christofides</th></tr></thead><tbody>
+    <tr><td>problema</td><td>spanning tree minimo</td><td>metric TSP</td><td>metric TSP</td></tr>
+    <tr><td>promessa</td><td>esatto</td><td>al massimo 2 · OPT</td><td>al massimo 3/2 · OPT</td></tr>
+    <tr><td>il fatto chiave</td><td>uno scambio</td><td>MST ≤ OPT</td><td>matching ≤ OPT/2</td></tr>
+    <tr><td>sulle 11 città</td><td>19,31</td><td>32,96</td><td>24,22</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<!-- sfida -->
+<section><div class="col">
+  <h2>Ora tocca a te: l'albero più leggero</h2>
+  <p>Otto vertici, pesi nuovi a ogni visita. Trova il minimum spanning tree a mano, come all'esame.</p>
+  <figure>
+    <div class="w" id="lab10"></div>
+    <figcaption>Tocca un arco per prenderlo o lasciarlo. La riga sotto dice quanti cicli hai chiuso e quanti pezzi restano, ma non se puoi fare meglio finché non hai uno spanning tree.</figcaption>
+  </figure>
+  <div class="ex" data-ex="10a"></div>
+  <div class="ex" data-ex="10b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="10"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>per garantire di essere vicino al meglio non serve conoscere il meglio, basta qualcosa di calcolabile che di sicuro gli sta sotto</strong>.</p>
+  <p>Finora i dati stavano tutti davanti a noi. Nella lezione 11 passano una volta sola, a miliardi, e abbiamo spazio per ricordarne una manciata. Quanti sono quelli diversi?</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>
+<!-- ===================== LEZIONE 11 ===================== -->
+<article class="lesson" data-n="11" data-label="11-12" id="lezione-11" data-title="Come si contano mille miliardi di cose con quattro caselle di memoria?" data-docente="J. Błasiok" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lezione 11-12 · slide <em>Lectures 11-12, One Number from a Billion</em></p>
+  <h1>Come si contano mille miliardi di cose con quattro caselle di memoria?</h1>
+  <p class="desc">I dati passano una volta sola e non si possono salvare. Eppure si può dire quanti erano quelli diversi. Serve la moneta, e serve sapere quanto fidarsi di lei.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Nella lezione 10 ci siamo accontentati di una risposta quasi giusta per risparmiare tempo. Oggi lo facciamo per risparmiare <em>memoria</em>.</p>
+  <figure>
+    <div class="w" id="a11flusso"></div>
+    <figcaption>Venti visitatori, ciascuno con il suo numero, passano uno alla volta. Lo stesso può tornare. Fai scorrere, poi di' quanti erano quelli diversi.</figcaption>
+  </figure>
+  <p>Questo è uno <strong>stream</strong>: ogni dato si vede una volta, in ordine, e poi sparisce. La domanda è quanti valori <em>diversi</em> sono passati, un numero che si scrive \(\Fz\). Quanti indirizzi hanno contattato questo server oggi?</p>
+  <p>Tenere la lista dei già visti occupa quasi quanto i dati. Tenere una spunta per ogni valore possibile, con indirizzi da 64 bit, chiede 2 exabyte: più di due milioni di dischi da un terabyte.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Una memoria piccola non può essere esatta</h2>
+  <p>Supponi che esista un algoritmo esatto, senza monete e con poca memoria. Gli fai leggere un insieme segreto di numeri. Poi copi la sua memoria, e a ogni copia dai <em>un solo</em> numero in più.</p>
+  <figure>
+    <div class="w" id="a11spremi"></div>
+    <figcaption>L'algoritmo ha già letto un insieme segreto di numeri fra 1 e 8. Tocca un numero per darlo a una copia della memoria: se il conto non cambia, c'era già.</figcaption>
+  </figure>
+  <p>Interrogandola così scopri tutto l'insieme. Quindi la memoria lo conteneva già. <strong>Gli insiemi possibili sono \(2^{\nn}\), e servono almeno \(\nn\) bit per distinguerli.</strong></p>
+  <p>Vale di più: con poca memoria non basta tirare monete, se vuoi il numero esatto, e non basta approssimare, se non tiri monete. Servono tutte e due le rinunce insieme.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Contare gli zeri in fondo</h2>
+  <p>Prendi una funzione <em>hash</em>: trasforma ogni valore in una fila di bit che sembra tirata a sorte, ma lo stesso valore dà sempre la stessa fila. Metà delle file finisce con uno zero. Una su quattro con due. Una su mille con dieci.</p>
+  <p>Allora se vedi una fila che finisce con dieci zeri, probabilmente ne sono passate un migliaio di diverse. L'algoritmo ricorda un solo numero, \(t\), il massimo di zeri finali visti, e risponde \(2^t\).</p>
+  <figure>
+    <div class="w" id="a11zeri"></div>
+    <figcaption>Lo stream delle slide: dieci dati, cinque valori diversi. Gli zeri finali sono in giallo. Un valore che torna dà la stessa fila, quindi le ripetizioni non contano. La prima hash è quella delle slide, le altre sono a caso.</figcaption>
+  </figure>
+  <p>Per ricordare \(t\) bastano 6 o 7 bit, anche con miliardi di dati. Il prezzo è che a volte sbaglia di brutto. Le slide dimostrano che <strong>almeno 13 volte su 16 la risposta è giusta entro un fattore 16</strong>. Per crederci serve sapere quando un numero a caso resta vicino alla sua media.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Quando la media dice qualcosa</h2>
+  <p>La media si calcola sempre, ma non sempre descrive qualcuno. Guarda due casi veri: i redditi delle famiglie americane, e la statura delle donne americane.</p>
+  <figure>
+    <div class="w" id="a11banda"></div>
+    <figcaption>I due istogrammi, ciascuno misurato in rapporto alla propria media. Allarga la banda attorno alla media e guarda quanti ci cadono dentro. Redditi: US Census 2024; il 10,1% oltre i 250 mila dollari è fuori dal disegno. Statura: NHANES 2015-18, ridisegnata come curva a campana.</figcaption>
+  </figure>
+  <p>La distanza tipica dalla media si chiama <strong>standard deviation</strong>, \(\sigma\). Per la statura è 0,04 volte la media, per il reddito circa una volta intera. <strong>Una quantità è concentrata se \(\sigma\) è piccola rispetto alla media.</strong> Restano da misurare le code.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Markov: non tutti possono stare sopra la media</h2>
+  <p>Dieci persone hanno in tutto 100 euro: 10 di media. Quante possono averne almeno 25?</p>
+  <figure>
+    <div class="w" id="a11markov"></div>
+    <figcaption>Tocca una persona per darle esattamente la soglia. Il resto dei soldi si divide fra gli altri. Se i soldi non bastano, non si può.</figcaption>
+  </figure>
+  <p>Al massimo quattro, perché \(4 \cdot 25 = 100\). È la <strong>Markov's inequality</strong>. Per una quantità \(Z\) mai negativa e una soglia \(\lam\):</p>
+  <div class="eq">\[ \mathbb{P}[\, Z \ge \lam \,] \;\le\; \frac{\mathbb{E}[Z]}{\lam} \]</div>
+  <p>Non dice nulla su chi sta molto <em>sotto</em>. Per quello si applica Markov alla distanza dalla media, al quadrato. Esce la <strong>Chebyshev's inequality</strong>: allontanarsi dalla media di \(\lam\) volte \(\sigma\) capita al massimo una volta su \(\lam^2\).</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Il casinò vince perché il giocatore non smette</h2>
+  <p>Punti 10 dollari sul rosso: vinci 10 con probabilità 18/37, perdi 10 con 19/37. In media perdi 27 centesimi a giro. Una sera puoi uscire in vantaggio. Ma se continui?</p>
+  <figure>
+    <div class="w" id="a11casino"></div>
+    <figcaption>La curva dice quanto è probabile ogni guadagno medio per giro; in verde la parte in vantaggio. Sotto, su una scala in cui ogni tacca vale cento volte meno: la probabilità vera e quello che promettono le due disuguaglianze.</figcaption>
+  </figure>
+  <p>Chebyshev scende piano. La <strong>Chernoff bound</strong> crolla: se \(Z\) è la media di \(\nn\) termini <em>indipendenti</em>, ciascuno al massimo \(\BB\) in valore assoluto,</p>
+  <div class="eq">\[ \mathbb{P}\big[\, |Z - \mathbb{E}Z| \ge \lam \,\big] \;\le\; 2 \exp\!\Big( -\tfrac{\nn}{2} \big( \tfrac{\lam}{\BB} \big)^2 \Big) \]</div>
+  <p><strong>Raddoppiare i tentativi eleva al quadrato il limite, a parte il 2 davanti.</strong> In cambio chiede l'indipendenza.</p>
+  <details class="reveal">
+    <summary>Perché l'algoritmo degli zeri sbaglia poco: 13 volte su 16</summary>
+    <div class="in">
+      <p>Chiama \(S_i\) l'insieme dei valori la cui fila finisce con almeno \(i\) zeri. In media ne contiene \(\Fz / 2^i\). La risposta è \(2^t\), dove \(t\) è l'ultimo livello non vuoto. Sia \(t^*\) il livello giusto: \(\Fz \le 2^{t^*} \lt 2\Fz\).</p>
+      <p><em>Troppo grande.</em> Quattro livelli più in giù la media è al massimo 1/16. Per Markov, la probabilità di trovarci qualcuno è al massimo 1/16.</p>
+      <p><em>Troppo piccola.</em> Quattro livelli più in su la media è più di 8. Vogliamo che non sia vuoto, e Markov non aiuta. Per una somma di zeri e uni indipendenti la varianza non supera la media, quindi per Chebyshev è vuoto con probabilità al massimo \(1/\text{media}\), meno di 1/8.</p>
+      <p>In tutto, \(1 - 1/16 - 1/8 = 13/16\).</p>
+    </div>
+  </details>
+  <div class="quiz inq" data-quiz="11a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Non la media: la mediana</h2>
+  <p>Nella lezione 5 bastava ripetere e tenere il taglio più piccolo, perché l'errore andava da una parte sola. Qui la risposta può essere troppo grande o troppo piccola. Viene voglia di fare la media.</p>
+  <figure>
+    <div class="w" id="a11mediana"></div>
+    <figcaption>Uno stream con 7.000 valori diversi. Ogni pallino è la risposta di una copia dell'algoritmo, con la sua hash. Sull'asse, da un numero al successivo si moltiplica per 8. In rosso la media delle risposte, in giallo la mediana, cioè quella di mezzo. Simulazione.</figcaption>
+  </figure>
+  <p>Una sola risposta folle trascina la media dove vuole. La <strong>mediana</strong> no: per spostarla fuori dalla zona buona deve sbagliare <em>più di metà</em> delle copie.</p>
+  <p>E questo, per Chernoff, diventa rarissimo in fretta. Se ogni copia è giusta due volte su tre, la mediana di 11 sbaglia il 12% delle volte, quella di 51 lo 0,7%, quella di 101 tre volte su diecimila. <strong>Per sbagliare al massimo \(\del\) bastano \(O(\log(1/\del))\) copie.</strong></p>
+  <div class="quiz inq" data-quiz="11b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Fermarsi prima, e contare chi resta</h2>
+  <p>Il fattore 16 però resta. Il guaio è che leggiamo l'<em>ultimo</em> livello non vuoto, dove è sopravvissuto un valore solo. Un superstite non racconta quasi nulla.</p>
+  <figure>
+    <div class="w" id="a11livelli"></div>
+    <figcaption>Trentadue valori. A ogni livello sopravvive chi ha uno zero finale in più, circa metà. Scegli a che livello fermarti: la stima è quanti ne restano, per 2 elevato al livello. Il primo disegno è quello delle slide.</figcaption>
+  </figure>
+  <p>L'algoritmo vero lo fa in un solo passaggio. Ha un magazzino con posti limitati e un livello, che parte da 0. Salva i valori che hanno abbastanza zeri. Quando il magazzino trabocca, alza il livello e butta chi non ce la fa più. Alla fine conta.</p>
+  <figure>
+    <div class="w" id="a11magazzino"></div>
+    <figcaption>Trecento prove simulate sullo stesso stream da 7.000 valori diversi. In orizzontale la stima divisa per la verità; la fascia è l'errore del 10%. Ogni posto occupa 64 bit.</figcaption>
+  </figure>
+  <p>Con \(m\) superstiti l'errore tipico è \(1/\sqrt{m}\), per Chebyshev. Per un errore \(\eps\) ne servono circa \(1/\eps^2\): <strong>dimezzare l'errore costa quattro volte la memoria</strong>. E la lunghezza dello stream non compare più.</p>
+  <p>Con la mediana di più copie, il risultato completo è una stima entro \((1 \pm \eps)\Fz\) con probabilità almeno \(1 - \del\), con \(O(\log(1/\del) \cdot \log \nn/\eps^2)\) bit.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Una hash scritta con due numeri</h2>
+  <p>Resta un imbroglio. Una funzione davvero a caso non sta in memoria: è più lunga dei dati. Ma le dimostrazioni hanno usato solo la varianza, e per quella basta che i valori siano indipendenti <em>a due a due</em>. Con un numero primo \(\pq\), basta una retta: \(h(x) = a_1 x + a_0 \bmod \pq\).</p>
+  <figure>
+    <div class="w" id="a11retta"></div>
+    <figcaption>Le due manopole sono tutta la hash. I cerchi gialli sono i valori che vorresti per due input. In orizzontale \(x\), in verticale \(h(x)\), con il resto della divisione per 7.</figcaption>
+  </figure>
+  <p>Per ogni coppia di bersagli c'è esattamente una retta. Quindi, scegliendo \(a_1\) e \(a_0\) a caso, <strong>tutte le coppie di risultati sono ugualmente probabili: è la pairwise independence</strong>. Due numeri, \(O(\log \nn)\) bit.</p>
+</div></section>
+
+<section><div class="col recap">
+  <h2>In breve</h2>
+  <div class="w" data-mappa="11"></div>
+  <div class="scroll"><table class="tight"><thead><tr><th></th><th>Markov</th><th>Chebyshev</th><th>Chernoff</th></tr></thead><tbody>
+    <tr><td>che cosa chiede</td><td>\(Z \ge 0\)</td><td>una varianza</td><td>termini indipendenti e limitati</td></tr>
+    <tr><td>come scende</td><td>\(1/\lam\)</td><td>\(1/\lam^2\)</td><td>esponenziale</td></tr>
+    <tr><td>qui serve per</td><td>risposta troppo grande</td><td>troppo piccola, e \(1 \pm \eps\)</td><td>la mediana</td></tr>
+  </tbody></table></div>
+  <div class="scroll"><table class="tight"><thead><tr><th>elementi diversi con poca memoria</th><th>senza monete</th><th>con le monete</th></tr></thead><tbody>
+    <tr><td>esatto</td><td>impossibile</td><td>impossibile</td></tr>
+    <tr><td>approssimato</td><td>impossibile</td><td>\(O(\log \nn / \eps^2)\) bit</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<!-- sfida -->
+<section><div class="col">
+  <h2>Ora tocca a te: fai l'algoritmo</h2>
+  <p>Quattro posti in magazzino, sedici dati. Per ognuno decidi che cosa fa l'algoritmo. Al terzo errore si ricomincia.</p>
+  <figure>
+    <div class="w" id="lab11"></div>
+    <figcaption>Si salva un valore nuovo con almeno tanti zeri finali quanto il livello. Si ignora chi ne ha meno, o chi è già in magazzino. Se è da salvare ma non c'è posto, si alza il livello e poi si riguarda lo stesso dato. Stream nuovo a ogni visita.</figcaption>
+  </figure>
+  <div class="ex" data-ex="11a"></div>
+  <div class="ex" data-ex="11b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="11"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>una hash trasforma «quanti sono?» in «quanto è rara la cosa più rara che ho visto?», e la mediana di poche copie rende la risposta affidabile</strong>. I database lo fanno ogni giorno: HyperLogLog conta proprio gli zeri.</p>
+  <p>Nella lezione 13 torniamo agli abbinamenti della lezione 8. Questa volta ogni coppia ha un costo, e l'ingordo della lezione 10 può farsi molto male.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>
+<!-- ===================== LEZIONE 13 ===================== -->
+<article class="lesson" data-n="13" id="lezione-13" data-title="Chi va dove, spendendo il meno possibile?" data-docente="M. Eliáš" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lezione 13 · slide <em>Lecture 13, Matchings and optimal assignment</em></p>
+  <h1>Chi va dove, spendendo il meno possibile?</h1>
+  <p class="desc">Tante persone, altrettanti posti, un costo per ogni coppia. Un algoritmo che trova l'assegnamento migliore, e insieme la prova che non ne esiste uno migliore.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Nella lezione 8 chiedevamo solo se un abbinamento completo <em>esiste</em>. Adesso ogni coppia ha un costo: quattro persone, quattro posti nuovi, e per ogni coppia un numero che dice quanto è inadatta. Uno a testa, senza doppioni.</p>
+  <figure>
+    <div class="w" id="a13assegna"></div>
+    <figcaption>Righe: le persone. Colonne: i posti. Tocca una casella per assegnare quel posto a quella persona. I numeri sono un esempio di questa pagina.</figcaption>
+  </figure>
+  <p>Un insieme di archi in cui ogni vertice ha esattamente un compagno è un <strong>perfect matching</strong>. Fra tutti vogliamo quello di costo totale minimo, il <strong>min-cost perfect matching</strong>. Con quattro persone le possibilità sono 24. Con venti, più di due miliardi di miliardi.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>L'ingordo può pagare quanto vuole</h2>
+  <p>Dopo la lezione 10 il primo tentativo è scontato: si chiamano le persone una alla volta, e ognuna prende il posto libero che costa meno. Bastano due persone per farlo a pezzi.</p>
+  <figure>
+    <div class="w" id="a13ingordo"></div>
+    <figcaption>L'esempio delle slide. In rosa la scelta ingorda, in verde la migliore. Alza \(C\), e prova a cambiare chi sceglie per primo.</figcaption>
+  </figure>
+  <p>Il risparmio di 1 fatto subito costringe a pagare \(C\) dopo. Non c'è nessuna garanzia come quella dei giri: <strong>il rapporto fra l'ingordo e il minimo cresce senza limite</strong>. Chi sceglie deve poter tornare sui suoi passi.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>E se una persona si potesse dividere a metà?</h2>
+  <p>C'è una strada che sembra assurda. Permettiamo di assegnare <em>frazioni</em>: \(x_{uv}\) dice quanta parte della persona \(u\) va nel posto \(v\), e ogni persona e ogni posto devono sommare a 1. È un <strong>linear program</strong>, un problema con costi e vincoli lineari, e per quelli esistono programmi molto veloci.</p>
+  <div class="eq">\[ \min \sum_{uv} \cc_{uv}\, x_{uv} \qquad \sum_{\text{archi di } v} x = 1 \ \text{ per ogni } v, \qquad x \ge 0 \]</div>
+  <figure>
+    <div class="w" id="a13frazione"></div>
+    <figcaption>Lo stesso esempio con due persone. Lo spessore di un arco è la frazione assegnata. Nel grafico accanto, il costo totale al variare di \(x\), la parte della prima persona che va nel primo posto.</figcaption>
+  </figure>
+  <p>Il costo è una retta, e una retta ha il minimo a un'estremità: lì nessuno è diviso. Vale in generale: <strong>per i matching bipartiti le soluzioni d'angolo del linear program sono sempre fatte di 0 e 1</strong>. La domanda assurda dà una risposta sensata.</p>
+  <p>Oppure lo si vede come acqua, come nella lezione 5. Una sorgente manda un litro a ogni persona, ogni posto ne scarica uno, e i tubi in mezzo si pagano a litro. È il <strong>min-cost flow</strong>: fra tutti i flussi massimi, il più economico. Lo stesso disegno risolve anche le varianti: un posto che accoglie tre persone è un tubo da tre litri, e chi può restare fuori paga una penale.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Un cammino da rovesciare</h2>
+  <p>Ora costruiamo un algoritmo nostro. Prima senza costi: abbiamo un matching con tre coppie, una persona e un posto sono rimasti soli. Non sono collegati fra loro. Ma si può fare un giro di scambi.</p>
+  <figure>
+    <div class="w" id="a13aumenta"></div>
+    <figcaption>In azzurro le coppie già fatte, tratteggiati gli altri archi possibili. Parti da un vertice libero, arancione, e tocca i vertici uno dopo l'altro: un arco tratteggiato, uno azzurro, uno tratteggiato, fino all'altro vertice libero.</figcaption>
+  </figure>
+  <p>Un cammino che alterna così, e comincia e finisce in vertici liberi, si chiama <strong>augmenting path</strong>. Ha un arco fuori dal matching in più di quelli dentro. Rovescialo, e hai una coppia in più. E se non ce ne sono?</p>
+  <p class="stmt"><strong>Lemma.</strong> Un matching ha il massimo numero di coppie se e solo se non esiste nessun augmenting path.</p>
+  <details class="reveal">
+    <summary>Perché, se non c'è un cammino, il matching è massimo</summary>
+    <div class="in">
+      <p>Supponi che esista un matching \(N\) con più coppie del nostro \(\Mt\). Sovrapponili, e cancella gli archi che stanno in tutti e due. Ogni vertice tocca al massimo un arco di \(N\) e uno di \(\Mt\), quindi restano solo cammini e cicli in cui i due si alternano.</p>
+      <p>Nei cicli sono pari. Ma \(N\) ne ha di più in tutto, quindi almeno un cammino ha un arco di \(N\) in più: comincia e finisce con \(N\). I suoi estremi, in \(\Mt\), sono liberi. È un augmenting path.</p>
+    </div>
+  </details>
+  <div class="quiz inq" data-quiz="13a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>L'albero che cerca, e che sa quando arrendersi</h2>
+  <p>Trovarlo a occhio non è un metodo. Parti da una persona libera. Aggiungi ogni posto che può raggiungere, e subito dopo la persona che lo occupa: è lei che forse può spostarsi. Cresce un albero, l'<strong>alternating tree</strong>.</p>
+  <figure>
+    <div class="w" id="a13albero"></div>
+    <figcaption>L'albero parte dalla persona 1. In azzurro \(B\), le persone raggiunte; in rosa \(A\), i posti raggiunti. Qui è bloccato. Tocca una persona e poi un posto per aggiungere o togliere un arco.</figcaption>
+  </figure>
+  <p>Se incontra un posto libero, il cammino è fatto. Se si ferma prima, ha contato qualcosa di preciso: <strong>le persone dell'albero sono una più dei posti che conoscono</strong>. Non c'è modo di sistemarle tutte, e nessun perfect matching esiste. Come nella lezione 6, il fallimento è una prova.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Prezzi che dimostrano</h2>
+  <p>Tornano i costi. E torna la domanda della lezione 10: come si fa a essere sicuri che un assegnamento sia il migliore, senza provarli tutti? Serve qualcosa di calcolabile che stia sotto.</p>
+  <p>Dai un numero \(\yy\) a ogni persona e a ogni posto, anche negativo. Unica regola: per ogni coppia la somma dei due non supera il costo, \(\yy_u + \yy_v \le \cc_{uv}\). Allora <em>qualunque</em> assegnamento costa almeno la somma di tutti i numeri, perché usa ogni riga e ogni colonna una volta.</p>
+  <figure>
+    <div class="w" id="a13prezzi"></div>
+    <figcaption>Cambia i numeri con più e meno, e tocca le caselle per scegliere l'assegnamento. In piccolo lo <em>slack</em>, quanto manca al costo: zero è giallo, negativo è vietato e rosso.</figcaption>
+  </figure>
+  <p>Se l'assegnamento usa solo caselle con slack zero, dette <strong>tight</strong>, il suo costo è uguale alla somma dei numeri. Il limite sotto e il costo si toccano: non può esistere niente di meglio.</p>
+  <div class="eq">\[ \text{costo di ogni matching} \;\ge\; \sum_v \yy_v \;=\; \text{costo del nostro} \]</div>
+  <p>È la <strong>LP duality</strong>: i numeri sono le variabili di un secondo linear program, gemello del primo, e i due hanno lo stesso valore ottimo.</p>
+  <div class="quiz inq" data-quiz="13b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>L'algoritmo ungherese</h2>
+  <p>Ora i pezzi si incastrano. Si cercano augmenting path usando <em>solo</em> archi tight. Quando l'albero si blocca, si cambiano i numeri quel tanto che basta a far nascere un arco tight nuovo:</p>
+  <div class="eq">\[ \del = \min_{u \in B,\; v \notin A} \big( \cc_{uv} - \yy_u - \yy_v \big), \qquad \yy_B \mathrel{+}= \del, \quad \yy_A \mathrel{-}= \del \]</div>
+  <figure>
+    <div class="w" id="a13ungherese"></div>
+    <figcaption>Lo stesso problema, dall'inizio alla fine. Righe azzurre: persone nell'albero, \(B\). Colonne rosa: posti nell'albero, \(A\). Bordo bianco: le coppie fatte finora.</figcaption>
+  </figure>
+  <p>Fra una persona dell'albero e un posto dell'albero la somma non cambia, \(+\del - \del\): <strong>l'albero e le coppie restano tight, e nessun vincolo si rompe</strong>. E siccome \(B\) ha un elemento più di \(A\), la somma totale sale di \(\del\) a ogni aggiornamento.</p>
+  <p>Con \(\kk\) persone servono al massimo \(\kk\) augmenting path, e fra uno e l'altro al massimo \(\kk\) aggiornamenti: tempo polinomiale, \(O(\kk^2 (|E| + \kk))\).</p>
+</div></section>
+
+<section><div class="col recap">
+  <h2>In breve</h2>
+  <div class="w" data-mappa="13"></div>
+  <div class="scroll"><table class="tight"><thead><tr><th>strumento</th><th>che cosa fa</th><th>che cosa prova</th></tr></thead><tbody>
+    <tr><td>greedy</td><td>ognuno il posto più economico</td><td>niente</td></tr>
+    <tr><td>linear program, min-cost flow</td><td>frazioni o acqua, poi un risolutore</td><td>l'ottimo, già intero</td></tr>
+    <tr><td>augmenting path</td><td>una coppia in più, rovesciando</td><td>se non c'è, le coppie sono il massimo</td></tr>
+    <tr><td>alternating tree</td><td>cerca il cammino</td><td>se si blocca, troppe persone per pochi posti</td></tr>
+    <tr><td>Hungarian</td><td>cammini tight, poi alza i prezzi di δ</td><td>costo = somma dei prezzi</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<!-- sfida -->
+<section><div class="col">
+  <h2>Ora tocca a te: l'assegnamento e la sua prova</h2>
+  <p>Costi nuovi a ogni visita. Non basta trovare l'assegnamento migliore: devi anche dimostrarlo, con numeri che rendono tight tutte e tre le caselle.</p>
+  <figure>
+    <div class="w" id="lab13"></div>
+    <figcaption>Stesse regole di prima. Se non sai da dove cominciare, fai come l'algoritmo: alza una riga finché una casella diventa gialla, e quando due righe vogliono la stessa colonna alzale insieme e abbassa la colonna.</figcaption>
+  </figure>
+  <div class="ex" data-ex="13a"></div>
+  <div class="ex" data-ex="13b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="13"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>una soluzione ottima si può accompagnare con una prova breve: prezzi che nessun altro assegnamento può battere</strong>.</p>
+  <p>Qui sapevamo tutti i costi prima di cominciare. Nella lezione 15 le persone arrivano una alla volta, e bisogna decidere subito, senza sapere chi verrà dopo.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>
+<!-- ===================== LEZIONE 15 ===================== -->
+<article class="lesson" data-n="15" id="lezione-15" data-title="Come si decide bene senza conoscere il futuro?" data-docente="M. Eliáš" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lezione 15 · slide <em>Lecture 15, Online algorithms</em></p>
+  <h1>Come si decide bene senza conoscere il futuro?</h1>
+  <p class="desc">Noleggiare o comprare, tenere acceso o spegnere, servire questo cliente o il prossimo. Non serve indovinare: serve una regola che non possa andare troppo male.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Nella lezione 13 i costi erano tutti sul tavolo prima di cominciare. Adesso arrivano un pezzo alla volta, e a ogni pezzo bisogna decidere subito.</p>
+  <p>Vai a sciare. Noleggiare costa 1 al giorno. Comprare costa 8, e poi non paghi più. Quanti giorni scierai? Dipende dalla neve, dal lavoro, dal ginocchio. Non lo sai.</p>
+  <figure>
+    <div class="w" id="a15sci"></div>
+    <figcaption>Ogni mattina scegli: noleggi per oggi, o compri. La stagione può finire in qualunque momento, da 1 a 20 giorni. Alla fine confronti quanto hai speso con il minimo possibile a saperlo prima.</figcaption>
+  </figure>
+  <p>Un <strong>online algorithm</strong> riceve l'input un pezzo alla volta e decide senza vedere il resto. Il confronto è con \(\opt\), che conosce tutto l'input \(\sigma\) in anticipo. Se paga sempre al massimo \(\rho\) volte tanto, a meno di una costante fissa,</p>
+  <div class="eq">\[ \alg(\sigma) \;\le\; \rho \cdot \opt(\sigma) + \al \qquad \text{per ogni } \sigma \]</div>
+  <p>si dice \(\rho\)<strong>-competitive</strong>, e \(\rho\) è la sua <strong>competitive ratio</strong>. «Per ogni» è la parte importante: nessuna ipotesi sulla neve. È come se il futuro lo scegliesse un avversario che conosce la tua regola.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Quando hai speso quasi quanto comprare, compra</h2>
+  <p>Finché noleggi vieni solo a sapere che stai ancora sciando. Quindi una regola senza monete è un numero solo: il giorno in cui compri. Chi sa tutto paga \(\min(T, B)\), dove \(T\) sono i giorni e \(B\) il prezzo.</p>
+  <figure>
+    <div class="w" id="a15giorno"></div>
+    <figcaption>Per ogni durata della stagione, quante volte il minimo paghi. Scegli in che giorno comprare. La barra rossa è la stagione che sceglierebbe l'avversario.</figcaption>
+  </figure>
+  <p>Comprare presto è un disastro se smetti subito. Comprare tardi è un disastro se avevi già speso abbastanza. L'avversario fa sempre la stessa cosa: <em>chiude la stagione il giorno in cui compri</em>. In mezzo c'è il punto giusto.</p>
+  <p class="stmt"><strong>Best deterministic algorithm.</strong> Noleggia per i primi \(B - 1\) giorni, e compra il giorno \(B\) se stai ancora sciando. È \((2 - 1/B)\)-competitive senza costante, cioè con \(\al = 0\), e a questa condizione nessuna regola senza monete fa meglio.</p>
+  <p>Perché insistere sulla costante? Perché comprare subito costa sempre \(B\): con \(\al = B\) sembrerebbe una regola perfetta.</p>
+  <details class="reveal">
+    <summary>Perché nessuna regola fissa può fare meglio</summary>
+    <div class="in">
+      <p>Se la regola non compra mai, il rapporto \(T/B\) cresce senza limite. Altrimenti compra un certo giorno \(\dd\). L'avversario sceglie \(T = \dd\): paghi \(\dd - 1\) di noleggio più \(B\).</p>
+      <p>Se \(\dd \le B\), il minimo era \(\dd\), e il rapporto è \(1 + \frac{B-1}{\dd} \ge 2 - \frac{1}{B}\). Se \(\dd \ge B\), il minimo era \(B\), e il rapporto è \(1 + \frac{\dd - 1}{B} \ge 2 - \frac{1}{B}\).</p>
+      <p>I due casi si incontrano proprio in \(\dd = B\). Lì, per \(T \lt B\) paghi il minimo, e per \(T \ge B\) paghi \(2B - 1\) contro \(B\).</p>
+    </div>
+  </details>
+  <div class="quiz inq" data-quiz="15a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Una moneta confonde l'avversario</h2>
+  <p>L'avversario vince perché sa in che giorno comprerai. Allora non farglielo sapere: <strong>scegli il giorno a caso</strong>. Conosce le tue probabilità, ma non l'esito. Conta quanto paghi in media.</p>
+  <figure>
+    <div class="w" id="a15dadi"></div>
+    <figcaption>Nel primo riquadro il peso che dai a ciascun giorno di acquisto: tocca più in alto per dargliene di più. Nel secondo quante volte il minimo paghi in media, per ogni durata. In rosso la peggiore.</figcaption>
+  </figure>
+  <p>Con una moneta sola, metà delle volte il giorno 6 e metà il giorno 8, si passa da 1,875 a 1,75. In generale, con \(B\) divisibile per 4 e una moneta fra il giorno \(3B/4\) e il giorno \(B\), da \(2 - 1/B\) a \(15/8 - 1/B\).</p>
+  <p>La ricetta migliore dà a ogni giorno un po' più di probabilità del precedente, sempre nello stesso rapporto, finché <em>tutte</em> le durate diventano ugualmente cattive:</p>
+  <div class="eq">\[ \mathbb{P}(D = d) = \frac{q^{\,B-d}}{B(1 - q^B)}, \quad q = 1 - \tfrac{1}{B}, \qquad \rho_B = \frac{1}{1 - (1 - 1/B)^B} \;\lt\; \frac{e}{e-1} \approx 1{,}58 \]</div>
+  <p>Con \(B = 8\) fa 1,52. La garanzia vale in media, e solo se la durata non dipende dalla tua moneta.</p>
+  <div class="quiz inq" data-quiz="15b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Lo stesso problema, dentro il telefono</h2>
+  <p>Uno schermo acceso consuma 1 al secondo. Spento non consuma, ma riaccenderlo costa \(B\). Quando lo spegni, se non sai quando arriverà il prossimo tocco? È il <strong>dynamic power management</strong>.</p>
+  <figure>
+    <div class="w" id="a15schermo"></div>
+    <figcaption>Dieci pause fra un tocco e l'altro, a caso; riaccendere costa 6. In giallo lo schermo resta acceso, in grigio è spento, il cerchio rosso è una riaccensione. Scegli dopo quanto si spegne. Qui il tempo è continuo: la pausa può finire un istante dopo.</figcaption>
+  </figure>
+  <p>Con i giorni interi si comprava un giorno prima di pareggiare; con i secondi si pareggia esattamente, e la garanzia diventa 2. Ogni pausa è una settimana bianca: restare acceso è noleggiare, spegnere è comprare. <strong>La garanzia su una pausa vale per la somma di tutte.</strong> È la ragione per cui lo schermo si spegne dopo un po', e non subito.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Clienti uno alla volta</h2>
+  <p>Torniamo ai matching. Le risorse sono note, i clienti arrivano uno per volta, e ognuno dice quali gli andrebbero bene. Gliene dai una libera subito, o lo mandi via. Vuoi servirne il più possibile. L'ingordo, <em>greedy</em>, dà la prima libera.</p>
+  <figure>
+    <div class="w" id="a15clienti"></div>
+    <figcaption>Stavolta l'avversario sei tu. Ogni riga è un cliente, nell'ordine di arrivo; tocca le caselle per decidere che cosa accetta. In rosa la scelta dell'ingordo, con il cerchio verde quella di chi sa tutto.</figcaption>
+  </figure>
+  <p>Di più della metà non gli porti via. Se l'ottimo serve un cliente con una risorsa, l'ingordo o ha servito quel cliente, o aveva già dato via quella risorsa: altrimenti gliel'avrebbe data. <strong>Ogni coppia dell'ingordo rovina al massimo due coppie dell'ottimo.</strong></p>
+  <p>Qui si guadagna invece di spendere, quindi la garanzia si rovescia: \(\alg(\sigma) \ge \rho \cdot \opt(\sigma) - \al\), con \(\rho\) sotto 1. L'ingordo ha competitive ratio 1/2.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Una classifica, non una moneta a testa</h2>
+  <p>Con le monete si può fare meglio? L'idea più ovvia, scegliere a caso fra le libere, non basta. Ecco una trappola, costruita per questa pagina: i primi clienti accettano una risorsa tutta loro e anche tutte quelle comuni; gli ultimi accettano solo una comune.</p>
+  <figure>
+    <div class="w" id="a15classifica"></div>
+    <figcaption>Clienti serviti sulla trappola, in percentuale dell'ottimo. Media di molte prove simulate. Le due linee sono 1/2 e \(1 - 1/e\).</figcaption>
+  </figure>
+  <p>Più clienti ci sono, più la scelta a caso finisce sulle comuni, e scivola verso 1/2. L'algoritmo di <strong>Karp, Vazirani e Vazirani</strong> tira a sorte una volta sola: mette le risorse in una classifica casuale, e dà a ogni cliente la libera più in alto. La stessa per tutti.</p>
+  <p>Su ogni input serve in media almeno \(1 - 1/e \approx 63\%\) dell'ottimo. La dimostrazione è lunga, ma il punto decisivo è uno: <strong>la classifica è a caso e l'input non dipende da lei</strong>.</p>
+</div></section>
+
+<section><div class="col recap">
+  <h2>In breve</h2>
+  <div class="w" data-mappa="15"></div>
+  <div class="scroll"><table class="tight"><thead><tr><th>problema</th><th>algoritmo</th><th>competitive ratio</th></tr></thead><tbody>
+    <tr><td rowspan="3">ski rental</td><td>compra il giorno B</td><td>2 − 1/B, la migliore senza monete</td></tr>
+    <tr><td>moneta fra 3B/4 e B</td><td>15/8 − 1/B, in media</td></tr>
+    <tr><td>giorno a caso, sempre più probabile</td><td>meno di e/(e − 1) ≈ 1,58, in media</td></tr>
+    <tr><td rowspan="3">matching online</td><td>greedy</td><td>1/2</td></tr>
+    <tr><td>una libera a caso</td><td>1/2, più qualcosa che svanisce</td></tr>
+    <tr><td>classifica a caso (KVV)</td><td>1 − 1/e ≈ 0,63, in media</td></tr>
+  </tbody></table></div>
+  <p>Attenzione al verso: dove si paga il rapporto sta sopra 1, dove si guadagna sta sotto.</p>
+</div></section>
+
+<!-- sfida -->
+<section><div class="col">
+  <h2>Ora tocca a te: fai l'avversario</h2>
+  <p>Hai davanti uno sciatore con una regola fissa, ma segreta. Vedi solo che cosa fa ogni mattina. Chiudi la stagione nel momento in cui gli fa più male, tre volte di fila.</p>
+  <figure>
+    <div class="w" id="lab15"></div>
+    <figcaption>Vinci il turno se lo sciatore paga almeno \(2 - 1/B\) volte il minimo: il teorema dice che ci riesci sempre. Prezzo e regola nuovi a ogni turno.</figcaption>
+  </figure>
+  <div class="ex" data-ex="15a"></div>
+  <div class="ex" data-ex="15b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="15"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>quando non conosci il futuro, non cercare di indovinarlo: tieni in pari quello che hai già speso con quello che ti costerebbe cambiare idea</strong>.</p>
+  <p>Resta una prova generale. Nel ripasso si passa dal mock d'esame, un esercizio dopo l'altro, con tutto quello che abbiamo visto.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>
+<!-- ===================== LEZIONE 115 ===================== -->
+<article class="lesson" data-n="115" data-label="Ripasso" id="lezione-115" data-title="Che cosa chiede davvero l'esame?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Ripasso finale · tutte le lezioni e il mock d'esame</p>
+  <h1>Che cosa chiede davvero l'esame?</h1>
+  <p class="desc">Il mock da svolgere qui, esercizio per esercizio. Le risposte da saper scrivere in inglese. E settantotto affermazioni vero o falso su tutto il corso.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Un'ora e mezza, venti esercizi</h2>
+  <p>Il mock ha tre tipi di domande. Le affermazioni <strong>True / False</strong>: mezzo punto se giusta, mezzo punto <em>in meno</em> se sbagliata, zero in bianco. I <strong>YES / NO</strong>: un punto per la risposta, uno per il perché. Le <strong>domande aperte</strong>: due punti, uno se c'è un piccolo errore.</p>
+  <p>Quaranta affermazioni valgono venti punti, la metà del totale. Quando non sei sicuro, conviene rispondere o lasciare in bianco?</p>
+  <figure>
+    <div class="w" id="a115soglia"></div>
+    <figcaption>Quaranta affermazioni su cui hai solo un sospetto. Muovi quanto ti fidi del sospetto: in verde le risposte giuste, in rosso le sbagliate, estratte a caso con quella probabilità.</figcaption>
+  </figure>
+  <p>Chi tira a caso fa una passeggiata come quella della lezione 6: in media zero, ma con oscillazioni di circa tre punti. Appena ne sai <em>un po'</em> più di una moneta, rispondere conviene.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Il mock, un esercizio dopo l'altro</h2>
+  <p>I testi sono riassunti in italiano; la numerazione è quella del file. Nelle domande aperte scrivi prima la tua risposta su un foglio, poi confronta e datti il voto.</p>
+  <figure>
+    <div class="w" id="a115mock"></div>
+    <figcaption>I venti esercizi del mock. Le soluzioni ufficiali non ci sono: queste sono ricavate dalle slide. Dove manca la lezione, lo trovi scritto.</figcaption>
+  </figure>
+  <p>Sei esercizi, il 7, il 9, il 16, il 17, il 18 e il 20, vengono da lezioni di cui qui non ci sono le slide. Le risposte sono quelle dei manuali: confrontale con i tuoi appunti.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Riconoscere il problema</h2>
+  <p>Molti esercizi sembrano nuovi e sono un vecchio problema travestito. La domanda utile è una: <em>che cosa sto cercando di fare, davvero?</em></p>
+  <div class="scroll"><table>
+    <thead><tr><th>Se il testo dice…</th><th>pensa a</th><th>Lezioni</th></tr></thead>
+    <tbody>
+      <tr><td>passare da ogni <em>arco</em> una volta sola</td><td>i gradi, Eulero</td><td>2</td></tr>
+      <tr><td>separare in due tagliando poco</td><td>minimum cut, ripetere Karger</td><td>5</td></tr>
+      <tr><td>regole con due alternative ciascuna</td><td>2-SAT</td><td>6</td></tr>
+      <tr><td>controllare un risultato già pronto</td><td>un punto o un vettore a caso</td><td>7, 8</td></tr>
+      <tr><td>collegare tutto spendendo poco</td><td>minimum spanning tree</td><td>10</td></tr>
+      <tr><td>troppi dati, poca memoria</td><td>hash e mediana</td><td>11-12</td></tr>
+      <tr><td>assegnare uno a uno</td><td>matching, Hungarian</td><td>8, 13</td></tr>
+      <tr><td>decidere subito, senza il seguito</td><td>competitive ratio</td><td>15</td></tr>
+    </tbody>
+  </table></div>
+  <figure>
+    <div class="w" id="a115attrezzo"></div>
+    <figcaption>Dodici situazioni. Non risolverle: di' solo con quale attrezzo le affronteresti.</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="col">
+  <h2>Dal più veloce al più lento</h2>
+  <p>Qual è il tempo di un algoritmo? Lo si ricorda meglio in fila che in un elenco.</p>
+  <figure>
+    <div class="w" id="a115fila"></div>
+    <figcaption>Otto lavori, tutti con \(\nn = 1000\). Tocca il più veloce, poi il successivo, fino al più lento. La barra è in scala logaritmica: ogni volta che il lavoro si decuplica, si allunga dello stesso pezzetto; l'ultima è tagliata, in scala sarebbe venti volte più lunga. Costanti ignorate, un miliardo di operazioni al secondo.</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="col">
+  <h2>Il corso in una mappa</h2>
+  <p>Guarda un ramo e di' ad alta voce, in un minuto, che cosa c'è dentro. Se non ci riesci, hai trovato che cosa ripassare.</p>
+  <figure>
+    <div class="w" data-mappa="115"></div>
+    <figcaption>I sei blocchi del corso, con le lezioni di questo sito.</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="col">
+  <h2>Le risposte da saper scrivere</h2>
+  <p>«Write definition of matching», «Describe the algorithm»: due punti se la frase è completa. L'esame è in inglese, quindi anche le risposte qui sotto lo sono. Prima scrivi la tua, poi gira la carta e cerca che cosa manca.</p>
+  <figure>
+    <div class="w" id="a115carte"></div>
+    <figcaption>Diciotto definizioni e algoritmi, scritti per questo sito a partire dalle slide. Quello che segni resta salvato in questo browser.</figcaption>
+  </figure>
+</div></section>
+
+<!-- sfida -->
+<section><div class="col">
+  <h2>Ora tocca a te: venti affermazioni</h2>
+  <p>Venti affermazioni pescate a caso dalla banca, con le regole dell'esame. Puoi saltare. Servono sette punti su dieci.</p>
+  <figure>
+    <div class="w" id="lab115"></div>
+    <figcaption>Mezzo punto se giusta, mezzo punto in meno se sbagliata, zero se salti. Le spiegazioni degli errori arrivano alla fine.</figcaption>
+  </figure>
+  <div class="ex" data-ex="115a"></div>
+  <div class="ex" data-ex="115b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>La banca delle affermazioni</h2>
+  <p>Settantotto affermazioni nello stile dell'esame, scritte per questo sito. Puoi filtrarle per argomento, segnare quelle da rivedere, ed esportare gli errori in un testo pronto da incollare in una chat con Claude.</p>
+  <div id="banca115" class="banca21"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questo corso dovesse restarti una sola cosa: <strong>prima di cercare una soluzione più veloce, chiediti che cosa ti basta davvero: esatta o quasi, sempre o quasi sempre, tutto o solo una traccia</strong>. Ogni «quasi» accettato, in queste lezioni, ha comprato un algoritmo.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>
+</main>
+<footer><div class="col">
+  <p>Rielaborazione a scopo di studio personale delle slide del corso <em>30768 Algorithmic Thinking: Foundations of Problem Solving</em> (Università Bocconi, 2026/27), di Marek Eliáš e Jarosław Błasiok, del mock d'esame e degli esercizi di riscaldamento del corso.</p>
+  <p>Le slide mostrano definizioni, enunciati, esempi e numeri; testo e figure sono riscritti. Quello che questa pagina aggiunge è segnalato nelle didascalie. Uso personale: non va condivisa.</p>
+</div></footer>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/katex/contrib/auto-render.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

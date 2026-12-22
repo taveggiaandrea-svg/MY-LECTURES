@@ -1,0 +1,131 @@
+<article class="lesson" data-n="3" id="lezione-3" data-title="Quando una rete a caso diventa una rete sola?" data-docente="M. Eliáš" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lezione 3 · slide <em>Lecture 03, Erdős-Rényi random graphs</em></p>
+  <h1>Quando una rete a caso diventa una rete sola?</h1>
+  <p class="desc">Nessuno conosce il grafo delle amicizie di una classe. Costruiamolo con una moneta, e vediamo fin dove arriva un pettegolezzo.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Nella lezione 2 il grafo era lì, da percorrere. Ora prendi una classe di sessanta studenti: qualcuno sa una notizia, e chi la sa la racconta a tutti i suoi amici. Arriverà a tutti? Dipende da chi è amico di chi, e questo non lo sai. Chiederlo a ciascuno sarebbe lungo, e un po' invadente.</p>
+  <p>Allora si fa un modello: ogni coppia è amica <em>a caso</em>, con la stessa probabilità. Alza il numero medio di amici e guarda che cosa succede ai gruppi.</p>
+  <figure>
+    <div class="w" id="a3festa"></div>
+    <figcaption>Sessanta studenti. In giallo il gruppo più grande, in cui una notizia può circolare; in grigio chi non ha nessun amico; in azzurro tutti gli altri. Il cursore aggiunge amicizie senza togliere quelle già fatte. Grafo simulato.</figcaption>
+  </figure>
+  <p>Fino a circa un amico a testa ci sono solo gruppetti. Poi, in pochissimo spazio, se ne forma uno che inghiotte quasi tutti. <strong>Aggiungendo archi a caso, la rete non cresce piano: cambia natura di colpo.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Una moneta per ogni coppia</h2>
+  <p class="stmt">Il <strong>grafo casuale di Erdős-Rényi</strong> \(G(\nn, \prb)\) ha \(\nn\) vertici. Ogni coppia di vertici è unita da un arco con probabilità \(\prb\), indipendentemente da tutte le altre.</p>
+  <p>Le coppie sono \(\binom{\nn}{2} = \nn(\nn-1)/2\). Se ognuna diventa arco con probabilità \(\prb\), in media gli archi sono</p>
+  <div class="eq">\[ \mathbb{E}\big[|E|\big] \;=\; \prb \binom{\nn}{2} \]</div>
+  <figure>
+    <div class="w" id="a3moneta"></div>
+    <figcaption>Venti studenti, quindi 190 coppie. Ogni lancio costruisce 500 grafi e conta gli archi di ciascuno: l'istogramma dice quante volte è uscito ogni numero di archi. La linea gialla è la media prevista dalla formula.</figcaption>
+  </figure>
+  <p>Gli archi effettivi restano quasi sempre vicini alla media. La media dice quanti sono, però, non come sono messi. Per quello serve guardare la connessione.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Quanto in fretta si sparge una notizia</h2>
+  <p>La domanda «arriva a tutti?» è: il grafo è <strong>connesso</strong>? La domanda «in quanto tempo?» ha un nome anche lei. Il <strong>diametro</strong> è il numero massimo di passi che servono per andare da un vertice a un altro, scegliendo ogni volta la strada più corta. Se il grafo non è connesso, si dice che è infinito.</p>
+  <figure>
+    <div class="w" id="a3voce"></div>
+    <figcaption>Quaranta studenti con circa quattro amici a testa. Tocca chi sa la notizia per primo: i colori dicono dopo quanti passaparola la sa ciascuno, dal giallo (subito) al viola (per ultimi). Grafo simulato.</figcaption>
+  </figure>
+  <p>Con così pochi amici per persona, bastano pochi passi: a ogni giro il numero di informati si moltiplica. Nella lezione 4 questa osservazione diventa un teorema.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Le tre età di un grafo casuale</h2>
+  <p>Con sessanta studenti il salto è un po' confuso. Con duemila diventa nitido. Scrivi \(\prb = c/\nn\): allora \(c\) è, all'incirca, il numero medio di amici.</p>
+  <figure>
+    <div class="w" id="a3soglia"></div>
+    <figcaption>Duemila vertici, archi aggiunti uno alla volta. In orizzontale il numero medio di amici \(c\). In giallo la parte di vertici nel gruppo più grande, in azzurro nel secondo, in rosso quella di vertici isolati. Le due linee tratteggiate segnano \(c = 1\) e \(c = \ln \nn\). Dati simulati.</figcaption>
+  </figure>
+  <p>Con \(c \lt 1\) i gruppi restano minuscoli, dell'ordine di \(\log \nn\). A \(c = 1\) il più grande è sull'ordine di \(\nn^{2/3}\). Con \(c \gt 1\) c'è una sola <strong>giant component</strong>, che contiene una frazione fissa di tutti i vertici. Ma per avere <em>tutti</em> bisogna aspettare molto di più: \(\prb\) deve arrivare vicino a \(\ln \nn / \nn\).</p>
+  <div class="quiz inq" data-quiz="3a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>L'ultimo ostacolo è chi non ha amici</h2>
+  <p>Che cosa tiene fuori gli ultimi? La linea rossa lo suggerisce: gli isolati. Calcoliamo. Un vertice è isolato se mancano tutti i suoi \(\nn-1\) possibili archi, e questo succede con probabilità \((1-\prb)^{\nn-1}\).</p>
+  <p>Questa potenza è scomoda. Per fortuna c'è una disuguaglianza che in questo corso tornerà sempre: \(1 - x \le e^{-x}\). La retta sta sotto la curva.</p>
+  <figure>
+    <div class="w" id="a3retta"></div>
+    <figcaption>Nel primo riquadro la retta \(1-x\) in azzurro e la curva \(e^{-x}\) in rosa. Nel secondo che cosa resta della differenza quando si eleva tutto a una potenza: \((1-x)^{50}\) contro \(e^{-50x}\). Sposta \(x\).</figcaption>
+  </figure>
+  <p>Quindi un dato vertice è isolato con probabilità al massimo \(e^{-\prb(\nn-1)}\). Ma i vertici sono \(\nn\), e ne basta uno per rovinare tutto. Qui entra il secondo attrezzo, lo <strong>union bound</strong>: la probabilità che succeda <em>almeno una</em> fra tante cose brutte non supera la somma delle loro probabilità. Vale sempre, anche se le cose brutte sono legate fra loro.</p>
+  <div class="eq">\[ \Pr[\text{c'è un isolato}] \;\le\; \nn \cdot e^{-\prb(\nn-1)} \]</div>
+  <p>Se scegli \(\prb = \dfrac{\ln \nn + c}{\nn - 1}\), il fattore \(\nn\) si semplifica con \(e^{-\ln \nn}\) e resta \(e^{-c}\). <strong>Il \(\ln \nn\) è il prezzo per proteggere \(\nn\) vertici invece di uno.</strong></p>
+  <figure>
+    <div class="w" id="a3isolati"></div>
+    <figcaption>Cento vertici. Per ogni \(c\) si costruiscono 300 grafi e si conta in quanti c'è almeno un isolato (barra rossa). La barra gialla è il limite \(e^{-c}\) garantito dal calcolo. Dati simulati: con 300 grafi la barra rossa oscilla, e per \(c\) grande può superare di poco il limite.</figcaption>
+  </figure>
+  <div class="quiz inq" data-quiz="3b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Nessun gruppo resta tagliato fuori</h2>
+  <p>Non avere isolati non basta: potrebbero restare fuori una coppia, o un terzetto. Un grafo è sconnesso quando esiste un gruppo di \(k\) vertici, con \(k \le \nn/2\), senza nemmeno un arco verso gli altri. Gli archi possibili verso l'esterno sono \(k(\nn-k)\), e devono mancare tutti. I gruppi possibili di quella grandezza sono \(\binom{\nn}{k}\). Di nuovo, union bound: si sommano tutti.</p>
+  <figure>
+    <div class="w" id="a3tagli"></div>
+    <figcaption>Cento vertici. Per ogni grandezza \(k\) del gruppo, la barra mostra \(\binom{100}{k}(1-\prb)^{k(100-k)}\): il contributo di quei gruppi alla probabilità di sconnessione. La scala va di mille in mille. Il cursore cambia \(\prb\) in multipli di \(\ln \nn/\nn\).</figcaption>
+  </figure>
+  <p>I gruppi grandi sono tantissimi, ma hanno così tanti archi possibili verso fuori che nessuno resta isolato. Sopra la soglia comanda la prima barra: i vertici soli.</p>
+  <p class="stmt"><strong>Teorema.</strong> Se \(\prb \ge \dfrac{\ln \nn + c}{\nn-1}\), allora \(G(\nn,\prb)\) non ha vertici isolati con probabilità almeno \(1 - e^{-c}\). Se \(\prb \ge \dfrac{3\ln \nn}{\nn}\), è connesso con probabilità almeno \(1 - \dfrac{e-1}{\sqrt{\nn}}\).</p>
+  <details class="reveal">
+    <summary>Il calcolo per la connessione</summary>
+    <div class="in">
+      <p>Con \(k \le \nn/2\) si ha \(\nn - k \ge \nn/2\), quindi gli archi possibili verso fuori sono almeno \(k\nn/2\). Con \(\prb = 3\ln \nn/\nn\), la probabilità che manchino tutti è al massimo \(e^{-\prb k \nn/2} = \nn^{-3k/2}\).</p>
+      <p>Sommando su tutti i gruppi: \(\sum_{k=1}^{\lfloor \nn/2 \rfloor} \binom{\nn}{k} \nn^{-3k/2} \le (1 + \nn^{-3/2})^{\nn} - 1 \le e^{1/\sqrt{\nn}} - 1\). Il primo passaggio riconosce lo sviluppo di \((1+x)^{\nn}\) con \(x = \nn^{-3/2}\).</p>
+      <p>Per chiudere si usa \(e^x - 1 \le (e-1)x\) per \(x\) fra 0 e 1: la curva sta sotto la corda che unisce i suoi estremi. Resta \((e-1)/\sqrt{\nn}\). La costante 3 non è la migliore: ne basta una qualsiasi maggiore di 1, ma dimostrarlo è più difficile.</p>
+    </div>
+  </details>
+  <p>E nell'altro verso: se \(\prb \le \dfrac{\ln \nn}{2\nn-2}\) e \(\nn\) è abbastanza grande, un isolato c'è con probabilità almeno \(1 - \nn^{-0{,}3}\). La soglia è davvero lì.</p>
+  <details class="reveal">
+    <summary>Perché sotto la soglia un isolato c'è quasi sempre</summary>
+    <div class="in">
+      <p>Sia \(X\) il numero di isolati. In media sono \(\mathbb{E}[X] = \nn(1-\prb)^{\nn-1}\), che sotto la soglia è grande. Ma una media grande non basta: \(X\) potrebbe valere quasi sempre 0 e ogni tanto moltissimo. Serve sapere che \(X\) non si allontana troppo dalla sua media, e questo lo dice la varianza.</p>
+      <p>Due vertici sono isolati insieme quando mancano \(2\nn-3\) archi (quello fra loro si conta una volta sola), quindi gli isolati sono quasi indipendenti. Il conto dà \(\mathrm{Var}[X] \le \max\{1, \prb\nn\}\,\mathbb{E}[X]\).</p>
+      <p>La disuguaglianza di Chebyshev dice che la probabilità di essere lontani dalla media almeno quanto la media stessa è al massimo \(\mathrm{Var}[X]/\mathbb{E}[X]^2\). Se \(X = 0\) siamo proprio in quel caso. Usando \(1 - \prb \ge 4^{-\prb}\) per \(\prb \le 1/2\), il tutto è al massimo \(\max\{1,\prb\nn\}\, \nn^{\ln 2 - 1}\), che per \(\nn\) grande scende sotto \(\nn^{-0{,}3}\).</p>
+    </div>
+  </details>
+</div></section>
+
+<section><div class="col recap">
+  <h2>In breve</h2>
+  <div class="w" data-mappa="3"></div>
+  <div class="scroll"><table class="tight"><thead><tr><th>\(\prb\)</th><th>Che cosa succede, con alta probabilità</th></tr></thead><tbody>
+    <tr><td>\(c/\nn\), con \(c \lt 1\)</td><td>solo gruppetti, al massimo dell'ordine di \(\log \nn\)</td></tr>
+    <tr><td>\(1/\nn\)</td><td>il più grande è sull'ordine di \(\nn^{2/3}\)</td></tr>
+    <tr><td>\(c/\nn\), con \(c \gt 1\)</td><td>una giant component, gli altri dell'ordine di \(\log \nn\)</td></tr>
+    <tr><td>sotto \(\ln \nn/\nn\)</td><td>restano vertici isolati: sconnesso</td></tr>
+    <tr><td>sopra \(\ln \nn/\nn\)</td><td>connesso</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<!-- sfida -->
+<section><div class="col">
+  <h2>Ora tocca a te: la rete più economica</h2>
+  <p>Devi collegare dei sensori sparsi nel bosco. Ogni coppia riesce a parlarsi con probabilità \(\prb\), che scegli tu regolando la potenza. Troppo bassa, e qualcuno resta muto. Troppo alta, e sfori il consumo. Servono almeno 18 reti connesse su 20.</p>
+  <figure>
+    <div class="w" id="lab3"></div>
+    <figcaption>Scegli \(\prb\) e lancia venti reti. Un punto verde è una rete connessa, uno rosso no. Il consumo è il numero medio di archi, e ha un tetto. A ogni nuova partita cambia il numero di sensori. Situazione inventata per questa pagina.</figcaption>
+  </figure>
+  <div class="ex" data-ex="3a"></div>
+  <div class="ex" data-ex="3b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="3"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>un grafo casuale ha una giant component appena ogni vertice ha in media più di un arco, ma diventa connesso solo quando ne ha circa \(\ln \nn\), perché gli ultimi a entrare sono gli isolati</strong>.</p>
+  <p>Connesso, però, non vuol dire ben collegato: due folle unite da un solo ponte sono connesse. Nella lezione 4 misuriamo quanto è facile spezzare una rete.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>

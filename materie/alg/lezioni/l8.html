@@ -1,0 +1,129 @@
+<article class="lesson" data-n="8" id="lezione-8" data-title="Può un determinante trovare lavoro a tutti?" data-docente="J. Błasiok" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lezione 8 · slide <em>Lecture 8, The Determinant Knows</em></p>
+  <h1>Può un determinante trovare lavoro a tutti?</h1>
+  <p class="desc">Metti una variabile su ogni arco di un grafo, calcola un determinante in un punto a caso: il risultato dice se ci si può accoppiare tutti.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Nella lezione 7 bastava un punto a caso per distinguere due polinomi di una variabile. E se le variabili sono due, o duecento? Parti da una formula sospetta: qualcuno sostiene che \((a+b)^3 = a^3 + b^3\).</p>
+  <figure>
+    <div class="w" id="a8griglia"></div>
+    <figcaption>Ogni casella è una scelta di \(a\) (in orizzontale) e \(b\) (in verticale), da −3 a 3. Tocca: si calcolano i due lati. Rosso se coincidono, e quindi ci si casca; verde se la formula è smascherata.</figcaption>
+  </figure>
+  <p>Un solo disaccordo è una prova: la formula è falsa, e la può ricontrollare chiunque. Il problema è l'altro verso. Se i due lati coincidono, è perché la formula è vera, o perché hai avuto sfortuna? Conta le caselle: 19 su 49 ingannano.</p>
+  <p><strong>Per questo il punto va scelto a caso</strong>: chi sa in anticipo dove guarderai può costruirti una formula falsa che lì funziona.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Formule corte, espansioni infinite</h2>
+  <p>Perché non svolgere i conti e confrontare termine per termine? Prova con questa, che è vera:</p>
+  <div class="eq">\[ (1+x_1)^2 (1+x_2)^2 \cdots (1+x_{\nn})^2 = (1+2x_1+x_1^2) \cdots (1+2x_{\nn}+x_{\nn}^2) \]</div>
+  <p>Ogni lato ha circa \(4\nn\) simboli. Ma ogni parentesi ha tre pezzi, e svolgendo tutto i termini diventano \(3^{\nn}\).</p>
+  <figure>
+    <div class="w" id="a8espandi"></div>
+    <figcaption>I simboli della formula, in verde, e i termini dell'espansione, in rosso. La scala verticale va di dieci in dieci. La linea bianca sono i secondi trascorsi dal Big Bang, circa \(4{,}3 \cdot 10^{17}\).</figcaption>
+  </figure>
+  <p>Calcolare la formula in un punto, invece, costa poche centinaia di operazioni. Serve solo sapere quanto si rischia. Il <strong>grado totale</strong> \(\dd\) è la somma di esponenti più grande che compare in un termine: in \(x_1^2 x_2\) è 3.</p>
+  <p class="stmt"><strong>Lemma di Schwartz e Zippel.</strong> Un polinomio di grado totale \(\dd\) che non è sempre zero, calcolato in un punto con coordinate prese a caso da un insieme \(\Ss\), una indipendente dall'altra, dà zero con probabilità al massimo \(\dd/|\Ss|\).</p>
+  <p>Nella griglia di prima il grado è 3 e i valori possibili 7: al massimo \(3/7 = 43\%\). Ne avevamo contati 19 su 49, il 39%. Il numero di termini, anche se astronomico, <strong>nella garanzia non compare: conta solo il grado</strong>. Anche il controllo di Freivalds della lezione 7 è un caso di questo lemma, con grado 1.</p>
+  <details class="reveal">
+    <summary>Perché vale: una variabile alla volta</summary>
+    <div class="in">
+      <p>Con una variabile sola è la regola delle radici. Con di più, raccogli le potenze di \(x_1\): la più alta sia \(x_1^k\), moltiplicata per un polinomio \(q\) nelle altre variabili, di grado al massimo \(\dd - k\).</p>
+      <p>Si può fallire in due modi. O \(q\) si annulla nel punto scelto, e per il caso con una variabile in meno succede al massimo \((\dd-k)/|\Ss|\) delle volte. Oppure \(q\) non si annulla, e allora resta un polinomio in \(x_1\) di grado \(k\), con al massimo \(k\) radici: \(k/|\Ss|\). La somma è \(\dd/|\Ss|\).</p>
+      <p>Il ragionamento usa che se \(u \cdot v = 0\) e \(u \ne 0\), allora \(v = 0\). Facendo i conti con i resti, vale se si divide per un primo. Con 12 no: \(3 \cdot 4\) dà resto 0, e \(3x\) ha tre radici, 0, 4 e 8. Per questo si lavora sempre modulo un primo.</p>
+    </div>
+  </details>
+  <div class="quiz inq" data-quiz="8a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Un lavoro per ciascuno</h2>
+  <p>Adesso il colpo di scena. Tre persone, tre lavori, e gli archi dicono chi sa fare che cosa. Si può dare a tutti un lavoro diverso? Un insieme di archi che tocca ogni vertice esattamente una volta si chiama <strong>perfect matching</strong>.</p>
+  <p>Fai una tabella: una riga per persona, una colonna per lavoro. Dove c'è un arco metti una variabile, tutta sua. Altrove, zero. Del <em>determinante</em> di questa tabella ti serve sapere una cosa sola: è una somma con un pezzo per ogni modo di scegliere una casella per riga e per colonna, e ogni pezzo è il prodotto delle tre caselle, con un segno.</p>
+  <figure>
+    <div class="w" id="a8tabella"></div>
+    <figcaption>Tocca una casella della tabella per aggiungere o togliere l'arco. Sotto, i sei pezzi del determinante: quelli che passano da uno zero spariscono. Tocca un pezzo per vedere da dove viene.</figcaption>
+  </figure>
+  <p>Una casella per riga e per colonna è una persona per ogni lavoro. Il pezzo sopravvive solo se tutte e tre le coppie sono archi veri: cioè se è un perfect matching. E matching diversi usano variabili diverse, quindi non possono cancellarsi fra loro.</p>
+  <p class="stmt">Il determinante della tabella è il polinomio nullo se e solo se il grafo <strong>non</strong> ha un perfect matching.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Chiederlo al determinante</h2>
+  <p>Scrivere quel polinomio è impossibile: con \(\nn\) persone ha fino a \(\nn!\) pezzi. Ma calcolarlo <em>in un punto</em> è facile, perché il determinante di una tabella di numeri costa \(O(\nn^3)\). È l'algoritmo di Lovász (1979): dai a ogni arco un valore a caso modulo un primo \(\pq > 2\nn\), e calcola.</p>
+  <p>Se viene diverso da zero, il matching esiste di sicuro. Se viene zero, probabilmente no: il grado è \(\nn\), quindi l'errore è al massimo \(\nn/\pq\), meno di metà. Con un primo grande diventa trascurabile.</p>
+  <p>Il test dice sì o no. Noi però vogliamo sapere <em>chi</em> fa <em>che cosa</em>. Basta insistere.</p>
+  <figure>
+    <div class="w" id="a8sfronda"></div>
+    <figcaption>Cinque persone e cinque lavori. Tocca un arco per provare a toglierlo: si rifà il determinante, con valori a caso modulo 10.007. Se viene zero, quell'arco serviva e resta. Rete scelta per questa pagina.</figcaption>
+  </figure>
+  <p><strong>Una domanda da sì o no, ripetuta togliendo un pezzo alla volta, costruisce la soluzione.</strong> Il trucco si chiama <em>self-reducibility</em> e funziona con moltissimi problemi.</p>
+  <div class="quiz inq" data-quiz="8b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Senza due squadre, il determinante mente</h2>
+  <p>Togliamo la distinzione fra persone e lavori: un grafo qualsiasi, da dividere in coppie. Righe e colonne della tabella sono gli stessi vertici. La cosa ovvia è mettere la variabile dell'arco in tutte e due le sue caselle, \((i, j)\) e \((j, i)\).</p>
+  <figure>
+    <div class="w" id="a8segni"></div>
+    <figcaption>Quattro grafi. Il primo riquadro è il grafo, il secondo la tabella: grigio dove c'è zero, giallo e rosa per le variabili con segno più e meno. Ogni volta si calcolano tre determinanti con valori a caso modulo 10.007.</figcaption>
+  </figure>
+  <p>Sui due triangoli separati la tabella senza segni sbaglia: tre è dispari, un matching non esiste, eppure il determinante non è zero. La <strong>matrice di Tutte</strong> mette un meno sotto la diagonale, e la bugia sparisce. Come fa un segno a sapere tutto questo?</p>
+</div></section>
+
+<section><div class="col">
+  <h2>I cicli dispari si cancellano</h2>
+  <p>Un pezzo del determinante manda ogni vertice in un altro, e ogni vertice viene raggiunto una volta. Segui le frecce: prima o poi torni da dove sei partito. <strong>Ogni pezzo è un modo di coprire il grafo con dei cicli</strong>. Un ciclo da due è un arco percorso avanti e indietro.</p>
+  <figure>
+    <div class="w" id="a8cicli"></div>
+    <figcaption>Il prisma delle slide e le sue coperture a cicli, venti in tutto. Scegli il tipo e tocca un ciclo per invertirne il verso. Ogni freccia da un numero più grande a uno più piccolo porta un segno meno, e il determinante ne aggiunge uno per ogni ciclo di lunghezza pari.</figcaption>
+  </figure>
+  <p>Inverti un ciclo: gli archi sono gli stessi, ma ogni freccia cambia segno. Se le frecce sono in numero dispari, il pezzo diventa l'opposto di prima, e i due si annullano. Se sono pari, no.</p>
+  <p>I pezzi che restano hanno solo cicli pari. E da un ciclo pari si ricava un matching: prendi un arco sì e uno no. Quindi, se non esiste nessun matching, ogni copertura ha un ciclo dispari. Si inverte sempre quello che contiene il vertice con il numero più piccolo: così ogni pezzo ha una gemella sola, tutto si cancella a coppie, e il determinante è zero.</p>
+  <p class="stmt"><strong>Teorema (Tutte, 1947).</strong> Il determinante della matrice con i segni è il polinomio nullo se e solo se il grafo non ha un perfect matching. Vale per qualsiasi grafo.</p>
+  <details class="reveal">
+    <summary>E se un matching c'è, non può cancellarsi anche lui?</summary>
+    <div class="in">
+      <p>La copertura fatta solo di cicli da due usa ogni suo arco due volte, avanti e indietro: nel pezzo ogni variabile è al quadrato. Un ciclo da tre o più usa ogni arco una volta sola. Quindi nessun'altra copertura può produrre lo stesso prodotto di quadrati.</p>
+      <p>Il segno viene più: \(\nn/2\) scambi danno \((-1)^{\nn/2}\), e gli \(\nn/2\) archi percorsi all'indietro danno un altro \((-1)^{\nn/2}\). Il pezzo resta lì, con coefficiente 1, e il polinomio non è nullo.</p>
+    </div>
+  </details>
+</div></section>
+
+<section><div class="col recap">
+  <h2>In breve</h2>
+  <div class="w" data-mappa="8"></div>
+  <div class="scroll"><table class="tight"><thead><tr><th></th><th>due squadre</th><th>grafo qualsiasi</th></tr></thead><tbody>
+    <tr><td>tabella</td><td>una variabile per arco</td><td>una variabile per arco, meno sotto la diagonale</td></tr>
+    <tr><td>un pezzo è</td><td>un'assegnazione</td><td>una copertura a cicli</td></tr>
+    <tr><td>si cancella</td><td>niente</td><td>tutto ciò che ha un ciclo dispari</td></tr>
+    <tr><td>errore</td><td colspan="2">al massimo \(\nn/\pq\), solo quando risponde «no»</td></tr>
+  </tbody></table></div>
+  <p>Si può fare senza monete? Per il matching sì: l'algoritmo di Edmonds (1965) è deterministico, ma molto più lungo. Per il controllo delle formule non lo sa nessuno, ed è uno dei grandi problemi aperti.</p>
+</div></section>
+
+<!-- sfida -->
+<section><div class="col">
+  <h2>Ora tocca a te: tutti in coppia</h2>
+  <p>Otto persone, e gli archi dicono chi è disposto a lavorare con chi. Trova quattro coppie che non lascino fuori nessuno, oppure dichiara che non si può.</p>
+  <figure>
+    <div class="w" id="lab8"></div>
+    <figcaption>Tocca un arco per formare o sciogliere una coppia. Prima di arrenderti, puoi interrogare il determinante di Tutte. Rete nuova a ogni visita.</figcaption>
+  </figure>
+  <div class="ex" data-ex="8a"></div>
+  <div class="ex" data-ex="8b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="8"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>una domanda su un grafo può diventare «questo polinomio è sempre zero?», e a quella domanda risponde un punto scelto a caso</strong>.</p>
+  <p>Abbiamo usato più volte moltiplicazioni e determinanti come se costassero \(\nn^3\) per legge di natura. Nella lezione 9 si scopre che non è vero: nemmeno la moltiplicazione che hai imparato alle elementari è la più veloce.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>

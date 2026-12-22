@@ -1,0 +1,129 @@
+<article class="lesson" data-n="6" id="lezione-6" data-title="Si arriva alla soluzione barcollando?" data-docente="J. Błasiok" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lezione 6 · slide <em>Lecture 6, A Drunkard's Walk Through a Logic Puzzle</em></p>
+  <h1>Si arriva alla soluzione barcollando?</h1>
+  <p class="desc">Sei invitati, due stanze, otto pretese. Sposta una persona a caso, poi un'altra: prima o poi va tutto bene. E si può dire quando.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Nella lezione 5 l'algoritmo tirava a caso, falliva, e ricominciava da zero. Questa volta non ricomincia: parte da una soluzione sbagliata e la ritocca. Prima però prova tu, a mano.</p>
+  <p>Hai sei invitati a cena e due stanze, la cucina e il giardino. Ognuno sta in una delle due. E ognuno, essendo una persona, ha delle richieste.</p>
+  <figure>
+    <div class="w" id="a6cena"></div>
+    <figcaption>Tocca un invitato per spostarlo nell'altra stanza. In verde le regole rispettate, in rosso quelle violate.</figcaption>
+  </figure>
+  <p>C'è una sola disposizione che funziona. Con sei persone le combinazioni sono \(2^6 = 64\) e si trova. Con sessanta sono più di un miliardo di miliardi, e provarle tutte non è più un metodo.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>La cena, scritta in formule</h2>
+  <p>Rileggi le regole: dicono tutte la stessa cosa, che <em>due particolari sistemazioni non possono capitare insieme</em>. Dai a ogni invitato un interruttore: \(a\) è vero se Ana è in giardino, falso se è in cucina. Lo stesso per \(b, c, d, e, f\).</p>
+  <p>«Almeno uno fra Ana e Dev è in giardino» diventa \(a \lor d\), dove \(\lor\) si legge «oppure». «Dev sta in giardino solo se c'è Elif» diventa \(\lnot d \lor e\): o Dev non c'è, o c'è Elif. Il segno \(\lnot\) si legge «non».</p>
+  <figure>
+    <div class="w" id="a6traduci"></div>
+    <figcaption>Cinque delle otto regole. Per ciascuna scegli la formula che dice la stessa cosa.</figcaption>
+  </figure>
+  <p class="stmt">Ogni regola è una <strong>clausola</strong> con due pezzi, detti <em>letterali</em>. Trovare valori che rendano vere tutte le clausole insieme è il problema <strong>2-SAT</strong>: \(\nn\) variabili, \(\mm\) clausole, due letterali per clausola.</p>
+  <p>Se le regole fossero «stanno insieme» o «stanno separati», sistemato il primo gli altri verrebbero di conseguenza. Ma qui, messa Ana in giardino, la regola \(a \lor d\) è soddisfatta e di Dev non dice nulla. <strong>L'informazione corre in una direzione sola</strong>: è da qui che nascono i tentativi.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>La strada attenta: seguire le conseguenze</h2>
+  <p>Ogni regola nasconde due minacce. \(a \lor d\) dice: se Ana è in cucina, Dev è costretto in giardino; e se Dev è in cucina, è costretta Ana. Due frecce. Otto regole fanno sedici frecce, fra dodici caselle: ogni invitato in ogni stanza.</p>
+  <figure>
+    <div class="w" id="a6frecce"></div>
+    <figcaption>L'<em>implication graph</em> della cena. Tocca una casella per supporla vera: si accende tutto quello che ne segue. Il pulsante aggiunge una nona regola: Ana e Clara non stanno insieme in giardino.</figcaption>
+  </figure>
+  <p>Se da «Ana in cucina» si arriva a «Ana in giardino», Ana non può stare in cucina: supporlo si smentisce da solo. E se esiste anche la strada di ritorno, <strong>nessuna delle due stanze va bene e la cena è impossibile</strong>. Vale anche il contrario: se per nessuno ci sono le due strade, una soluzione esiste.</p>
+  <p>Questo metodo è veloce, \(O(\nn + \mm)\), e non sbaglia. Ma per trovare in fretta tutti i circoli viziosi serve un algoritmo che da solo vale una lezione. C'è qualcosa di più semplice?</p>
+  <div class="quiz inq" data-quiz="6a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>La strada sbadata: sposta qualcuno a caso</h2>
+  <p>L'algoritmo di Papadimitriou (1991) sta in tre righe. Sistema gli invitati come capita. Finché c'è una regola violata, prendine una: nomina due persone. Lancia una moneta e sposta una delle due.</p>
+  <figure>
+    <div class="w" id="a6moneta"></div>
+    <figcaption>La partenza è quella delle slide. In giallo la regola violata del momento: decidi tu chi spostare, oppure lascia fare alla moneta. Sotto, quanti invitati sono nella stanza giusta: l'algoritmo questo numero non lo vede.</figcaption>
+  </figure>
+  <p>Spostare uno dei due aggiusta sempre quella regola, ma può romperne altre. L'algoritmo avanza e scivola indietro senza saperlo. E quale regola violata conviene scegliere? La prima, l'ultima, quella che sceglie un avversario: <strong>non importa</strong>. La garanzia che stiamo per vedere vale comunque.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Perché la moneta è dalla nostra parte</h2>
+  <p>Fissa una soluzione vera e conta quanti invitati sono già al loro posto. Se una regola è violata, le due persone sono sistemate in un modo che la soluzione vera non ammette. Quindi <strong>almeno una delle due è nella stanza sbagliata</strong>, e la moneta la sceglie almeno una volta su due.</p>
+  <p>Il conteggio è una pedina su una fila da 0 a \(\nn\). A ogni mossa va di uno a destra o di uno a sinistra, e verso destra con probabilità almeno \(\tfrac12\). Quanto ci mette una pedina così a fare \(\nn\) passi in avanti?</p>
+  <figure>
+    <div class="w" id="a6radice"></div>
+    <figcaption>Quaranta passeggiate con una moneta equa: un passo su o un passo giù. La curva gialla è \(\sqrt{t}\), la distanza tipica dopo \(t\) passi. Passeggiate simulate.</figcaption>
+  </figure>
+  <p>In media la pedina non va da nessuna parte, ma non sta nemmeno ferma: dopo \(t\) passi è a distanza circa \(\sqrt{t}\). Per andare lontano il doppio serve il quadruplo del tempo. <strong>Per fare \(\nn\) passi di strada ne servono circa \(\nn^2\)</strong>.</p>
+  <details class="reveal">
+    <summary>Perché in media bastano n² mosse</summary>
+    <div class="in">
+      <p>Chiama \(h(j)\) il numero medio di mosse per arrivare a \(\nn\) partendo da \(j\), con una moneta equa. All'arrivo \(h(\nn) = 0\). Da 0 si può solo salire: \(h(0) = 1 + h(1)\). In mezzo, una mossa e poi metà e metà:</p>
+      <div class="eq">\[ h(j) = 1 + \tfrac12 h(j-1) + \tfrac12 h(j+1) \]</div>
+      <p>Prova con \(h(j) = \nn^2 - j^2\). La media fra \((j-1)^2\) e \((j+1)^2\) è \(j^2 + 1\), quindi il lato destro vale \(1 + \nn^2 - j^2 - 1\): torna. Il caso peggiore è partire da 0, e costa \(\nn^2\). Se la moneta è meglio che equa, o se si incontra prima un'altra soluzione, si finisce solo prima.</p>
+    </div>
+  </details>
+</div></section>
+
+<section><div class="col">
+  <h2>Dalla media alla certezza, o quasi</h2>
+  <p>In media \(\nn^2\) mosse. Ma una media non promette nulla sulla singola volta. Un ragionamento semplice la trasforma in una garanzia: se la media è \(\nn^2\), non più della metà delle volte si può superare \(2\nn^2\), altrimenti la media sarebbe più alta. È la <strong>disuguaglianza di Markov</strong>.</p>
+  <p class="stmt"><strong>Teorema (Papadimitriou).</strong> Se una soluzione esiste, la passeggiata la trova entro \(2\nn^2\) mosse con probabilità almeno \(\tfrac12\), da qualunque partenza.</p>
+  <p>Metà è poco? Dalla lezione 5 sappiamo che cosa fare.</p>
+  <figure>
+    <div class="w" id="a6giri"></div>
+    <figcaption>Duemila passeggiate su una fila di 20, tutte dal punto peggiore. In azzurro la parte che non è ancora arrivata, in giallo il limite garantito, che si dimezza a ogni giro da \(2\nn^2\) mosse. Dati simulati.</figcaption>
+  </figure>
+  <p>Come Karger, anche questo algoritmo sbaglia da una parte sola. Se risponde con una disposizione, è giusta: la controlli in un secondo. Se dopo tanti giri non ha trovato nulla, sta tirando a indovinare. <strong>«Non l'ho trovata» non è «non esiste»</strong>.</p>
+  <div class="quiz inq" data-quiz="6b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Una persona in più per regola</h2>
+  <p>Se ogni regola nomina tre persone, il problema si chiama <strong>3-SAT</strong> e cambia natura. Il ragionamento garantisce solo che <em>una su tre</em> sia fuori posto: nel caso peggiore la pedina va avanti con probabilità \(\tfrac13\) e indietro con \(\tfrac23\). Lasciata andare, affonda.</p>
+  <p>Schöning (1999) la salva con una riga: cammina solo per \(3\nn\) mosse, poi ricomincia da una sistemazione nuova. Quasi tutti i tentativi affondano, ma qualcuno parte abbastanza vicino. Ne servono circa \((4/3)^{\nn}\).</p>
+  <figure>
+    <div class="w" id="a6schoning"></div>
+    <figcaption>Quanti tentativi servono con \(\nn\) variabili: provando tutto, in rosso, e con le ripartenze di Schöning, in verde. La scala verticale va di dieci in dieci. Il tempo è a un milione di tentativi al secondo.</figcaption>
+  </figure>
+  <p>È ancora esponenziale, e nessuno si aspetta di meglio: 3-SAT è fra i problemi per cui non si conosce, e quasi nessuno crede che esista, un algoritmo veloce. Ma la base è scesa da 2 a 1,33.</p>
+</div></section>
+
+<section><div class="col recap">
+  <h2>In breve</h2>
+  <div class="w" data-mappa="6"></div>
+  <div class="scroll"><table class="tight"><thead><tr><th></th><th>grafo delle implicazioni</th><th>passeggiata a caso</th></tr></thead><tbody>
+    <tr><td>tempo</td><td>\(O(\nn + \mm)\)</td><td>\(2\nn^2\) mosse per giro</td></tr>
+    <tr><td>se la soluzione c'è</td><td>la trova</td><td>la trova con probabilità almeno \(1 - 2^{-r}\) in \(r\) giri</td></tr>
+    <tr><td>se non c'è</td><td>lo dimostra</td><td>non se ne accorge mai</td></tr>
+    <tr><td>con tre persone per regola</td><td>non funziona più</td><td>si adatta: \((4/3)^{\nn}\)</td></tr>
+  </tbody></table></div>
+  <p>Un ricordo della lezione 3: se le regole sono scelte a caso, c'è una soglia. Sotto una regola per invitato la cena quasi sempre si può fare, sopra quasi mai.</p>
+</div></section>
+
+<!-- sfida -->
+<section><div class="col">
+  <h2>Ora tocca a te: si può fare o no?</h2>
+  <p>Una cena nuova, con cinque invitati. Trova una sistemazione che accontenti tutti, oppure dichiara che non esiste. Attenzione: dichiararlo senza prove è come lanciare una moneta.</p>
+  <figure>
+    <div class="w" id="lab6"></div>
+    <figcaption>Tocca gli invitati per spostarli. Se pensi che la cena sia impossibile, cerca una catena di conseguenze che si smentisce nei due versi, poi premi il pulsante. Regole estratte a caso.</figcaption>
+  </figure>
+  <div class="ex" data-ex="6a"></div>
+  <div class="ex" data-ex="6b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="6"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>una passeggiata a caso che ha anche solo il cinquanta per cento di probabilità di andare avanti arriva in fondo, e ci mette il quadrato della distanza</strong>.</p>
+  <p>Finora abbiamo usato il caso per cercare. Nella lezione 7 lo useremo per <em>controllare</em>: come si verifica che un conto enorme sia giusto, senza rifarlo?</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>

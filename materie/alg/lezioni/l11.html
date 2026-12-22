@@ -1,0 +1,158 @@
+<article class="lesson" data-n="11" data-label="11-12" id="lezione-11" data-title="Come si contano mille miliardi di cose con quattro caselle di memoria?" data-docente="J. Błasiok" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lezione 11-12 · slide <em>Lectures 11-12, One Number from a Billion</em></p>
+  <h1>Come si contano mille miliardi di cose con quattro caselle di memoria?</h1>
+  <p class="desc">I dati passano una volta sola e non si possono salvare. Eppure si può dire quanti erano quelli diversi. Serve la moneta, e serve sapere quanto fidarsi di lei.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Nella lezione 10 ci siamo accontentati di una risposta quasi giusta per risparmiare tempo. Oggi lo facciamo per risparmiare <em>memoria</em>.</p>
+  <figure>
+    <div class="w" id="a11flusso"></div>
+    <figcaption>Venti visitatori, ciascuno con il suo numero, passano uno alla volta. Lo stesso può tornare. Fai scorrere, poi di' quanti erano quelli diversi.</figcaption>
+  </figure>
+  <p>Questo è uno <strong>stream</strong>: ogni dato si vede una volta, in ordine, e poi sparisce. La domanda è quanti valori <em>diversi</em> sono passati, un numero che si scrive \(\Fz\). Quanti indirizzi hanno contattato questo server oggi?</p>
+  <p>Tenere la lista dei già visti occupa quasi quanto i dati. Tenere una spunta per ogni valore possibile, con indirizzi da 64 bit, chiede 2 exabyte: più di due milioni di dischi da un terabyte.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Una memoria piccola non può essere esatta</h2>
+  <p>Supponi che esista un algoritmo esatto, senza monete e con poca memoria. Gli fai leggere un insieme segreto di numeri. Poi copi la sua memoria, e a ogni copia dai <em>un solo</em> numero in più.</p>
+  <figure>
+    <div class="w" id="a11spremi"></div>
+    <figcaption>L'algoritmo ha già letto un insieme segreto di numeri fra 1 e 8. Tocca un numero per darlo a una copia della memoria: se il conto non cambia, c'era già.</figcaption>
+  </figure>
+  <p>Interrogandola così scopri tutto l'insieme. Quindi la memoria lo conteneva già. <strong>Gli insiemi possibili sono \(2^{\nn}\), e servono almeno \(\nn\) bit per distinguerli.</strong></p>
+  <p>Vale di più: con poca memoria non basta tirare monete, se vuoi il numero esatto, e non basta approssimare, se non tiri monete. Servono tutte e due le rinunce insieme.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Contare gli zeri in fondo</h2>
+  <p>Prendi una funzione <em>hash</em>: trasforma ogni valore in una fila di bit che sembra tirata a sorte, ma lo stesso valore dà sempre la stessa fila. Metà delle file finisce con uno zero. Una su quattro con due. Una su mille con dieci.</p>
+  <p>Allora se vedi una fila che finisce con dieci zeri, probabilmente ne sono passate un migliaio di diverse. L'algoritmo ricorda un solo numero, \(t\), il massimo di zeri finali visti, e risponde \(2^t\).</p>
+  <figure>
+    <div class="w" id="a11zeri"></div>
+    <figcaption>Lo stream delle slide: dieci dati, cinque valori diversi. Gli zeri finali sono in giallo. Un valore che torna dà la stessa fila, quindi le ripetizioni non contano. La prima hash è quella delle slide, le altre sono a caso.</figcaption>
+  </figure>
+  <p>Per ricordare \(t\) bastano 6 o 7 bit, anche con miliardi di dati. Il prezzo è che a volte sbaglia di brutto. Le slide dimostrano che <strong>almeno 13 volte su 16 la risposta è giusta entro un fattore 16</strong>. Per crederci serve sapere quando un numero a caso resta vicino alla sua media.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Quando la media dice qualcosa</h2>
+  <p>La media si calcola sempre, ma non sempre descrive qualcuno. Guarda due casi veri: i redditi delle famiglie americane, e la statura delle donne americane.</p>
+  <figure>
+    <div class="w" id="a11banda"></div>
+    <figcaption>I due istogrammi, ciascuno misurato in rapporto alla propria media. Allarga la banda attorno alla media e guarda quanti ci cadono dentro. Redditi: US Census 2024; il 10,1% oltre i 250 mila dollari è fuori dal disegno. Statura: NHANES 2015-18, ridisegnata come curva a campana.</figcaption>
+  </figure>
+  <p>La distanza tipica dalla media si chiama <strong>standard deviation</strong>, \(\sigma\). Per la statura è 0,04 volte la media, per il reddito circa una volta intera. <strong>Una quantità è concentrata se \(\sigma\) è piccola rispetto alla media.</strong> Restano da misurare le code.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Markov: non tutti possono stare sopra la media</h2>
+  <p>Dieci persone hanno in tutto 100 euro: 10 di media. Quante possono averne almeno 25?</p>
+  <figure>
+    <div class="w" id="a11markov"></div>
+    <figcaption>Tocca una persona per darle esattamente la soglia. Il resto dei soldi si divide fra gli altri. Se i soldi non bastano, non si può.</figcaption>
+  </figure>
+  <p>Al massimo quattro, perché \(4 \cdot 25 = 100\). È la <strong>Markov's inequality</strong>. Per una quantità \(Z\) mai negativa e una soglia \(\lam\):</p>
+  <div class="eq">\[ \mathbb{P}[\, Z \ge \lam \,] \;\le\; \frac{\mathbb{E}[Z]}{\lam} \]</div>
+  <p>Non dice nulla su chi sta molto <em>sotto</em>. Per quello si applica Markov alla distanza dalla media, al quadrato. Esce la <strong>Chebyshev's inequality</strong>: allontanarsi dalla media di \(\lam\) volte \(\sigma\) capita al massimo una volta su \(\lam^2\).</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Il casinò vince perché il giocatore non smette</h2>
+  <p>Punti 10 dollari sul rosso: vinci 10 con probabilità 18/37, perdi 10 con 19/37. In media perdi 27 centesimi a giro. Una sera puoi uscire in vantaggio. Ma se continui?</p>
+  <figure>
+    <div class="w" id="a11casino"></div>
+    <figcaption>La curva dice quanto è probabile ogni guadagno medio per giro; in verde la parte in vantaggio. Sotto, su una scala in cui ogni tacca vale cento volte meno: la probabilità vera e quello che promettono le due disuguaglianze.</figcaption>
+  </figure>
+  <p>Chebyshev scende piano. La <strong>Chernoff bound</strong> crolla: se \(Z\) è la media di \(\nn\) termini <em>indipendenti</em>, ciascuno al massimo \(\BB\) in valore assoluto,</p>
+  <div class="eq">\[ \mathbb{P}\big[\, |Z - \mathbb{E}Z| \ge \lam \,\big] \;\le\; 2 \exp\!\Big( -\tfrac{\nn}{2} \big( \tfrac{\lam}{\BB} \big)^2 \Big) \]</div>
+  <p><strong>Raddoppiare i tentativi eleva al quadrato il limite, a parte il 2 davanti.</strong> In cambio chiede l'indipendenza.</p>
+  <details class="reveal">
+    <summary>Perché l'algoritmo degli zeri sbaglia poco: 13 volte su 16</summary>
+    <div class="in">
+      <p>Chiama \(S_i\) l'insieme dei valori la cui fila finisce con almeno \(i\) zeri. In media ne contiene \(\Fz / 2^i\). La risposta è \(2^t\), dove \(t\) è l'ultimo livello non vuoto. Sia \(t^*\) il livello giusto: \(\Fz \le 2^{t^*} \lt 2\Fz\).</p>
+      <p><em>Troppo grande.</em> Quattro livelli più in giù la media è al massimo 1/16. Per Markov, la probabilità di trovarci qualcuno è al massimo 1/16.</p>
+      <p><em>Troppo piccola.</em> Quattro livelli più in su la media è più di 8. Vogliamo che non sia vuoto, e Markov non aiuta. Per una somma di zeri e uni indipendenti la varianza non supera la media, quindi per Chebyshev è vuoto con probabilità al massimo \(1/\text{media}\), meno di 1/8.</p>
+      <p>In tutto, \(1 - 1/16 - 1/8 = 13/16\).</p>
+    </div>
+  </details>
+  <div class="quiz inq" data-quiz="11a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Non la media: la mediana</h2>
+  <p>Nella lezione 5 bastava ripetere e tenere il taglio più piccolo, perché l'errore andava da una parte sola. Qui la risposta può essere troppo grande o troppo piccola. Viene voglia di fare la media.</p>
+  <figure>
+    <div class="w" id="a11mediana"></div>
+    <figcaption>Uno stream con 7.000 valori diversi. Ogni pallino è la risposta di una copia dell'algoritmo, con la sua hash. Sull'asse, da un numero al successivo si moltiplica per 8. In rosso la media delle risposte, in giallo la mediana, cioè quella di mezzo. Simulazione.</figcaption>
+  </figure>
+  <p>Una sola risposta folle trascina la media dove vuole. La <strong>mediana</strong> no: per spostarla fuori dalla zona buona deve sbagliare <em>più di metà</em> delle copie.</p>
+  <p>E questo, per Chernoff, diventa rarissimo in fretta. Se ogni copia è giusta due volte su tre, la mediana di 11 sbaglia il 12% delle volte, quella di 51 lo 0,7%, quella di 101 tre volte su diecimila. <strong>Per sbagliare al massimo \(\del\) bastano \(O(\log(1/\del))\) copie.</strong></p>
+  <div class="quiz inq" data-quiz="11b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Fermarsi prima, e contare chi resta</h2>
+  <p>Il fattore 16 però resta. Il guaio è che leggiamo l'<em>ultimo</em> livello non vuoto, dove è sopravvissuto un valore solo. Un superstite non racconta quasi nulla.</p>
+  <figure>
+    <div class="w" id="a11livelli"></div>
+    <figcaption>Trentadue valori. A ogni livello sopravvive chi ha uno zero finale in più, circa metà. Scegli a che livello fermarti: la stima è quanti ne restano, per 2 elevato al livello. Il primo disegno è quello delle slide.</figcaption>
+  </figure>
+  <p>L'algoritmo vero lo fa in un solo passaggio. Ha un magazzino con posti limitati e un livello, che parte da 0. Salva i valori che hanno abbastanza zeri. Quando il magazzino trabocca, alza il livello e butta chi non ce la fa più. Alla fine conta.</p>
+  <figure>
+    <div class="w" id="a11magazzino"></div>
+    <figcaption>Trecento prove simulate sullo stesso stream da 7.000 valori diversi. In orizzontale la stima divisa per la verità; la fascia è l'errore del 10%. Ogni posto occupa 64 bit.</figcaption>
+  </figure>
+  <p>Con \(m\) superstiti l'errore tipico è \(1/\sqrt{m}\), per Chebyshev. Per un errore \(\eps\) ne servono circa \(1/\eps^2\): <strong>dimezzare l'errore costa quattro volte la memoria</strong>. E la lunghezza dello stream non compare più.</p>
+  <p>Con la mediana di più copie, il risultato completo è una stima entro \((1 \pm \eps)\Fz\) con probabilità almeno \(1 - \del\), con \(O(\log(1/\del) \cdot \log \nn/\eps^2)\) bit.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Una hash scritta con due numeri</h2>
+  <p>Resta un imbroglio. Una funzione davvero a caso non sta in memoria: è più lunga dei dati. Ma le dimostrazioni hanno usato solo la varianza, e per quella basta che i valori siano indipendenti <em>a due a due</em>. Con un numero primo \(\pq\), basta una retta: \(h(x) = a_1 x + a_0 \bmod \pq\).</p>
+  <figure>
+    <div class="w" id="a11retta"></div>
+    <figcaption>Le due manopole sono tutta la hash. I cerchi gialli sono i valori che vorresti per due input. In orizzontale \(x\), in verticale \(h(x)\), con il resto della divisione per 7.</figcaption>
+  </figure>
+  <p>Per ogni coppia di bersagli c'è esattamente una retta. Quindi, scegliendo \(a_1\) e \(a_0\) a caso, <strong>tutte le coppie di risultati sono ugualmente probabili: è la pairwise independence</strong>. Due numeri, \(O(\log \nn)\) bit.</p>
+</div></section>
+
+<section><div class="col recap">
+  <h2>In breve</h2>
+  <div class="w" data-mappa="11"></div>
+  <div class="scroll"><table class="tight"><thead><tr><th></th><th>Markov</th><th>Chebyshev</th><th>Chernoff</th></tr></thead><tbody>
+    <tr><td>che cosa chiede</td><td>\(Z \ge 0\)</td><td>una varianza</td><td>termini indipendenti e limitati</td></tr>
+    <tr><td>come scende</td><td>\(1/\lam\)</td><td>\(1/\lam^2\)</td><td>esponenziale</td></tr>
+    <tr><td>qui serve per</td><td>risposta troppo grande</td><td>troppo piccola, e \(1 \pm \eps\)</td><td>la mediana</td></tr>
+  </tbody></table></div>
+  <div class="scroll"><table class="tight"><thead><tr><th>elementi diversi con poca memoria</th><th>senza monete</th><th>con le monete</th></tr></thead><tbody>
+    <tr><td>esatto</td><td>impossibile</td><td>impossibile</td></tr>
+    <tr><td>approssimato</td><td>impossibile</td><td>\(O(\log \nn / \eps^2)\) bit</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<!-- sfida -->
+<section><div class="col">
+  <h2>Ora tocca a te: fai l'algoritmo</h2>
+  <p>Quattro posti in magazzino, sedici dati. Per ognuno decidi che cosa fa l'algoritmo. Al terzo errore si ricomincia.</p>
+  <figure>
+    <div class="w" id="lab11"></div>
+    <figcaption>Si salva un valore nuovo con almeno tanti zeri finali quanto il livello. Si ignora chi ne ha meno, o chi è già in magazzino. Se è da salvare ma non c'è posto, si alza il livello e poi si riguarda lo stesso dato. Stream nuovo a ogni visita.</figcaption>
+  </figure>
+  <div class="ex" data-ex="11a"></div>
+  <div class="ex" data-ex="11b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="11"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>una hash trasforma «quanti sono?» in «quanto è rara la cosa più rara che ho visto?», e la mediana di poche copie rende la risposta affidabile</strong>. I database lo fanno ogni giorno: HyperLogLog conta proprio gli zeri.</p>
+  <p>Nella lezione 13 torniamo agli abbinamenti della lezione 8. Questa volta ogni coppia ha un costo, e l'ingordo della lezione 10 può farsi molto male.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>

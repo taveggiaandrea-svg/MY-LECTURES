@@ -1,0 +1,129 @@
+<article class="lesson" data-n="5" id="lezione-5" data-title="Si può risolvere un problema tirando a caso?" data-docente="J. Błasiok" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lezione 5 · slide <em>Lecture 5, Randomness as a Resource</em></p>
+  <h1>Si può risolvere un problema tirando a caso?</h1>
+  <p class="desc">Un algoritmo di due righe che sbaglia quasi sempre. E perché, nonostante questo, è affidabile più del computer su cui gira.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Nelle lezioni 3 e 4 il caso stava nel mondo: la rete era casuale, i nostri algoritmi no. Oggi si inverte. La rete è quella che è, magari scelta da chi ci vuole male, e <strong>a lanciare i dadi è l'algoritmo</strong>.</p>
+  <p>Il problema: colora alcuni vertici, non tutti e non nessuno. Gli archi con un estremo colorato e uno no formano un <strong>taglio</strong> (<em>cut</em>): sono i cavi da recidere per staccare le due parti. Quanti ne bastano, al minimo, per spezzare la rete?</p>
+  <figure>
+    <div class="w" id="a5taglio"></div>
+    <figcaption>La rete della lezione, con 8 vertici e 14 archi. Tocca i vertici per metterli nel gruppo \(\Ss\), in verde. In arancione gli archi del taglio.</figcaption>
+  </figure>
+  <p>Il <strong>minimum cut</strong> misura la robustezza: quanti cavi devono saltare prima che la rete elettrica si divida. Non è la conductance della lezione 4, che divideva per la grandezza del gruppo per trovare le comunità. Qui un vertice solo, attaccato con un filo, è già un taglio perfetto.</p>
+  <p>Provare tutti i gruppi? Sono \(2^{\nn} - 2\). Con 100 vertici sono più di \(10^{30}\): a un miliardo al secondo servirebbero quarantamila miliardi di anni. (Le slide dicono «più degli atomi della galassia», ma quelli sono circa \(10^{68}\).)</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Come si faceva prima: l'acqua nei tubi</h2>
+  <p>La strada classica, degli anni Cinquanta, cambia domanda. Fissa due vertici, \(s\) e \(t\), e fai scorrere acqua da uno all'altro. Ogni arco è un tubo che porta al massimo un'unità. Quanta acqua passa?</p>
+  <figure>
+    <div class="w" id="a5acqua"></div>
+    <figcaption>Apri le strade una alla volta, in azzurro. Poi tocca i vertici per decidere chi sta dalla parte di \(s\), in verde: gli archi arancioni sono quelli che il confine attraversa.</figcaption>
+  </figure>
+  <p>Ogni goccia deve attraversare il confine, dovunque tu lo disegni. Quindi l'acqua non supera mai il numero di tubi attraversati. Il teorema di Ford e Fulkerson (1956) dice che la quantità massima di acqua è <em>esattamente</em> il taglio più piccolo fra \(s\) e \(t\): <strong>max flow = min cut</strong>. Qui non lo dimostriamo.</p>
+  <p>Funziona sempre, ma costa: va ripetuto per \(\nn - 1\) scelte di \(t\), e trovare il flusso massimo richiede di saper anche rimandare indietro l'acqua già spinta. Nel 1993 David Karger butta via tutto.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Pizzicare un arco</h2>
+  <p>L'unica mossa è la <strong>contrazione</strong>: prendi un arco e fondi i suoi due estremi in un vertice solo. Gli archi paralleli che nascono si tengono tutti, perché stiamo contando archi. Quelli che finiscono dentro il vertice fuso si buttano: non separano più niente.</p>
+  <figure>
+    <div class="w" id="a5pizzica"></div>
+    <figcaption>La stessa rete di prima. Tocca un arco: i suoi estremi si fondono. Ogni pallino porta i nomi dei vertici che contiene. Quando ne restano due, gli archi fra loro sono un taglio della rete di partenza.</figcaption>
+  </figure>
+  <p>L'<strong>algoritmo di Karger</strong> è questo, con una moneta al posto del tuo dito: finché ci sono più di due vertici, scegli un arco a caso e contrailo. Alla fine restituisci gli archi rimasti.</p>
+  <p>Contrarre non inventa mai un taglio nuovo: due gruppi alla fine sono due gruppi anche nella rete vera. <strong>La risposta può essere troppo grande, mai troppo piccola.</strong> Si sbaglia in un modo solo: pizzicando un arco che il taglio minimo doveva recidere. Da lì non si torna indietro, e l'algoritmo non se ne accorge.</p>
+  <div class="quiz inq" data-quiz="5a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Quante volte ci prende?</h2>
+  <p class="stmt"><strong>Teorema (Karger).</strong> Su qualsiasi grafo con \(\nn\) vertici, una corsa trova un taglio minimo con probabilità almeno \(\dfrac{2}{\nn(\nn-1)}\).</p>
+  <p>Con 100 vertici è circa una su cinquemila. Sembra una presa in giro. Confrontala però con un altro modo di tirare a caso: una moneta per ogni vertice, testa da una parte e croce dall'altra. Anche questo dà quasi sempre un taglio valido (non lo dà solo se le monete escono tutte uguali), ma tratta tutti i tagli allo stesso modo: se quello minimo è uno solo, lo trova una volta su \(2^{\nn-1}\).</p>
+  <figure>
+    <div class="w" id="a5corse"></div>
+    <figcaption>I due algoritmi sulla rete da 8 vertici. Per ogni grandezza del taglio, la percentuale di corse che l'ha restituita: in azzurro Karger, in grigio le monete. Il teorema promette almeno 1 successo su 28.</figcaption>
+  </figure>
+  <p>Perché Karger è attratto dai tagli piccoli? Perché pizzica gli archi, e gli archi del taglio minimo sono pochi: di solito il caso cade altrove. Sulla nostra rete il minimo garantito è 1 su 28, ma nella pratica va molto meglio.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Ripetere, e tenere il migliore</h2>
+  <p>Ecco il trucco più riutilizzabile del corso. La risposta non è mai più piccola di quella vera, quindi fra tante risposte la migliore è la più piccola. Non serve che la maggior parte delle corse vada bene: <strong>ne basta una</strong>. Si chiama <strong>amplification</strong>.</p>
+  <p>Se una corsa riesce almeno una volta su \(M\), fanne \(M\). La probabilità che falliscano tutte è \((1 - 1/M)^M\), circa \(1/e = 0{,}37\). Fallo per \(r\) giri, e diventa \(e^{-r}\).</p>
+  <figure>
+    <div class="w" id="a5giri"></div>
+    <figcaption>Ogni giro è fatto di \(\nn^2/2\) corse. In verticale la probabilità che nessuna corsa abbia trovato il taglio minimo: la scala scende di dieci in dieci, e la linea è dritta. L'ultima riga conta le corse che servirebbero alle monete.</figcaption>
+  </figure>
+  <p>Fatica che cresce in linea retta, errore che crolla in modo esponenziale. Con 100 vertici bastano 35.000 corse per il 99,9%: a un milione di corse al secondo, 35 millesimi di secondo. Alle monete servirebbero dieci milioni di volte l'età dell'universo.</p>
+  <div class="quiz inq" data-quiz="5b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Perché funziona</h2>
+  <p>Fissa un taglio minimo, con \(\kk\) archi, e dipingilo di rosso. Se nessun arco rosso viene mai pizzicato, alla fine restano proprio quelli. Al momento in cui ci sono \(j\) vertici, qual è il rischio?</p>
+  <p>Una rete il cui taglio minimo è \(\kk\) non può essere rada: ogni vertice ha almeno \(\kk\) archi, altrimenti basterebbe staccare lui. Gli archi sono quindi almeno \(\kk j/2\), e quelli rossi solo \(\kk\). Il rischio è al massimo \(2/j\), e il passo va bene con probabilità almeno</p>
+  <div class="eq">\[ 1 - \frac{2}{j} = \frac{j-2}{j} \]</div>
+  <p>Ora si moltiplicano tutti i passi, da \(\nn\) vertici fino a 3. Un prodotto di numeri minori di 1, uno per passo: dovrebbe essere minuscolo. E invece guarda numeratori e denominatori.</p>
+  <figure>
+    <div class="w" id="a5cancella"></div>
+    <figcaption>I sei passi della rete da 8 vertici. Tocca un numero sopra e poi lo stesso numero sotto: si semplificano.</figcaption>
+  </figure>
+  <p><strong>Quasi tutto si cancella</strong>: restano \(1 \cdot 2\) sopra e \((\nn-1)\,\nn\) sotto, che è il teorema.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Il pericolo è tutto alla fine</h2>
+  <p>Con 100 vertici un passo è sicuro al 98%. Con 3 vertici al 33%. Allora conviene fermarsi prima: fare una volta sola la parte sicura, e ripetere con cura solo quella rischiosa.</p>
+  <figure>
+    <div class="w" id="a5fermati"></div>
+    <figcaption>Una corsa da 100 vertici, da sinistra a destra. In grigio quanto è sicuro ogni passo, in giallo la probabilità che il taglio minimo sia ancora intatto. Il cursore decide a quanti vertici ti fermi.</figcaption>
+  </figure>
+  <p>Buttare via metà della rete costa solo un fattore 4. Buttare via gli ultimi vertici costa un fattore \(\nn\). È l'idea di Karger e Stein (1996), che porta il tempo da circa \(\nn^4\) a circa \(\nn^2\): quasi quanto serve per leggere la rete.</p>
+  <details class="reveal">
+    <summary>Da n⁴ a n², un passo alla volta</summary>
+    <div class="in">
+      <p>Una corsa costa circa \(\nn^2\) operazioni e ne servono circa \(\nn^2\): in tutto \(\nn^4\), a parte i logaritmi. Fermandosi a \(t\) vertici il taglio sopravvive con probabilità \(\frac{t(t-1)}{\nn(\nn-1)} \approx t^2/\nn^2\).</p>
+      <p>Prendi \(t = \sqrt{\nn}\). La parte veloce costa \(\nn^2\) e sopravvive una volta su \(\nn\). Sui \(\sqrt{\nn}\) vertici rimasti l'algoritmo di prima costa \((\sqrt{\nn})^4 = \nn^2\). Ripeti tutto \(\nn\) volte: \(\nn^3\).</p>
+      <p>Nulla vieta di rifarlo partendo dal nuovo algoritmo. Se un metodo costa \(\nn^{a}\), quello migliorato costa \(\nn^{4 - 4/a}\): da 4 a 3, poi \(8/3\), \(5/2\), \(12/5\), sempre più vicino a 2. Karger e Stein lo fanno in un colpo solo, richiamando l'algoritmo due volte su reti da \(\nn/\sqrt{2}\) vertici: \(O(\nn^2 \log^3 \nn)\).</p>
+    </div>
+  </details>
+</div></section>
+
+<section><div class="col recap">
+  <h2>In breve</h2>
+  <div class="w" data-mappa="5"></div>
+  <div class="scroll"><table class="tight"><thead><tr><th>vertici</th><th>una corsa riesce almeno</th><th>corse per il 99,9%</th><th>con le monete</th></tr></thead><tbody>
+    <tr><td>10</td><td>1 su 45</td><td>350</td><td>3.600</td></tr>
+    <tr><td>30</td><td>1 su 435</td><td>3.150</td><td>3,8 miliardi</td></tr>
+    <tr><td>100</td><td>1 su 4.950</td><td>35.000</td><td>\(4{,}4 \cdot 10^{30}\)</td></tr>
+    <tr><td>1.000</td><td>1 su 499.500</td><td>3.500.000</td><td>circa \(10^{301}\)</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<!-- sfida -->
+<section><div class="col">
+  <h2>Ora tocca a te: fai meglio del caso</h2>
+  <p>Una rete nuova. Pizzica gli archi finché restano due gruppi, senza mai toccare un arco del taglio minimo. Karger lo fa a occhi chiusi; tu puoi guardare.</p>
+  <figure>
+    <div class="w" id="lab5"></div>
+    <figcaption>Tocca gli archi per contrarli. Se sbagli, ricomincia dalla stessa rete. La rete cambia a ogni visita.</figcaption>
+  </figure>
+  <div class="ex" data-ex="5a"></div>
+  <div class="ex" data-ex="5b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="5"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>se un algoritmo può sbagliare in una direzione sola, basta che riesca ogni tanto: ripeti, tieni la risposta migliore, e l'errore sparisce in fretta</strong>.</p>
+  <p>Karger ricomincia da capo a ogni corsa. Nella lezione 6 il caso lavora in un altro modo: si parte da una soluzione sbagliata, e la si aggiusta a tentoni, un passo alla volta.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>

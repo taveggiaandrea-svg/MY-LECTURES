@@ -1,0 +1,128 @@
+<article class="lesson" data-n="13" id="lezione-13" data-title="Chi va dove, spendendo il meno possibile?" data-docente="M. Eliáš" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lezione 13 · slide <em>Lecture 13, Matchings and optimal assignment</em></p>
+  <h1>Chi va dove, spendendo il meno possibile?</h1>
+  <p class="desc">Tante persone, altrettanti posti, un costo per ogni coppia. Un algoritmo che trova l'assegnamento migliore, e insieme la prova che non ne esiste uno migliore.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Nella lezione 8 chiedevamo solo se un abbinamento completo <em>esiste</em>. Adesso ogni coppia ha un costo: quattro persone, quattro posti nuovi, e per ogni coppia un numero che dice quanto è inadatta. Uno a testa, senza doppioni.</p>
+  <figure>
+    <div class="w" id="a13assegna"></div>
+    <figcaption>Righe: le persone. Colonne: i posti. Tocca una casella per assegnare quel posto a quella persona. I numeri sono un esempio di questa pagina.</figcaption>
+  </figure>
+  <p>Un insieme di archi in cui ogni vertice ha esattamente un compagno è un <strong>perfect matching</strong>. Fra tutti vogliamo quello di costo totale minimo, il <strong>min-cost perfect matching</strong>. Con quattro persone le possibilità sono 24. Con venti, più di due miliardi di miliardi.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>L'ingordo può pagare quanto vuole</h2>
+  <p>Dopo la lezione 10 il primo tentativo è scontato: si chiamano le persone una alla volta, e ognuna prende il posto libero che costa meno. Bastano due persone per farlo a pezzi.</p>
+  <figure>
+    <div class="w" id="a13ingordo"></div>
+    <figcaption>L'esempio delle slide. In rosa la scelta ingorda, in verde la migliore. Alza \(C\), e prova a cambiare chi sceglie per primo.</figcaption>
+  </figure>
+  <p>Il risparmio di 1 fatto subito costringe a pagare \(C\) dopo. Non c'è nessuna garanzia come quella dei giri: <strong>il rapporto fra l'ingordo e il minimo cresce senza limite</strong>. Chi sceglie deve poter tornare sui suoi passi.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>E se una persona si potesse dividere a metà?</h2>
+  <p>C'è una strada che sembra assurda. Permettiamo di assegnare <em>frazioni</em>: \(x_{uv}\) dice quanta parte della persona \(u\) va nel posto \(v\), e ogni persona e ogni posto devono sommare a 1. È un <strong>linear program</strong>, un problema con costi e vincoli lineari, e per quelli esistono programmi molto veloci.</p>
+  <div class="eq">\[ \min \sum_{uv} \cc_{uv}\, x_{uv} \qquad \sum_{\text{archi di } v} x = 1 \ \text{ per ogni } v, \qquad x \ge 0 \]</div>
+  <figure>
+    <div class="w" id="a13frazione"></div>
+    <figcaption>Lo stesso esempio con due persone. Lo spessore di un arco è la frazione assegnata. Nel grafico accanto, il costo totale al variare di \(x\), la parte della prima persona che va nel primo posto.</figcaption>
+  </figure>
+  <p>Il costo è una retta, e una retta ha il minimo a un'estremità: lì nessuno è diviso. Vale in generale: <strong>per i matching bipartiti le soluzioni d'angolo del linear program sono sempre fatte di 0 e 1</strong>. La domanda assurda dà una risposta sensata.</p>
+  <p>Oppure lo si vede come acqua, come nella lezione 5. Una sorgente manda un litro a ogni persona, ogni posto ne scarica uno, e i tubi in mezzo si pagano a litro. È il <strong>min-cost flow</strong>: fra tutti i flussi massimi, il più economico. Lo stesso disegno risolve anche le varianti: un posto che accoglie tre persone è un tubo da tre litri, e chi può restare fuori paga una penale.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Un cammino da rovesciare</h2>
+  <p>Ora costruiamo un algoritmo nostro. Prima senza costi: abbiamo un matching con tre coppie, una persona e un posto sono rimasti soli. Non sono collegati fra loro. Ma si può fare un giro di scambi.</p>
+  <figure>
+    <div class="w" id="a13aumenta"></div>
+    <figcaption>In azzurro le coppie già fatte, tratteggiati gli altri archi possibili. Parti da un vertice libero, arancione, e tocca i vertici uno dopo l'altro: un arco tratteggiato, uno azzurro, uno tratteggiato, fino all'altro vertice libero.</figcaption>
+  </figure>
+  <p>Un cammino che alterna così, e comincia e finisce in vertici liberi, si chiama <strong>augmenting path</strong>. Ha un arco fuori dal matching in più di quelli dentro. Rovescialo, e hai una coppia in più. E se non ce ne sono?</p>
+  <p class="stmt"><strong>Lemma.</strong> Un matching ha il massimo numero di coppie se e solo se non esiste nessun augmenting path.</p>
+  <details class="reveal">
+    <summary>Perché, se non c'è un cammino, il matching è massimo</summary>
+    <div class="in">
+      <p>Supponi che esista un matching \(N\) con più coppie del nostro \(\Mt\). Sovrapponili, e cancella gli archi che stanno in tutti e due. Ogni vertice tocca al massimo un arco di \(N\) e uno di \(\Mt\), quindi restano solo cammini e cicli in cui i due si alternano.</p>
+      <p>Nei cicli sono pari. Ma \(N\) ne ha di più in tutto, quindi almeno un cammino ha un arco di \(N\) in più: comincia e finisce con \(N\). I suoi estremi, in \(\Mt\), sono liberi. È un augmenting path.</p>
+    </div>
+  </details>
+  <div class="quiz inq" data-quiz="13a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>L'albero che cerca, e che sa quando arrendersi</h2>
+  <p>Trovarlo a occhio non è un metodo. Parti da una persona libera. Aggiungi ogni posto che può raggiungere, e subito dopo la persona che lo occupa: è lei che forse può spostarsi. Cresce un albero, l'<strong>alternating tree</strong>.</p>
+  <figure>
+    <div class="w" id="a13albero"></div>
+    <figcaption>L'albero parte dalla persona 1. In azzurro \(B\), le persone raggiunte; in rosa \(A\), i posti raggiunti. Qui è bloccato. Tocca una persona e poi un posto per aggiungere o togliere un arco.</figcaption>
+  </figure>
+  <p>Se incontra un posto libero, il cammino è fatto. Se si ferma prima, ha contato qualcosa di preciso: <strong>le persone dell'albero sono una più dei posti che conoscono</strong>. Non c'è modo di sistemarle tutte, e nessun perfect matching esiste. Come nella lezione 6, il fallimento è una prova.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Prezzi che dimostrano</h2>
+  <p>Tornano i costi. E torna la domanda della lezione 10: come si fa a essere sicuri che un assegnamento sia il migliore, senza provarli tutti? Serve qualcosa di calcolabile che stia sotto.</p>
+  <p>Dai un numero \(\yy\) a ogni persona e a ogni posto, anche negativo. Unica regola: per ogni coppia la somma dei due non supera il costo, \(\yy_u + \yy_v \le \cc_{uv}\). Allora <em>qualunque</em> assegnamento costa almeno la somma di tutti i numeri, perché usa ogni riga e ogni colonna una volta.</p>
+  <figure>
+    <div class="w" id="a13prezzi"></div>
+    <figcaption>Cambia i numeri con più e meno, e tocca le caselle per scegliere l'assegnamento. In piccolo lo <em>slack</em>, quanto manca al costo: zero è giallo, negativo è vietato e rosso.</figcaption>
+  </figure>
+  <p>Se l'assegnamento usa solo caselle con slack zero, dette <strong>tight</strong>, il suo costo è uguale alla somma dei numeri. Il limite sotto e il costo si toccano: non può esistere niente di meglio.</p>
+  <div class="eq">\[ \text{costo di ogni matching} \;\ge\; \sum_v \yy_v \;=\; \text{costo del nostro} \]</div>
+  <p>È la <strong>LP duality</strong>: i numeri sono le variabili di un secondo linear program, gemello del primo, e i due hanno lo stesso valore ottimo.</p>
+  <div class="quiz inq" data-quiz="13b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>L'algoritmo ungherese</h2>
+  <p>Ora i pezzi si incastrano. Si cercano augmenting path usando <em>solo</em> archi tight. Quando l'albero si blocca, si cambiano i numeri quel tanto che basta a far nascere un arco tight nuovo:</p>
+  <div class="eq">\[ \del = \min_{u \in B,\; v \notin A} \big( \cc_{uv} - \yy_u - \yy_v \big), \qquad \yy_B \mathrel{+}= \del, \quad \yy_A \mathrel{-}= \del \]</div>
+  <figure>
+    <div class="w" id="a13ungherese"></div>
+    <figcaption>Lo stesso problema, dall'inizio alla fine. Righe azzurre: persone nell'albero, \(B\). Colonne rosa: posti nell'albero, \(A\). Bordo bianco: le coppie fatte finora.</figcaption>
+  </figure>
+  <p>Fra una persona dell'albero e un posto dell'albero la somma non cambia, \(+\del - \del\): <strong>l'albero e le coppie restano tight, e nessun vincolo si rompe</strong>. E siccome \(B\) ha un elemento più di \(A\), la somma totale sale di \(\del\) a ogni aggiornamento.</p>
+  <p>Con \(\kk\) persone servono al massimo \(\kk\) augmenting path, e fra uno e l'altro al massimo \(\kk\) aggiornamenti: tempo polinomiale, \(O(\kk^2 (|E| + \kk))\).</p>
+</div></section>
+
+<section><div class="col recap">
+  <h2>In breve</h2>
+  <div class="w" data-mappa="13"></div>
+  <div class="scroll"><table class="tight"><thead><tr><th>strumento</th><th>che cosa fa</th><th>che cosa prova</th></tr></thead><tbody>
+    <tr><td>greedy</td><td>ognuno il posto più economico</td><td>niente</td></tr>
+    <tr><td>linear program, min-cost flow</td><td>frazioni o acqua, poi un risolutore</td><td>l'ottimo, già intero</td></tr>
+    <tr><td>augmenting path</td><td>una coppia in più, rovesciando</td><td>se non c'è, le coppie sono il massimo</td></tr>
+    <tr><td>alternating tree</td><td>cerca il cammino</td><td>se si blocca, troppe persone per pochi posti</td></tr>
+    <tr><td>Hungarian</td><td>cammini tight, poi alza i prezzi di δ</td><td>costo = somma dei prezzi</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<!-- sfida -->
+<section><div class="col">
+  <h2>Ora tocca a te: l'assegnamento e la sua prova</h2>
+  <p>Costi nuovi a ogni visita. Non basta trovare l'assegnamento migliore: devi anche dimostrarlo, con numeri che rendono tight tutte e tre le caselle.</p>
+  <figure>
+    <div class="w" id="lab13"></div>
+    <figcaption>Stesse regole di prima. Se non sai da dove cominciare, fai come l'algoritmo: alza una riga finché una casella diventa gialla, e quando due righe vogliono la stessa colonna alzale insieme e abbassa la colonna.</figcaption>
+  </figure>
+  <div class="ex" data-ex="13a"></div>
+  <div class="ex" data-ex="13b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="13"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>una soluzione ottima si può accompagnare con una prova breve: prezzi che nessun altro assegnamento può battere</strong>.</p>
+  <p>Qui sapevamo tutti i costi prima di cominciare. Nella lezione 15 le persone arrivano una alla volta, e bisogna decidere subito, senza sapere chi verrà dopo.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>

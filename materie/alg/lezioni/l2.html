@@ -1,0 +1,133 @@
+<article class="lesson" data-n="2" id="lezione-2" data-title="Quando si può passare da ogni arco una volta sola?" data-docente="M. Eliáš" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lezione 2 · slide <em>Lecture 02</em></p>
+  <h1>Quando si può passare da ogni arco una volta sola?</h1>
+  <p class="desc">Una casetta da disegnare senza staccare la penna, delle strette di mano da contare, e la risposta ai sette ponti.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Nella lezione 1 i ponti di Königsberg sono diventati un grafo: punti e linee, nient'altro. La domanda era rimasta aperta: c'è una passeggiata che usa ogni linea una volta sola? Comincia da un disegno che forse hai già fatto a scuola.</p>
+  <figure>
+    <div class="w" id="a2casa"></div>
+    <figcaption>La casetta: cinque punti e otto linee. Tocca il punto da cui parti, poi il successivo, e così via, senza mai ripassare su una linea già tracciata. È il grafo del primo esercizio del mock d'esame.</figcaption>
+  </figure>
+  <p>Da certi angoli riesce, da altri mai. <strong>Che cosa hanno di speciale gli angoli buoni?</strong> Per rispondere servono poche parole precise.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Conta chi è legato a chi</h2>
+  <p class="stmt">Un <strong>grafo</strong> è una coppia \(G = (V, E)\): un insieme \(V\) di <strong>vertici</strong> e un insieme \(E\) di <strong>archi</strong>, cioè di coppie di vertici. L'arco fra \(u\) e \(v\) si scrive \(uv\).</p>
+  <p>Nella definizione non c'è traccia di posizioni. Due disegni che sembrano diversi possono essere lo stesso grafo, e certi disegni lo nascondono meglio di altri.</p>
+  <figure>
+    <div class="w" id="a2disegni"></div>
+    <figcaption>Un grafo con sei vertici e nove archi. Trascina i vertici: gli archi li seguono. L'elenco degli archi sotto il disegno non cambia mai, cambia solo quello che vedi. Grafo scelto per questa pagina.</figcaption>
+  </figure>
+  <p>In questo corso, se non si dice altro, i grafi sono <em>semplici</em> e <em>non orientati</em>: al massimo un arco per coppia, percorribile nei due sensi. Quando serve si allarga la definizione. In un <strong>multigrafo</strong> due vertici possono avere più archi (i ponti doppi di Königsberg). In un grafo <strong>orientato</strong> ogni arco ha un verso, come una strada a senso unico. E un arco può avere un <strong>peso</strong> \(\ww(e)\): una distanza, un costo, una capacità.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Quattro modi di andare in giro</h2>
+  <p>Una <strong>walk</strong> è una sequenza di vertici in cui ciascuno è unito al successivo: si può ripassare dove si vuole. Se nessun vertice si ripete è un <strong>path</strong>, un cammino. Se finisce dove è cominciata è un <strong>tour</strong>. E un tour di almeno tre archi in cui si ripete solo il punto di partenza è un <strong>cycle</strong>, un ciclo.</p>
+  <figure>
+    <div class="w" id="a2passi"></div>
+    <figcaption>Tocca i vertici uno dopo l'altro, seguendo gli archi. In basso si accendono i nomi che il percorso si merita in quel momento. Grafo scelto per questa pagina.</figcaption>
+  </figure>
+  <p>Un grafo è <strong>connesso</strong> se fra due vertici qualsiasi c'è sempre un path. Se non lo è si divide in pezzi, le <em>componenti connesse</em>.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Le strette di mano</h2>
+  <p>Il <strong>grado</strong> di un vertice, \(\dg(v)\), è il numero di archi che lo toccano. Immagina una festa: i vertici sono gli invitati, gli archi le strette di mano. Il grado dice quante mani ha stretto ciascuno.</p>
+  <figure>
+    <div class="w" id="a2strette"></div>
+    <figcaption>Sei invitati. Tocca prima uno e poi l'altro per una stretta di mano, di nuovo per annullarla. Il numero dentro il cerchio è il grado; il bordo è rosso quando è dispari.</figcaption>
+  </figure>
+  <p>La somma dei gradi è sempre il doppio degli archi. Il motivo è che una stretta occupa due mani, e quindi aggiunge 1 al grado di due persone.</p>
+  <div class="eq">\[ \sum_{v \in V} \dg(v) \;=\; 2\,|E| \]</div>
+  <p>Si chiama <strong>handshaking lemma</strong>, e nelle slide è l'enunciato da ricordare. La sua conseguenza si vede provandoci: <strong>i vertici di grado dispari sono sempre in numero pari.</strong> Se fossero tre, la somma di tutti i gradi sarebbe dispari, e un doppio non può esserlo.</p>
+  <div class="quiz inq" data-quiz="2a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Il disordine totale non esiste</h2>
+  <p>Prima di tornare ai ponti, una sorpresa. Una <strong>clique</strong> è un gruppo di vertici tutti uniti fra loro: tre persone che si conoscono a due a due. Un <strong>independent set</strong> è il contrario: tre persone che non si conoscono affatto. Prova a organizzare una cena in cui non ci sia né un terzetto del primo tipo né uno del secondo.</p>
+  <figure>
+    <div class="w" id="a2ramsey"></div>
+    <figcaption>Ogni coppia è unita da una linea azzurra (si conoscono) o da una tratteggiata grigia (non si conoscono). Tocca una linea per cambiarla. Se c'è un terzetto tutto azzurro o tutto grigio, si colora di giallo.</figcaption>
+  </figure>
+  <p>Con cinque persone ci si riesce. Con sei mai, comunque si mettano le amicizie. È il primo esempio della teoria di Ramsey: <strong>un grafo abbastanza grande contiene per forza un pezzo tutto pieno o tutto vuoto</strong>, di qualsiasi dimensione si voglia.</p>
+  <details class="reveal">
+    <summary>Perché con sei persone il terzetto c'è sempre</summary>
+    <div class="in">
+      <p>Prendi una persona, Ada. Le altre sono cinque, quindi fra conosciuti e sconosciuti uno dei due gruppi ne ha almeno tre. Supponi che Ada ne conosca tre (l'altro caso è uguale, scambiando i ruoli).</p>
+      <p>Se due di quei tre si conoscono fra loro, insieme ad Ada formano una clique. Se nessuno di loro conosce gli altri, sono tutti e tre un independent set. In un modo o nell'altro il terzetto c'è. Le slide lasciano la dimostrazione come esercizio.</p>
+    </div>
+  </details>
+</div></section>
+
+<section><div class="col">
+  <h2>Chi entra deve uscire</h2>
+  <p>Torniamo alla passeggiata. Un <strong>Eulerian tour</strong> è un giro chiuso che usa ogni arco esattamente una volta e passa da ogni vertice; un grafo che ne ha uno si dice <strong>euleriano</strong>.</p>
+  <p>Guarda un vertice mentre il giro lo attraversa. Ogni volta che entri da un arco, esci da un altro: gli archi si consumano a coppie. Vale anche per il punto di partenza, dove la prima uscita fa coppia con l'ultimo arrivo. Quindi, per tornare alla partenza, ogni grado deve essere pari. Se non pretendi di tornare, possono essere dispari solo due gradi: quello da cui parti e quello in cui arrivi. A Königsberg sono dispari tutti e quattro, 5, 3, 3 e 3: <strong>la passeggiata non esiste, e non serve provarle tutte.</strong></p>
+  <figure>
+    <div class="w" id="a2ponti"></div>
+    <figcaption>Il grafo di Königsberg con i gradi scritti nei vertici. Tocca due terre per costruire un ponte nuovo, tratteggiato in arancione. In rosso i gradi dispari.</figcaption>
+  </figure>
+  <p>E se i gradi sono tutti pari, il giro c'è di sicuro? Eulero dice di sì.</p>
+  <p class="stmt"><strong>Teorema di Eulero.</strong> Un grafo è euleriano se e solo se è connesso e tutti i suoi vertici hanno grado pari.</p>
+  <div class="quiz inq" data-quiz="2b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Cucire insieme i cicli</h2>
+  <p>La dimostrazione è anche un algoritmo. Se tutti i gradi sono pari, cammina a caso: ogni volta che arrivi in un vertice c'è un arco per uscire, quindi prima o poi torni su un vertice già visto, e hai trovato un ciclo. Toglilo. I gradi rimasti sono ancora pari, perché ogni vertice del ciclo ha perso due archi. Ricomincia, finché gli archi finiscono.</p>
+  <figure>
+    <div class="w" id="a2euler"></div>
+    <figcaption>Prima il grafo si scompone in tre cicli, uno per colore. Poi si cuciono: si percorre il primo e, quando si passa da un vertice in comune, si fa una deviazione lungo tutto il secondo. I numeri danno l'ordine degli archi. Grafo scelto per questa pagina.</figcaption>
+  </figure>
+  <p><strong>Due giri che si toccano in un punto sono un giro solo.</strong> La connessione serve qui: garantisce che c'è sempre un ciclo rimasto che tocca il giro già costruito.</p>
+  <details class="reveal">
+    <summary>I due passaggi, con più precisione</summary>
+    <div class="in">
+      <p><em>Scomposizione in cicli.</em> Per induzione sul numero di archi. Se non ce ne sono, è vero. Altrimenti parti da un arco \(v_0v_1\) e allunga il path. Arrivato in \(v_i\), il suo grado è pari, quindi non è 1: c'è un altro arco. Se porta a un vertice già nel path hai chiuso un ciclo; se no il path si allunga. Il grafo è finito, quindi il ciclo arriva. Toglilo: i gradi restano pari, e si applica l'ipotesi induttiva a ciò che resta.</p>
+      <p><em>Cucitura.</em> Ogni ciclo è un giro chiuso. Se due giri chiusi hanno in comune \(v\), percorri il primo fino a \(v\), fai tutto il secondo, poi finisci il primo. Finché restano cicli fuori, la connessione assicura che almeno uno tocchi il giro costruito. Alla fine c'è un giro solo con tutti gli archi.</p>
+    </div>
+  </details>
+  <p>E la casetta? Ha due vertici di grado dispari, i due angoli in basso. Aggiungi con il pensiero un arco fra quei due: i gradi diventano tutti pari e il giro chiuso esiste. Togli l'arco aggiunto, e il giro si apre in un percorso che va da un angolo in basso all'altro. Ecco perché partendo dal tetto non riesce mai.</p>
+</div></section>
+
+<section><div class="col recap">
+  <h2>In breve</h2>
+  <div class="w" data-mappa="2"></div>
+  <div class="scroll"><table class="tight"><thead><tr><th>Parola</th><th>Che cosa vuol dire</th></tr></thead><tbody>
+    <tr><td>walk</td><td>ogni vertice è unito al successivo; tutto si può ripetere</td></tr>
+    <tr><td>path</td><td>walk senza vertici ripetuti</td></tr>
+    <tr><td>tour</td><td>walk che torna al punto di partenza</td></tr>
+    <tr><td>cycle</td><td>tour di almeno tre archi, senza altre ripetizioni</td></tr>
+    <tr><td>Eulerian tour</td><td>tour che usa ogni arco una volta sola e visita tutti</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<!-- sfida -->
+<section><div class="col">
+  <h2>Ora tocca a te: un giro perfetto</h2>
+  <p>Un grafo nuovo a ogni visita, con tutti i gradi pari: il giro esiste di sicuro. Percorri ogni arco una volta sola e torna al punto di partenza. Non si torna indietro.</p>
+  <figure>
+    <div class="w" id="lab2"></div>
+    <figcaption>Tocca il vertice di partenza e poi i successivi. Gli archi già percorsi diventano tratteggiati. Se resti bloccato puoi ricominciare lo stesso grafo.</figcaption>
+  </figure>
+  <div class="ex" data-ex="2a"></div>
+  <div class="ex" data-ex="2b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="2"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>la somma dei gradi è il doppio degli archi, e un grafo connesso si percorre tutto in un giro solo esattamente quando ogni grado è pari</strong>.</p>
+  <p>Qui i grafi li avevamo davanti. Ma il grafo delle amicizie di un'università non te lo consegna nessuno. Nella lezione 3 lo costruiamo lanciando monete, e qualcosa si può dire lo stesso.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>

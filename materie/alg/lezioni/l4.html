@@ -1,0 +1,123 @@
+<article class="lesson" data-n="4" id="lezione-4" data-title="Quanto è facile spezzare una rete?" data-docente="M. Eliáš" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lezione 4 · slide <em>Lecture 04, Expansion properties of random graphs</em></p>
+  <h1>Quanto è facile spezzare una rete?</h1>
+  <p class="desc">Due folle unite da un solo filo sono connesse, ma per poco. Un numero misura quel «per poco», e un vettore trova il filo.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Nella lezione 3 la domanda era: la rete è connessa, sì o no? Prendi però due gruppi di amici affiatatissimi, uniti da una sola conoscenza in comune. La risposta è sì. Ma se quella persona oggi non risponde al telefono, la notizia non passa.</p>
+  <p>Vogliamo un numero che distingua questa rete da una robusta. L'idea: scegli un gruppo di vertici e conta quanti vicini ha <em>fuori</em>. Un gruppo con pochi vicini fuori è un punto debole.</p>
+  <figure>
+    <div class="w" id="a4spezza"></div>
+    <figcaption>Due gruppi da cinque in cui tutti si conoscono, uniti da un arco solo. Tocca i vertici per comporre il gruppo \(\Ss\), in verde, con al massimo metà dei vertici. In arancione i suoi vicini esterni. Il rapporto fra i due numeri dice quanto \(\Ss\) è aperto verso il resto.</figcaption>
+  </figure>
+  <p><strong>Una rete vale quanto il suo gruppo più isolato</strong>, come una catena vale quanto il suo anello più debole.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>L'espansione: il caso peggiore fra tutti i gruppi</h2>
+  <p class="stmt">Per un gruppo \(\Ss\) non vuoto, con al massimo \(\nn/2\) vertici, chiama \(\delta(\Ss)\) l'insieme dei vicini esterni. La <strong>vertex expansion</strong> di \(\Ss\) e del grafo sono</p>
+  <div class="eq">\[ \PhiS(\Ss) = \frac{|\delta(\Ss)|}{|\Ss|}, \qquad \PhiS(G) = \min_{\Ss} \PhiS(\Ss) \]</div>
+  <p>Se \(\PhiS(G) \ge \al\) il grafo si chiama un <strong>\(\al\)-expander</strong>: qualsiasi gruppo tu scelga, fuori ha almeno \(\al\) vicini per ogni membro. Perché fermarsi a metà dei vertici? Perché un gruppo che contiene quasi tutti ha per forza pochi vicini fuori: non ne è rimasto nessuno.</p>
+  <figure>
+    <div class="w" id="a4quattro"></div>
+    <figcaption>Quattro reti con otto vertici. Per ciascuna cerca il gruppo più isolato, con al massimo quattro vertici: quando lo trovi, la rete prende il suo voto. Reti scelte per questa pagina; il cammino è quello del mock d'esame.</figcaption>
+  </figure>
+  <p>Il cammino è una rete pessima: tagliato a metà, un gruppo di quattro ha un solo vicino, \(1/4\). E allungandolo peggiora, perché il taglio in mezzo costa sempre un vertice solo.</p>
+  <div class="quiz inq" data-quiz="4a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Chi si espande si incontra presto</h2>
+  <p>A che cosa serve un buon voto? A essere veloci. Parti da un vertice e guarda chi raggiungi in un passo, in due, in tre. Finché sei sotto la metà della rete, a ogni passo il gruppo dei raggiunti cresce almeno di un fattore \(1 + \al\). È la crescita degli interessi composti.</p>
+  <figure>
+    <div class="w" id="a4palla"></div>
+    <figcaption>Quanti vertici si raggiungono, almeno, dopo ogni passo in un \(\al\)-expander. La scala verticale va di dieci in dieci. La linea gialla è metà della rete: se due persone l'hanno superata entrambe, c'è per forza qualcuno raggiunto da tutte e due. Oltre la metà la garanzia si ferma.</figcaption>
+  </figure>
+  <p>Se da \(u\) e da \(v\) si raggiunge in \(r\) passi più di metà della rete, i due gruppi si sovrappongono: due metà abbondanti non possono essere separate. Quindi da \(u\) a \(v\) si va in \(2r\) passi al massimo.</p>
+  <div class="eq">\[ \mathrm{diam}(G) \;\le\; 2 \left\lceil \frac{\ln \nn}{\ln(1+\al)} \right\rceil \]</div>
+  <p><strong>Buona espansione vuol dire diametro logaritmico</strong>: mille volte più persone, solo qualche decina di passaparola in più. E i grafi casuali della lezione 3? Sono ottimi: se \(\prb \ge 7 \ln \nn/\nn\), \(G(\nn, \prb)\) è un \(\tfrac12\)-expander con probabilità che tende a 1.</p>
+  <details class="reveal">
+    <summary>Perché i grafi casuali si espandono</summary>
+    <div class="in">
+      <p>Se la rete non è un \(\tfrac12\)-expander, c'è un gruppo \(\Ss\) con meno di \(|\Ss|/2\) vicini esterni. Metti insieme il gruppo e i suoi vicini, e chiama \(T\) il risultato. La coppia \(\Ss \subseteq T\) è «cattiva»: nessun arco va da \(\Ss\) a fuori di \(T\), e \(\Ss\) è più di due terzi di \(T\).</p>
+      <p>Con \(|T| = k\) e \(|\Ss| = \ell\), devono mancare \(\ell(\nn-k)\) archi, che sono più di \(k\nn/6\). Con \(\prb = 7\ln \nn/\nn\) questo ha probabilità al massimo \(\nn^{-7k/6}\).</p>
+      <p>Ora si contano le coppie possibili: \(\binom{\nn}{k}\) scelte per \(T\) e al massimo \(2^k\) per \(\Ss\). Il numero medio di coppie cattive è \(\sum_k \binom{\nn}{k} 2^k \nn^{-7k/6} \le (1 + 2\nn^{-7/6})^{\nn} - 1\), al massimo \(2(e-1)/\nn^{1/6}\), che tende a zero. È lo stesso ragionamento della lezione 3: union bound su tutti i gruppi.</p>
+    </div>
+  </details>
+</div></section>
+
+<section><div class="col">
+  <h2>Contare gli archi invece dei vicini</h2>
+  <p>C'è una seconda misura, più comoda per i conti. Si guarda quanti <em>archi</em> escono dal gruppo, in rapporto alla somma dei gradi dei suoi vertici. Quella somma si chiama <strong>volume</strong>, \(\mathrm{vol}(\Ss)\): un arco interno ci entra due volte, una per estremo, un arco che esce una sola.</p>
+  <div class="eq">\[ \phiS(\Ss) = \frac{|\partial_E(\Ss)|}{\mathrm{vol}(\Ss)} \]</div>
+  <p>È la <strong>conductance</strong>: la probabilità di uscire dal gruppo, se scegli un suo vertice in proporzione al grado e poi segui un suo arco a caso. Il voto del grafo, \(\phiS(G)\), è ancora il minimo, fra i gruppi con al massimo metà del volume totale.</p>
+  <p>Il caso tipico in cui è piccola sono le comunità. Nello <strong>stochastic block model</strong> i vertici sono divisi in blocchi: dentro un blocco ogni coppia è un arco con probabilità \(\prb\), fra blocchi diversi con probabilità \(q\), molto più piccola.</p>
+  <figure>
+    <div class="w" id="a4sbm"></div>
+    <figcaption>Una rete con due comunità da 30. Ogni quadratino è un arco: riga e colonna sono le due persone. Nel primo riquadro le persone sono in ordine alfabetico, nel secondo sono riordinate da un algoritmo che non sa nulla delle comunità. Rete simulata.</figcaption>
+  </figure>
+  <p>Nel primo riquadro sembra rumore. Nel secondo compaiono due quadrati. Come ha fatto l'algoritmo a mettere vicini i membri della stessa comunità?</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Il secondo autovettore sa dov'è il taglio</h2>
+  <p>La tabella di quadratini è la <strong>matrice di adiacenza</strong> \(\mA\): vale 1 dove c'è un arco, 0 altrove. Moltiplicarla per un vettore ha un significato semplice: ogni vertice sostituisce il suo numero con la somma dei numeri dei vicini. Un <em>autovettore</em> è un vettore che da questa operazione esce uguale a prima, solo moltiplicato per un fattore, l'<em>autovalore</em>.</p>
+  <p>Prendi due blocchi da \(m\) vertici, tutti uniti dentro il blocco, e con archi di peso \(\varepsilon\) fra un blocco e l'altro: è la matrice media del modello di prima. Assegna \(+1\) a tutti. Ogni vertice riceve \(m - 1\) dai compagni e \(\varepsilon m\) dagli altri. Ora assegna \(+1\) a un blocco e \(-1\) all'altro.</p>
+  <figure>
+    <div class="w" id="a4auto"></div>
+    <figcaption>Due blocchi da \(m = 10\) vertici (ne sono disegnati quattro per parte). Nel primo riquadro tutti valgono +1, nel secondo un blocco vale +1 e l'altro −1. Le barre sono i fattori per cui la moltiplicazione allunga ciascun vettore.</figcaption>
+  </figure>
+  <p>Il primo autovalore è \(m - 1 + \varepsilon m\) e non dice nulla: il suo vettore è uguale per tutti. Il secondo è \(m - 1 - \varepsilon m\), e <strong>il suo vettore ha segno più su una comunità e meno sull'altra: contiene già la risposta.</strong> Gli altri \(\nn - 2\) valgono \(-1\).</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Un algoritmo per tagliare</h2>
+  <p>Le reti vere non sono così regolari: c'è chi ha mille amici e chi due. Si corregge dividendo per i gradi. Se \(D\) è la matrice con i gradi sulla diagonale, il <strong>normalized Laplacian</strong> è \(\mathcal{L} = I - D^{-1/2} \mA D^{-1/2}\). Qui conta il secondo autovalore dal basso, \(\lam_2\): più è vicino a zero, più la rete è vicina a spezzarsi.</p>
+  <p>L'algoritmo di <strong>spectral partitioning</strong> mette i vertici in fila secondo il secondo autovettore (diviso per \(\sqrt{\dg(v)}\)), poi prova i \(\nn-1\) tagli possibili della fila e tiene il migliore.</p>
+  <figure>
+    <div class="w" id="a4fila"></div>
+    <figcaption>Tredici vertici, già messi in fila dall'algoritmo: il cursore decide quanti ne prendi. Sopra, la rete divisa in due; sotto, la conductance di ogni taglio. Le linee tratteggiate sono i due limiti della disuguaglianza di Cheeger. Rete scelta per questa pagina.</figcaption>
+  </figure>
+  <p>Provare tutti i gruppi di 13 vertici ne chiederebbe migliaia; qui i tagli da guardare sono 12. E c'è una garanzia, la <strong>disuguaglianza di Cheeger</strong>:</p>
+  <div class="eq">\[ \frac{\lam_2}{2} \;\le\; \phiS(G) \;\le\; \sqrt{2 \lam_2} \]</div>
+  <p>Il gruppo trovato dall'algoritmo ha conductance al massimo \(2\sqrt{\phiS(G)}\): magari non è il taglio perfetto, ma se la rete ha un punto debole lui ne trova uno.</p>
+  <div class="quiz inq" data-quiz="4b"></div>
+</div></section>
+
+<section><div class="col recap">
+  <h2>In breve</h2>
+  <div class="w" data-mappa="4"></div>
+  <div class="scroll"><table class="tight"><thead><tr><th></th><th>vertex expansion \(\PhiS\)</th><th>conductance \(\phiS\)</th></tr></thead><tbody>
+    <tr><td>conta</td><td>i vicini esterni</td><td>gli archi che escono</td></tr>
+    <tr><td>divide per</td><td>il numero di vertici del gruppo</td><td>la somma dei gradi del gruppo</td></tr>
+    <tr><td>gruppi ammessi</td><td>fino a \(\nn/2\) vertici</td><td>fino a metà del volume, cioè \(|E|\)</td></tr>
+    <tr><td>serve per</td><td>limitare il diametro</td><td>trovare comunità con gli autovettori</td></tr>
+  </tbody></table></div>
+  <p>Se tutti i vertici hanno lo stesso grado \(d\), le due misure sono parenti strette: \(\PhiS(G) \le d\,\phiS(G) \le d\,\PhiS(G)\).</p>
+</div></section>
+
+<!-- sfida -->
+<section><div class="col">
+  <h2>Ora tocca a te: il punto debole</h2>
+  <p>Una rete nuova a ogni visita. Trova il gruppo con la conductance più bassa, quello che si stacca con meno strappi in rapporto al suo volume.</p>
+  <figure>
+    <div class="w" id="lab4"></div>
+    <figcaption>Tocca i vertici per metterli nel gruppo \(\Ss\) (in verde) o toglierli. In arancione gli archi che il gruppo taglierebbe. Se il gruppo supera metà del volume, si conta l'altra parte.</figcaption>
+  </figure>
+  <div class="ex" data-ex="4a"></div>
+  <div class="ex" data-ex="4b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="4"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>una rete è robusta se ogni gruppo ha molti vicini fuori in proporzione alla sua grandezza; il gruppo peggiore si trova, con buona approssimazione, guardando il secondo autovettore</strong>.</p>
+  <p>«Con buona approssimazione», però. Se quello che vuoi è il minimo numero esatto di archi che spezza la rete, nella lezione 5 c'è un algoritmo che non usa nemmeno una matrice: pizzica archi a caso, e spera.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>

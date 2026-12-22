@@ -1,0 +1,105 @@
+<article class="lesson" data-n="1" id="lezione-1" data-title="Che cosa vuol dire pensare per algoritmi?" data-docente="M. Eliáš">
+<section class="hero"><div class="col">
+  <p class="chap">Lezione 1 · slide <em>Lecture 1</em></p>
+  <h1>Che cosa vuol dire pensare per algoritmi?</h1>
+  <p class="desc">Due programmi di poche righe fanno la stessa cosa. Uno finisce in un'ora, l'altro in due giorni e mezzo.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Hai una lista di numeri e vuoi sapere quante volte compare ciascuno. Il primo metodo prende i numeri uno alla volta e, per ognuno, rilegge tutta la lista contando gli uguali. Il secondo la legge una volta sola, e tiene un foglio con un conteggio per ogni valore già visto.</p>
+  <figure>
+    <div class="w" id="a1conta"></div>
+    <figcaption>Una lista di 12 numeri. Ogni scatto è uno sguardo a una casella: nella prima riga lavora il metodo che rilegge tutto, nella seconda quello con il foglio. Prima di farli partire, scommetti sul numero di sguardi del primo.</figcaption>
+  </figure>
+  <p>Con 12 numeri non te ne accorgi nemmeno. Ma il primo metodo fa 12 letture di 12 caselle, e in generale \(\nn \cdot \nn = \nn^2\) sguardi; il secondo ne fa \(\nn\). <strong>Un algoritmo si giudica da come cresce il suo lavoro quando cresce il problema.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Un'ora contro due giorni e mezzo</h2>
+  <p>L'esempio viene da un post su LinkedIn mostrato a lezione: sugli stessi dati, un programma aveva impiegato un'ora e l'altro due giorni e mezzo. Eccoli in Python, tutti e due corretti.</p>
+<pre class="code">for v in arr:                    # primo metodo
+    d[v] = arr.count(v)          # count rilegge tutta la lista
+
+for v in arr:                    # secondo metodo
+    d[v] = d.get(v, 0) + 1       # il dizionario trova v in un colpo</pre>
+  <p>Nell'esercizio di riscaldamento li hai cronometrati sul tuo computer, su liste lunghe da 100 a 1.000. I punti qui sotto sono quelle misure. Le curve prolungano la tendenza: se \(\nn\) raddoppia, il primo tempo si moltiplica per quattro e il secondo per due.</p>
+  <figure>
+    <div class="w" id="a1tempi"></div>
+    <figcaption>Tempo di calcolo (in verticale) contro lunghezza della lista (in orizzontale). I due assi vanno di dieci in dieci: ogni tacca vale dieci volte la precedente. In rosa il primo metodo, in azzurro il secondo. I punti fino a 1.000 sono misurati, le linee tratteggiate sono una previsione.</figcaption>
+  </figure>
+  <p>Per dire «cresce come \(\nn^2\)» senza occuparsi delle costanti si scrive \(O(\nn^2)\), e si legge «dell'ordine di enne quadro». Il secondo metodo è \(O(\nn)\). Un computer dieci volte più veloce non cambia la storia: sposta soltanto un po' più in là il punto in cui il primo metodo diventa inutilizzabile.</p>
+  <div class="quiz inq" data-quiz="1a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Non manca sempre il tempo</h2>
+  <p>La velocità è la prima cosa a cui si pensa, ma non è l'unica risorsa che può mancare. A volte manca la memoria: i dati passano una volta e non puoi tenerli tutti. A volte manca il futuro: devi decidere oggi senza sapere che cosa succederà domani. A volte i dati ci sono, ma appartengono a qualcuno che non vuole mostrarteli.</p>
+  <figure>
+    <div class="w" id="a1manca"></div>
+    <figcaption>Sei situazioni. Per ciascuna di' quale risorsa scarseggia di più. Gli esempi sono di questa pagina, le categorie sono quelle della lezione.</figcaption>
+  </figure>
+  <p>La lezione aggiunge altre tre difficoltà: strumenti che sbagliano, dati che cambiano mentre lavori, più persone che decidono insieme e si influenzano. <strong>Lo stesso problema chiede algoritmi diversi a seconda di ciò che ti manca.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Togliere i dettagli finché resta il problema</h2>
+  <p>Il corso comincia da problemi molto concreti: appaiare i calzini di un cassetto, dare il resto con meno monete possibile, collegare delle isole con dei ponti. Prova l'ultimo.</p>
+  <figure>
+    <div class="w" id="a1isole"></div>
+    <figcaption>Otto isole. Tocca un'isola e poi un'altra per costruire un ponte (o per toglierlo). Ogni ponte costa quanto è lungo, e alla fine si deve poter andare a piedi da ogni isola a ogni altra. Disposizione inventata per questa pagina.</figcaption>
+  </figure>
+  <p>Se al posto delle isole ci fossero computer da cablare, o città da allacciare alla rete elettrica, il ragionamento non cambierebbe di una virgola. È questo il primo passo del pensare per algoritmi: <strong>si toglie tutto quello che non serve, e il metodo trovato vale per mille problemi insieme.</strong> Il metodo per le isole arriva nella lezione 10.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>I sette ponti</h2>
+  <p>Königsberg, 1736. La città è tagliata dal fiume in quattro terre, unite da sette ponti. Gli abitanti si chiedono se esista una passeggiata che attraversi ogni ponte una volta sola.</p>
+  <figure>
+    <div class="w" id="a1ponti"></div>
+    <figcaption>Nel primo disegno la mappa: due rive e due isole. Nel secondo lo stesso problema ridotto all'osso: un punto per ogni terra, una linea per ogni ponte. Tocca un ponte che parte da dove sei per attraversarlo.</figcaption>
+  </figure>
+  <p>Per la passeggiata non conta quanto è larga un'isola né dove sta il duomo. Conta solo quali terre sono unite, e da quanti ponti. Eulero cancellò il resto, e gli rimase un <strong>grafo</strong>: dei punti, detti <em>vertici</em>, e delle linee che li collegano, dette <em>archi</em>. Le amicizie su un social, le strade fra città, i collegamenti fra pagine web sono tutti grafi.</p>
+  <div class="quiz inq" data-quiz="1b"></div>
+  <p>Hai provato? A sei ponti ci si arriva, al settimo no. Ma aver fallito dieci volte non dimostra che sia impossibile: serve un argomento. Lo trovi nella lezione 2, e sta in due righe.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Perché non lasciarlo fare all'AI</h2>
+  <p>Durante il corso il codice si può scrivere con l'aiuto dell'AI. Perché allora studiare gli algoritmi? Il corso dà due risposte. La prima: anche un modello di AI è un algoritmo, non una magia, e deve fare i conti con gli stessi limiti di tempo, di memoria e di informazione.</p>
+  <p>La seconda: <strong>puoi chiedere solo quello che sai essere possibile.</strong> Se non sai che si possono contare gli elementi diversi di una lista tenendo in memoria pochissimi numeri (lezione 11), non ti verrà in mente di chiederlo.</p>
+</div></section>
+
+<section><div class="col recap">
+  <h2>In breve</h2>
+  <div class="w" data-mappa="1"></div>
+  <div class="scroll"><table class="tight"><thead><tr><th>Se \(\nn\) raddoppia</th><th>il lavoro si moltiplica per</th><th>esempio</th></tr></thead><tbody>
+    <tr><td>\(O(\nn)\)</td><td>2</td><td>contare con il dizionario</td></tr>
+    <tr><td>\(O(\nn^2)\)</td><td>4</td><td>contare rileggendo tutto</td></tr>
+    <tr><td>\(O(\nn^3)\)</td><td>8</td><td>tre cicli uno dentro l'altro</td></tr>
+    <tr><td>\(O(2^{\nn})\)</td><td>\(2^{\nn}\): il lavoro di prima, al quadrato</td><td>provare tutti i sottoinsiemi</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<!-- sfida -->
+<section><div class="col">
+  <h2>Ora tocca a te: finirà in tempo?</h2>
+  <p>Il tuo computer fa cento milioni di operazioni al secondo, e hai un secondo. Data la grandezza del problema, qual è il metodo più pesante che puoi ancora permetterti?</p>
+  <figure>
+    <div class="w" id="lab1"></div>
+    <figcaption>Le barre mostrano le operazioni richieste da ciascun metodo, in scala: ogni tacca vale cento volte la precedente. La linea gialla è il limite di un secondo. Le barre compaiono dopo la risposta.</figcaption>
+  </figure>
+  <div class="ex" data-ex="1a"></div>
+  <div class="ex" data-ex="1b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="1"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>prima di scrivere codice, chiediti che cosa succede al lavoro quando il problema raddoppia, e quale risorsa ti manca davvero</strong>.</p>
+  <p>Resta aperta la passeggiata di Königsberg. Nella lezione 2 mettiamo ordine nel vocabolario dei grafi, e i sette ponti si risolvono contando.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>

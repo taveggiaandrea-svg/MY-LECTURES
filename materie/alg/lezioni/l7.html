@@ -1,0 +1,124 @@
+<article class="lesson" data-n="7" id="lezione-7" data-title="Come si controlla un conto senza rifarlo?" data-docente="J. Błasiok" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lezione 7 · slide <em>Lecture 7, One Point Is Enough</em></p>
+  <h1>Come si controlla un conto senza rifarlo?</h1>
+  <p class="desc">Un punto scelto a caso basta quasi sempre per distinguere due cose diverse: due matrici, due parole, due mucchi di numeri.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Nelle lezioni 5 e 6 il caso serviva a cercare una risposta. Oggi la risposta ce l'hai già: te l'ha data qualcun altro, e non sai se fidarti.</p>
+  <p>Hai chiesto di moltiplicare due matrici \(\mB\) e \(\mC\), con \(\nn\) righe e \(\nn\) colonne. Ti riconsegnano \(\mA\) e giurano che \(\mA = \mB\mC\). Per controllare potresti rifare la moltiplicazione, ma sono circa \(\nn^3\) conti: tutto il lavoro da capo.</p>
+  <p>Prova invece così. Scegli una colonnina \(\zz\) di zeri e uni. Moltiplicala per \(\mA\). Poi moltiplicala per \(\mC\), e il risultato per \(\mB\). Se \(\mA\) è giusta, i due risultati devono coincidere.</p>
+  <figure>
+    <div class="w" id="a7spia"></div>
+    <figcaption>In \(\mA\) c'è un numero sbagliato. Tocca le tre caselle di \(\zz\), in verde acqua, per cambiarle fra 0 e 1. In fondo i due risultati da confrontare. Numeri scelti per questa pagina.</figcaption>
+  </figure>
+  <p><strong>Se i due risultati sono diversi, la matrice è sbagliata di sicuro. Se sono uguali, forse.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Tre moltiplicazioni piccole al posto di una grande</h2>
+  <p>È il controllo di Freivalds (1979): \(\zz\) si sceglie a caso. Il segreto sono le parentesi. Calcolare \(\mB(\mC\zz)\) vuol dire moltiplicare una matrice per una colonna, due volte; calcolare \((\mB\mC)\zz\) vorrebbe dire rifare il lavoro che volevamo evitare. In tutto, tre prodotti matrice per colonna: \(3\nn^2\) conti.</p>
+  <figure>
+    <div class="w" id="a7conti"></div>
+    <figcaption>Le moltiplicazioni per rifare tutto, in rosso, e per un controllo di Freivalds, in verde. Le barre sono nella stessa scala.</figcaption>
+  </figure>
+  <p>Ma quante volte ci facciamo ingannare? Guarda la prima figura: l'errore sta nella seconda colonna di \(\mA\), e viene fuori solo quando la seconda casella di \(\zz\) vale 1. Metà delle volte.</p>
+  <p class="stmt">Se \(\mA \ne \mB\mC\), un controllo non se ne accorge con probabilità al massimo \(\tfrac12\), qualunque siano le matrici.</p>
+  <details class="reveal">
+    <summary>Perché al massimo metà</summary>
+    <div class="in">
+      <p>Chiama \(\Dd = \mA - \mB\mC\). Se la risposta è sbagliata, \(\Dd\) ha un numero diverso da zero, diciamo nella riga \(i\) e nella colonna \(j\). I due risultati coincidono solo se \(\Dd\zz\) è tutto zero, e in particolare se è zero la sua casella \(i\).</p>
+      <p>Lancia prima le monete di tutte le caselle di \(\zz\) tranne la \(j\). La casella \(i\) vale un certo numero \(y\), più \(\Dd_{ij}\) se \(z_j = 1\). Fra \(y\) e \(y + \Dd_{ij}\) al massimo uno può essere zero, perché sono diversi. L'ultima moneta prende quello sbagliato al massimo una volta su due.</p>
+    </div>
+  </details>
+</div></section>
+
+<section><div class="col">
+  <h2>Due manopole</h2>
+  <p>Metà è troppo, ma sai già il rimedio della lezione 5: ripetere. Con \(t\) controlli indipendenti ci si fa ingannare con probabilità al massimo \(2^{-t}\). C'è una seconda manopola: invece di zeri e uni, scegliere ogni casella fra \(N\) valori, da 0 a \(N-1\). L'inganno scende a \(1/N\), con lo stesso numero di conti.</p>
+  <figure>
+    <div class="w" id="a7manopole"></div>
+    <figcaption>Il caso peggiore, un solo numero sbagliato. In giallo la garanzia, in azzurro quanto succede davvero su 40.000 prove simulate, che oscillano intorno al valore vero. La scala scende di dieci in dieci.</figcaption>
+  </figure>
+  <p>Guarda che cosa abbiamo fatto. Non abbiamo mai confrontato \(\mA\) con \(\mB\mC\). Abbiamo confrontato <em>come si comportano</em> su un ingresso scelto a caso. <strong>Invece di chiedere «sono uguali?», si chiede «danno lo stesso risultato in un punto a caso?»</strong>.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Un polinomio non può annullarsi spesso</h2>
+  <p>La stessa mossa funziona ogni volta che le cose da confrontare si possono trasformare in polinomi. Un <strong>polinomio</strong> è una somma di potenze di \(x\), come \(x^5 - 5x^3 + 4x\). L'esponente più alto è il suo <strong>grado</strong> \(\dd\).</p>
+  <p class="stmt">Un polinomio di grado \(\dd\) che non è sempre zero si annulla in al massimo \(\dd\) punti.</p>
+  <figure>
+    <div class="w" id="a7radici"></div>
+    <figcaption>Il grafico di \(x^5 - 5x^3 + 4x\) e 25 punti candidati. Tocca un punto: se lì la curva vale zero, da quel punto il polinomio sembra nullo, e ci caschi.</figcaption>
+  </figure>
+  <p>Ora prendi due polinomi diversi di grado al massimo \(\dd\). La loro differenza non è nulla, quindi i due coincidono in al massimo \(\dd\) punti. Scegli \(r\) a caso fra \(N\) candidati:</p>
+  <div class="eq">\[ \Pr[\text{sembrano uguali ma non lo sono}] \;\le\; \frac{\dd}{N} \]</div>
+  <p>È il principio dell'<strong>impronta</strong> (<em>fingerprint</em>). Per una garanzia migliore non servono più conti: basta scegliere fra più candidati.</p>
+  <div class="quiz inq" data-quiz="7a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Prima applicazione: una parola in un libro</h2>
+  <p>Dove compare «abra» in un testo? Confrontando lettera per lettera in ogni posizione servono \(\nn k\) confronti, con \(\nn\) lettere di testo e \(k\) di parola. Invece trasforma ogni blocco di \(k\) lettere in un numero solo: le lettere sono i coefficienti di un polinomio, calcolato in un punto \(x\) scelto a caso.</p>
+  <div class="eq">\[ \phiS(s_0 s_1 \cdots s_{k-1}) = s_0 x^{k-1} + s_1 x^{k-2} + \cdots + s_{k-1} \pmod{\pq} \]</div>
+  <p>La scritta «mod \(\pq\)» vuol dire: tieni solo il resto della divisione per il numero primo \(\pq\), così i numeri restano piccoli. Sui resti di un primo la regola delle radici vale ancora.</p>
+  <figure>
+    <div class="w" id="a7finestra"></div>
+    <figcaption>L'impronta di ogni blocco di quattro lettere, con a = 1, b = 2 e così via; il trattino basso vale 27. La linea gialla è l'impronta di «abra». In verde le occorrenze vere, in rosso i falsi allarmi. Il primo è piccolo apposta, per farne vedere qualcuno.</figcaption>
+  </figure>
+  <p>E l'impronta di un blocco si ricava da quella del blocco prima: togli la lettera che esce, moltiplica per \(x\), aggiungi quella che entra. Tre operazioni per lettera. È l'algoritmo di <strong>Karp e Rabin</strong>, e costa \(O(\nn + k)\) invece di \(O(\nn k)\).</p>
+  <p>Con un primo vero, vicino a \(2^{61}\), che sta ancora in un registro del processore, la probabilità di anche un solo falso allarme in tutto il testo è al massimo \(\nn k/\pq\).</p>
+  <figure>
+    <div class="w" id="a7bit"></div>
+    <figcaption>La probabilità di almeno un falso allarme in tutto il testo, secondo il limite \(\nn k/\pq\) con \(\pq\) vicino a \(2^{\text{bit}}\). Le tre situazioni sono quelle delle slide.</figcaption>
+  </figure>
+  <p>Raddoppiare i bit raddoppia il lavoro, ma eleva al quadrato la sicurezza. E cercare cento parole della stessa lunghezza costa quasi come cercarne una: si mettono le loro impronte in una tabella, e la finestra scorre una volta sola.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Seconda applicazione: è lo stesso mucchio?</h2>
+  <p>Passano due lunghe file di numeri. Contengono gli stessi elementi, lo stesso numero di volte, magari in ordine diverso? Non puoi salvarle. Puoi tenere un numero solo per fila. Il primo che viene in mente è la somma, ma si lascia ingannare subito.</p>
+  <figure>
+    <div class="w" id="a7mucchi"></div>
+    <figcaption>Due file con i numeri delle slide, tranne l'ultimo della seconda, che qui parte da 90 invece di 91. Tocca la parte alta di una casella della seconda per aumentare di 1, la parte bassa per diminuire. Sotto, i due registri: la somma e il prodotto \((r - y_1)(r - y_2)\cdots\) con \(\pq = 101\) e \(r = 60\).</figcaption>
+  </figure>
+  <p>Il trucco è trasformare ogni numero in una <em>radice</em>: la fila \(y_1, \ldots, y_m\) diventa il polinomio \((x - y_1)(x - y_2)\cdots(x - y_m)\). <strong>Stesso mucchio, stesso polinomio</strong>, perché in un prodotto l'ordine non conta. E mucchi diversi danno polinomi diversi, che in un punto a caso quasi mai coincidono: l'errore è al massimo \((\mm-1)/\pq\).</p>
+  <div class="quiz inq" data-quiz="7b"></div>
+</div></section>
+
+<section><div class="col recap">
+  <h2>In breve</h2>
+  <div class="w" data-mappa="7"></div>
+  <div class="scroll"><table class="tight"><thead><tr><th>domanda</th><th>che cosa si confronta</th><th>errore al massimo</th></tr></thead><tbody>
+    <tr><td>\(\mA = \mB\mC\)?</td><td>\(\mA\zz\) e \(\mB(\mC\zz)\)</td><td>\(1/N\)</td></tr>
+    <tr><td>due polinomi di grado \(\dd\)</td><td>i valori in un punto \(r\)</td><td>\(\dd/N\)</td></tr>
+    <tr><td>una parola in un testo</td><td>le impronte dei blocchi</td><td>\(\nn k/\pq\)</td></tr>
+    <tr><td>due mucchi di \(\mm\) numeri</td><td>\(\prod (r - y_i)\)</td><td>\((\mm-1)/\pq\)</td></tr>
+  </tbody></table></div>
+  <p>Tutti sbagliano da una parte sola: se dicono «diversi», è vero.</p>
+</div></section>
+
+<!-- sfida -->
+<section><div class="col">
+  <h2>Ora tocca a te: l'ispettore</h2>
+  <p>Cinque pratiche sul tavolo, cinque moltiplicazioni da approvare o respingere. Ogni controllo costa. Alcune sono giuste, altre hanno un solo numero sbagliato, il caso più subdolo.</p>
+  <figure>
+    <div class="w" id="lab7"></div>
+    <figcaption>Ogni pallino è un controllo con zeri e uni a caso: grigio se i due risultati coincidono, rosso se sono diversi. Hai 40 controlli in tutto. Situazione inventata per questa pagina.</figcaption>
+  </figure>
+  <div class="ex" data-ex="7a"></div>
+  <div class="ex" data-ex="7b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="7"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>due oggetti diversi, visti da un punto scelto a caso, quasi mai sembrano uguali</strong>.</p>
+  <p>Finora i polinomi avevano una sola variabile e servivano a confrontare. Nella lezione 8 le variabili diventano tante, una per ogni arco di un grafo, e lo stesso trucco risponde a una domanda che sembra non c'entrare nulla: si può dare a tutti un lavoro?</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>

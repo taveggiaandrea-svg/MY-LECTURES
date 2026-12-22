@@ -93,6 +93,14 @@ La materia è in inglese e copre tutto il corso 30509. Le lezioni 7-24 sono nate
 - **Lezione 24**, ripasso: mappa mentale del corso, tabella dei nove esami con link alle lezioni, codice da completare, 22 domande aperte a carte e una banca di 72 domande, con la stessa struttura di quella di Big Data (`B24`, `T24`, `#banca24`, stato in `banca|cp|impronta`).
 - **Fonti.** I lapsus trovati nei materiali del corso sono segnalati nella pagina dove servono: il `transplant` della lezione che non azzera il genitore quando si cancella la radice (lezione 23), le formule (3.51) e (B.1) delle note (20), una casella della slide sul taglio delle aste (14), la `find_A_Q` che legge `M` da fuori (8).
 
+### Algoritmi: lezioni 1-15 e ripasso (dicembre 2026)
+
+Il corso 30768 Algorithmic Thinking sta in `materie/alg/`: pagina in italiano, con accanto i termini inglesi usati all'esame. Una lezione per gruppo di slide, con la stessa numerazione del corso: la 11 copre le slide 11-12 e mancano la 14 e quelle dopo la 15, che a dicembre 2026 non erano disponibili. L'impianto è quello di Computer Programming: ogni `js/lN.js` è chiuso in una funzione propria e contiene `STELLE[N]`, `INIT[N]`, la sfida `LAB[N]`, gli esercizi `EX['Na']` e `EX['Nb']`, la mappa e i quiz.
+- **Attrezzi comuni** in `js/shared.js` (assi e curve, grafi, tabelle, codice con la spia, passi, trascinamento, generatore con seme); i colori dei simboli sono le macro di `js/macro.js`, un colore per variabile in tutte le lezioni.
+- **Ripasso finale**, `l115`: simulazione d'esame con i 20 esercizi del mock (stato in `alg|mock`, cronometro di 90 minuti, voto su 40), carte delle definizioni in inglese (`carte|alg|i`), sfida di vero o falso (`lab115`) e banca di 78 affermazioni (`B115`, `T115`, `#banca115`), con la stessa struttura delle altre banche. Il mock non ha soluzioni ufficiali: quelle della pagina sono ricavate dalle slide, e gli esercizi su lezioni senza slide sono segnalati.
+- **Fonti.** I lapsus delle slide sono segnalati nella pagina dove servono (per esempio il confronto fra 2 alla 100 e gli atomi della galassia, lezione 5).
+- **Aggiungere una lezione** quando arrivano le slide mancanti: `lezioni/lN.html`, `js/lN.js`, la miniatura in `js/thumbs.js`, il link in `top.html`, e i rimandi del ripasso (mappa, tabella, esercizi del mock oggi segnati come lezioni senza slide).
+
 ### Figure vive e stelle (dicembre 2026)
 
 Microeconomia (lezioni 1-12) e Computer Programming (lezioni 1-24) hanno quasi tutte le figure del corpo della lezione da toccare, e in ogni lezione alcune **missioni**: piccoli obiettivi scritti sotto la figura, che accendono una stella quando riescono. L'apertura della lezione mostra quante stelle sono state prese. Il codice sta in `materie/<id>/js/vivo.js`, dentro una funzione propria:

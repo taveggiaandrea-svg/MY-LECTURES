@@ -1,0 +1,151 @@
+<article class="lesson" data-n="10" id="lezione-10" data-title="Prendere sempre il pezzo migliore funziona?" data-docente="J. Błasiok" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lezione 10 · slide <em>Lecture 10, The Tree Inside the Tour</em></p>
+  <h1>Prendere sempre il pezzo migliore funziona?</h1>
+  <p class="desc">Collegare undici città con meno cavo possibile, dare il resto con poche monete, visitare tutti e tornare a casa. Tre problemi, la stessa mossa istintiva, tre finali diversi.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Finora ogni algoritmo dava la risposta giusta, o la dava con grande probabilità. Oggi proviamo la strategia più semplice che c'è: a ogni passo prendi quello che conviene subito, e non tornare mai indietro. Si chiama <strong>greedy</strong>, ingordo.</p>
+  <p>Primo problema. Undici città da collegare con dei cavi. Ogni cavo costa la sua lunghezza, e si può passare da una città all'altra anche a tappe. Quali cavi posi?</p>
+  <figure>
+    <div class="w" id="a10citta"></div>
+    <figcaption>Le undici città delle slide. Tocca due città per tendere un cavo, toccale di nuovo per toglierlo. Città dello stesso colore sono già collegate fra loro.</figcaption>
+  </figure>
+  <p>Se c'è un ciclo, un cavo è di troppo: si toglie e tutto resta collegato. Quindi la rete migliore è connessa e senza cicli. È uno <strong>spanning tree</strong>, un albero che tocca tutti i vertici, e con \(\nn\) vertici ha sempre \(\nn - 1\) archi. Quello di lunghezza totale minima è il <strong>minimum spanning tree</strong>, MST. Qui misura 19,31.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Kruskal: il più leggero, se non chiude un ciclo</h2>
+  <p>Questo grafo ha solo sette vertici, eppure 144 spanning tree diversi. Provarli tutti non è un metodo. Kruskal, nel 1956, propone la cosa più ovvia: metti gli archi in ordine di peso, e prendi ciascuno a meno che non chiuda un ciclo.</p>
+  <figure>
+    <div class="w" id="a10kruskal"></div>
+    <figcaption>Fai tu la parte dell'algoritmo. L'arco tratteggiato è il prossimo della lista: decidi se prenderlo o saltarlo. I colori dei vertici dicono quali pezzi sono già uniti.</figcaption>
+  </figure>
+  <p>Con i colori il controllo è immediato. <strong>Estremi di colore diverso: prendi, e unisci i colori. Stesso colore: salta.</strong> Il costo è quasi tutto nel mettere in ordine gli archi, \(O(\mm \log \mm)\).</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Quando l'ingordigia sbaglia</h2>
+  <p>È quasi troppo semplice per essere giusto. E il sospetto è sano, perché la stessa mossa altrove fallisce. Un cassiere che deve dare il resto prende sempre la moneta più grande che ci sta. Con gli euro usa sempre il minimo di monete. Con altre monete, no.</p>
+  <figure>
+    <div class="w" id="a10cassiere"></div>
+    <figcaption>Accendi e spegni le monete. Ogni casella è un resto da 1 a 100: rossa se il cassiere ingordo usa più monete del necessario. Tocca una casella per vedere i due pagamenti. La moneta da 1 c'è sempre.</figcaption>
+  </figure>
+  <p>È successo davvero. Fra il 1875 e il 1878 gli Stati Uniti ebbero una moneta da 20 centesimi, accanto a quella da 25: per 40 centesimi l'ingordo dava 25, 10 e 5, ma ne bastavano due da 20. Il sistema più piccolo che sbaglia è 1, 3, 4: per pagare 6 l'ingordo prende 4, 1, 1, ma bastano 3 e 3.</p>
+  <p><strong>Un algoritmo greedy è una promessa, non una dimostrazione.</strong> Per le monete dipende dalle monete. Per gli alberi, invece, è sempre vera. Perché?</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Uno scambio che non peggiora mai</h2>
+  <p>Prendi uno spanning tree qualsiasi, anche pessimo, e aggiungi un arco che non c'era. Fra i suoi due estremi esisteva già una strada, quindi si chiude esattamente un ciclo. Ora togli un arco qualsiasi di quel ciclo: hai di nuovo uno spanning tree.</p>
+  <figure>
+    <div class="w" id="a10scambio"></div>
+    <figcaption>Si parte dallo spanning tree più pesante, 48. Tocca un arco tratteggiato per aggiungerlo: il ciclo si accende. Poi tocca un arco del ciclo per toglierlo.</figcaption>
+  </figure>
+  <p>Se l'arco che aggiungi è il più leggero di tutti, lo scambio non peggiora mai il peso. Quindi <strong>esiste un minimum spanning tree che contiene l'arco più leggero</strong>, e prenderlo è una scelta sicura. Con le monete questo scambio non c'è: nessun modo ottimo di pagare 6 contiene il 4.</p>
+  <details class="reveal">
+    <summary>E gli archi successivi?</summary>
+    <div class="in">
+      <p>Preso l'arco più leggero \(e\), fondi i suoi due estremi in un vertice solo, come nella lezione 5. Il grafo ha un vertice in meno. Gli spanning tree che contengono \(e\) corrispondono uno a uno a quelli del grafo fuso, e il peso cambia sempre della stessa quantità, \(\ww(e)\).</p>
+      <p>Quindi il migliore di qua è il migliore di là. Sul grafo fuso Kruskal fa di nuovo la prima mossa, che è di nuovo sicura. Gli archi che salterebbe sono diventati cappi. Si continua finché resta un vertice: è un'induzione su \(\nn\).</p>
+    </div>
+  </details>
+  <div class="quiz inq" data-quiz="10a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Visitare tutti e tornare a casa</h2>
+  <p>Stesse città, altra domanda: il giro chiuso più corto che passa da ognuna una volta sola. È il <strong>travelling salesman problem</strong>, TSP.</p>
+  <figure>
+    <div class="w" id="a10giro"></div>
+    <figcaption>Tocca le città nell'ordine in cui vuoi visitarle. Quando sono tutte prese il giro si chiude da solo.</figcaption>
+  </figure>
+  <p>Con 11 città i giri possibili sono 1.814.400. Con 60, più o meno quanti gli atomi dell'universo. E nessuno conosce un metodo veloce: il problema è <em>NP-hard</em>, difficile almeno quanto il 3-SAT della lezione 6.</p>
+  <p>Allora cambiamo la richiesta. Non il giro migliore, ma uno che di sicuro non è molto peggiore. Un algoritmo è una <strong>\(\alpha\)-approximation</strong> se è veloce e su ogni input dà \(\alg \le \alpha \cdot \opt\), dove \(\opt\) è la lunghezza del giro migliore. C'è un problema: \(\opt\) non lo conosciamo.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>L'albero nascosto nel giro</h2>
+  <p>Non serve conoscere \(\opt\). Basta qualcosa che sappiamo calcolare e che di sicuro sta sotto. Prendi il giro migliore, qualunque esso sia, e taglia un arco.</p>
+  <figure>
+    <div class="w" id="a10dentro"></div>
+    <figcaption>In verde il giro migliore, 24,22. Tocca un arco per tagliarlo. Sotto, le tre lunghezze sulla stessa scala: \(\mathrm{MST}\), quello che resta del giro, \(\opt\).</figcaption>
+  </figure>
+  <p>Quello che resta tocca tutte le città e non ha cicli: è uno spanning tree. Non può battere il minimo.</p>
+  <div class="eq">\[ \mathrm{MST} \;\le\; \opt - \text{un arco} \;\lt\; \opt \]</div>
+  <p><strong>L'albero si calcola in un attimo, e sta sempre sotto il giro migliore.</strong> Ora basta trasformarlo in un giro senza allungarlo troppo.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Due volte l'albero, poi le scorciatoie</h2>
+  <p>Raddoppia ogni arco dell'albero: è l'algoritmo <strong>double tree</strong>. Adesso tutti i gradi sono pari, e nella lezione 2 abbiamo visto che allora esiste un giro che usa ogni arco una volta. È come camminare tutto intorno all'albero, e misura due volte l'MST: 38,62.</p>
+  <figure>
+    <div class="w" id="a10cammino"></div>
+    <figcaption>In arancione la passeggiata intorno all'albero, che ripassa da città già viste. In rosa il giro vero: quando la prossima città è già stata visitata, si va dritti alla prima nuova.</figcaption>
+  </figure>
+  <p>Saltare non allunga mai, perché andare dritti non è più lungo che passare da un'altra parte. È la <strong>triangle inequality</strong>, e quando vale il problema si chiama <em>metric TSP</em>. Mettendo in fila i tre fatti:</p>
+  <div class="eq">\[ \alg \;\le\; 2 \cdot \mathrm{MST} \;\le\; 2 \cdot \opt \]</div>
+  <p>Qui viene 32,96, cioè 1,36 volte il migliore. Ma la garanzia vale su ogni input, <strong>anche dove nessuno conoscerà mai \(\opt\)</strong>.</p>
+  <details class="reveal">
+    <summary>E se la disuguaglianza triangolare non vale?</summary>
+    <div class="in">
+      <p>Allora nessuna garanzia è possibile. Prendi un grafo e dai lunghezza 1 ai suoi archi, e una lunghezza enorme alle coppie senza arco. Un giro lungo \(\nn\) esiste solo se il grafo ha un ciclo che passa da ogni vertice una volta, e deciderlo è NP-hard.</p>
+      <p>Un algoritmo che resta sempre entro un fattore \(\alpha\) distinguerebbe i due casi: basta che un solo arco enorme costi più di \(\alpha \nn\). Quindi non esiste, a meno che <em>tutti</em> i problemi di questo tipo abbiano un algoritmo veloce: è la domanda aperta «P = NP?». Le lunghezze «1, 1 ed enorme» però violano la disuguaglianza triangolare: è lì che il trucco si rompe.</p>
+    </div>
+  </details>
+  <div class="quiz inq" data-quiz="10b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Da 2 a 3/2</h2>
+  <p>Raddoppiare tutto era uno spreco: serviva solo a rendere pari i gradi, e quasi tutti lo erano già. Quelli dispari sono sempre in numero pari, perché la somma dei gradi è il doppio degli archi. Allora aggiustiamo solo quelli, a coppie.</p>
+  <figure>
+    <div class="w" id="a10dispari"></div>
+    <figcaption>In azzurro l'albero, in arancione le quattro città di grado dispari. Tocca due città arancioni per accoppiarle: le altre due si accoppiano da sole. Poi guarda il giro che ne esce.</figcaption>
+  </figure>
+  <p>Accoppiare tutti con lunghezza minima è un <em>minimum-weight perfect matching</em>, e si trova in tempo polinomiale. È l'algoritmo di <strong>Christofides</strong> (1976). Costa l'albero, al massimo \(\opt\), più il matching, al massimo \(\opt/2\): in tutto \(\tfrac{3}{2}\, \opt\).</p>
+  <details class="reveal">
+    <summary>Perché il matching costa al massimo metà del giro migliore</summary>
+    <div class="in">
+      <p>Prendi il giro migliore e salta tutte le città di grado pari. Resta un ciclo sulle sole città dispari, \(1 \to 5 \to 11 \to 10 \to 1\), lungo 21,38: non più di \(\opt\), per la disuguaglianza triangolare.</p>
+      <p>Colora i suoi archi alternando due colori: sono due matching perfetti, lunghi 7,27 e 14,11. La loro somma è al massimo \(\opt\), quindi il più corto è al massimo \(\opt/2\). E il matching minimo non può essere più lungo di quello.</p>
+    </div>
+  </details>
+  <p>Per 44 anni nessuno ha fatto meglio di 3/2. Nel 2020 Karlin, Klein e Oveis Gharan sono scesi sotto. Di \(10^{-36}\).</p>
+</div></section>
+
+<section><div class="col recap">
+  <h2>In breve</h2>
+  <div class="w" data-mappa="10"></div>
+  <div class="scroll"><table class="tight"><thead><tr><th></th><th>Kruskal</th><th>Double tree</th><th>Christofides</th></tr></thead><tbody>
+    <tr><td>problema</td><td>spanning tree minimo</td><td>metric TSP</td><td>metric TSP</td></tr>
+    <tr><td>promessa</td><td>esatto</td><td>al massimo 2 · OPT</td><td>al massimo 3/2 · OPT</td></tr>
+    <tr><td>il fatto chiave</td><td>uno scambio</td><td>MST ≤ OPT</td><td>matching ≤ OPT/2</td></tr>
+    <tr><td>sulle 11 città</td><td>19,31</td><td>32,96</td><td>24,22</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<!-- sfida -->
+<section><div class="col">
+  <h2>Ora tocca a te: l'albero più leggero</h2>
+  <p>Otto vertici, pesi nuovi a ogni visita. Trova il minimum spanning tree a mano, come all'esame.</p>
+  <figure>
+    <div class="w" id="lab10"></div>
+    <figcaption>Tocca un arco per prenderlo o lasciarlo. La riga sotto dice quanti cicli hai chiuso e quanti pezzi restano, ma non se puoi fare meglio finché non hai uno spanning tree.</figcaption>
+  </figure>
+  <div class="ex" data-ex="10a"></div>
+  <div class="ex" data-ex="10b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="10"></div>
+</div></section>
+
+<section><div class="col">
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>per garantire di essere vicino al meglio non serve conoscere il meglio, basta qualcosa di calcolabile che di sicuro gli sta sotto</strong>.</p>
+  <p>Finora i dati stavano tutti davanti a noi. Nella lezione 11 passano una volta sola, a miliardi, e abbiamo spazio per ricordarne una manciata. Quanti sono quelli diversi?</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>
