@@ -427,6 +427,7 @@ table.pivot td,table.pivot th{padding:.3rem .7rem}table.pivot tr.tot td{border-t
 .subj.arch:hover{opacity:1}
 /* video della lezione (shared/video.js): riquadro nero come le figure, barra unica, capitoli */
 .lv{width:100%;margin:.2rem 0 .6rem}
+.levels>.lv{width:auto;margin:0}/* la scala dei livelli di utilità (Microeconomia, lezione 1) usa anche lei la classe lv */
 .lv-hd{font-family:var(--sans);font-size:.95rem;font-style:normal;line-height:1.4;color:var(--gray);margin:0 0 .6rem;text-align:center}
 .lv-hd b{display:inline;font:inherit;font-weight:500;color:var(--fg)}
 .lv-fr{position:relative;background:#000;border:1px solid var(--frame);border-radius:var(--r);overflow:hidden;box-shadow:0 10px 30px -18px rgba(88,196,221,.45)}

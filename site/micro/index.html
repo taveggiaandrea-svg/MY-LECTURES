@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&display=swap">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('lp')</script>
 <script>try{if(localStorage.getItem('tema')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 </head>
@@ -249,6 +250,17 @@
   <p>Gli economisti oggi non la pensano così: l'utilità è <strong>ordinale</strong>, e nemmeno le <em>differenze</em> di utilità hanno significato. Prendi \(\uu(x) = x\) e i numeri \(1\), \(0\), \(3/2\), \(1\): la differenza \(\uu(1) - \uu(0) = 1\) è più grande di \(\uu(3/2) - \uu(1) = 1/2\). Applica \(f(t) = t^3\), che è crescente: ora la prima differenza è \(1\) e la seconda \(27/8 - 1 = 19/8\). Il confronto si è rovesciato, senza che le preferenze siano cambiate.</p>
 </div></section>
 
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: dai un numero a ogni alternativa</h2>
+  <p>La ricetta della scala si può usare anche quando le risposte del questionario sono poche. Se sono ben scelte, la transitività ricostruisce tutte le altre, e da lì si arriva a un'utilità. Prova con tre persone: di ciascuna conosci solo qualche confronto.</p>
+  <figure>
+    <div class="w" id="lab1"></div>
+    <figcaption>Le preferenze delle tre persone sono inventate ed estratte a caso. Tocca la scala per mettere ogni alternativa a un'altezza, cioè per darle un valore di \(\uu\) da 1 a 5, poi premi «Controlla». Le alternative indifferenti devono stare alla stessa altezza.</figcaption>
+  </figure>
+  <div class="ex" data-ex="1a"></div>
+  <div class="ex" data-ex="1b"></div>
+</div></section>
+
 <section><div class="col">
   <h2>Mettiti alla prova</h2>
   <div class="quiz" data-quiz="1"></div>
@@ -409,6 +421,17 @@
   </figure>
   <p>Le due opzioni sono identiche nei due casi: avere 80 dollari in meno e vedere lo spettacolo, oppure 40 in meno e non vederlo. Nel primo caso, però, molti mettono in conto al biglietto 80 dollari e lo trovano troppo caro; nel secondo trattano i 40 persi come una faccenda separata.</p>
   <p>Il secondo e il terzo esperimento colpiscono un'ipotesi ancora più a monte della proprietà α: che la scelta dipenda dall'insieme delle alternative, e non dal modo in cui è descritto.</p>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: fai girare la pompa</h2>
+  <p>Adesso il commerciante sei tu. Il cliente qui sotto non è razionalizzabile: da qualche parte nella tabella delle sue scelte c'è un giro in tondo. Ogni volta che gli offri un oggetto al posto di quello che ha in mano, lui sceglie dalla coppia; se sceglie il tuo, fa cambio e ti paga un dollaro.</p>
+  <figure>
+    <div class="w" id="lab2"></div>
+    <figcaption>Le scelte dei clienti sono inventate. Un'offerta rifiutata non costa niente, ma consuma uno dei sette tentativi. Con «Prova con un cliente razionale» guarda che cosa succede quando dietro le scelte c'è una preferenza vera.</figcaption>
+  </figure>
+  <div class="ex" data-ex="2a"></div>
+  <div class="ex" data-ex="2b"></div>
 </div></section>
 
 <section><div class="col">
@@ -590,6 +613,17 @@
   <p>Risultati come questo hanno prodotto molte teorie alternative. Negli esperimenti, il comportamento di molte persone è incoerente con ciascuna di esse: ogni teoria sembra adattarsi, al più, ad alcune persone in alcuni contesti.</p>
 </div></section>
 
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: scopri la funzione di Bernoulli di Marta</h2>
+  <p>La continuità promette un peso \(\alf\) che rende \([b]\) indifferente alla miscela di \(a\) e \(c\). Marta rispetta continuità e indipendenza, quindi ha un'utilità attesa. Con \(\vv(a) = 1\) e \(\vv(c) = 0\), quel peso è proprio \(\vv(b)\): è il primo passo della costruzione di \(\vv\). Marta non ti dice il numero, ma risponde alle domande.</p>
+  <figure>
+    <div class="w" id="lab3"></div>
+    <figcaption>Marta e il suo \(\vv(b)\) sono inventati: il valore viene estratto a caso, con due decimali. Ogni tacca sul segmento è una domanda già fatta, colorata secondo la risposta. Se a ogni domanda dimezzi l'intervallo che resta, sette domande bastano.</figcaption>
+  </figure>
+  <div class="ex" data-ex="3a"></div>
+  <div class="ex" data-ex="3b"></div>
+</div></section>
+
 <section><div class="col">
   <h2>Mettiti alla prova</h2>
   <div class="quiz" data-quiz="3"></div>
@@ -687,6 +721,17 @@
   <div class="quiz inq" data-quiz="4c"></div>
 </div></section>
 
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: vendi un'assicurazione</h2>
+  <p>Tre clienti hanno 100 euro ciascuno, ma con probabilità 0,1 subiscono un danno di 75. Tu vendi una polizza che copre tutto il danno: chi la compra ne paga il prezzo e resta con 100 euro meno il prezzo, di sicuro. In media paghi 7,50 euro di danni per polizza, quindi il tuo profitto atteso è il prezzo meno 7,50.</p>
+  <figure>
+    <div class="w" id="lab4"></div>
+    <figcaption>I clienti sono inventati. Ognuno accetta la polizza se gli dà un'utilità almeno pari all'utilità attesa senza polizza, e ascolta al più quattro offerte. Il prezzo più alto che un cliente accetta è 100 euro, la ricchezza senza danno, meno l'equivalente certo della lotteria che ha senza polizza.</figcaption>
+  </figure>
+  <div class="ex" data-ex="4a"></div>
+  <div class="ex" data-ex="4b"></div>
+</div></section>
+
 <section><div class="col">
   <h2>Mettiti alla prova</h2>
   <div class="quiz" data-quiz="4"></div>
@@ -755,6 +800,22 @@
   <p>Metti le due formule una sotto l'altra:</p>
   <div class="eq">\[ \UU(\Lp) = \sum_{z \in Z} \Lp(z)\,\vv(z) \qquad\qquad \UU(\af) = \sum_{\omega \in \sO} \ppi(\omega)\,\vv(\af(\omega)) \]</div>
   <p>Nella prima le probabilità \(\Lp(z)\) fanno parte dell'alternativa: sono date, uguali per tutti. Due persone possono scegliere diversamente solo perché hanno \(\vv\) diverse. Nella seconda le probabilità \(\ppi\) fanno parte della <em>persona</em>, come \(\vv\). <strong>Con l'utilità attesa soggettiva due persone possono scegliere diversamente perché valutano diversamente i premi, oppure perché credono cose diverse sul mondo.</strong></p>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: entra nella testa di chi scommette</h2>
+  <p>Elena è neutrale al rischio e ha davanti tre scommesse da 10 euro: \(\af\) su Ace, alla pari; \(\ag\) su Challenger, data 2 a 1; e una terza, \(h\), su Bolt, data 3 a 1, che se vince paga 30 euro. Le sue scelte dipendono solo da ciò che crede. Sposta le sue convinzioni nel triangolo finché non ottieni quello che chiede ogni missione.</p>
+  <figure>
+    <div class="w" id="lab5"></div>
+    <figcaption>Le missioni e la scommessa \(h\) sono inventate. Il triangolo è disposto come quello della lezione, e il punto parte dalle convinzioni di Elena viste sopra. Sotto, le utilità attese delle tre scommesse in euro, con un segno di spunta su quella che Elena sceglie.</figcaption>
+  </figure>
+  <p>Ancora un gioco veloce. In quali situazioni le probabilità sono scritte da qualche parte, uguali per tutti, e in quali stanno solo nella testa di chi decide?</p>
+  <figure>
+    <div class="w" id="lab5s"></div>
+    <figcaption>Sei situazioni inventate per il gioco, da smistare fra lotterie, con probabilità oggettive, e atti, che ciascuno valuta con le proprie probabilità.</figcaption>
+  </figure>
+  <div class="ex" data-ex="5a"></div>
+  <div class="ex" data-ex="5b"></div>
 </div></section>
 
 <section><div class="col">

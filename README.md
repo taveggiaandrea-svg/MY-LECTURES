@@ -80,6 +80,10 @@ Le figure di ML non stanno in `js/lN.js` ma nel motore `materie/ml/js/shared.js`
 
 Nell'HTML stanno in una sezione propria, subito prima di «Mettiti alla prova», che comincia con `<section><div class="col"><!-- sfida -->` e ha un titolo «Ora tocca a te: ...». Tutti i dati delle sfide sono simulati e ogni didascalia lo dice. I testi di `labs.js` sono scritti nelle due lingue nello stesso file, con `L('italiano','english')`, che sceglie in base a `<html lang>`: una correzione al codice vale così per entrambe le pagine.
 
+### Microeconomia: sfide ed esercizi (dicembre 2026)
+
+Le lezioni 1-5 di Microeconomia hanno la stessa sezione «Ora tocca a te: ...» di ML, subito prima di «Mettiti alla prova». Il codice sta in `materie/micro/js/labs.js` (dentro una funzione propria, così i suoi nomi non si scontrano con quelli di `js/lN.js`): ogni sfida è un `LAB[N]`, che parte dopo `INIT[N]` e si monta in `<div class="w" id="labN">` (nella lezione 5 anche `#lab5s`, un gioco di smistamento), con la riga «Sfida · ...» e la stella salvata in `localStorage` con chiave `sfida|micro|id`; gli esercizi sono `EX['1a']` ... `EX['5b']`. Le sfide sono: dare un'utilità a tre persone di cui si conoscono pochi confronti (lezione 1), spillare dollari a un cliente con la pompa di denaro (2), trovare con al più 7 domande il v(b) di una persona con utilità attesa e prevederne una scelta (3), vendere polizze a tre clienti con v(z) uguale a ln z, √z e z (4), spostare le convinzioni di Elena nel triangolo per compiere tre missioni (5). Persone e numeri sono inventati o estratti a caso con un seme fisso, e le didascalie lo dicono. Lo stile delle sfide è in `materie/micro/style.css`, che `build.py` collega alla pagina della materia.
+
 ### Video delle lezioni (dicembre 2026)
 
 Una lezione di Machine Learning può avere in cima un video in stile 3Blue1Brown che spiega tutta la lezione con le stesse figure della pagina, pilotate in automatico, più qualche animazione nuova. Lo hanno tutte le lezioni, dalla 0 alla 18 (da 4 a 21 minuti l'uno, voce e testi in inglese; nella pagina italiana compare con la nota «in inglese»).

@@ -1,0 +1,19 @@
+/* Microeconomia: sfide «Ora tocca a te» (materie/micro/js/labs.js) */
+.stage .labtag{align-self:center;text-align:center;line-height:1.35;flex-wrap:wrap;justify-content:center}
+.sfok{color:#FFFF00;font-size:1.05rem;margin-left:.15rem}
+.labst{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;font-family:var(--sans);max-width:36rem}
+.labst>span{background:#11161b;border:1px solid #2a323a;border-radius:9px;padding:.3rem .7rem}
+.labgrid,.labseg{width:100%;max-width:30rem;touch-action:none;cursor:pointer}
+.labseg{max-width:34rem;cursor:default}
+.labhold{display:flex;flex-wrap:wrap;gap:1.4rem;justify-content:center;align-items:center;font-family:var(--sans);color:#c9c9c9}
+.labhold b{color:#fff;font-weight:600}
+.labchip{display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:#FFFF00;color:#000!important;font:italic 600 1.1rem/1 var(--serif);margin-left:.35rem}
+.labtab{width:100%;max-width:34rem;font-family:var(--sans);font-size:.92rem}
+.labtab table{width:100%;border-collapse:collapse}
+.labtab th,.labtab td{border-bottom:1px solid #2a2a2a;text-align:left}
+.labtab th{color:#8c8c8c;font-weight:500}
+.labtab .n{text-align:right}
+.labtab tr.tot td{border-bottom:0;color:#fff}
+.labtri{width:100%;max-width:26rem;touch-action:none}
+.labu{display:inline-block;margin:.2rem .8rem;white-space:nowrap}
+.labu.best{font-weight:600;color:#fff}

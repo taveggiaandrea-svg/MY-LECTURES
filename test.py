@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Test in browser del sito costruito: python3 test.py [shots]
+"""Test in browser del sito costruito: python3 test.py [shots] [materia ...]
 Serve site/ via HTTP, apre la pagina iniziale e ogni lezione di ogni materia a 1150 e 400 px,
 clicca pulsanti, muove slider, risponde ai quiz e segnala errori. Con 'shots' salva uno screenshot per figura."""
 import asyncio, json, os, re, sys, threading, http.server, functools
@@ -23,6 +23,8 @@ async def main():
     threading.Thread(target=serve,daemon=True).start()
     subs=sorted(d for d in os.listdir(SITE) if os.path.exists(os.path.join(SITE,d,'index.html')))
     subs+=sorted(d+'/'+v for d in subs for v in os.listdir(os.path.join(SITE,d)) if os.path.exists(os.path.join(SITE,d,v,'index.html')))
+    only=[a for a in sys.argv[1:] if a!='shots']  # facoltativo: solo alcune materie, per esempio python3 test.py shots micro
+    if only: subs=[s for s in subs if s.split('/')[0] in only]
     bad=0
     async with async_playwright() as p:
         b=await p.chromium.launch()
