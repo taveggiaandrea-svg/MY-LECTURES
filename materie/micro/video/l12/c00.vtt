@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.008
+Lesson twelve. What does a player believe?
+
+00:00:07.100 --> 00:00:12.545
+In lesson eleven a game was a tree or a matrix. Now we step inside the players’ heads.
+
+00:00:12.545 --> 00:00:18.623
+Take the battle of the sexes: you are player one, I am player two. If you are sure I will choose
+
+00:00:18.623 --> 00:00:22.358
+B, what do you choose? And if you are sure I will choose A?
+
+00:00:22.858 --> 00:00:27.411
+If you are sure of B, you choose B: one against zero. If you are sure of A,
+
+00:00:27.411 --> 00:00:31.540
+you choose A: two against zero. And if you are not sure of anything?
+
+00:00:32.039 --> 00:00:38.336
+It depends on how much you believe one or the other. Call q the probability you give to my choosing
+
+00:00:38.336 --> 00:00:44.442
+A. A gives you on average two q, B gives you one minus q. A is better when q is above one third;
+
+00:00:44.442 --> 00:00:49.848
+at one third you are indifferent. Your choice depends on what you believe about mine.
+

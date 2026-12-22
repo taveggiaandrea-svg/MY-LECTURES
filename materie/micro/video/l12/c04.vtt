@@ -1,0 +1,98 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.019
+The basic assumption: if a player knows that their action decides which outcome occurs,
+
+00:00:06.019 --> 00:00:11.998
+they choose the action that leads to the outcome they prefer. With uncertainty about the others,
+
+00:00:11.998 --> 00:00:15.299
+that means maximizing the subjective expected payoff.
+
+00:00:15.799 --> 00:00:20.572
+It is a weak assumption, in the sense that it accepts any coherent preference.
+
+00:00:20.572 --> 00:00:25.406
+It does not mean that players only want money. If someone cares about fairness,
+
+00:00:25.406 --> 00:00:30.485
+reputation or other people’s well-being, it is enough to put that into the payoffs.
+
+00:00:30.985 --> 00:00:35.496
+The traditional analysis also requires a shared understanding of the game.
+
+00:00:35.496 --> 00:00:41.349
+A fact is common knowledge if every player knows it, every player knows that the others know it,
+
+00:00:41.349 --> 00:00:46.226
+every player knows that every other knows that they know it, and so on, forever.
+
+00:00:46.727 --> 00:00:52.561
+The game is assumed to be common knowledge: as if, before playing, the players sat around a table
+
+00:00:52.561 --> 00:00:58.515
+with the game drawn on it. The difference between everyone knows and common knowledge seems subtle.
+
+00:00:58.515 --> 00:01:01.281
+A puzzle from the slides shows that it is not.
+
+00:01:02.867 --> 00:01:08.074
+On an island live a thousand people: a hundred have blue eyes, nine hundred brown,
+
+00:01:08.074 --> 00:01:13.536
+but nobody knows these numbers. Everyone sees everyone else’s eyes, but not their own,
+
+00:01:13.536 --> 00:01:19.506
+and talking about it is forbidden. Whoever discovers the colour of their own eyes must perform
+
+00:01:19.506 --> 00:01:25.285
+a ritual the next day at noon. Everyone is perfectly logical, and that is common knowledge.
+
+00:01:26.900 --> 00:01:32.953
+One day a blue-eyed foreigner, a highly respected guest, remarks: how strange to see another person
+
+00:01:32.953 --> 00:01:38.640
+with blue eyes around here. With a single blue-eyed person, she would understand at once that
+
+00:01:38.640 --> 00:01:41.758
+it is her, and perform the ritual on the first day.
+
+00:01:42.258 --> 00:01:47.201
+With two, each one waits. If on the first day the other does not perform the ritual,
+
+00:01:47.201 --> 00:01:52.674
+it means that she sees someone with blue eyes, and that someone is me: on the second day both
+
+00:01:52.674 --> 00:01:59.500
+perform it. With a hundred, the reasoning repeats, and on the hundredth day all of them perform the ritual together.
+
+00:02:00.000 --> 00:02:05.773
+The foreigner said nothing that anyone did not already know: everyone sees at least ninety-nine
+
+00:02:05.773 --> 00:02:11.606
+people with blue eyes. But now the fact that at least one person has blue eyes has become common
+
+00:02:11.606 --> 00:02:14.827
+knowledge, and that is what lets the induction start.
+
+00:02:16.433 --> 00:02:21.421
+The standard theory assumes sophisticated players, capable of any calculation.
+
+00:02:21.421 --> 00:02:26.216
+In reality, behavior sometimes departs from this ideal, and systematically:
+
+00:02:26.216 --> 00:02:32.290
+players may not share an understanding of the game, a cognitive bias may distort their beliefs,
+
+00:02:32.290 --> 00:02:38.108
+they may not be able to do the calculations, or not understand how rational the others are.
+
+00:02:38.608 --> 00:02:44.808
+Models are not expected to be perfect forecasts: the right question is how well they approximate
+
+00:02:44.808 --> 00:02:49.910
+reality. Where the approximation is poor, the theory can play a normative role,
+
+00:02:49.910 --> 00:02:54.366
+helping people understand the situation and choose better strategies.
+

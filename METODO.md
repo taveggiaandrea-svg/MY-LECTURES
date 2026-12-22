@@ -315,6 +315,7 @@ In cima a una lezione può stare un video che la spiega per intero, nello stesso
 - poco testo scritto: una riga di didascalia quando fissa un termine, mai il paragrafo che la voce sta già dicendo;
 - animazioni lente e senza scatti, con una pausa dopo ogni battuta;
 - ogni scena ha qualcosa sullo schermo fin dalla prima battuta: mai la voce su un riquadro vuoto;
+- una figura senza comandi non resta ferma per tutta la scena: si costruisce a pezzi mentre la voce li nomina (prima un pannello, poi l'altro; prima una curva, poi la seconda), e un anello o un riquadro giallo indica per qualche secondo l'elemento di cui si parla; una battuta che non riguarda la figura (un ripasso, l'enunciato di un problema) va in una scena di testo a sé;
 - i numeri che la voce cita sono quelli che si leggono sulla figura in quel momento: cursori e animazioni si fermano sui valori di cui si parla;
 - prima di filmare si guarda un fotogramma alla fine di ogni battuta, a grandezza piena, e alla fine uno per scena dal video montato.
 - la lingua del video è quella delle sue figure: se il video è in una lingua diversa da quella della pagina (Microeconomia: pagina in italiano, video in inglese), le figure si filmano con i loro testi tradotti, mai con le scritte nell'altra lingua.

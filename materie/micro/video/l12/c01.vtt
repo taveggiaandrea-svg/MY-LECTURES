@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:07.051
+A belief of player i is a probability distribution over the strategies of the other players.
+
+00:00:07.051 --> 00:00:10.767
+Delta S minus i is the set of all such distributions.
+
+00:00:11.267 --> 00:00:15.484
+What does it mean that player one’s belief is one third and two thirds,
+
+00:00:15.484 --> 00:00:21.008
+over A and B? Not that player one thinks the other will toss a coin. It means that player one
+
+00:00:21.008 --> 00:00:26.413
+is uncertain about what the other will do, and measures the uncertainty with probabilities.
+
+00:00:26.913 --> 00:00:32.944
+A belief can be wrong: you can be sure of A and see B arrive. It is a subjective probability,
+
+00:00:32.944 --> 00:00:39.104
+like the pi of lesson five. In the battle of the sexes, one third and two thirds is exactly the
+
+00:00:39.104 --> 00:00:42.606
+point where player one is indifferent between A and B.
+
+00:00:43.106 --> 00:00:49.493
+Strategies need not be few. In the game who says the larger number, both players announce a number
+
+00:00:49.493 --> 00:00:54.773
+between zero and one; the larger wins one, the other loses one, a tie gives zero.
+
+00:00:54.773 --> 00:01:01.095
+A belief of player one could be: the other says a number at random, uniform between zero and one.
+

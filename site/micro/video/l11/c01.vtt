@@ -1,0 +1,59 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.739
+Two firms sell the same product, and each chooses a high price, H, or a low one,
+
+00:00:05.739 --> 00:00:11.778
+L. Firm one chooses first; firm two sees its choice, then chooses. If both choose H they share
+
+00:00:11.778 --> 00:00:16.339
+the market and earn one million each. If one chooses H and the other L,
+
+00:00:16.339 --> 00:00:22.635
+the low price takes the whole market and earns two, the other zero. If both choose L, a half each.
+
+00:00:23.135 --> 00:00:28.092
+The game is drawn as a tree. At decision nodes someone chooses, and it says who;
+
+00:00:28.092 --> 00:00:33.421
+the branches are the actions; at terminal nodes the game ends, with the payoff vector,
+
+00:00:33.421 --> 00:00:35.961
+first player one’s and then player two’s.
+
+00:00:36.460 --> 00:00:41.441
+Now change one thing: the two firms choose without knowing each other’s choice.
+
+00:00:41.441 --> 00:00:46.548
+The tree is the same, but firm two does not know which of its two nodes it is at.
+
+00:00:46.548 --> 00:00:50.962
+A dashed line marks this: the two nodes form a single information set.
+
+00:00:51.462 --> 00:00:57.445
+An information set is a group of decision nodes of the same player, which they cannot tell apart
+
+00:00:57.445 --> 00:01:02.555
+when they have to choose. A player with x information sets must specify x choices,
+
+00:01:02.555 --> 00:01:06.107
+one for each, even for those that might never be reached.
+
+00:01:07.700 --> 00:01:14.087
+Rock, paper, scissors. Two players count to three and show rock, paper or scissors at the same
+
+00:01:14.087 --> 00:01:20.271
+time. Rock beats scissors, scissors beat paper, paper beats rock; the same shape is a draw.
+
+00:01:20.271 --> 00:01:23.940
+The winner gets one, the loser minus one, a draw zero.
+
+00:01:24.440 --> 00:01:30.113
+Player two chooses without knowing what player one chose: all three of their nodes are in one
+
+00:01:30.113 --> 00:01:35.481
+information set. And who sits at the root? With simultaneous choices it does not matter:
+
+00:01:35.481 --> 00:01:41.093
+the order of the nodes in the tree is not the order in time, but the order of what is known.
+

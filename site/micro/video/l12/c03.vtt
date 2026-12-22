@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.496
+With a mixed strategy and a belief, every cell of the matrix has a probability:
+
+00:00:05.496 --> 00:00:11.632
+that of my row times that of the other’s column. The expected payoff is the average of the payoffs,
+
+00:00:11.632 --> 00:00:13.739
+weighted with these probabilities.
+
+00:00:15.333 --> 00:00:21.307
+The three cases of the slides, in the battle of the sexes. In each matrix the intensity of a cell
+
+00:00:21.307 --> 00:00:24.878
+is its weight, and the pink number is player one’s payoff.
+
+00:00:25.378 --> 00:00:31.091
+Mixing half and half against a belief that is sure of A gives one. Playing A for sure against
+
+00:00:31.091 --> 00:00:36.804
+a belief of half and half also gives one. Half and half against half and half gives a quarter
+
+00:00:36.804 --> 00:00:39.998
+of two plus a quarter of one: zero point seven five.
+
+00:00:40.498 --> 00:00:47.141
+Is this expected utility, or subjective expected utility? The mixed strategy is a real lottery,
+
+00:00:47.141 --> 00:00:52.454
+with objective probabilities, but the belief about the others is subjective.
+
+00:00:52.454 --> 00:00:59.306
+That is why game theory describes a rational player as one who maximizes their subjective expected
+
+00:00:59.306 --> 00:01:01.124
+payoff, as in lesson five.
+

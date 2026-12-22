@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:02.805
+Lesson eleven. How do you write a game?
+
+00:00:07.100 --> 00:00:13.030
+The first half of the course was decision theory: one individual alone in front of a problem.
+
+00:00:13.030 --> 00:00:18.641
+The second half is game theory, which can be called the theory of interactive decisions.
+
+00:00:18.641 --> 00:00:23.040
+From here the reference text changes: it is Strategy, by Joel Watson.
+
+00:00:23.540 --> 00:00:29.580
+The decisive feature is interdependence: the consequences of what one person does depend on what
+
+00:00:29.580 --> 00:00:34.487
+the others do. Whoever is aware of this tries to anticipate the others’ moves.
+
+00:00:34.487 --> 00:00:37.129
+That is the essence of strategic thinking.
+
+00:00:38.733 --> 00:00:43.687
+To describe a game you always need five things: who plays; what each player can do;
+
+00:00:43.687 --> 00:00:45.418
+what they know when they act;
+
+00:00:45.918 --> 00:00:50.974
+how actions lead to outcomes; and what each player prefers among the outcomes.
+
+00:00:50.974 --> 00:00:56.612
+Non-cooperative games are written in two forms: the extensive form and the normal form.
+
