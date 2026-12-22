@@ -34,12 +34,12 @@ const BOS=[[[2,1],[0,0]],[[0,0],[1,2]]];
 /* L'isola degli occhi azzurri: induzione su 1, 2, 3 */
 (function(){
   const root=$('#eyes12'),W=560,cw=176,rh=58,y0=46;let s='';
-  [1,2,3].forEach((k,c)=>{const x=10+c*cw;s+=tx(x+cw/2,20,k+(k===1?' persona':' persone')+' con occhi azzurri',{s:13,f:'#fff'});
+  [1,2,3].forEach((k,c)=>{const x=10+c*cw;s+='<g class="eyc">'+tx(x+cw/2,20,k+(k===1?' persona':' persone')+' con occhi azzurri',{s:13,f:'#fff'});
     for(let d=1;d<=3;d++){const y=y0+(d-1)*rh,hit=d===k,after=d>k;
       s+='<rect x="'+(x+6)+'" y="'+y+'" width="'+(cw-12)+'" height="'+(rh-10)+'" rx="5" fill="'+(hit?'rgba(88,196,221,.18)':'none')+'" stroke="'+(hit?BLUE:'#333')+'"/>';
       for(let j=0;j<k;j++){const cx=x+cw/2-(k-1)*16+j*32;s+='<circle cx="'+cx+'" cy="'+(y+18)+'" r="10" fill="'+(after?'#333':BLUE)+'" stroke="'+(hit?'#fff':'none')+'" stroke-width="2"/>'}
       s+=tx(x+cw/2,y+42,after?'-':hit?(k===1?'compie il rito':'compiono il rito'):'nessun rito',{s:12,f:hit?BLUE:GRAY});
-    }});
+    }s+='</g>'});
   s+=tx(W/2,y0+3*rh+8,'riga 1: primo giorno dopo l\'annuncio · riga 2: secondo giorno · riga 3: terzo giorno',{s:12,f:GRAY});
   root.append(legend([[BLUE,'persona con gli occhi azzurri','dot'],[BLUE,'giorno del rito','box']]));
   svgBox(root,W,y0+3*rh+16,s,'Con k persone dagli occhi azzurri, tutte compiono il rito il giorno k dopo l\'annuncio','34rem');

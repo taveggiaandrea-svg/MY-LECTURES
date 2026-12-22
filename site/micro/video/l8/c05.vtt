@@ -1,0 +1,53 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.648
+The first problem asks: with this wealth, what is the highest utility I can reach?
+
+00:00:05.648 --> 00:00:11.188
+The question can be turned around: to reach this utility, what is the least wealth I need?
+
+00:00:11.688 --> 00:00:17.848
+Given prices and a level of utility u bar, the expenditure minimization problem looks for the
+
+00:00:17.848 --> 00:00:23.080
+cheapest bundle that gives at least u bar. Objective and constraint swap roles.
+
+00:00:23.580 --> 00:00:28.651
+Take the previous example and reverse it: minimize two x one plus x two,
+
+00:00:28.651 --> 00:00:31.186
+with x one times x two at least two.
+
+00:00:32.800 --> 00:00:39.112
+In the first picture the budget line is fixed, with wealth four, and we look for the highest indifference
+
+00:00:39.112 --> 00:00:44.882
+curve that touches it. In the second the curve is fixed, utility two, and we look for the lowest
+
+00:00:44.882 --> 00:00:49.030
+expenditure line that touches it. The point is the same: one and two.
+
+00:00:49.530 --> 00:00:56.125
+This is duality. If a bundle solves the utility problem with wealth w, it solves the expenditure
+
+00:00:56.125 --> 00:01:01.965
+problem with its own utility as the target, and the minimal expenditure is exactly w.
+
+00:01:01.965 --> 00:01:03.614
+And the other way round.
+
+00:01:04.114 --> 00:01:10.751
+From the expenditure problem also come two objects. The set of optimal bundles is the Hicksian,
+
+00:01:10.751 --> 00:01:16.549
+or compensated, demand, h. The value of the minimum is the expenditure function, e.
+
+00:01:18.133 --> 00:01:24.135
+The two problems give parallel objects. On one side, the demand and the indirect utility.
+
+00:01:24.635 --> 00:01:30.820
+On the other, the compensated demand and the expenditure function. Doubling all prices does not
+
+00:01:30.820 --> 00:01:37.915
+change which bundle is cheapest, but it doubles the bill: that is why h has degree zero and e has degree one.
+

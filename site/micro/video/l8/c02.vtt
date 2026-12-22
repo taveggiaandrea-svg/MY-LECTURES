@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:07.023
+The rule that assigns to every price and wealth the set of optimal bundles is the Walrasian demand.
+
+00:00:07.023 --> 00:00:12.862
+Homogeneity and Walras’ law, which were assumptions in lesson seven, are now consequences:
+
+00:00:12.862 --> 00:00:14.808
+they follow from monotonicity.
+
+00:00:15.308 --> 00:00:20.370
+The example to know by heart is the Cobb-Douglas utility, x one to the alpha,
+
+00:00:20.370 --> 00:00:26.746
+times x two to the one minus alpha. The consumer spends a fixed share alpha of the wealth on good
+
+00:00:26.746 --> 00:00:28.718
+one, and the rest on good two.
+
+00:00:29.218 --> 00:00:35.510
+Spending shares do not depend on prices. With alpha equal to one half it is the rule half on each
+
+00:00:35.510 --> 00:00:41.737
+good from lesson seven; and x one times x two gives the same bundle, because it is an increasing
+
+00:00:41.737 --> 00:00:43.943
+transformation of the square root.
+

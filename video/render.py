@@ -35,7 +35,8 @@ MICRO_HTML = [('>Nessuna violazione<', '>No violation<'), ('>Almeno una<', '>At 
               ('>Verde<', '>Green<'), ('>Giallo<', '>Yellow<'), ('>Nero<', '>Black<')]
 
 CORE_EN = [('font-size="14" text-anchor="middle">quantità del bene 1</text>', 'font-size="14" text-anchor="middle">quantity of good 1</text>'),
-           (')">quantità del bene 2</text>', ')">quantity of good 2</text>'), ("lx||'bene 1'", "lx||'good 1'"), ("ly||'bene 2'", "ly||'good 2'")]
+           (')">quantità del bene 2</text>', ')">quantity of good 2</text>'), ("lx||'bene 1'", "lx||'good 1'"), ("ly||'bene 2'", "ly||'good 2'"),
+           ("const f=a=>String(a).replace('.',',').replace('-','−');", "const f=a=>String(a).replace('-','−');")]  # payoff dei giochi col punto decimale
 
 MICRO_LESSONS = list(range(1, 13))  # lezioni con le figure tradotte in video/micro/tr.txt
 

@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.478
+The second output of the problem is the value of the maximum. The indirect utility function is
+
+00:00:06.478 --> 00:00:13.919
+the utility reached at the optimum. It is called indirect because it depends on bundles only through prices and wealth.
+
+00:00:14.419 --> 00:00:20.809
+For the Cobb-Douglas, substitute the demand into the utility: wealth is upstairs, prices downstairs.
+
+00:00:21.309 --> 00:00:27.542
+In general, it is homogeneous of degree zero, strictly increasing in wealth and non-increasing
+
+00:00:27.542 --> 00:00:33.841
+in prices: more wealth, or a lower price, enlarges the budget set, and the maximum cannot fall.
+
+00:00:34.341 --> 00:00:40.995
+One difference to remember. Demand does not depend on which utility we use to represent the preference.
+
+00:00:40.995 --> 00:00:45.130
+Indirect utility does: with f of u instead of u, you get f of v.
+

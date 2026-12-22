@@ -1,0 +1,80 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:07.075
+For differentiable utilities there is a more direct way. Call u one and u two the marginal utilities:
+
+00:00:07.075 --> 00:00:13.871
+how much utility goes up for a little more of each good. The marginal rate of substitution is their ratio.
+
+00:00:14.371 --> 00:00:19.381
+It says how many units of good two one unit of good one is worth to the consumer.
+
+00:00:19.881 --> 00:00:26.809
+It is also minus the slope of the indifference curve through x: along the curve utility does not
+
+00:00:26.809 --> 00:00:30.561
+change, so u one d x one plus u two d x two is zero.
+
+00:00:32.167 --> 00:00:38.623
+The market has its own rate of exchange, p one over p two, here two. The white line through z
+
+00:00:38.623 --> 00:00:42.094
+has slope minus the marginal rate of substitution.
+
+00:00:42.594 --> 00:00:47.867
+At z, two and sixteen, one unit of good one is worth eight units of good two to you,
+
+00:00:47.867 --> 00:00:51.823
+and on the market it costs only two: it pays to buy more of it.
+
+00:00:52.323 --> 00:00:58.471
+Move z towards more good one. The two lines turn towards each other, and at five and ten they
+
+00:00:58.471 --> 00:01:02.108
+coincide: no trade pays any more. That is the solution.
+
+00:01:03.700 --> 00:01:09.536
+Where the marginal rate of substitution is below the price ratio, good one is worth less to you
+
+00:01:09.536 --> 00:01:15.557
+than it costs: give some up. Where it is above, the opposite. If the solution contains both goods,
+
+00:01:15.557 --> 00:01:17.031
+the two rates are equal.
+
+00:01:17.531 --> 00:01:23.398
+On an axis only an inequality survives. With no good one, the rate is at most the price ratio:
+
+00:01:23.398 --> 00:01:28.204
+you might like to give up more good one, but you have none. With no good two,
+
+00:01:28.204 --> 00:01:30.139
+it is at least the price ratio.
+
+00:01:30.638 --> 00:01:36.468
+For the Cobb-Douglas, setting the marginal rate of substitution equal to the price ratio gives
+
+00:01:36.468 --> 00:01:41.367
+back the demand formulas, without any derivative of the utility along the line.
+
+00:01:42.967 --> 00:01:48.724
+An example where the inequalities matter: utility x one plus the square root of x two,
+
+00:01:48.724 --> 00:01:54.950
+wealth six, and the price of good two equal to one. Here the marginal rate of substitution is
+
+00:01:54.950 --> 00:01:57.294
+two times the square root of x two.
+
+00:01:57.794 --> 00:02:03.537
+As long as good one is not too expensive, the solution is interior. Raise its price:
+
+00:02:03.537 --> 00:02:06.682
+the solution slides towards the vertical axis.
+
+00:02:07.181 --> 00:02:13.122
+Beyond two times the square root of six, about four point nine, the consumer spends everything
+
+00:02:13.122 --> 00:02:16.852
+on good two, and at the corner only the inequality is left.
+

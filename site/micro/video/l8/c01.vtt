@@ -1,0 +1,59 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.409
+Given positive prices and a wealth, the utility maximization problem asks for the bundle with
+
+00:00:06.409 --> 00:00:10.531
+the highest utility among those that cost no more than the wealth.
+
+00:00:11.031 --> 00:00:18.030
+An example to do by hand: maximize x one times x two, with two x one plus x two at most four.
+
+00:00:18.030 --> 00:00:21.492
+The solution is one and two, with utility two.
+
+00:00:21.991 --> 00:00:27.466
+So the problem has two outputs: the optimal bundle and the maximal value of utility.
+
+00:00:27.466 --> 00:00:29.291
+We study them one at a time.
+
+00:00:30.900 --> 00:00:36.515
+Is there always a solution? Yes, if prices are positive and utility is continuous:
+
+00:00:36.515 --> 00:00:43.295
+the budget set is closed and bounded, and a continuous function always has a maximum on such a set.
+
+00:00:43.795 --> 00:00:48.927
+The properties of lesson six say two more things. If the preference is strictly convex,
+
+00:00:48.927 --> 00:00:54.471
+there is at most one solution: with two different ones, their midpoint would be affordable and
+
+00:00:54.471 --> 00:00:56.005
+strictly better than both.
+
+00:00:56.505 --> 00:01:00.806
+And if the preference is monotone, every solution lies on the budget line.
+
+00:01:02.400 --> 00:01:08.489
+Wealth is twelve, with prices one and two. With complements, the minimum of the two quantities,
+
+00:01:08.489 --> 00:01:13.553
+the solution always has equal amounts: wealth divided by the sum of the prices,
+
+00:01:13.553 --> 00:01:18.937
+four and four. It is unique, even though this preference is convex but not strictly:
+
+00:01:18.937 --> 00:01:22.590
+strict convexity is enough for uniqueness, not necessary.
+
+00:01:23.090 --> 00:01:28.069
+With linear utility, the goods are substitutes: only the total quantity matters,
+
+00:01:28.069 --> 00:01:32.736
+and the consumer buys only the cheaper good. Here twelve units of good one.
+
+00:01:33.236 --> 00:01:40.185
+And with x one times x two, half of the wealth goes to each good: six units of good one and three of good two.
+
