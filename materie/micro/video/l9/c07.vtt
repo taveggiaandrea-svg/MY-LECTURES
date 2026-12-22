@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.770
+Change the rule. Players, caves and preferences stay the same, but now they are a clan:
+
+00:00:06.770 --> 00:00:13.578
+an allocation is replaced only if everyone agrees, that is, nobody loses and at least one gains.
+
+00:00:13.578 --> 00:00:15.776
+We start again from D, A, C, B.
+
+00:00:17.367 --> 00:00:22.202
+First round: only swaps between two players. There are six possible swaps,
+
+00:00:22.202 --> 00:00:26.841
+and in each of them at least one of the two loses. No swap is accepted.
+
+00:00:28.433 --> 00:00:33.053
+Second round: proposals involving three or four players are allowed too.
+
+00:00:33.053 --> 00:00:37.864
+Here is a rotation of three: one moves into three’s cave, three into two’s,
+
+00:00:37.864 --> 00:00:44.344
+and two into one’s. Player four does not move, and whoever does not move does not block the proposal.
+
+00:00:44.844 --> 00:00:49.623
+Three players gain and nobody loses. The result is C, D, A, B. From there,
+
+00:00:49.623 --> 00:00:54.530
+nothing more can be done: three and four already have their favourite caves,
+
+00:00:54.530 --> 00:00:57.952
+and swapping C and D would make player one worse off.
+

@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.962
+At each turn a moderator decides who moves, without looking at strength.
+
+00:00:04.962 --> 00:00:10.657
+The player whose turn it is checks the caves they can take, the empty ones and those of weaker
+
+00:00:10.657 --> 00:00:15.383
+players: if one is better than their own they move there, otherwise they pass.
+
+00:00:15.383 --> 00:00:18.291
+Whoever is evicted waits outside for their turn.
+
+00:00:18.791 --> 00:00:23.767
+Strength decides from whom you can take a cave, not when it is your turn.
+
+00:00:23.767 --> 00:00:28.743
+No trades, no payments. Half of the groups in class started from D, A, C,
+
+00:00:28.743 --> 00:00:30.652
+B, and half from A, B, D, C.
+
+00:00:31.152 --> 00:00:36.007
+The two games stop at the same point, B, D, A, C, and for the same reason:
+
+00:00:36.007 --> 00:00:41.058
+nobody can take a cave they prefer to their own. But two games prove nothing.
+
+00:00:41.058 --> 00:00:44.535
+To know whether this always happens, we need a model.
+

@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.707
+Fix the price of good two at one, and call excess demand for good one how much more of it is asked
+
+00:00:06.707 --> 00:00:12.564
+for than there is. If each demand is continuous, if at a very low price everyone asks for more
+
+00:00:12.564 --> 00:00:17.362
+than they own, and at a very high price for less, then an equilibrium exists.
+
+00:00:17.862 --> 00:00:22.718
+The idea is the intermediate value theorem: excess demand is continuous,
+
+00:00:22.718 --> 00:00:27.709
+positive at low prices and negative at high ones, so somewhere it is zero.
+
+00:00:27.709 --> 00:00:32.296
+At that price the market for good one clears, and so does the other.
+
+00:00:32.797 --> 00:00:38.828
+On the island, Ann’s excess demand for apples is always minus two, Bob’s is two over r.
+
+00:00:38.828 --> 00:00:45.482
+Their sum, two over r minus two, crosses zero at r equal to one. The island does not satisfy the
+
+00:00:45.482 --> 00:00:51.720
+assumptions, since Ann never asks for more apples than she has, yet an equilibrium exists:
+
+00:00:51.720 --> 00:00:54.909
+the assumptions are sufficient, not necessary.
+

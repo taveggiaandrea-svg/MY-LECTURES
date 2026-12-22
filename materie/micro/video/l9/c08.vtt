@@ -1,0 +1,50 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.903
+The clan game suggests a second criterion of stability: an allocation holds if there is no other
+
+00:00:06.903 --> 00:00:09.923
+allocation that everyone would accept instead.
+
+00:00:10.423 --> 00:00:15.528
+Allocation b dominates allocation a if everyone finds b at least as good as a,
+
+00:00:15.528 --> 00:00:17.950
+and at least one strictly prefers it.
+
+00:00:18.450 --> 00:00:25.125
+An allocation is Pareto stable if no allocation dominates it. Power does not appear in the definition:
+
+00:00:25.125 --> 00:00:28.463
+it is a source of instability different from force.
+
+00:00:28.963 --> 00:00:34.439
+Pareto optimal, Pareto efficient and Pareto stable are three names for the same thing.
+
+00:00:36.033 --> 00:00:41.418
+For each individual, the position in their own ranking of the house received in a,
+
+00:00:41.418 --> 00:00:47.131
+the empty circle, and in b, the full one. Three arrows up and none down: b dominates a.
+
+00:00:47.631 --> 00:00:52.557
+There is a hidden assumption: that a Pareto improvement, when there is one,
+
+00:00:52.557 --> 00:00:58.665
+gets made. It is not obvious. If two allocations both dominate a, and the group quarrels over
+
+00:00:58.665 --> 00:01:03.196
+which one to pick, the negotiation can stall and everyone stays in a.
+
+00:01:03.696 --> 00:01:09.116
+For every society and every order of the individuals, the allocation of a serial dictatorship
+
+00:01:09.116 --> 00:01:14.593
+is Pareto stable. The first individual in the order who gets a different house in a dominating
+
+00:01:14.593 --> 00:01:19.139
+allocation would get a better one; but it was still free when their turn came,
+
+00:01:19.139 --> 00:01:21.819
+and the procedure would have given it to them.
+

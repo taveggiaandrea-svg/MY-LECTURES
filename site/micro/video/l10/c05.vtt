@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.094
+Every competitive equilibrium allocation of an exchange economy is Pareto stable.
+
+00:00:06.094 --> 00:00:09.960
+It is the first fundamental theorem of welfare economics.
+
+00:00:10.460 --> 00:00:16.444
+The invisible hand, the image Adam Smith used for a market that coordinates private interests,
+
+00:00:16.444 --> 00:00:23.828
+is efficient in the sense of lesson nine: no reallocation makes someone better off without making someone worse off.
+
+00:00:24.328 --> 00:00:30.370
+Why? If an allocation y dominated the equilibrium, each bundle in y would cost at least as much
+
+00:00:30.370 --> 00:00:36.094
+as the endowment, and the improved one strictly more, otherwise it would have been chosen.
+
+00:00:36.094 --> 00:00:43.472
+Adding up, y would be worth more than everything there is. But y distributes exactly what there is: a contradiction.
+
+00:00:43.972 --> 00:00:49.059
+The theorem rests on one assumption: everyone cares only about their own bundle.
+
+00:00:49.059 --> 00:00:55.608
+With an externality, when someone’s consumption touches someone else’s well-being, the result can fail.
+

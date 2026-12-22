@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.380
+To find it, there is no need to play. Can player one end up anywhere but B?
+
+00:00:05.380 --> 00:00:10.033
+No: it is their favourite, and they can take it from anyone. With B gone,
+
+00:00:10.033 --> 00:00:14.049
+player two takes the best of the remaining caves, D. And so on.
+
+00:00:14.549 --> 00:00:19.975
+This procedure is called serial dictatorship. Fix an order of the individuals.
+
+00:00:19.975 --> 00:00:26.723
+The first gets the house they like best. Each one after gets the house they like best among those
+
+00:00:26.723 --> 00:00:29.854
+not yet taken. Here the result is B, D, A, C.
+
+00:00:30.354 --> 00:00:35.828
+In every jungle, the serial dictatorship in the order of strength gives an equilibrium.
+
+00:00:35.828 --> 00:00:40.986
+Each individual’s house is the best among those not taken by stronger individuals,
+
+00:00:40.986 --> 00:00:47.907
+and the houses of the weaker ones are all among them: nobody prefers a weaker individual’s house to their own.
+

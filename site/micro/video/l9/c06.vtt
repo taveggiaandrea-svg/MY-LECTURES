@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.701
+Could there be a second equilibrium? With strict preferences, no. Suppose a and b are two different
+
+00:00:06.701 --> 00:00:12.370
+equilibria, and let i star be the strongest individual who gets different houses in the two.
+
+00:00:12.870 --> 00:00:19.514
+Everyone stronger than i star has the same house in a and in b. So the house i star gets in a
+
+00:00:19.514 --> 00:00:26.515
+goes, in b, to someone weaker, j; and the house i star gets in b goes, in a, to someone weaker, k.
+
+00:00:27.015 --> 00:00:31.690
+Since a is an equilibrium, i star prefers their house in a to k’s house,
+
+00:00:31.690 --> 00:00:37.988
+which is their house in b. Since b is an equilibrium, they prefer their house in b to their house
+
+00:00:37.988 --> 00:00:41.105
+in a. The two conclusions contradict each other.
+
+00:00:42.700 --> 00:00:47.392
+Two warnings. Equilibrium is a static concept: it says where things stop,
+
+00:00:47.392 --> 00:00:52.920
+not how they get there. That the game in turns always converges to it, from any start,
+
+00:00:52.920 --> 00:00:54.720
+has to be proved separately.
+
+00:00:55.220 --> 00:01:00.003
+And strict preferences are essential. With two individuals and two houses,
+
+00:01:00.003 --> 00:01:05.045
+if player one is indifferent between A and B, both allocations are equilibria:
+
+00:01:05.045 --> 00:01:09.764
+one does not strictly prefer the other’s house, and two has nobody below.
+
