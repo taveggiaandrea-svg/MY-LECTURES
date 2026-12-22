@@ -1,0 +1,2745 @@
+# Dizionario inglese dei testi delle figure di Algoritmi (materie/alg/js/lN.js, shared.js).
+# Serve solo ai video: render.py lo applica quando costruisce la copia della pagina da filmare (video/.work/site/alg-video/).
+# Ogni blocco ha il letterale italiano com'è nel sorgente e, sotto, quello inglese. Se un testo italiano cambia, la voce va aggiornata.
+#re (\d)\{,\}(\d)	\1.\2
+#re (?<![\d.,])(\d{1,3})\.(\d{3})\.(\d{3})(?!\d)	\1,\2,\3
+#re (?<![\d.,])(\d{1,3})\.(\d{3})(?!\d)	\1,\2
+
+'Pausa'
+'Pause'
+
+'Rigioca'
+'Play again'
+
+'Giusto'
+'Right'
+
+'Giro finito: '
+'Round over: '
+
+'la tua scommessa: sguardi del primo metodo'
+'your bet: looks of the first method'
+
+'Falli partire'
+'Let them run'
+
+'Ricomincia'
+'Start again'
+
+'rilegge tutta la lista per ogni numero'
+'rereads the whole list for every number'
+
+' sguardi'
+' looks'
+
+'una lettura sola, con il foglio'
+'one reading only, with the sheet'
+
+'finito'
+'done'
+
+'Il bordo arancione segna il numero di cui si sta facendo il conto.'
+'The orange border marks the number being counted.'
+
+'Il primo ha guardato '
+'The first looked at '
+
+' caselle, il secondo '
+' boxes, the second at '
+
+'Scommessa vinta'
+'You won the bet'
+
+': 12 riletture di 12 caselle.'
+': 12 readings of 12 boxes.'
+
+'Avevi scommesso '
+'You had bet '
+
+': rifletti su quante caselle legge per <em>ogni</em> numero, e riprova.'
+': think about how many boxes it reads for <em>each</em> number, and try again.'
+
+'I due metodi vanno alla stessa velocità: uno sguardo per scatto.'
+'The two methods run at the same speed: one look per tick.'
+
+'Il secondo ha finito dopo 12 sguardi. Il primo è al numero '
+'The second finished after 12 looks. The first is at number '
+
+' di 12.'
+' of 12.'
+
+' milionesimi di secondo'
+' millionths of a second'
+
+' millesimi di secondo'
+' thousandths of a second'
+
+' secondi'
+' seconds'
+
+' minuti'
+' minutes'
+
+' ore'
+' hours'
+
+' giorni'
+' days'
+
+'lunghezza della lista'
+'length of the list'
+
+'1 mln'
+'1 M'
+
+'10 mln'
+'10 M'
+
+'1 ora'
+'1 hour'
+
+'1 giorno'
+'1 day'
+
+'Lista di '
+'A list of '
+
+' numeri: '
+' numbers: '
+
+' con il primo metodo, '
+' with the first method, '
+
+' con il secondo.'
+' with the second.'
+
+'<br>Il primo è '
+'<br>The first is '
+
+' volte più lento.'
+' times slower.'
+
+'Un sito vuole sapere quanti visitatori diversi ha avuto, ma non può conservare l\'elenco di miliardi di indirizzi.'
+'A website wants to know how many different visitors it had, but it cannot store a list of billions of addresses.'
+
+'I dati passano una volta sola. È il tema delle lezioni 11 e 12.'
+'The data go by only once. It is the topic of lessons 11 and 12.'
+
+'Devi decidere se noleggiare gli sci o comprarli, senza sapere quante volte andrai in montagna.'
+'You must decide whether to rent skis or buy them, without knowing how many times you will go to the mountains.'
+
+'Si decide adesso, il futuro arriva dopo. Lezione 15.'
+'You decide now, the future comes later. Lesson 15.'
+
+'Un corriere cerca il giro più corto fra 40 città provando tutti gli ordini possibili.'
+'A courier looks for the shortest tour of 40 cities by trying every possible order.'
+
+'I giri possibili sono un numero di 47 cifre. Lezione 10.'
+'The number of possible tours has 47 digits. Lesson 10.'
+
+'Un ospedale pubblica la percentuale di malati, ma nessuno deve poter risalire al singolo paziente.'
+'A hospital publishes the percentage of sick people, but nobody must be able to trace a single patient.'
+
+'Il dato c\'è, ma va protetto: è la <em>differential privacy</em>.'
+'The data exist, but they must be protected: this is <em>differential privacy</em>.'
+
+'Assegni un taxi a ogni cliente che chiama, prima di sapere da dove chiamerà il prossimo.'
+'You assign a taxi to every customer who calls, before knowing where the next call will come from.'
+
+'Ogni scelta è definitiva e presa al buio. Lezione 15.'
+'Every choice is final, and made in the dark. Lesson 15.'
+
+'Un sensore riceve mille misure al secondo e ha spazio per tenerne cento.'
+'A sensor receives a thousand measurements per second and has room for one hundred.'
+
+'Il tempo c\'è, manca il posto dove scrivere.'
+'There is time, but no place to write.'
+
+'il tempo'
+'time'
+
+'la memoria'
+'memory'
+
+'il futuro'
+'the future'
+
+'la riservatezza'
+'privacy'
+
+'Che cosa manca?'
+'What is missing?'
+
+'Togli tutti i ponti'
+'Remove all bridges'
+
+'Spesa: '
+'Cost: '
+
+'Il minimo possibile'
+'The least possible'
+
+', con '
+', with '
+
+' ponti.'
+' bridges.'
+
+'Tutte collegate'
+'All connected'
+
+', ma hai '
+', but you have '
+
+' ponti e ne bastano 7: togline uno che sta su un giro chiuso.'
+' bridges and 7 are enough: remove one that lies on a closed loop.'
+
+', ma si può spendere meno: scambia un ponte lungo con uno corto.'
+', but you can spend less: swap a long bridge for a short one.'
+
+'Ora tocca l\'isola da unire a '
+'Now tap the island to connect to '
+
+'Gruppi ancora separati: '
+'Groups still apart: '
+
+'. Stesso colore, stesso gruppo.'
+'. Same color, same group.'
+
+'riva nord'
+'north bank'
+
+'isola'
+'island'
+
+'riva sud'
+'south bank'
+
+'isola est'
+'east island'
+
+'Torna indietro'
+'Go back'
+
+'Tocca la terra da cui parti.'
+'Tap the land you start from.'
+
+'Ponti attraversati: '
+'Bridges crossed: '
+
+' su 7. '
+' out of 7. '
+
+'Sei ponti.'
+'Six bridges.'
+
+' Il settimo resta sempre fuori: nella lezione 2 scopri perché.'
+' The seventh always stays out: in lesson 2 you will see why.'
+
+'Bloccato'
+'Stuck'
+
+': da '
+': from the '
+
+' non partono altri ponti nuovi.'
+' there are no new bridges left.'
+
+'Sei su: '
+'You are on: '
+
+'Un passo indietro'
+'One step back'
+
+'Da quale angolo parti?'
+'Which corner do you start from?'
+
+'Casetta finita'
+'House finished'
+
+', partendo da '
+', starting at '
+
+' e arrivando in '
+' and ending at '
+
+'. E se la voltassi, da '
+'. And turned around, from '
+
+' a '
+' to '
+
+'Linee tracciate: '
+'Lines drawn: '
+
+' su 8. '
+' out of 8. '
+
+'Sei in '
+'You are at '
+
+'Bloccato in '
+'Stuck at '
+
+': da qui le linee sono finite.'
+': there are no lines left from here.'
+
+'Incroci: '
+'Crossings: '
+
+'Districato'
+'Untangled'
+
+': il grafo è lo stesso di prima.'
+': it is the same graph as before.'
+
+'. Ma un vertice copre un altro vertice o un arco: spostalo.'
+'. But a vertex covers another vertex or an edge: move it.'
+
+'Tocca un vertice per partire.'
+'Tap a vertex to start.'
+
+'Lunghezza '
+'Length '
+
+', con almeno un arco ripetuto (in rosso)'
+', with at least one repeated edge (in red)'
+
+'Tutti fermi'
+'Everybody still'
+
+'Gradi: '
+'Degrees: '
+
+'Vertici di grado dispari: '
+'Vertices of odd degree: '
+
+'Prova pure ad averne uno solo, o tre.'
+'Try to have only one, or three.'
+
+'Nessun grado dispari.'
+'No odd degree.'
+
+'Quante persone a tavola'
+'How many people at the table'
+
+'cinque'
+'five'
+
+'sei'
+'six'
+
+'Terzetti da eliminare: '
+'Triples to remove: '
+
+'. Per esempio '
+'. For example '
+
+', che '
+', who '
+
+'si conoscono tutti (clique).'
+'all know each other (clique).'
+
+'non si conoscono affatto (independent set).'
+'do not know each other at all (independent set).'
+
+' Con sei persone ne resta sempre qualcuno.'
+' With six people some triple always remains.'
+
+'Nessun terzetto.'
+'No triple.'
+
+' Le conoscenze formano un ciclo di cinque persone, e così anche le non conoscenze.'
+' The acquaintances form a cycle of five people, and so do the non-acquaintances.'
+
+'Demolisci i ponti nuovi'
+'Tear down the new bridges'
+
+'Ora tocca l\'altra estremità. '
+'Now tap the other end. '
+
+'Gradi dispari: '
+'Odd degrees: '
+
+'. Ponti nuovi: '
+'. New bridges: '
+
+'Tutti pari'
+'All even'
+
+': il giro esiste'
+': the closed walk exists'
+
+', e con meno di due ponti non si poteva.'
+', and with fewer than two bridges it was impossible.'
+
+', ma bastavano due ponti.'
+', but two bridges were enough.'
+
+'Con due dispari si può fare la passeggiata, ma si parte da uno e si arriva nell\'altro.'
+'With two odd degrees the walk exists, but it starts at one and ends at the other.'
+
+'Ogni ponte cambia la parità di due terre.'
+'Each bridge changes the parity of two lands.'
+
+'Tutti i gradi sono pari: 2 o 4. Dieci archi in tutto.'
+'All degrees are even: 2 or 4. Ten edges in total.'
+
+'Partendo da A e camminando si chiude un primo ciclo: A B C D.'
+'Starting from A and walking, a first cycle closes: A B C D.'
+
+'Tolti quegli archi i gradi sono ancora pari. Da C si chiude un secondo ciclo: C E F.'
+'Without those edges the degrees are still even. From C a second cycle closes: C E F.'
+
+'Restano tre archi, e formano il terzo: B G E.'
+'Three edges remain, and they form the third: B G E.'
+
+'Ora si cuce. Si comincia dal primo ciclo: '
+'Now we stitch. We begin with the first cycle: '
+
+'Arrivati in C, prima di proseguire si fa tutto il ciclo azzurro: '
+'On reaching C, before going on we do the whole blue cycle: '
+
+'In B si inserisce il ciclo verde: '
+'At B we insert the green cycle: '
+
+'Dieci archi, un giro solo.'
+'Ten edges, a single tour.'
+
+'amici in media'
+'average friends'
+
+'Archi: '
+'Edges: '
+
+'. Gruppo più grande: '
+'. Largest group: '
+
+' studente'
+' student'
+
+' studenti'
+' students'
+
+' su 60. Senza amici: '
+' out of 60. Without friends: '
+
+'Tutti collegati.'
+'All connected.'
+
+'Costruisci 500 grafi'
+'Build 500 graphs'
+
+'probabilità p'
+'probability p'
+
+'numero di archi'
+'number of edges'
+
+'In media '
+'On average '
+
+' archi.'
+' edges.'
+
+'<br>Nei 500 grafi: media '
+'<br>In the 500 graphs: mean '
+
+', dal minimo '
+', from a minimum of '
+
+' al massimo '
+' to a maximum of '
+
+' Premi il pulsante per vedere quanti ne escono davvero.'
+' Press the button to see how many really come out.'
+
+' passaparola.'
+' rounds.'
+
+'dopo '
+'after '
+
+'subito'
+'at once'
+
+'Dopo '
+'After '
+
+' passaparola lo sanno in '
+' rounds it is known by '
+
+' su 40.'
+' out of 40.'
+
+' Da qui ne servono '
+' From here it takes '
+
+'. Il diametro della classe è '
+'. The diameter of the class is '
+
+': è il caso peggiore fra tutti i punti di partenza.'
+': the worst case over all starting points.'
+
+'gruppo più grande'
+'largest group'
+
+'secondo gruppo'
+'second group'
+
+'isolati'
+'isolated'
+
+'amici in media, c'
+'average friends, c'
+
+'numero medio di amici, c'
+'average number of friends, c'
+
+'c = ln 2000 ≈ 7,6'
+'c = ln 2000 ≈ 7.6'
+
+'Gruppo più grande: '
+'Largest group: '
+
+' vertici. Secondo: '
+' vertices. Second: '
+
+'. Isolati: '
+'. Isolated: '
+
+'Connesso'
+'Connected'
+
+': i gruppi sono diventati uno.'
+': the groups have become one.'
+
+'Gruppi in tutto: '
+'Groups in total: '
+
+', cioè il gigante e degli isolati, nient\'altro.'
+', that is, the giant and some isolated vertices, nothing else.'
+
+'Primo riquadro: '
+'First panel: '
+
+'.<br>Secondo, con la potenza 50: '
+'.<br>Second, with the power 50: '
+
+' contro '
+' against '
+
+'. Per x piccolo l\'errore è minimo, e sempre dalla parte sicura.'
+'. For small x the error is tiny, and always on the safe side.'
+
+'limite dal calcolo'
+'limit from the formula'
+
+'grafi con isolati'
+'graphs with isolated'
+
+'p = (ln 100 + '
+'p = (ln 100 + '
+
+', circa '
+', about '
+
+' amici a testa.<br>Garanzia di non avere isolati: almeno '
+' friends each.<br>Guarantee of no isolated vertices: at least '
+
+' Con c = 0 il calcolo non promette nulla.'
+' With c = 0 the formula promises nothing.'
+
+'p in multipli di ln n / n'
+'p in multiples of ln n / n'
+
+'grandezza k del gruppo tagliato fuori'
+'size k of the group that is cut off'
+
+'1, cioè il 100%'
+'1, that is, 100%'
+
+'. Totale: '
+'. Total: '
+
+'più del 100%'
+'more than 100%'
+
+', quindi il calcolo non dice niente.'
+', so the calculation says nothing.'
+
+'Sotto l\'1%.'
+'Below 1%.'
+
+' I vertici soli pesano per '
+' Single vertices account for '
+
+' del totale.'
+' of the total.'
+
+'Svuota il gruppo'
+'Empty the group'
+
+'Tocca qualche vertice.'
+'Tap a few vertices.'
+
+'Troppi'
+'Too many'
+
+': il gruppo può avere al massimo 5 vertici, la metà.'
+': the group can have at most 5 vertices, half of them.'
+
+'Nel gruppo '
+'In the group '
+
+', vicini esterni '
+', outside neighbors '
+
+': rapporto '
+': ratio '
+
+'Non si può fare peggio di così'
+'You cannot do worse than this'
+
+': cinque persone con una sola via d\'uscita.'
+': five people with a single way out.'
+
+'cammino'
+'path'
+
+'ciclo'
+'cycle'
+
+'cubo'
+'cube'
+
+'tutti uniti'
+'all joined'
+
+'Rete'
+'Network'
+
+'Tocca i vertici per comporre il gruppo.'
+'Tap the vertices to build the group.'
+
+': al massimo quattro.'
+': at most four.'
+
+'Vicini esterni '
+'Outside neighbors '
+
+' su '
+' out of '
+
+' membri: '
+' members: '
+
+'È il minimo per questa rete.'
+'It is the minimum for this network.'
+
+' Esiste un gruppo più isolato.'
+' There is a more isolated group.'
+
+'espansione α'
+'expansion α'
+
+'vertici della rete'
+'vertices of the network'
+
+' mln'
+' M'
+
+'1 mld'
+'1 bn'
+
+'metà della rete'
+'half of the network'
+
+'passi: da 0 a '
+'steps: from 0 to '
+
+' / ln '
+' / ln '
+
+', cioè '
+', so '
+
+' passi bastano di sicuro per superare la metà.<br>Diametro al massimo 2 · '
+' steps are surely enough to pass the half.<br>Diameter at most 2 · '
+
+'p, dentro la comunità'
+'p, inside a community'
+
+'q, fra comunità'
+'q, between communities'
+
+'ordine alfabetico'
+'alphabetical order'
+
+'ordine dell\'algoritmo'
+'the order of the algorithm'
+
+'Secondo autovalore (spiegato qui sotto): '
+'Second eigenvalue (explained in a moment): '
+
+'. Persone messe nella comunità sbagliata: '
+'. People put in the wrong community: '
+
+' su 60.'
+' out of 60.'
+
+'Le comunità sono sparite'
+'The communities are gone'
+
+': gli archi esterni sono troppi.'
+': too many edges between them.'
+
+'Nessun errore.'
+'No mistakes.'
+
+' Attenzione: qualcuno non ha nessun arco.'
+' Careful: someone has no edges.'
+
+'ε, fra i blocchi'
+'ε, between the blocks'
+
+'tutti +1'
+'all +1'
+
+'un blocco +1, l\'altro −1'
+'one block +1, the other −1'
+
+'primo autovalore'
+'first eigenvalue'
+
+'secondo autovalore'
+'second eigenvalue'
+
+'gli altri 18'
+'the other 18'
+
+'Un vertice verde del secondo riquadro riceve '
+'A green vertex of the second panel receives '
+
+' dai compagni e '
+' from its own block and '
+
+' dall\'altro blocco: in tutto '
+' from the other block: in total '
+
+' volte il suo valore.'
+' times its value.'
+
+'Zero'
+'Zero'
+
+': i due blocchi pesano quasi uguale, e il segno si perde.'
+': the two blocks weigh almost the same, and the sign is lost.'
+
+' Con ε = 1 i blocchi non esistono più: il secondo autovalore è −1 come gli altri.'
+' With ε = 1 the blocks no longer exist: the second eigenvalue is −1 like the others.'
+
+'vertici presi'
+'vertices taken'
+
+'Archi tagliati '
+'Edges cut '
+
+', volume della parte più piccola '
+', volume of the smaller side '
+
+': conductance '
+': conductance '
+
+'È il taglio migliore'
+'It is the best cut'
+
+', e sta fra i due limiti.'
+', and it lies between the two bounds.'
+
+'Un taglio vuole vertici da tutte e due le parti.'
+'A cut needs vertices on both sides.'
+
+'Archi da recidere: '
+'Edges to cut: '
+
+'È il minimo'
+'It is the minimum'
+
+': con uno solo la rete resta unita.'
+': with only one, the network stays in one piece.'
+
+' Anche isolare un vertice solo è un taglio.'
+' Isolating a single vertex is a cut too.'
+
+'Apri una strada'
+'Open a route'
+
+'Chiudi l\'acqua'
+'Turn the water off'
+
+'Acqua da s a t: '
+'Water from s to t: '
+
+'. Tubi attraversati dal confine: '
+'. Pipes crossed by the border: '
+
+': i due tubi sono pieni, di qui non passa altro.'
+': the two pipes are full, nothing more gets through.'
+
+'Non c\'è un\'altra strada libera. Quale confine lo dimostra?'
+'There is no other free route. Which border proves it?'
+
+'Nessuna strada aperta.'
+'No route open.'
+
+', come deve essere.'
+', as it must be.'
+
+'Rete da contrarre toccando gli archi'
+'Network to contract by tapping the edges'
+
+'Due gruppi, '
+'Two groups, '
+
+' archi fra loro. '
+' edges between them. '
+
+'È il taglio minimo'
+'It is the minimum cut'
+
+'Taglio valido, ma troppo grande'
+'A valid cut, but too large'
+
+'. Quale arco non andava pizzicato?'
+'. Which edge should not have been pinched?'
+
+'Vertici: '
+'Vertices: '
+
+', archi: '
+', edges: '
+
+'Hai fuso le due sponde'
+'You have merged the two shores'
+
+': il taglio da 2 non si può più ottenere.'
+': the cut of 2 can no longer be found.'
+
+'Il taglio da 2 è già perso.'
+'The cut of 2 is already lost.'
+
+'Tocca un arco qualsiasi.'
+'Tap any edge.'
+
+'1 corsa'
+'1 run'
+
+'500 corse'
+'500 runs'
+
+'Karger trova il taglio da 2'
+'Karger finds the cut of 2'
+
+'4 volte su 100'
+'4 times in 100'
+
+'20 su 100'
+'20 in 100'
+
+'60 su 100'
+'60 in 100'
+
+'archi del taglio trovato'
+'edges of the cut that was found'
+
+'Nessuna corsa ancora.'
+'No runs yet.'
+
+'Corse: '
+'Runs: '
+
+'. Taglio da 2: Karger '
+'. Cut of 2: Karger '
+
+', monete '
+', coins '
+
+': molto sopra il 3,6% garantito.'
+': far above the guaranteed 3.6%.'
+
+'Scommessa persa.'
+'Bet lost.'
+
+'vertici n'
+'vertices n'
+
+'giri da n²/2 corse'
+'rounds of n²/2 runs'
+
+' miliardi di'
+' billion'
+
+'giri, ciascuno di '
+'rounds, each one of '
+
+' corse'
+' runs'
+
+'. Errore al massimo '
+'. Error at most '
+
+'1 su '
+'1 in '
+
+'Sotto 1 su 1.000.'
+'Below 1 in 1,000.'
+
+'<br>Alle monete, per il 99,9%, servono '
+'<br>With the coins, for 99.9%, it takes '
+
+' corse.'
+' runs.'
+
+'Rimetti tutto'
+'Put everything back'
+
+'Il '
+'The '
+
+' sparisce.'
+' disappears.'
+
+' e '
+' and '
+
+' non sono uguali.'
+' are not equal.'
+
+' vertici'
+' vertices'
+
+'Resta (2 · 1) / (8 · 7) = '
+'What remains is (2 · 1) / (8 · 7) = '
+
+'Ora l\'altro numero uguale.'
+'Now the other equal number.'
+
+'Coppie semplificate: '
+'Pairs cancelled: '
+
+'vertici a cui mi fermo'
+'vertices at which I stop'
+
+'vertici rimasti'
+'vertices left'
+
+'sicurezza del passo'
+'safety of the step'
+
+'taglio intatto'
+'cut still intact'
+
+'Taglio ancora intatto con probabilità almeno '
+'Cut still intact with probability at least '
+
+', cioè 1 su '
+', that is, 1 in '
+
+'Il prossimo passo è sicuro al '
+'The next step is safe at '
+
+'Corsa finita.'
+'Run finished.'
+
+'Dev in giardino solo se c\'è anche Elif'
+'Dev in the garden only if Elif is there too'
+
+'Bruno e Clara non insieme in cucina'
+'Bruno and Clara not both in the kitchen'
+
+'Ana ed Elif non insieme in giardino'
+'Ana and Elif not both in the garden'
+
+'Se Bruno è in giardino, c\'è anche Dev'
+'If Bruno is in the garden, so is Dev'
+
+'Almeno uno fra Ana e Dev in giardino'
+'At least one of Ana and Dev in the garden'
+
+'Dev e Finn non insieme in giardino'
+'Dev and Finn not both in the garden'
+
+'Bruno ed Elif non insieme in giardino'
+'Bruno and Elif not both in the garden'
+
+'Clara in giardino solo se c\'è anche Finn'
+'Clara in the garden only if Finn is there too'
+
+'cucina'
+'the kitchen'
+
+'giardino'
+'the garden'
+
+'Regole rispettate: '
+'Rules satisfied: '
+
+' su 8'
+' out of 8'
+
+'Si mangia.'
+'Dinner is served.'
+
+' Spostamenti: '
+' Moves: '
+
+'Aggiungi la regola R9'
+'Add rule R9'
+
+' in '
+' in '
+
+'Tocca una casella.'
+'Tap a box.'
+
+'Supponi '
+'Suppose: '
+
+'Si arriva ad '
+'You reach: '
+
+': la supposizione si smentisce.'
+': the assumption contradicts itself.'
+
+' E vale anche nell\'altro verso: '
+' And it also holds the other way: '
+
+'cena impossibile.'
+'impossible dinner.'
+
+'Le conseguenze si contraddicono fra loro, quindi non si può.'
+'The consequences contradict each other, so it cannot be.'
+
+'Non costringe nessuno.'
+'It forces nobody.'
+
+'Nessuna contraddizione'
+'No contradiction'
+
+' conseguenze, tutte compatibili.'
+' consequences, all compatible.'
+
+'Lancia la moneta'
+'Toss the coin'
+
+'Sposta '
+'Move '
+
+'mosse'
+'moves'
+
+'Nessuna regola violata'
+'No broken rule'
+
+' dopo '
+' after '
+
+' mosse.'
+' moves.'
+
+' Le slide, su 20.000 prove da partenze a caso, ne contano in media 23,9.'
+' The slides, over 20,000 trials from random starts, count 23.9 on average.'
+
+' Hai sempre scelto chi era davvero fuori posto.'
+' You always chose the one who was really out of place.'
+
+'Violata R'
+'Broken: R'
+
+'. Mosse: '
+'. Moves: '
+
+', al posto giusto '
+', in the right room '
+
+' su 6'
+' out of 6'
+
+'passi t'
+'steps t'
+
+'passi'
+'steps'
+
+'Distanza tipica: √'
+'Typical distance: √'
+
+'. Le quaranta passeggiate: '
+'. The forty walks: '
+
+'60 al quadrato fa 3.600.'
+'60 squared is 3,600.'
+
+'giri da 2n² = 800 mosse'
+'rounds of 2n² = 800 moves'
+
+'giri'
+'rounds'
+
+' giro'
+' round'
+
+' giri'
+' rounds'
+
+' mosse) fallisce al massimo '
+' moves) it fails at most '
+
+'1 volta su '
+'1 time in '
+
+'. Nella simulazione: '
+'. In the simulation: '
+
+'meno di un secondo'
+'less than a second'
+
+'1 secondo'
+'1 second'
+
+' anni'
+' years'
+
+'circa 10'
+'about 10'
+
+'variabili n'
+'variables n'
+
+'un giorno'
+'one day'
+
+'provare tutto'
+'trying everything'
+
+'Schöning'
+'Schöning'
+
+'numero di variabili'
+'number of variables'
+
+'Provare tutto: '
+'Trying everything: '
+
+'. Schöning: '
+'. Schöning: '
+
+'Con una variabile in più si passa il giorno.'
+'With one more variable you pass the day.'
+
+'Tutta zero non controlla niente: 0 = 0 per qualsiasi matrice.'
+'All zeros check nothing: 0 = 0 for any matrix.'
+
+'Diversi'
+'Different'
+
+' nella riga 2: '
+' in row 2: '
+
+'La matrice A è sbagliata.'
+'Matrix A is wrong.'
+
+'Uguali. Da qui '
+'Equal. From here '
+
+'sembra tutto giusto'
+'everything looks right'
+
+', e invece non lo è.'
+', but it is not.'
+
+'righe n'
+'rows n'
+
+'rifare: n³'
+'redo it: n³'
+
+'controllare: 3n²'
+'check it: 3n²'
+
+'Il controllo costa '
+'The check costs '
+
+' volte meno.'
+' times less.'
+
+'Il rapporto è n/3.'
+'The ratio is n/3.'
+
+'valori possibili N'
+'possible values N'
+
+'controlli ripetuti t'
+'repeated checks t'
+
+'controlli'
+'checks'
+
+'Garanzia: 1 su '
+'Guarantee: 1 in '
+
+'. Nelle prove: '
+'. In the trials: '
+
+'mai'
+'never'
+
+'Sotto 1 su un milione.'
+'Below 1 in a million.'
+
+'Tocca i pallini in fondo.'
+'Tap the dots at the bottom.'
+
+'In x = '
+'At x = '
+
+' il polinomio vale '
+' the polynomial is worth '
+
+'da qui sembra nullo'
+'from here it looks like zero'
+
+'si vede che non è nullo'
+'you can see it is not zero'
+
+' Ingannano '
+' Points that deceive: '
+
+' provati.'
+' tried.'
+
+' Sono 5 su 25, uno su cinque.'
+' They are 5 out of 25, one in five.'
+
+'punto x'
+'point x'
+
+'Primo p'
+'Prime p'
+
+'  (resto per '
+'  (mod '
+
+'esce «'
+'leaves «'
+
+'», entra «'
+'», enters «'
+
+'primo blocco: si calcola per intero'
+'first block: computed in full'
+
+'Blocco «'
+'Block «'
+
+'», impronta '
+'», fingerprint '
+
+'; «abra» ha '
+'; «abra» has '
+
+'Diverse: qui di sicuro non c\'è.'
+'Different: it is surely not here.'
+
+'Trovata.'
+'Found.'
+
+'Falso allarme'
+'False alarm'
+
+': l\'impronta coincide, le lettere no.'
+': the fingerprints match, the letters do not.'
+
+' Falsi allarmi in tutto: '
+' False alarms in all: '
+
+'un libro'
+'a book'
+
+'una biblioteca'
+'a library'
+
+'un archivio di genomi'
+'an archive of genomes'
+
+'Testo'
+'Text'
+
+'bit del primo'
+'bits of the prime'
+
+'nessuna garanzia'
+'no guarantee'
+
+'limite sulla probabilità di almeno un falso allarme'
+'limit on the probability of at least one false alarm'
+
+' lettere, parola da 10'
+' letters, word of 10'
+
+'. Con '
+'. With '
+
+' bit il limite è '
+' bits the limit is '
+
+'più di 1, inutile'
+'more than 1, useless'
+
+'Rimetti la fila delle slide'
+'Put back the row of the slides'
+
+'somma'
+'sum'
+
+'prodotto degli (r − y)'
+'product of the (r − y)'
+
+'Stesso mucchio'
+'Same pile'
+
+', in ordine diverso: coincidono tutti e due i registri.'
+', in a different order: both registers match.'
+
+'Mucchi diversi. '
+'Different piles. '
+
+'La somma non se ne accorge'
+'The sum does not notice'
+
+'La somma se ne accorge. '
+'The sum notices. '
+
+'Il prodotto stavolta è caduto su un punto sfortunato.'
+'This time the product fell on an unlucky point.'
+
+'Il prodotto se ne accorge.'
+'The product notices.'
+
+': da una parte '
+': on one side '
+
+', dall\'altra '
+', on the other '
+
+'Coincidono'
+'They agree'
+
+': da qui la formula sembra vera.'
+': from here the formula looks true.'
+
+': la formula è falsa.'
+': the formula is false.'
+
+' provate.'
+' tried.'
+
+' milioni di'
+' million'
+
+'secondi dal Big Bang'
+'seconds since the Big Bang'
+
+'variabili'
+'variables'
+
+'Formula: circa '
+'Formula: about '
+
+' simboli. Espansione: 3'
+' symbols. Expansion: 3'
+
+' termini.'
+' terms.'
+
+'Più dei secondi dal Big Bang.'
+'More than the seconds since the Big Bang.'
+
+'Rimetti gli archi delle slide'
+'Put back the edges of the slides'
+
+'Pezzi vivi: '
+'Pieces alive: '
+
+'Determinante non nullo'
+'Determinant not zero'
+
+'un solo modo'
+'a single way'
+
+' modi'
+' ways'
+
+' di dare lavoro a tutti.'
+' to give everybody a job.'
+
+'Determinante nullo'
+'Determinant zero'
+
+': qualcuno resta senza lavoro.'
+': someone is left without a job.'
+
+' Il pezzo scelto passa da uno zero.'
+' The chosen piece goes through a zero.'
+
+'Primo determinante: '
+'First determinant: '
+
+', quindi un matching c\'è.'
+', so there is a matching.'
+
+'Senza l\'arco fra '
+'Without the edge between '
+
+' il determinante è '
+' the determinant is '
+
+'non serviva, via.'
+'it was not needed, away.'
+
+'serve, resta.'
+'it is needed, it stays.'
+
+' Archi rimasti: '
+' Edges left: '
+
+'. Determinanti calcolati: '
+'. Determinants computed: '
+
+'Ecco il matching.'
+'Here is the matching.'
+
+'due triangoli'
+'two triangles'
+
+'prisma'
+'prism'
+
+'stella'
+'star'
+
+'quadrato'
+'square'
+
+'Grafo'
+'Graph'
+
+'Matrice'
+'Matrix'
+
+'senza segni'
+'no signs'
+
+'con il meno sotto la diagonale'
+'minus below the diagonal'
+
+'Determinanti: '
+'Determinants: '
+
+'. Risposta: '
+'. Answer: '
+
+'il matching c\'è'
+'there is a matching'
+
+'il matching non c\'è'
+'there is no matching'
+
+'Vero.'
+'True.'
+
+'Falso'
+'False'
+
+'non esiste nessun matching.'
+'no matching exists.'
+
+'Un\'altra di questo tipo'
+'Another one of this type'
+
+'Lunghezza dei cicli'
+'Length of the cycles'
+
+'Copertura '
+'Cover '
+
+' di '
+' of '
+
+' di questo tipo. Segno del pezzo: '
+' of this type. Sign of the piece: '
+
+'Il segno è cambiato'
+'The sign has changed'
+
+': stessi archi, segno opposto. Si cancellano.'
+': same edges, opposite sign. They cancel out.'
+
+'Ciclo da '
+'Cycle of '
+
+'invertirlo non cambia niente.'
+'reversing it changes nothing.'
+
+'il segno resta uguale: i due pezzi si sommano.'
+'the sign stays the same: the two pieces add up.'
+
+'Questa è un matching: tre archi, avanti e indietro.'
+'This one is a matching: three edges, back and forth.'
+
+'Tocca un ciclo per invertirlo.'
+'Tap a cycle to reverse it.'
+
+'Moltiplicazioni da fare'
+'Multiplications to do'
+
+'nella somma'
+'inside the sum'
+
+'a sinistra'
+'left'
+
+'in mezzo'
+'middle'
+
+'a destra'
+'right'
+
+'Moltiplicazioni: '
+'Multiplications: '
+
+'Mancano: '
+'Missing: '
+
+'la parte in mezzo'
+'the middle part'
+
+'In mezzo: 6.164 − 672 − 2.652 = 2.840. '
+'Middle: 6,164 − 672 − 2,652 = 2,840. '
+
+'In mezzo: 936 + 1.904 = 2.840. '
+'Middle: 936 + 1,904 = 2,840. '
+
+'Risultato 7.006.652'
+'Result 7,006,652'
+
+', con una moltiplicazione in meno.'
+', with one multiplication less.'
+
+'Risultato 7.006.652. Si può fare con meno.'
+'Result 7,006,652. It can be done with fewer.'
+
+'cifre n'
+'digits n'
+
+'scuola'
+'school'
+
+'Karatsuba'
+'Karatsuba'
+
+'Scuola: '
+'School: '
+
+'. Karatsuba: '
+'. Karatsuba: '
+
+'. Rapporto: '
+'. Ratio: '
+
+'Da qui in poi almeno cinque volte meno.'
+'From here on, at least five times fewer.'
+
+'Azzera'
+'Reset'
+
+'Blocco da ottenere'
+'Block to obtain'
+
+'Nessun prodotto scelto. '
+'No product chosen. '
+
+'Sì, è proprio lui.'
+'Yes, that is it.'
+
+'Non ancora: guarda che cosa avanza fuori dal giallo e che cosa manca dentro.'
+'Not yet: look at what is left over outside the yellow, and what is missing inside.'
+
+'Coppersmith e Winograd'
+'Coppersmith and Winograd'
+
+'Alman e Vassilevska Williams'
+'Alman and Vassilevska Williams'
+
+'Duan, Wu e Zhou'
+'Duan, Wu and Zhou'
+
+'Vassilevska Williams e altri'
+'Vassilevska Williams and others'
+
+'Alman, Duan e altri'
+'Alman, Duan and others'
+
+'Dupont e altri, con AlphaEvolve'
+'Dupont and others, with AlphaEvolve'
+
+'risultato'
+'result'
+
+'sotto 2 non si può'
+'below 2 is impossible'
+
+': ω al massimo '
+': ω at most '
+
+'Guadagno sul precedente: '
+'Gain on the previous one: '
+
+'Prima si pensava che 3 fosse il minimo.'
+'Before, everybody thought 3 was the minimum.'
+
+'Un\'altra passeggiata'
+'Another walk'
+
+'Lunghezza della passeggiata'
+'Length of the walk'
+
+'1 passo'
+'1 step'
+
+'2 passi'
+'2 steps'
+
+'3 passi'
+'3 steps'
+
+' passo: '
+' step: '
+
+' passi: '
+' steps: '
+
+' passeggiata'
+' walk'
+
+' passeggiate'
+' walks'
+
+' Questa è '
+' This one is '
+
+'diagonale di A³'
+'diagonal of A³'
+
+'vertice '
+'vertex '
+
+'somma '
+'sum '
+
+'. Triangoli: '
+'. Triangles: '
+
+'Nessun triangolo'
+'No triangle'
+
+': i vertici si dividono in due squadre.'
+': the vertices split into two teams.'
+
+'Mostra'
+'Show'
+
+'il grafo'
+'the graph'
+
+'con i passi doppi'
+'with the double steps'
+
+'Vertice '
+'Vertex '
+
+', quindi la distanza vera è '
+', so the true distance is '
+
+' o '
+' or '
+
+'Vicini '
+'Neighbors '
+
+'Vicino '
+'Neighbor '
+
+'. Soglia '
+'. Threshold '
+
+'pari'
+'even'
+
+', distanza '
+', distance '
+
+'dispari'
+'odd'
+
+
+'2.840'
+'2,840'
+
+'2.652'
+'2,652'
+
+'Togli l\'ultimo'
+'Remove the last one'
+
+'Togli tutto'
+'Remove everything'
+
+'Cavo: '
+'Cable: '
+
+'Tutte collegate, ma '
+'All connected, but '
+
+'c\'è un ciclo'
+'there is a cycle'
+
+'ci sono cicli'
+'there are cycles'
+
+': qualche cavo è di troppo.'
+': some cable is too much.'
+
+'Tutte collegate, e meglio di così non si può.'
+'All connected, and it cannot get better than this.'
+
+'Tutte collegate.'
+'All connected.'
+
+' Il minimo è 19,31.'
+' The minimum is 19.31.'
+
+'Tutte collegate, senza cicli. Si può ancora risparmiare.'
+'All connected, no cycles. You can still save something.'
+
+'Pezzi separati: '
+'Separate pieces: '
+
+' E un ciclo che non serve.'
+' And a cycle that is useless.'
+
+' Tocca la seconda città.'
+' Tap the second city.'
+
+'Prendi'
+'Take'
+
+'Salta'
+'Skip'
+
+'Il primo arco è CF, peso 1.'
+'The first edge is CF, weight 1.'
+
+'No.'
+'No.'
+
+' unisce due vertici dello stesso colore: chiuderebbe un ciclo.'
+' joins two vertices of the same color: it would close a cycle.'
+
+' unisce due pezzi diversi, ed è il più leggero rimasto: conviene.'
+' joins two different pieces, and it is the lightest one left: worth it.'
+
+'Giusto.'
+'Right.'
+
+' unisce due pezzi.'
+' joins two pieces.'
+
+' avrebbe chiuso un ciclo.'
+' would have closed a cycle.'
+
+'Sei archi, sette vertici collegati: peso '
+'Six edges, seven vertices connected: weight '
+
+'. Gli altri archi non si guardano nemmeno. '
+'. The other edges are not even looked at. '
+
+'Errori: '
+'Mistakes: '
+
+' Peso finora '
+' Weight so far '
+
+'Monete in circolazione, oltre a quella da 1'
+'Coins in circulation, besides the 1'
+
+'resto di '
+'change of '
+
+'il cassiere ingordo'
+'the greedy cashier'
+
+'il minimo possibile'
+'the minimum possible'
+
+'Resti sbagliati: '
+'Wrong amounts: '
+
+' su 100'
+' out of 100'
+
+' il cassiere usa '
+' the cashier uses '
+
+' monete, ma ne bastano '
+' coins; the minimum is '
+
+'Tocca una casella rossa.'
+'Tap a red box.'
+
+'Con queste monete il cassiere non sbaglia mai fino a 100.'
+'With these coins the cashier is never wrong up to 100.'
+
+'Tocca un arco tratteggiato.'
+'Tap a dashed edge.'
+
+'Se togli '
+'If you remove '
+
+' adesso, l\'albero si spezza. Prima aggiungi un arco.'
+' now, the tree breaks. First add an edge.'
+
+'Aggiunto '
+'Added '
+
+': si chiude un ciclo di '
+': it closes a cycle of '
+
+' archi. Ora togline uno.'
+' edges. Now remove one of them.'
+
+' non sta nel ciclo: toglierlo spezzerebbe l\'albero.'
+' is not in the cycle: removing it would break the tree.'
+
+'C\'è già un ciclo aperto: prima togli uno dei suoi archi.'
+'There is already an open cycle: first remove one of its edges.'
+
+'Come prima.'
+'As before.'
+
+'Tolto '
+'Removed '
+
+'risparmi '
+'you save '
+
+'perdi '
+'you lose '
+
+'Peso minimo'
+'Minimum weight'
+
+', in '
+', in '
+
+' scambi.'
+' swaps.'
+
+'peso'
+'weight'
+
+'peso, col ciclo'
+'weight, with the cycle'
+
+'Parti da una città qualsiasi.'
+'Start from any city.'
+
+'Il tuo giro: '
+'Your tour: '
+
+'È il migliore che esista.'
+'It is the best one there is.'
+
+'Il migliore è 24,22: sei a '
+'The best is 24.22: you are at '
+
+' volte.'
+' times that.'
+
+'Strada fatta: '
+'Distance so far: '
+
+'. Città visitate: '
+'. Cities visited: '
+
+' su 11.'
+' out of 11.'
+
+'giro tagliato'
+'cut tour'
+
+'Tagliato l\'arco fra '
+'Cut the edge between '
+
+', lungo '
+', long '
+
+': restano '
+': what is left is '
+
+'. Sempre almeno 19,31.'
+'. Always at least 19.31.'
+
+'Il giro finale: '
+'The final tour: '
+
+' volte il migliore, e la garanzia era 2.'
+' times the best, and the guarantee was 2.'
+
+'Si parte da 5. Ogni arco dell\'albero c\'è due volte.'
+'We start from 5. Every edge of the tree is there twice.'
+
+'Passeggiata: '
+'Walk: '
+
+'. Giro: '
+'. Tour: '
+
+'Si torna a casa, dritti da '
+'Back home, straight from '
+
+'La città '
+'City '
+
+' è già vista: si salta.'
+' was already visited: skip it.'
+
+'Scorciatoia dritta da '
+'Shortcut, straight from '
+
+'Città nuova: '
+'New city: '
+
+'albero e coppie'
+'tree and pairs'
+
+'il giro che ne esce'
+'the tour that comes out'
+
+'Gradi dispari: 1, 5, 10 e 11. '
+'Odd degrees: 1, 5, 10 and 11. '
+
+'Prima accoppiali.'
+'First pair them up.'
+
+'Tocca due città arancioni.'
+'Tap two orange cities.'
+
+'Con chi accoppi la città '
+'Who do you pair with city '
+
+'Coppie: '
+'Pairs: '
+
+' con '
+' with '
+
+', lunghezza '
+', length '
+
+'Giro: '
+'Tour: '
+
+'Un caso fortunato: qui è proprio il migliore.'
+'A lucky case: here it is exactly the best one.'
+
+' volte il migliore.'
+' times the best.'
+
+'Con l\'albero: '
+'With the tree: '
+
+'È la scelta più corta'
+'It is the shortest choice'
+
+', e adesso tutti i gradi sono pari.'
+', and now all the degrees are even.'
+
+'Tutti i gradi sono pari, ma si può spendere meno.'
+'All the degrees are even, but you can spend less.'
+
+
+' a 5.'
+' to 5.'
+
+'Da '
+'From '
+
+'Per '
+'For '
+
+'c\'è.'
+'it exists.'
+
+'Fai scorrere'
+'Let them pass'
+
+'Verifica'
+'Check'
+
+'Altri visitatori'
+'Other visitors'
+
+'diversi, secondo te'
+'different ones, in your opinion'
+
+'Prima falli passare tutti.'
+'First let them all pass.'
+
+'Esatto: '
+'Exactly: '
+
+' Ma quanti foglietti ti sei tenuto in testa?'
+' But how many notes did you keep in your head?'
+
+'Erano '
+'There were '
+
+' Tu hai detto '
+' You said '
+
+'. Prova con altri visitatori.'
+'. Try with other visitors.'
+
+'premi per cominciare'
+'press to start'
+
+'Dato '
+'Item '
+
+' di 20.'
+' of 20.'
+
+'Quanti erano quelli diversi?'
+'How many different ones were there?'
+
+'conto = 4'
+'count = 4'
+
+'copia'
+'copy'
+
+'arriva '
+'here comes '
+
+'conto = 5'
+'count = 5'
+
+'non cambia:'
+'no change:'
+
+'sale di 1:'
+'one more:'
+
+' c\'era già'
+' was already there'
+
+' non c\'era'
+' was not there'
+
+'tocca un numero qui sotto'
+'tap a number below'
+
+'L\'insieme era {2, 4, 5, 8}.'
+'The set was {2, 4, 5, 8}.'
+
+' Tutto stava nella memoria.'
+' It was all inside the memory.'
+
+'Trovati finora: '
+'Found so far: '
+
+'nessuno'
+'none'
+
+'. Numeri ancora da provare: '
+'. Numbers still to try: '
+
+'Un\'altra hash'
+'Another hash'
+
+'Hash delle slide'
+'Hash of the slides'
+
+'dati letti'
+'items read'
+
+'dato'
+'item'
+
+'hash'
+'hash'
+
+'zeri'
+'zeros'
+
+'risposta'
+'answer'
+
+'verità finora'
+'truth so far'
+
+'Il massimo di zeri finali è '
+'The maximum number of final zeros is '
+
+': risposta 2'
+': answer 2'
+
+'Una fila rara è capitata troppo presto.'
+'A rare string came up too early.'
+
+'Troppo bassa.'
+'Too low.'
+
+'I valori diversi sono '
+'The different values are '
+
+'banda: media più o meno'
+'band: mean plus or minus'
+
+'redditi delle famiglie'
+'income of families'
+
+'statura delle donne'
+'height of women'
+
+'% nella banda'
+'% in the band'
+
+'media'
+'mean'
+
+'Nella banda ± '
+'In the band ± '
+
+' delle donne, '
+' of the women, '
+
+' delle famiglie.'
+' of the families.'
+
+'soglia, in euro'
+'threshold, in euros'
+
+'I soldi non bastano:'
+'Not enough money:'
+
+', più di 100. '
+', more than 100. '
+
+'soglia '
+'threshold '
+
+'media 10'
+'mean 10'
+
+'Sopra la soglia: '
+'Above the threshold: '
+
+' su 10'
+' out of 10'
+
+'. Markov: al massimo 10/'
+'. Markov: at most 10/'
+
+' su 10.'
+' out of 10.'
+
+'Di più non si può.'
+'More is impossible.'
+
+'niente'
+'nothing'
+
+'in vantaggio'
+'ahead'
+
+'in perdita'
+'behind'
+
+'la verità'
+'the truth'
+
+' giri sei in vantaggio con probabilità '
+' rounds you are ahead with probability '
+
+'Le due disuguaglianze non promettono ancora niente.'
+'The two inequalities do not promise anything yet.'
+
+'Solo Chebyshev promette qualcosa.'
+'Only Chebyshev promises something.'
+
+'Chernoff promette più di Chebyshev.'
+'Chernoff promises more than Chebyshev.'
+
+'Chebyshev promette ancora più di Chernoff.'
+'Chebyshev still promises more than Chernoff.'
+
+'Altre copie'
+'Other copies'
+
+'copie'
+'copies'
+
+'entro un fattore 16'
+'within a factor 16'
+
+'mediana'
+'median'
+
+'verità: 7.000'
+'truth: 7,000'
+
+' volte la verità'
+' times the truth'
+
+'Mediana '
+'Median '
+
+'. Media '
+'. Mean '
+
+' Con una copia sola coincidono.'
+' With a single copy they coincide.'
+
+'mi fermo al livello'
+'I stop at level'
+
+'Al livello '
+'At level '
+
+' resta '
+' there is '
+
+' restano '
+' there are '
+
+' valore'
+' value'
+
+' valori'
+' values'
+
+': stima '
+': estimate '
+
+', verità 32. '
+', truth 32. '
+
+'È l\'ultimo non vuoto: è qui che legge l\'algoritmo degli zeri.'
+'It is the last one that is not empty: here is where the zeros algorithm reads.'
+
+'Qui non resta nessuno.'
+'Nobody is left here.'
+
+'Tanti superstiti, stima solida.'
+'Many survivors, a solid estimate.'
+
+'Pochi superstiti: conta la fortuna.'
+'Few survivors: luck counts.'
+
+'posti in magazzino'
+'places in the store'
+
+'giusta'
+'correct'
+
+'Superstiti, in media: '
+'Survivors, on average: '
+
+'. Dentro la fascia del 10%: '
+'. Inside the 10% band: '
+
+' prove su 100'
+' tests out of 100'
+
+'. Memoria: '
+'. Memory: '
+
+' bit'
+' bits'
+
+' kilobyte'
+' kilobytes'
+
+'Altri bersagli'
+'Other targets'
+
+' mod 7. Bersagli: '
+' mod 7. Targets: '
+
+'. Colpiti: '
+'. Hit: '
+
+' su 2'
+' out of 2'
+
+'Nessun\'altra coppia di manopole ci riesce.'
+'No other pair of knobs does it.'
+
+' fa '
+' = '
+
+'memoria'
+'memory'
+
+'Azzera i numeri'
+'Reset the numbers'
+
+'Somma dei numeri: '
+'Sum of the numbers: '
+
+'Costo dell\'assegnamento: '
+'Cost of the assignment: '
+
+'Assegnamento incompleto. '
+'Incomplete assignment. '
+
+'Una casella è negativa: la somma non dimostra niente.'
+'A box is negative: the sum does not prove anything.'
+
+'Si toccano: è il migliore, ed è dimostrato.'
+'They touch: it is the best one, and it is proved.'
+
+'Ogni assegnamento costa almeno '
+'Every assignment costs at least '
+
+'Tutti i numeri a zero, nessuna coppia. La somma è 0.'
+'All the numbers at zero, no pair. The sum is 0.'
+
+' è libera: comincia un albero da qui.'
+' is free: a tree starts from here.'
+
+'Bloccato. Lo slack più piccolo fra le righe azzurre e le colonne non rosa è '
+'Stuck. The smallest slack between the blue rows and the columns that are not pink is '
+
+': righe azzurre + '
+': blue rows + '
+
+', colonne rosa − '
+', pink columns − '
+
+'La casella '
+'The box '
+
+' è tight, e '
+' is tight, and '
+
+' è libero: '
+' is free: '
+
+'ecco l\'augmenting path.'
+'here is the augmenting path.'
+
+'coppia trovata.'
+'pair found.'
+
+'Rovesciato. '
+'Reversed. '
+
+'Coppie fatte: '
+'Pairs made: '
+
+' è tight, ma '
+' is tight, but '
+
+' è di '
+' belongs to '
+
+': entrano nell\'albero tutti e due.'
+': both enter the tree.'
+
+'Fai scegliere l\'ingordo'
+'Let greedy choose'
+
+'Costo totale: '
+'Total cost: '
+
+'Costo finora: '
+'Cost so far: '
+
+'È il minimo.'
+'It is the minimum.'
+
+'Ognuno, nell\'ordine, ha preso il posto libero più economico. Si può spendere molto meno.'
+'Each one, in order, took the cheapest free place. You can spend much less.'
+
+'Si può spendere meno.'
+'You can spend less.'
+
+'Persone ancora senza posto: '
+'People still without a place: '
+
+'Sceglie per prima'
+'Who chooses first'
+
+'costo C'
+'cost C'
+
+'ingordo: '
+'greedy: '
+
+'minimo: 4'
+'minimum: 4'
+
+'e₁ risparmia 1 e lascia a e₂ solo p₂, che costa '
+'e₁ saves 1 and leaves e₂ with only p₂, which costs '
+
+'e₂ prende p₁, a e₁ resta p₂. '
+'e₂ takes p₁, e₁ is left with p₂. '
+
+'Ingordo '
+'Greedy '
+
+', minimo '
+', minimum '
+
+'pari. Stavolta è andata bene.'
+'even. This time it went well.'
+
+' volte tanto.'
+' times as much.'
+
+'costo'
+'cost'
+
+'Costo: '
+'Cost: '
+
+'Tutti gli assegnamenti costano 4'
+'All the assignments cost 4'
+
+', divisi o interi.'
+', split or whole.'
+
+'Il minimo è a x = '
+'The minimum is at x = '
+
+'0, cioè 4'
+'0, that is 4'
+
+'1, cioè '
+'1, that is '
+
+': nessuno diviso.'
+': nobody is split.'
+
+'Rovescia il cammino'
+'Reverse the path'
+
+'Liberi: e₁ e p₄. Parti da uno dei due.'
+'Free: e₁ and p₄. Start from one of the two.'
+
+'Quattro coppie: perfect matching.'
+'Four pairs: perfect matching.'
+
+' ha già un compagno: si parte da un vertice libero.'
+' already has a partner: start from a free vertex.'
+
+' serve un arco tratteggiato.'
+' needs a dashed edge.'
+
+'Un passo indietro.'
+'One step back.'
+
+'Riparti da un vertice libero.'
+'Start again from a free vertex.'
+
+' è già nel cammino.'
+' is already in the path.'
+
+' non c\'è un arco.'
+' there is no edge.'
+
+'Ora serve un arco tratteggiato, questo è già una coppia.'
+'Now you need a dashed edge, this is already a pair.'
+
+'Ora serve l\'arco azzurro, quello della coppia di '
+'Now you need the blue edge, the one of the pair of '
+
+'È un augmenting path'
+'It is an augmenting path'
+
+' archi: '
+' edges: '
+
+' tratteggiati e '
+' dashed and '
+
+' azzurri.'
+' blue.'
+
+'Vicolo cieco: '
+'Dead end: '
+
+' non ha altri archi. Toccalo ancora per tornare indietro.'
+' has no other edges. Tap it again to go back.'
+
+'Bene. Ora un arco '
+'Good. Now an edge that is '
+
+'tratteggiato'
+'dashed'
+
+'azzurro'
+'blue'
+
+'coppie'
+'pairs'
+
+'Tocca prima una persona.'
+'First tap a person.'
+
+'Quella coppia è già fatta: lasciala.'
+'That pair is already made: leave it.'
+
+'Tolto l\'arco '
+'Removed the edge '
+
+'Aggiunto l\'arco '
+'Added the edge '
+
+'L\'albero arriva a '
+'The tree reaches '
+
+', libero.'
+', free.'
+
+' Rovesciando il cammino giallo si ha una coppia in più.'
+' Reversing the yellow path gives one more pair.'
+
+'B ha '
+'B has '
+
+' persone'
+' people'
+
+' persona'
+' person'
+
+', A ha '
+', A has '
+
+' posto'
+' place'
+
+' posti'
+' places'
+
+'la persona 1 non ha dove andare.'
+'person 1 has nowhere to go.'
+
+'per '
+'for '
+
+' persone ci sono solo '
+' people there are only '
+
+' posto.'
+' place.'
+
+' posti.'
+' places.'
+
+' Somma: '
+' Sum: '
+
+'Costo 12, somma 12: finito.'
+'Cost 12, sum 12: done.'
+
+'Noleggio, 1'
+'Rent, 1'
+
+'Compro, 8'
+'Buy, 8'
+
+'Nuova stagione'
+'New season'
+
+'giorno '
+'day '
+
+'speso: '
+'spent: '
+
+'fine stagione'
+'end of season'
+
+'minimo possibile: '
+'minimum possible: '
+
+', sempre a noleggio'
+', always renting'
+
+', comprando subito'
+', buying at once'
+
+'nevica ancora?'
+'will it snow again?'
+
+' giorno'
+' day'
+
+': hai speso '
+': you spent '
+
+' volte il minimo, cioè il minimo.'
+' times the minimum, so exactly the minimum.'
+
+' volte il minimo.'
+' times the minimum.'
+
+'Sotto il doppio.'
+'Less than double.'
+
+'Il doppio o peggio.'
+'Double, or worse.'
+
+' Di fila: '
+' In a row: '
+
+'Oggi si scia. Noleggi o compri?'
+'Today we ski. Do you rent or buy?'
+
+'compro il giorno'
+'I buy on day'
+
+'giorni di sci'
+'days of skiing'
+
+'La stagione peggiore dura '
+'The worst season lasts '
+
+': paghi '
+': you pay '
+
+' invece di '
+' instead of '
+
+'Meglio non si può: 2 − 1/8.'
+'It cannot get better: 2 − 1/8.'
+
+' Hai comprato troppo presto.'
+' You bought too early.'
+
+' Hai comprato troppo tardi.'
+' You bought too late.'
+
+'Sempre il giorno 8'
+'Always day 8'
+
+'Una moneta: 6 o 8'
+'One coin: 6 or 8'
+
+'Tutti uguali'
+'All equal'
+
+'giorno di acquisto'
+'day of purchase'
+
+'volte il minimo, in media'
+'times the minimum, on average'
+
+'Durata peggiore: '
+'Worst length: '
+
+', in media '
+', on average '
+
+'Molto meglio di 1,875.'
+'Much better than 1.875.'
+
+' Il minimo teorico è 1,523.'
+' The theoretical minimum is 1.523.'
+
+' Peggio che comprare sempre il giorno 8.'
+' Worse than always buying on day 8.'
+
+' Nessuna moneta: compri sempre il giorno '
+' No coin: you always buy on day '
+
+'Altre pause'
+'Other pauses'
+
+'spegni dopo'
+'turn off after'
+
+'Qui: '
+'Here: '
+
+' contro un minimo di '
+' against a minimum of '
+
+' volte. Garanzia su qualunque sequenza: '
+' times. Guarantee on any sequence: '
+
+'nessuna'
+'none'
+
+', con pause cortissime paghi 6 ogni volta.'
+', with very short pauses you pay 6 every time.'
+
+'La migliore.'
+'The best one.'
+
+'Svuota'
+'Empty it'
+
+'cliente '
+'customer '
+
+'via'
+'away'
+
+'L\'ingordo ne serve '
+'Greedy serves '
+
+', chi sa tutto '
+', whoever knows everything serves '
+
+'Rapporto '
+'Ratio '
+
+'Peggio di così non può andare.'
+'It cannot get worse than this.'
+
+'clienti'
+'customers'
+
+'una libera a caso'
+'a free one at random'
+
+'classifica, KVV'
+'ranking, KVV'
+
+'Con '
+'With '
+
+' clienti la scelta a caso serve il '
+' customers the random choice serves '
+
+' dell\'ottimo, la classifica il '
+' of the best, the ranking '
+

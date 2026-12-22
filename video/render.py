@@ -1,21 +1,27 @@
 """Video delle lezioni: copione -> voce -> ripresa delle scene -> montaggio (vedi README, «Video delle lezioni»).
    python3 video/render.py script N | tts N | stills N [scena ...] | still N scena t1 t2 ... | film N [scena ...] [--force] | join N | publish N
-   Materia: SUBJ=ml (predefinita) oppure SUBJ=micro, per esempio SUBJ=micro python3 video/render.py script 1.
+   Materia: SUBJ=ml (predefinita), SUBJ=micro oppure SUBJ=alg, per esempio SUBJ=micro python3 video/render.py script 1.
    ML: le scene si filmano sulla pagina vera del sito (site/ml/en), quindi prima va lanciato build.py.
    Microeconomia: le scene si filmano su una copia della pagina con le figure in inglese (dizionario video/micro/tr.txt),
    costruita da questo script in video/.work/site/micro-video/; ogni scena riparte dalla pagina appena caricata.
+   Algoritmi: come Microeconomia, con video/alg/tr.txt e video/.work/site/alg-video/.
    I file di lavoro (voce, scene, video montati) stanno in video/.work/, fuori da git."""
 import asyncio, sys, json, os, hashlib, subprocess, time, threading, http.server, functools, base64, re, shutil
 import numpy as np, soundfile as sf
-ROOT = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(ROOT); SITE = os.path.join(REPO, 'site'); PORT = 8802
+ROOT = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(ROOT); SITE = os.path.join(REPO, 'site'); PORT = int(os.environ.get('VIDEO_PORT', 8802))  # una porta per processo, se si filmano più scene insieme
 WORK = os.environ.get('VIDEO_WORK', os.path.join(ROOT, '.work'))  # voce, modello della voce, caratteri, scene filmate
 VOICE = 'af_heart'; LANG = 'en-us'; SPEED = 0.96; SR = 24000; FPS = 30
 BUDGET = int(os.environ.get('BUDGET', 520))  # secondi per comando: poi ci si ferma e si riprende al comando successivo
 T0 = time.time()
+STAGE = {'micro': ('micro/vmicro.js',), 'alg': ('micro/vmicro.js', 'alg/valg.js')}  # pezzi del palco propri della materia
 SUBJ = os.environ.get('SUBJ', 'ml')
+COPIA = SUBJ in STAGE  # le figure stanno già nella pagina: si filma una copia in inglese, ricaricata prima di ogni scena
 if SUBJ == 'micro':
     SITE = WORK + '/site'  # copia della pagina con le figure in inglese, costruita da build_micro_video
     PAGE = '/micro-video/#lezione-%s'; SCRIPTS = ROOT + '/micro'; OUTP = 'micro-l'; SUBJECT = 'Microeconomics'
+elif SUBJ == 'alg':
+    SITE = WORK + '/site'  # come per micro: copia costruita da build_alg_video
+    PAGE = '/alg-video/#lezione-%s'; SCRIPTS = ROOT + '/alg'; OUTP = 'alg-l'; SUBJECT = 'Algorithms'
 else:
     PAGE = '/ml/en/#lezione-%s'; SCRIPTS = ROOT + '/lezioni'; OUTP = 'l'; SUBJECT = 'Machine Learning'
 
@@ -94,6 +100,41 @@ def build_micro_video():
     dst = SITE + '/micro-video'; os.makedirs(dst, exist_ok=True)
     for f in os.listdir(tmp + '/micro-video'): os.replace(tmp + '/micro-video/' + f, dst + '/' + f)
 
+ALG_JS = [(".replace('.',',')", ''), (".replace('.','{,}')", ''),  # numeri con il punto decimale
+          (".replace(/\\B(?=(\\d{3})+(?!\\d))/g,'.')", ".replace(/\\B(?=(\\d{3})+(?!\\d))/g,',')"),  # e la virgola delle migliaia
+          ("num(D.size)+' out of '+num(S.size)", "num(D.size)+' for '+num(S.size)")]  # lezione 4: lo stesso « su » con un altro senso
+
+def build_alg_video():
+    """La pagina di Algoritmi da filmare: solo le lezioni che hanno un copione in video/alg/, figure in inglese (video/alg/tr.txt).
+    Non è pubblicata: sta in video/.work/site/alg-video/."""
+    sys.path.insert(0, REPO); import build as B
+    tmp = WORK + '/site-tmp-alg'; shutil.rmtree(tmp, ignore_errors=True); os.makedirs(tmp); B.SITE = tmp
+    if not os.path.isdir(SITE + '/assets'): shutil.copytree(REPO + '/site/assets', SITE + '/assets')
+    shutil.copyfile(REPO + '/shared/style.css', SITE + '/assets/style.css')
+    src = WORK + '/alg-en'; shutil.rmtree(src, ignore_errors=True); os.makedirs(src + '/lezioni'); os.makedirs(src + '/js')
+    tr, res = B.load_tr(ROOT + '/alg/tr.txt'); used = set(); mat = REPO + '/materie/alg'
+    nums = sorted(int(f[1:-3]) for f in os.listdir(SCRIPTS) if re.fullmatch(r'l\d+\.js', f))
+    for n in nums:
+        h = open('%s/lezioni/l%d.html' % (mat, n), encoding='utf-8').read()
+        open('%s/lezioni/l%d.html' % (src, n), 'w', encoding='utf-8').write(re.sub(r'[ \t]*<div class="lvid"[^\n]*\n', '', h))
+    for f in ['macro.js', 'shared.js'] + ['l%d.js' % n for n in nums]:
+        t, u = B.translate_js(open('%s/js/%s' % (mat, f), encoding='utf-8').read(), tr, res); used |= u
+        open('%s/js/%s' % (src, f), 'w', encoding='utf-8').write(t)
+    miss = [k for k in tr if k not in used]
+    if miss: print('  tr.txt: %d voci non trovate nel sorgente, per esempio %s' % (len(miss), miss[0][:80]))
+    meta = dict(json.load(open(mat + '/materia.json', encoding='utf-8')), lingua='en')
+    B.build_page('alg', meta, src, 'alg-video', '../', 'en', [])
+    p = tmp + '/alg-video/app.js'; js = open(p, encoding='utf-8').read()
+    for a, b in ALG_JS:
+        if a not in js: raise SystemExit('build_alg_video: non trovo ' + a)
+        js = js.replace(a, b)
+    js = js.replace(open(REPO + '/shared/topgrid.js', encoding='utf-8').read(), '')
+    k = js.rstrip().rfind('})();')
+    js = js[:k] + open(ROOT + '/micro/expose.js', encoding='utf-8').read() + '\n})();\n'
+    open(p, 'w', encoding='utf-8').write(js)
+    dst = SITE + '/alg-video'; os.makedirs(dst, exist_ok=True)
+    for f in os.listdir(tmp + '/alg-video'): os.replace(tmp + '/alg-video/' + f, dst + '/' + f)
+
 def wav_path(text):
     h = hashlib.sha1(('%s|%s|%s' % (VOICE, SPEED, text)).encode()).hexdigest()[:16]
     return '%s/tts/cache/%s.wav' % (WORK, h)
@@ -129,7 +170,7 @@ async def open_stage(p, n):
     await pg.route('**/*', lambda r: r.continue_() if r.request.url.startswith('http://127.0.0.1') else r.abort())
     pg.on('console', lambda m: print('  [console]', m.text[:900]) if m.type == 'error' and 'ERR_FAILED' not in m.text else None)
     pg.on('pageerror', lambda e: print('  [pageerror]', str(e)[:400]))
-    await goto_stage(pg, n if SUBJ == 'micro' else 0)
+    await goto_stage(pg, n if COPIA else 0)
     cdp = await ctx.new_cdp_session(pg)
     return b, pg, cdp
 
@@ -144,7 +185,7 @@ async def goto_stage(pg, n):
     await pg.add_style_tag(content=FONTS)
     await pg.evaluate('''Promise.all(['300 20px Figtree','400 20px Figtree','600 20px Figtree','20px "Source Serif 4"','italic 20px "Source Serif 4"'].map(f=>document.fonts.load(f)))''')
     await pg.evaluate('document.fonts.ready')
-    for f in ('stage.js', 'run.js', 'vfigs.js', 'common.js') + (('micro/vmicro.js',) if SUBJ == 'micro' else ()):
+    for f in ('stage.js', 'run.js', 'vfigs.js', 'common.js') + STAGE.get(SUBJ, ()):
         await pg.add_script_tag(path='%s/%s' % (ROOT, f))
     await pg.wait_for_function('window.V&&V.ready')
     await pg.evaluate('V.clock.install()')
@@ -195,7 +236,7 @@ def cmd_tts(n):
 
 async def run_scene(pg, cdp, n, i, s, times=None, film=None):
     """times: istanti di cui salvare un fotogramma; film: percorso del file video"""
-    if SUBJ == 'micro': await goto_stage(pg, n)
+    if COPIA: await goto_stage(pg, n)
     await load_script(pg, n)
     durs = [beat_dur(t) for t in s['beats']]
     info = await pg.evaluate('V.start(%d,%s)' % (i, json.dumps(durs)))
@@ -241,7 +282,7 @@ async def cmd_stills(n, only):
         for i, s in enumerate(sc['scenes']):
             if only and s['id'] not in only: continue
             if time.time() - T0 > BUDGET: print('tempo finito a', s['id']); break
-            if SUBJ == 'micro': await goto_stage(pg, n)
+            if COPIA: await goto_stage(pg, n)
             await load_script(pg, n)
             durs = [beat_dur(t) for t in s['beats']]
             info = await pg.evaluate('V.start(%d,%s)' % (i, json.dumps(durs)))
@@ -355,7 +396,7 @@ def cmd_publish(n):
 if __name__ == '__main__':
     cmd = sys.argv[1]; n = sys.argv[2]; rest = sys.argv[3:]
     if cmd in ('script', 'still', 'stills', 'film'):
-        if SUBJ == 'micro' and not os.environ.get('NOBUILD'): build_micro_video()  # NOBUILD=1: usa la copia già costruita (per esempio mentre un'altra ripresa è in corso)
+        if COPIA and not os.environ.get('NOBUILD'): {'micro': build_micro_video, 'alg': build_alg_video}[SUBJ]()  # NOBUILD=1: usa la copia già costruita (per esempio mentre un'altra ripresa è in corso)
         threading.Thread(target=serve, daemon=True).start()
     if cmd == 'script': asyncio.run(cmd_script(n))
     elif cmd == 'tts': cmd_tts(n)

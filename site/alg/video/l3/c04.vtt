@@ -1,0 +1,65 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.156
+What keeps the last ones out? The red line suggests it: the isolated vertices.
+
+00:00:06.156 --> 00:00:11.213
+A vertex is isolated if all its n minus one possible edges are missing,
+
+00:00:11.213 --> 00:00:15.700
+and this has probability one minus p, to the power n minus one.
+
+00:00:16.200 --> 00:00:22.303
+This power is awkward. Luckily there is an inequality that comes back all through this course:
+
+00:00:22.303 --> 00:00:28.081
+one minus x is at most e to the minus x. So we can replace the power with an exponential.
+
+00:00:29.667 --> 00:00:36.117
+Here it is. In the first panel, the line one minus x is in blue, and the curve e to the minus
+
+00:00:36.117 --> 00:00:38.823
+x in pink. The line always stays below.
+
+00:00:40.667 --> 00:00:46.745
+In the second panel, everything is raised to the fiftieth power. When x is small the two curves
+
+00:00:46.745 --> 00:00:50.456
+almost coincide, and the error is always on the safe side.
+
+00:00:52.067 --> 00:00:58.002
+That was one given vertex. But the vertices are n, and a single isolated one is enough to spoil
+
+00:00:58.002 --> 00:01:03.811
+everything. Here comes the second tool, the union bound: the probability that at least one of
+
+00:01:03.811 --> 00:01:09.122
+many bad things happens is at most the sum of their probabilities. It is always true,
+
+00:01:09.122 --> 00:01:11.371
+even when the bad things are linked.
+
+00:01:11.871 --> 00:01:17.530
+So we multiply by n. Now choose p equal to log n plus c, over n minus one:
+
+00:01:17.530 --> 00:01:24.949
+the factor n cancels, and what remains is e to the minus c. The log n is the price for protecting
+
+00:01:24.949 --> 00:01:26.938
+n vertices instead of one.
+
+00:01:28.533 --> 00:01:34.120
+Let us check with one hundred vertices. In yellow, the limit given by the formula.
+
+00:01:34.120 --> 00:01:39.707
+In red, how many of three hundred simulated graphs really have an isolated vertex.
+
+00:01:39.707 --> 00:01:43.113
+With c equal to zero the formula promises nothing.
+
+00:01:43.613 --> 00:01:48.642
+With c equal to three, the risk is at most five percent. With four point seven,
+
+00:01:48.642 --> 00:01:50.042
+less than one percent.
+

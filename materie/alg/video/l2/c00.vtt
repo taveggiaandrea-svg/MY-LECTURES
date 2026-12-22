@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.792
+Lesson two. When can you use every edge exactly once?
+
+00:00:07.100 --> 00:00:11.615
+In lesson one the bridges of Königsberg became a graph: points and lines,
+
+00:00:11.615 --> 00:00:17.552
+nothing else. Is there a walk that uses every line exactly once? Let us start from a drawing you
+
+00:00:17.552 --> 00:00:21.820
+may have done at school: a little house, five points and eight lines.
+
+00:00:22.320 --> 00:00:26.767
+You must draw it without lifting the pen, and without going over a line twice.
+
+00:00:26.767 --> 00:00:30.188
+Let us start from the roof. We are stuck almost immediately.
+
+00:00:30.688 --> 00:00:35.572
+Now from the bottom left corner. One line after the other, and the house is finished.
+
+00:00:40.688 --> 00:00:46.201
+From some corners it works, from others it never does. What is special about the good corners?
+
+00:00:46.201 --> 00:00:48.430
+To answer we need a few precise words.
+

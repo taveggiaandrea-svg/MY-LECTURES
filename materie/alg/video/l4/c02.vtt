@@ -1,0 +1,56 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.407
+What is a good grade for? Speed. Start from a vertex, and look at whom you reach in one step,
+
+00:00:06.407 --> 00:00:12.214
+in two, in three. As long as you are below half of the network, at every step the group grows
+
+00:00:12.214 --> 00:00:17.084
+by a factor of at least one plus alpha. It is the growth of compound interest.
+
+00:00:17.584 --> 00:00:22.637
+Here is a network with a million vertices, and alpha equal to zero point three.
+
+00:00:22.637 --> 00:00:28.330
+The yellow line is half of the network. After fifty-three steps we have surely passed it.
+
+00:00:28.830 --> 00:00:34.951
+Now two people, each with more than half of the network within reach. Two halves that large must
+
+00:00:34.951 --> 00:00:40.881
+overlap: somebody is reached by both. So from one to the other it takes at most twice as many
+
+00:00:40.881 --> 00:00:42.603
+steps: one hundred and six.
+
+00:00:43.103 --> 00:00:49.263
+With a better expansion, alpha equal to one, twenty steps are enough. And a network a thousand
+
+00:00:49.263 --> 00:00:52.802
+times larger, one billion people, needs only ten more.
+
+00:00:54.400 --> 00:01:02.359
+This is the formula: the diameter is at most twice the logarithm of n, divided by the logarithm of one plus alpha.
+
+00:01:02.859 --> 00:01:08.785
+And the random graphs of lesson three? They are excellent. If p is at least seven times log n
+
+00:01:08.785 --> 00:01:13.691
+over n, the graph is a one-half expander, with probability that tends to one.
+
+00:01:15.300 --> 00:01:21.101
+The reason is the same reasoning as last time. If the graph is not a one-half expander,
+
+00:01:21.101 --> 00:01:26.503
+some group S has too few neighbors. Call T the group together with its neighbors:
+
+00:01:26.503 --> 00:01:32.904
+no edge goes from S to the outside of T, and S is more than two thirds of T. This is a bad pair.
+
+00:01:33.404 --> 00:01:39.811
+Now the union bound. We count the pairs of each size k, and multiply by the probability that all
+
+00:01:39.811 --> 00:01:45.350
+those edges are missing. The sum goes to zero, so for large n there is no bad pair.
+

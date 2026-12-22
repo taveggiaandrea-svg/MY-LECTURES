@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.111
+The question “does it reach everybody?” means: is the graph connected? The question “how long
+
+00:00:06.111 --> 00:00:11.148
+does it take?” has a name too. Here are forty students, with about four friends each.
+
+00:00:11.148 --> 00:00:13.815
+The one with the white border knows the news.
+
+00:00:14.315 --> 00:00:19.882
+After one round, seven people know it. After two, twenty-one. After three, thirty-five.
+
+00:00:22.315 --> 00:00:26.406
+After four, only one is missing. After five, everybody knows.
+
+00:00:28.315 --> 00:00:34.398
+The largest number of steps needed to go from one vertex to another, always by the shortest way,
+
+00:00:34.398 --> 00:00:38.896
+is called the diameter. Here it is five. If the graph is not connected,
+
+00:00:38.896 --> 00:00:40.290
+we say it is infinite.
+
+00:00:40.790 --> 00:00:46.745
+With so few friends each, a few steps are enough, because at every round the number of informed
+
+00:00:46.745 --> 00:00:50.757
+people multiplies. In lesson four this remark becomes a theorem.
+

@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.379
+Back to the walk. An Eulerian tour is a closed walk that uses every edge exactly once,
+
+00:00:06.379 --> 00:00:10.747
+and visits every vertex. A graph that has one is called Eulerian.
+
+00:00:11.247 --> 00:00:16.522
+Look at a vertex while the tour goes through it. Every time you come in by an edge,
+
+00:00:16.522 --> 00:00:21.925
+you go out by another: the edges are used up in pairs. So, to come back to the start,
+
+00:00:21.925 --> 00:00:23.577
+every degree must be even.
+
+00:00:24.076 --> 00:00:30.135
+If you do not need to come back, only two degrees can be odd: where you start and where you finish.
+
+00:00:30.135 --> 00:00:35.399
+In Königsberg all four are odd: five, three, three and three. The walk does not exist,
+
+00:00:35.399 --> 00:00:37.663
+and there is no need to try them all.
+
+00:00:38.163 --> 00:00:42.392
+With one new bridge, two degrees become even, and the walk is possible.
+
+00:00:42.392 --> 00:00:46.501
+With a second one they are all even, and you can even come back home.
+
+00:00:48.267 --> 00:00:52.981
+And if all the degrees are even, is the tour really there? Euler says yes.
+
+00:00:52.981 --> 00:00:58.714
+A graph is Eulerian if and only if it is connected, and all its vertices have even degree.
+

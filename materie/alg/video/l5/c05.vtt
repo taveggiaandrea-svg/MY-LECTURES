@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.918
+Why does it work? Fix a minimum cut, with k edges, and paint it red. If no red edge is ever pinched,
+
+00:00:06.918 --> 00:00:12.857
+at the end exactly those remain. So what is the risk, at the moment when there are j vertices?
+
+00:00:13.357 --> 00:00:18.786
+Every vertex has at least k edges, otherwise it would be enough to cut it off.
+
+00:00:18.786 --> 00:00:25.329
+So the edges are at least k times j over two, and only k are red. The risk is at most two over
+
+00:00:25.329 --> 00:00:30.202
+j, and the step is safe with probability at least j minus two, over j.
+
+00:00:31.800 --> 00:00:37.958
+Now we multiply all the steps, from eight vertices down to three. A product of six numbers smaller
+
+00:00:37.958 --> 00:00:43.047
+than one: it should be tiny. But look at the numbers above and the numbers below.
+
+00:00:43.547 --> 00:00:48.335
+The six above cancels with the six below. Then the five, the four and the three.
+
+00:00:52.547 --> 00:00:58.468
+Almost everything disappears. What remains is two times one, over eight times seven:
+
+00:00:58.468 --> 00:01:04.249
+one over twenty-eight. With n vertices, two over n times n minus one: the theorem.
+

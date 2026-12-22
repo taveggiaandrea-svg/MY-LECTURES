@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.620
+Having no isolated vertices is not enough: a pair could remain cut off,
+
+00:00:05.620 --> 00:00:11.559
+or a triple. For a group of k vertices, k times n minus k edges must all be missing.
+
+00:00:11.559 --> 00:00:17.003
+And there are n choose k such groups. Again, union bound: we add them all up.
+
+00:00:18.600 --> 00:00:23.681
+One hundred vertices. Each bar is the contribution of the groups of size k,
+
+00:00:23.681 --> 00:00:28.559
+and the scale goes in steps of a thousand. With p equal to log n over n,
+
+00:00:28.559 --> 00:00:33.504
+the total is above one hundred percent, and the calculation says nothing.
+
+00:00:34.004 --> 00:00:40.083
+Let us raise p to twice that value. All the bars go down, and the total falls below one percent.
+
+00:00:42.004 --> 00:00:48.048
+Large groups are very many, but they have so many possible edges towards the outside that none
+
+00:00:48.048 --> 00:00:53.771
+stays cut off. Above the threshold the first bar rules, the red one: the single vertices.
+
+00:00:55.367 --> 00:01:01.112
+Putting it all together: if p is at least three times log n over n, the graph is connected with
+
+00:01:01.112 --> 00:01:02.927
+probability that tends to one.
+
+00:01:03.427 --> 00:01:09.401
+And in the other direction, at half the threshold, when n is large, there is almost always an
+
+00:01:09.401 --> 00:01:12.421
+isolated vertex. The threshold is really there.
+

@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.133
+Lesson three. When does a random network become one network?
+
+00:00:07.100 --> 00:00:12.385
+In lesson two the graph was there, ready to be walked. Now take a class of sixty students.
+
+00:00:12.385 --> 00:00:16.730
+Someone has a piece of news, and whoever knows it tells all their friends.
+
+00:00:16.730 --> 00:00:22.015
+Will it reach everybody? It depends on who is friends with whom, and that you do not know.
+
+00:00:22.515 --> 00:00:27.372
+So we make a model: every pair is friends at random, with the same probability.
+
+00:00:27.372 --> 00:00:31.861
+In yellow the largest group, in gray the students with no friends at all,
+
+00:00:31.861 --> 00:00:33.275
+in blue all the others.
+
+00:00:33.775 --> 00:00:39.113
+Now we add friendships, without removing any. At first there are only small groups.
+
+00:00:39.113 --> 00:00:43.422
+Then, in a very short space, one of them swallows almost everybody.
+
+00:00:44.775 --> 00:00:50.602
+With two friends each, on average, fifty-three students out of sixty are in the same group.
+
+00:00:50.602 --> 00:00:56.686
+When you add edges at random, the network does not grow gently: its nature changes all at once.
+

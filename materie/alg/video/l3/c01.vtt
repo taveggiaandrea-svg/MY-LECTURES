@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:07.528
+This is the Erdős-Rényi random graph, G of n and p. It has n vertices, and every pair is joined
+
+00:00:07.528 --> 00:00:12.123
+by an edge with probability p, independently of all the others.
+
+00:00:12.623 --> 00:00:18.912
+The pairs are n times n minus one, over two. If each of them becomes an edge with probability
+
+00:00:18.912 --> 00:00:23.105
+p, the average number of edges is p times the number of pairs.
+
+00:00:24.700 --> 00:00:30.453
+Take twenty students, so one hundred and ninety pairs, and p equal to zero point one.
+
+00:00:30.453 --> 00:00:33.296
+We expect nineteen edges, the yellow line.
+
+00:00:33.796 --> 00:00:39.341
+Let us build five hundred graphs, and count the edges of each one. The average is nineteen,
+
+00:00:39.341 --> 00:00:43.240
+and the graphs stay close to it: from seven edges to thirty-one.
+
+00:00:43.740 --> 00:00:48.415
+The average tells us how many edges there are, but not where they are. For that,
+
+00:00:48.415 --> 00:00:50.285
+we have to look at connectivity.
+

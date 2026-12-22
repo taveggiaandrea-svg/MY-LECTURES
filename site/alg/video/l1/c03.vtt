@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.659
+The course starts from very concrete problems. Here is one: eight islands to connect with bridges.
+
+00:00:06.659 --> 00:00:13.708
+Each bridge costs as much as it is long, and in the end you must be able to walk from every island to every other.
+
+00:00:14.208 --> 00:00:19.741
+Tap an island, then another one, and there is a bridge. The two islands now have the same color,
+
+00:00:19.741 --> 00:00:21.931
+because they belong to the same group.
+
+00:00:22.431 --> 00:00:26.767
+Let us keep joining groups that are still apart, until a single group is left.
+
+00:00:31.431 --> 00:00:38.116
+Seven bridges, and this is the least you can spend. How to find it every time is the topic of lesson ten.
+
+00:00:38.616 --> 00:00:43.251
+If the islands were computers to wire, or towns to connect to the power grid,
+
+00:00:43.251 --> 00:00:48.006
+the reasoning would not change at all. We remove everything that is not needed,
+
+00:00:48.006 --> 00:00:51.678
+and the method we find works for a thousand problems at once.
+

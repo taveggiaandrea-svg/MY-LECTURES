@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.196
+The proof is also an algorithm. All the degrees are even, so start walking:
+
+00:00:05.196 --> 00:00:10.956
+whenever you reach a vertex there is an edge to leave it, and sooner or later you come back to
+
+00:00:10.956 --> 00:00:13.959
+a vertex already visited. You have found a cycle.
+
+00:00:14.459 --> 00:00:20.474
+Remove it. The remaining degrees are still even, because every vertex of the cycle has lost two
+
+00:00:20.474 --> 00:00:25.350
+edges. So there is a second cycle, and a third, until the edges are finished.
+
+00:00:25.850 --> 00:00:31.739
+Now we stitch. Follow the first cycle. When you reach C, make a detour along the whole second
+
+00:00:31.739 --> 00:00:33.132
+cycle, and then go on.
+
+00:00:34.850 --> 00:00:39.284
+In the same way, at B we insert the third. Ten edges, in a single tour.
+
+00:00:39.784 --> 00:00:44.672
+Two tours that touch at a point are a single tour. Connectivity is needed here:
+
+00:00:44.672 --> 00:00:49.498
+it guarantees that some remaining cycle always touches the tour already built.
+
+00:00:51.100 --> 00:00:56.627
+And the little house? It has two vertices of odd degree, the two corners at the bottom.
+
+00:00:56.627 --> 00:01:02.471
+Imagine an extra edge between them: all the degrees become even, and the closed tour exists.
+
+00:01:02.971 --> 00:01:08.499
+Remove the extra edge, and the tour opens into a path from one bottom corner to the other.
+
+00:01:08.499 --> 00:01:11.386
+That is why starting from the roof never works.
+

@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.259
+Two measures of the same weakness. The vertex expansion counts neighbors,
+
+00:00:05.259 --> 00:00:11.961
+and it bounds the diameter. The conductance counts edges, and with the eigenvectors it finds communities.
+
+00:00:11.961 --> 00:00:16.301
+When all vertices have the same degree, the two are close relatives.
+
+00:00:17.900 --> 00:00:23.803
+If one thing stays with you from this lesson, let it be this: a network is robust if every group
+
+00:00:23.803 --> 00:00:29.214
+has many neighbors outside, in proportion to its size. And the worst group can be found,
+
+00:00:29.214 --> 00:00:32.411
+approximately, by looking at the second eigenvector.
+
+00:00:34.000 --> 00:00:39.776
+Approximately, though. If you want the exact minimum number of edges that breaks the network,
+
+00:00:39.776 --> 00:00:46.484
+in lesson five there is an algorithm that does not even use a matrix: it pinches edges at random, and hopes.
+

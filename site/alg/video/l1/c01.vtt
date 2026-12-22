@@ -1,0 +1,50 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.232
+This example comes from a LinkedIn post shown in class. On the same data,
+
+00:00:05.232 --> 00:00:12.021
+one program took an hour, and the other two and a half days. Here they are in Python, and both are correct.
+
+00:00:12.521 --> 00:00:17.520
+The first one asks the list to count v. And count rereads the whole list, every time.
+
+00:00:18.020 --> 00:00:23.508
+The second one looks up v in a dictionary, and adds one. The dictionary finds v at once,
+
+00:00:23.508 --> 00:00:25.067
+however long the list is.
+
+00:00:26.667 --> 00:00:33.007
+The dots are real measurements from the warm-up exercise, on lists from one hundred to one thousand
+
+00:00:33.007 --> 00:00:38.066
+numbers. Both axes move in steps of ten: each tick is ten times the one before.
+
+00:00:38.566 --> 00:00:43.597
+If n doubles, the first time, in pink, is multiplied by four, and the second,
+
+00:00:43.597 --> 00:00:48.368
+in blue, by two. The dashed lines continue the trend. Let us follow them.
+
+00:00:50.566 --> 00:00:55.756
+With one million numbers, the first method needs more than an hour, eighty-one minutes.
+
+00:00:55.756 --> 00:00:59.097
+The second one needs thirty-six thousandths of a second.
+
+00:00:59.597 --> 00:01:04.754
+With ten million, the first takes five and a half days. The second, a third of a second.
+
+00:01:06.700 --> 00:01:12.099
+To say that something grows like n squared, without bothering about the constants,
+
+00:01:12.099 --> 00:01:16.116
+we write big O of n squared. The second method is big O of n.
+
+00:01:16.616 --> 00:01:22.392
+A computer ten times faster does not change the story. It only moves a little further the point
+
+00:01:22.392 --> 00:01:24.763
+where the first method becomes useless.
+

@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.827
+In gray, how safe each step is, during a run that starts from a hundred vertices.
+
+00:00:05.827 --> 00:00:10.795
+The first step is safe at ninety-eight percent, the last one at thirty-three.
+
+00:00:10.795 --> 00:00:14.925
+In yellow, the probability that the minimum cut is still intact.
+
+00:00:15.425 --> 00:00:20.328
+If we stop at about half of the network, we still have it one time in four.
+
+00:00:20.328 --> 00:00:25.885
+At ten vertices, one in one hundred and ten. At the end, one in almost five thousand.
+
+00:00:26.425 --> 00:00:31.491
+So the danger is all at the end. It pays to stop earlier: do the safe part once,
+
+00:00:31.491 --> 00:00:34.088
+and repeat with care only the risky part.
+
+00:00:35.700 --> 00:00:40.627
+A run costs about n squared operations, and we need about n squared runs:
+
+00:00:40.627 --> 00:00:47.040
+in all, n to the fourth. If we stop at the square root of n vertices, and use the old algorithm
+
+00:00:47.040 --> 00:00:49.402
+on what is left, we get to n cubed.
+
+00:00:49.902 --> 00:00:55.165
+And nothing forbids doing it again, starting from the new algorithm, and then again.
+
+00:00:55.165 --> 00:01:02.120
+Karger and Stein do it all in one go, and get to about n squared: almost the time it takes to read the network.
+

@@ -320,7 +320,7 @@ Il testo resta leggibile e contrastato, i riquadri delle figure restano neri, e 
 
 ## 12 ter. Il video della lezione (richiesta di dicembre 2026)
 
-In cima a una lezione può stare un video che la spiega per intero, nello stesso stile. Regole seguite per quelli di Machine Learning, lezioni da 0 a 18, e di Microeconomia, lezioni da 1 a 12 (gli strumenti sono in `video/`, i passi nel README):
+In cima a una lezione può stare un video che la spiega per intero, nello stesso stile. Regole seguite per quelli di Machine Learning, lezioni da 0 a 18, di Microeconomia, lezioni da 1 a 12, e di Algoritmi (gli strumenti sono in `video/`, i passi nel README):
 
 - il copione segue le sezioni della pagina, una per capitolo, e tocca tutti gli argomenti; frasi brevi, dette a voce, una idea per battuta;
 - sullo schermo c'è una cosa alla volta: una figura della pagina, pilotata come farebbe chi la usa (cursori, play, trascinamenti), oppure una formula che si costruisce pezzo per pezzo mentre la voce dice perché serve ogni pezzo;
@@ -330,7 +330,7 @@ In cima a una lezione può stare un video che la spiega per intero, nello stesso
 - una figura senza comandi non resta ferma per tutta la scena: si costruisce a pezzi mentre la voce li nomina (prima un pannello, poi l'altro; prima una curva, poi la seconda), e un anello o un riquadro giallo indica per qualche secondo l'elemento di cui si parla; una battuta che non riguarda la figura (un ripasso, l'enunciato di un problema) va in una scena di testo a sé;
 - i numeri che la voce cita sono quelli che si leggono sulla figura in quel momento: cursori e animazioni si fermano sui valori di cui si parla;
 - prima di filmare si guarda un fotogramma alla fine di ogni battuta, a grandezza piena, e alla fine uno per scena dal video montato.
-- la lingua del video è quella delle sue figure: se il video è in una lingua diversa da quella della pagina (Microeconomia: pagina in italiano, video in inglese), le figure si filmano con i loro testi tradotti, mai con le scritte nell'altra lingua.
+- la lingua del video è quella delle sue figure: se il video è in una lingua diversa da quella della pagina (Microeconomia e Algoritmi: pagina in italiano, video in inglese), le figure si filmano con i loro testi tradotti, mai con le scritte nell'altra lingua.
 
 ---
 

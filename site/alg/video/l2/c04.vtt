@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.707
+Before going back to the bridges, a surprise. Five people at dinner. A blue line means that two
+
+00:00:06.707 --> 00:00:12.878
+people know each other, a dashed gray line that they do not. We want no triple of people who all
+
+00:00:12.878 --> 00:00:18.213
+know each other, a clique, and no triple of complete strangers, an independent set.
+
+00:00:18.713 --> 00:00:23.286
+Tap a line to change it. Three changes, and with five people we succeed.
+
+00:00:25.713 --> 00:00:31.044
+Now six people. There is a triple, in yellow. You may change the lines as you like:
+
+00:00:31.044 --> 00:00:32.906
+with six, one always remains.
+
+00:00:35.713 --> 00:00:41.295
+Why? Take one person, Ada. The others are five, so between the people she knows and the people
+
+00:00:41.295 --> 00:00:44.146
+she does not know, one group has at least three.
+
+00:00:44.646 --> 00:00:50.243
+Here she does not know four of them: Bo, Cleo, Eva and Fred. If two of the four are strangers
+
+00:00:50.243 --> 00:00:54.817
+to each other, like Cleo and Fred, with Ada they form a triple of strangers.
+
+00:00:54.817 --> 00:01:01.016
+If instead they all knew each other, they would be a clique. One way or the other, the triple is there.
+
+00:01:01.516 --> 00:01:07.687
+It is the first example of Ramsey theory: a graph that is large enough must contain a piece that
+
+00:01:07.687 --> 00:01:10.258
+is completely full, or completely empty.
+

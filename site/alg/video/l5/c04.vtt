@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.398
+Here is the most reusable trick of the course. The answer is never smaller than the true one,
+
+00:00:06.398 --> 00:00:12.632
+so among many answers the best is the smallest. We do not need most runs to be right. One is enough.
+
+00:00:13.132 --> 00:00:19.681
+If a run succeeds at least once in M, do M of them. The probability that they all fail is one
+
+00:00:19.681 --> 00:00:24.822
+minus one over M, to the power M: about one over e, thirty-seven percent.
+
+00:00:24.822 --> 00:00:30.455
+Do it for r rounds, and it becomes e to the minus r. It is called amplification.
+
+00:00:32.067 --> 00:00:38.336
+Here is the error for thirty vertices, round after round. The scale goes down by a factor of ten
+
+00:00:38.336 --> 00:00:45.062
+at each line, and the plot is straight: the work grows along a line, the error collapses exponentially.
+
+00:00:45.562 --> 00:00:51.493
+After three rounds the error is still four and a half percent. After seven it is below one in
+
+00:00:51.493 --> 00:00:57.935
+a thousand, with three thousand one hundred and fifty runs. The coins would need almost four billion.
+
+00:00:58.435 --> 00:01:04.287
+With a hundred vertices, thirty-five thousand runs are enough. At a million runs per second,
+
+00:01:04.287 --> 00:01:09.821
+a few hundredths of a second. For the coins, ten million times the age of the universe.
+

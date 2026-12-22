@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.181
+Königsberg, seventeen thirty-six. A river cuts the city into four pieces of land,
+
+00:00:06.181 --> 00:00:11.693
+joined by seven bridges. Is there a walk that crosses every bridge exactly once?
+
+00:00:12.193 --> 00:00:18.147
+The second drawing is the same problem, reduced to the bone: one point for each piece of land,
+
+00:00:18.147 --> 00:00:19.731
+one line for each bridge.
+
+00:00:20.231 --> 00:00:24.861
+Let us try. We start from the north bank, and we cross one bridge after the other.
+
+00:00:31.231 --> 00:00:35.740
+Six bridges, and we are stuck on the south bank. The last one is somewhere else.
+
+00:00:36.240 --> 00:00:41.713
+For this walk it does not matter how wide an island is, or where the cathedral stands.
+
+00:00:41.713 --> 00:00:46.995
+Only which lands are joined, and by how many bridges. Euler erased everything else,
+
+00:00:46.995 --> 00:00:52.786
+and was left with a graph: points, called vertices, and lines that join them, called edges.
+
+00:00:53.286 --> 00:00:59.605
+You can reach six bridges, never seven. But failing ten times does not prove that it is impossible:
+
+00:00:59.605 --> 00:01:03.946
+we need an argument. It comes in lesson two, and it takes two lines.
+

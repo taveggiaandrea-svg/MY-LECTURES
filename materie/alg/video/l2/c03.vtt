@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.411
+The degree of a vertex is the number of edges that touch it. Imagine a party:
+
+00:00:05.411 --> 00:00:11.347
+the vertices are the guests, the edges are handshakes, and the number inside each circle is how
+
+00:00:11.347 --> 00:00:13.471
+many hands that person has shaken.
+
+00:00:13.971 --> 00:00:19.225
+Let us add a handshake. Two degrees go up by one, because a handshake takes two hands.
+
+00:00:19.225 --> 00:00:23.012
+So the sum of the degrees is always twice the number of edges.
+
+00:00:23.512 --> 00:00:29.975
+The border is red when the degree is odd. Try as you like: you will never get only one odd vertex, or three.
+
+00:00:32.600 --> 00:00:37.472
+This is the handshaking lemma: the sum of the degrees is twice the number of edges.
+
+00:00:37.972 --> 00:00:43.564
+Its consequence: the vertices of odd degree are always even in number. If there were three,
+
+00:00:43.564 --> 00:00:47.742
+the sum of all the degrees would be odd, and a double cannot be odd.
+

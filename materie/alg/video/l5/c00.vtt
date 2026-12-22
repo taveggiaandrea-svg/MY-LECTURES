@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.132
+Lesson five. Can you solve a problem by guessing at random?
+
+00:00:07.100 --> 00:00:11.860
+In lessons three and four chance was in the world: the network was random,
+
+00:00:11.860 --> 00:00:17.907
+our algorithms were not. Today we swap. The network is what it is, perhaps chosen by an enemy,
+
+00:00:17.907 --> 00:00:20.738
+and it is the algorithm that rolls the dice.
+
+00:00:21.238 --> 00:00:26.986
+The problem: color some of the vertices, not all and not none. The edges with one end colored
+
+00:00:26.986 --> 00:00:34.217
+and the other not, in orange, form a cut. They are the cables to sever to separate the two parts. How few are enough?
+
+00:00:34.717 --> 00:00:40.231
+We move a few vertices, and look at the cut. Only two edges: this is the minimum cut,
+
+00:00:40.231 --> 00:00:42.955
+and it measures how robust the network is.
+
+00:00:43.717 --> 00:00:48.918
+Should we try all the groups? There are two to the n, minus two. With a hundred vertices,
+
+00:00:48.918 --> 00:00:52.833
+at a billion groups per second, it would take forty trillion years.
+

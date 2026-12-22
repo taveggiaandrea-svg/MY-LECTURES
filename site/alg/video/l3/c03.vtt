@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.547
+With sixty students the jump was a bit blurred. With two thousand vertices it becomes sharp.
+
+00:00:06.547 --> 00:00:11.847
+We write p as c over n, so that c is, more or less, the average number of friends.
+
+00:00:12.347 --> 00:00:17.875
+In yellow the largest group, in blue the second, in red the isolated vertices.
+
+00:00:17.875 --> 00:00:24.254
+When c is below one the groups stay tiny, of the order of log n: with c equal to one half,
+
+00:00:24.254 --> 00:00:26.522
+the largest has eleven vertices.
+
+00:00:27.022 --> 00:00:32.825
+At c equal to one the largest has one hundred and thirty-one, the order of n to the two thirds.
+
+00:00:33.325 --> 00:00:38.872
+Above one there is a single giant component, with a fixed fraction of all the vertices.
+
+00:00:38.872 --> 00:00:44.610
+With c equal to two it already has more than sixteen hundred vertices out of two thousand.
+
+00:00:45.110 --> 00:00:50.690
+But to have everybody we must wait much longer. p has to get close to log n over n,
+
+00:00:50.690 --> 00:00:55.800
+here c about seven point six. One vertex is still missing. A little further,
+
+00:00:55.800 --> 00:00:57.750
+and the network is connected.
+

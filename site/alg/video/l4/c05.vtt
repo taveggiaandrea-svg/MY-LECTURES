@@ -1,0 +1,47 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.930
+Real networks are not so regular: some people have a thousand friends, others two.
+
+00:00:05.930 --> 00:00:11.390
+We correct for this by dividing by the degrees, and we get the normalized Laplacian.
+
+00:00:11.889 --> 00:00:17.875
+Here what counts is the second eigenvalue from the bottom, lambda two. The closer it is to zero,
+
+00:00:17.875 --> 00:00:20.244
+the closer the network is to breaking.
+
+00:00:21.833 --> 00:00:26.718
+The algorithm is called spectral partitioning. It puts the vertices in a row,
+
+00:00:26.718 --> 00:00:32.617
+following the second eigenvector. Then it tries every cut of the row. With thirteen vertices,
+
+00:00:32.617 --> 00:00:36.740
+the cuts are only twelve; the possible groups would be thousands.
+
+00:00:37.240 --> 00:00:41.933
+Each bar is the conductance of a cut. We take two vertices, then three,
+
+00:00:41.933 --> 00:00:44.445
+then four, and we go on until the end.
+
+00:00:47.240 --> 00:00:52.019
+The lowest bar is the fifth. Two edges cut, against a volume of eighteen:
+
+00:00:52.019 --> 00:00:56.143
+one over nine. And it is exactly the cut you would make by eye.
+
+00:00:56.643 --> 00:01:02.602
+The two dashed blue lines are a guarantee. The conductance of the network always lies between them.
+
+00:01:04.200 --> 00:01:10.002
+It is Cheeger’s inequality: half of lambda two on one side, the square root of twice lambda two
+
+00:01:10.002 --> 00:01:15.864
+on the other. And the group found by the algorithm has conductance at most twice the square root
+
+00:01:15.864 --> 00:01:21.971
+of the best one. Maybe it is not the perfect cut, but if the network has a weak point, it finds one.
+

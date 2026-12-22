@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.373
+The only move is the contraction. Take an edge, and merge its two ends into a single vertex.
+
+00:00:06.373 --> 00:00:11.080
+The parallel edges that appear are all kept, because we are counting edges.
+
+00:00:11.080 --> 00:00:17.104
+The ones that end up inside the merged vertex are thrown away: they no longer separate anything.
+
+00:00:17.604 --> 00:00:24.114
+We go on until only two vertices are left. The edges between them are a cut of the original network,
+
+00:00:24.114 --> 00:00:26.132
+and here it is the minimum one.
+
+00:00:28.604 --> 00:00:34.359
+Karger’s algorithm is all here, with a coin in place of your finger: as long as there are more
+
+00:00:34.359 --> 00:00:38.033
+than two vertices, choose an edge at random and contract it.
+
+00:00:38.533 --> 00:00:43.802
+Contracting never invents a new cut. So the answer can be too large, never too small.
+
+00:00:43.802 --> 00:00:49.382
+And there is only one way to go wrong: pinching an edge that the minimum cut had to sever.
+
+00:00:49.382 --> 00:00:53.845
+From there you cannot come back, and the algorithm does not even notice.
+

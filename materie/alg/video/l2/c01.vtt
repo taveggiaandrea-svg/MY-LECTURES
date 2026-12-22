@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.011
+A graph is a pair, V and E. V is a set of vertices, and E is a set of edges,
+
+00:00:06.011 --> 00:00:11.779
+that is, of pairs of vertices. There is no trace of positions in this definition.
+
+00:00:13.367 --> 00:00:19.550
+So two drawings that look different can be the same graph. Here is one with six vertices and nine
+
+00:00:19.550 --> 00:00:22.037
+edges. The edges that cross are in red.
+
+00:00:22.537 --> 00:00:27.315
+Drag the vertices, and the edges follow. The list of edges, on the right,
+
+00:00:27.315 --> 00:00:29.934
+never changes: only what we see changes.
+
+00:00:31.537 --> 00:00:36.166
+Two more moves, and no edge crosses another. It was the same graph all along.
+
+00:00:39.633 --> 00:00:45.616
+Unless we say otherwise, our graphs are simple and undirected: at most one edge for each pair,
+
+00:00:45.616 --> 00:00:51.853
+usable in both directions. When we need it, we extend the definition. In a multigraph two vertices
+
+00:00:51.853 --> 00:00:54.908
+can have several edges, like the double bridges.
+
+00:00:55.408 --> 00:01:01.919
+In a directed graph each edge has a direction, like a one-way street. And an edge can have a weight:
+
+00:01:01.919 --> 00:01:03.937
+a distance, a cost, a capacity.
+

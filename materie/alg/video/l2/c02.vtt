@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.947
+A walk is a sequence of vertices in which each one is joined to the next.
+
+00:00:04.947 --> 00:00:10.545
+You may go back wherever you like. Here an edge is used twice, in red, and it is still a walk.
+
+00:00:11.045 --> 00:00:15.319
+If no vertex is repeated, it is a path. A, B, C, D, F.
+
+00:00:18.045 --> 00:00:22.318
+If it ends where it began, it is a tour. This one passes through C twice.
+
+00:00:26.045 --> 00:00:31.505
+And a tour of at least three edges in which only the starting point is repeated is a cycle.
+
+00:00:33.045 --> 00:00:37.722
+A graph is connected if between any two vertices there is always a path.
+
+00:00:37.722 --> 00:00:41.945
+If it is not, it splits into pieces, called connected components.
+

@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.420
+That table of squares is the adjacency matrix: one where there is an edge,
+
+00:00:05.420 --> 00:00:11.739
+zero elsewhere. Multiplying it by a vector has a simple meaning: every vertex replaces its number
+
+00:00:11.739 --> 00:00:18.188
+with the sum of the numbers of its neighbors. An eigenvector comes out of this operation unchanged,
+
+00:00:18.188 --> 00:00:20.989
+only stretched by a factor, its eigenvalue.
+
+00:00:22.600 --> 00:00:27.412
+Take two blocks of ten vertices, all joined inside, and with weaker edges,
+
+00:00:27.412 --> 00:00:32.159
+of weight epsilon, between the blocks. First, give plus one to everybody.
+
+00:00:32.159 --> 00:00:37.101
+Each vertex receives nine from its own block and two from the other: eleven.
+
+00:00:37.101 --> 00:00:43.539
+It is the largest eigenvalue, and it tells us nothing, because its vector is the same for everyone.
+
+00:00:44.039 --> 00:00:49.614
+Now give plus one to a block and minus one to the other. Nine from your own friends,
+
+00:00:49.614 --> 00:00:55.919
+minus two from the others: seven. This is the second eigenvector, and its signs are the answer:
+
+00:00:55.919 --> 00:00:58.706
+plus on one community, minus on the other.
+
+00:00:59.206 --> 00:01:04.225
+If the edges between the blocks get heavier, the second eigenvalue goes down.
+
+00:01:04.225 --> 00:01:09.830
+At zero point nine it is zero: the blocks weigh almost the same, and the sign is lost.
+

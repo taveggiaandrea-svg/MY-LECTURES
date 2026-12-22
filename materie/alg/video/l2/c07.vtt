@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.723
+So, three facts. The sum of the degrees is twice the number of edges. Among six people there is
+
+00:00:06.723 --> 00:00:12.846
+always a triple of friends or a triple of strangers. And a graph is Eulerian exactly when it is
+
+00:00:12.846 --> 00:00:15.360
+connected and all its degrees are even.
+
+00:00:16.967 --> 00:00:22.506
+If one thing stays with you from this lesson, let it be this: the sum of the degrees is twice
+
+00:00:22.506 --> 00:00:28.999
+the number of edges, and a connected graph can be covered in a single tour exactly when every degree is even.
+
+00:00:30.600 --> 00:00:36.543
+Here the graphs were in front of us. But nobody hands you the network of friendships of a university.
+
+00:00:36.543 --> 00:00:41.604
+In lesson three we build it by tossing coins, and there is still something we can say.
+

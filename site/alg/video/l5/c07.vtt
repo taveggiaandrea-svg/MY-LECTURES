@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.186
+To be right ninety-nine point nine percent of the times: with ten vertices,
+
+00:00:05.186 --> 00:00:10.322
+three hundred and fifty runs. With a hundred, thirty-five thousand. With a thousand,
+
+00:00:10.322 --> 00:00:15.520
+three and a half million. With the coins, a number with three hundred and two digits.
+
+00:00:17.133 --> 00:00:22.808
+If one thing stays with you from this lesson, let it be this: if an algorithm can be wrong in
+
+00:00:22.808 --> 00:00:27.140
+one direction only, it is enough that it succeeds now and then. Repeat,
+
+00:00:27.140 --> 00:00:30.496
+keep the best answer, and the error quickly disappears.
+
+00:00:32.100 --> 00:00:37.457
+Karger starts from scratch at every run. In lesson six chance works in another way:
+
+00:00:37.457 --> 00:00:42.233
+we start from a wrong solution, and we fix it blindly, one step at a time.
+

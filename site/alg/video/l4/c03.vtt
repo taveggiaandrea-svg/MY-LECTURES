@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.835
+There is a second measure, easier to compute with. Count the edges that leave the group,
+
+00:00:05.835 --> 00:00:10.237
+and divide by its volume, that is, the sum of the degrees of its vertices.
+
+00:00:10.737 --> 00:00:16.359
+It is called conductance, and it is a probability. Choose a vertex of the group in proportion
+
+00:00:16.359 --> 00:00:21.799
+to its degree, then follow one of its edges at random: it is the chance that you walk out.
+
+00:00:21.799 --> 00:00:27.905
+The conductance of the graph is again the minimum, over groups with at most half of the total volume.
+
+00:00:29.500 --> 00:00:35.183
+It is small when there are communities. Here sixty people live in two blocks of thirty:
+
+00:00:35.183 --> 00:00:41.584
+inside a block each pair is an edge with probability one half, across blocks only with probability
+
+00:00:41.584 --> 00:00:45.372
+zero point zero eight. This is the stochastic block model.
+
+00:00:45.872 --> 00:00:51.055
+In the first table each small square is an edge, and people are in alphabetical order.
+
+00:00:51.055 --> 00:00:55.997
+It looks like noise. In the second one an algorithm has put them in another order,
+
+00:00:55.997 --> 00:00:59.733
+without knowing anything about the blocks. Two squares appear.
+
+00:01:00.233 --> 00:01:05.760
+Nobody is in the wrong place. If we add edges between the two blocks, the squares fade.
+
+00:01:05.760 --> 00:01:11.542
+With zero point four, twenty-eight people out of sixty are misplaced: almost like guessing.
+
+00:01:12.041 --> 00:01:15.236
+How did the algorithm bring the members of a community together?
+

@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.601
+Lesson one. What does it mean to think in algorithms?
+
+00:00:07.100 --> 00:00:11.488
+You have a list of numbers, and you want to know how many times each one appears.
+
+00:00:11.488 --> 00:00:12.680
+Here there are twelve.
+
+00:00:13.179 --> 00:00:18.883
+The first method takes the numbers one at a time, and for each of them rereads the whole list,
+
+00:00:18.883 --> 00:00:24.647
+counting the equal ones. The second method reads the list only once, and keeps a sheet with one
+
+00:00:24.647 --> 00:00:27.135
+count for each value it has already seen.
+
+00:00:27.636 --> 00:00:33.226
+How many boxes will the first method look at? Place your bet. I say one hundred and forty-four.
+
+00:00:33.726 --> 00:00:38.084
+Now let them run, one look per tick. The second method is already done.
+
+00:00:38.084 --> 00:00:42.441
+The first one starts again from the beginning, for every single number.
+
+00:00:42.441 --> 00:00:47.167
+In the end it has looked at one hundred and forty-four boxes, against twelve.
+
+00:00:47.667 --> 00:00:54.047
+With twelve numbers you do not even notice. But in general the first method needs n times n looks,
+
+00:00:54.047 --> 00:01:00.037
+and the second needs n. An algorithm is judged by how its work grows when the problem grows.
+

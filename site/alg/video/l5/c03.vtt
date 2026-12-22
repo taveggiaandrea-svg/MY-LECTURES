@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:07.018
+How often is it right? Karger’s theorem: on any graph with n vertices, one run finds a minimum
+
+00:00:07.018 --> 00:00:12.754
+cut with probability at least two over n times n minus one. With a hundred vertices,
+
+00:00:12.754 --> 00:00:16.168
+about one in five thousand. It sounds like a joke.
+
+00:00:16.668 --> 00:00:22.243
+But compare it with another way of guessing: a coin for each vertex, heads on one side,
+
+00:00:22.243 --> 00:00:29.612
+tails on the other. This treats all cuts in the same way, so it finds the right one once in two to the n minus one.
+
+00:00:31.200 --> 00:00:36.057
+Here are the two of them on the network with eight vertices, after twenty runs.
+
+00:00:36.057 --> 00:00:42.206
+In blue Karger, in gray the coins. The theorem promises Karger at least one success in twenty-eight.
+
+00:00:42.206 --> 00:00:47.555
+How often do you think it really finds the cut of two? I bet twenty times in a hundred.
+
+00:00:48.055 --> 00:00:54.626
+A thousand runs. Karger finds the minimum about one time in five, the coins about one in a hundred.
+
+00:00:56.055 --> 00:01:01.964
+Why is Karger attracted by small cuts? Because it pinches edges, and the edges of the minimum
+
+00:01:01.964 --> 00:01:05.077
+cut are few: chance usually falls somewhere else.
+

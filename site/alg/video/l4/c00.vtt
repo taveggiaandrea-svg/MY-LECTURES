@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.453
+Lesson four. How easy is it to break a network?
+
+00:00:07.100 --> 00:00:12.855
+In lesson three the question was: is the network connected, yes or no? Here are two groups of
+
+00:00:12.855 --> 00:00:18.671
+close friends, joined by a single acquaintance. The answer is yes. But if that person does not
+
+00:00:18.671 --> 00:00:21.146
+pick up the phone today, the news stops.
+
+00:00:21.646 --> 00:00:26.944
+We want a number that tells this network from a strong one. The idea: choose a group,
+
+00:00:26.944 --> 00:00:32.990
+here in green, and count how many neighbors it has outside, in orange. One vertex alone has four.
+
+00:00:33.490 --> 00:00:39.364
+Let us make the group larger. The more friends we include, the fewer neighbors are left outside.
+
+00:00:39.364 --> 00:00:44.748
+With all five of them, only one neighbor remains: one over five. This is the weak point.
+
+00:00:45.248 --> 00:00:51.857
+A network is worth as much as its most isolated group, just as a chain is as strong as its weakest link.
+
