@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.184
+Many preferences on infinite sets have a utility too. On the non-negative numbers,
+
+00:00:06.184 --> 00:00:11.564
+more is better is represented by u of x equals x. But not all of them have one.
+
+00:00:12.064 --> 00:00:17.868
+Take the points of the unit square, with lexicographic preferences: the first coordinate rules,
+
+00:00:17.868 --> 00:00:23.489
+and the second one breaks ties. In blue, the points preferred to z: everything to its right,
+
+00:00:23.489 --> 00:00:25.627
+plus the vertical segment above it.
+
+00:00:26.127 --> 00:00:31.093
+Move z upwards: nothing changes on its left. Now a tiny step to the right.
+
+00:00:31.093 --> 00:00:33.845
+However small, it beats any jump upwards.
+
+00:00:34.345 --> 00:00:39.794
+There is a wall like this one for every value of the first coordinate. There are too many walls
+
+00:00:39.794 --> 00:00:45.473
+to line them all up on the line of numbers, so no utility function can represent these preferences.
+

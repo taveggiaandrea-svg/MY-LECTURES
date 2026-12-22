@@ -1,0 +1,50 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.784
+In the models, preferences are given. But we can imagine how a person forms them,
+
+00:00:05.784 --> 00:00:11.480
+and ask whether the procedure always produces a preference relation. Three procedures do.
+
+00:00:11.980 --> 00:00:16.569
+A value function: each alternative gets a number, and higher is better.
+
+00:00:16.569 --> 00:00:23.162
+It is complete because two numbers can always be compared, and transitive because greater or equal is.
+
+00:00:23.662 --> 00:00:28.127
+Distance from an ideal: the closer to it, the better. It is the same thing,
+
+00:00:28.127 --> 00:00:30.330
+with minus the distance as the value.
+
+00:00:30.830 --> 00:00:36.488
+Lexicographic preferences: a first criterion decides, and a second one breaks the ties.
+
+00:00:36.488 --> 00:00:41.625
+For a computer, first the memory, and with equal memory, the screen resolution.
+
+00:00:43.233 --> 00:00:49.681
+Now the person has three criteria in mind, each one an ordering of a, b and c with no ties,
+
+00:00:49.681 --> 00:00:54.428
+and has to combine them. Two natural rules: unanimity, or majority.
+
+00:00:54.928 --> 00:01:00.695
+With these three criteria, a majority puts a above b, b above c, and c above a.
+
+00:01:00.695 --> 00:01:07.046
+The relation is complete, but it goes round in a circle. This is the Condorcet paradox.
+
+00:01:07.546 --> 00:01:12.737
+Switch to unanimity. No pair is ranked the same way by all three criteria,
+
+00:01:12.737 --> 00:01:16.945
+so no question gets an answer. Transitive, but not complete.
+
+00:01:17.445 --> 00:01:23.553
+The two rules fail in opposite ways. Unanimity is always transitive, but may be incomplete.
+
+00:01:23.553 --> 00:01:27.244
+Majority is always complete, but may not be transitive.
+

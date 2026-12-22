@@ -1,0 +1,56 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.542
+Not every relation deserves the name preference. We ask for two things.
+
+00:00:05.542 --> 00:00:10.554
+First, completeness: the person answers every question. For any x and y,
+
+00:00:10.554 --> 00:00:14.730
+x is at least as good as y, or the other way round, or both.
+
+00:00:15.230 --> 00:00:21.010
+Second, transitivity. If x is at least as good as y, and y is at least as good as z,
+
+00:00:21.010 --> 00:00:25.895
+then x must be at least as good as z. The answers have to fit together.
+
+00:00:26.394 --> 00:00:30.785
+A relation that is complete and transitive is called a preference relation.
+
+00:00:32.400 --> 00:00:37.976
+Here a relation is written as a table of yeses and noes. Each cell answers one question:
+
+00:00:37.976 --> 00:00:42.538
+is the alternative of the row at least as good as the one of the column?
+
+00:00:43.038 --> 00:00:49.508
+In this example nobody has answered on a and c, in either direction. The relation is not complete.
+
+00:00:49.508 --> 00:00:52.083
+Transitivity, on the other hand, holds.
+
+00:00:52.584 --> 00:00:58.222
+Load the second example. Now every pair has a yes. But a is at least as good as b,
+
+00:00:58.222 --> 00:01:03.723
+b at least as good as c, and a is not at least as good as c. Transitivity fails.
+
+00:01:04.223 --> 00:01:09.850
+The third example passes both tests. It is a preference: a is strictly better than b,
+
+00:01:09.850 --> 00:01:11.571
+and b is indifferent to c.
+
+00:01:12.071 --> 00:01:16.302
+The two rules are independent: you can break one without touching the other.
+
+00:01:17.900 --> 00:01:23.097
+One consequence of transitivity: indifference and strict preference are transitive too.
+
+00:01:23.597 --> 00:01:30.143
+Indifference is also reflexive and symmetric. A relation with these three properties is an equivalence
+
+00:01:30.143 --> 00:01:37.075
+relation, and it always splits the set into separate groups. Inside a group everything is equally desirable.
+

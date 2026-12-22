@@ -1,0 +1,77 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:07.167
+A preference is a bulky object. With a hundred alternatives there are 4,950 pairs to compare.
+
+00:00:07.167 --> 00:00:12.675
+It would be handier to give each alternative a number: the higher, the better.
+
+00:00:13.175 --> 00:00:20.070
+A function u represents the preference if x is at least as good as y exactly when u of x is at
+
+00:00:20.070 --> 00:00:23.884
+least u of y. Such a function is a utility function.
+
+00:00:24.383 --> 00:00:30.020
+Careful with the direction of the sentence. We are not saying that the person computes numbers,
+
+00:00:30.020 --> 00:00:33.343
+only that their preferences can be described by numbers.
+
+00:00:33.843 --> 00:00:39.574
+An example. If a is better than b, b is indifferent to c, and c is better than d,
+
+00:00:39.574 --> 00:00:46.650
+then five, minus one, minus one and minus seventeen do the job. The values themselves do not matter:
+
+00:00:46.650 --> 00:00:48.277
+only who is above whom.
+
+00:00:49.867 --> 00:00:55.327
+Can it always be done? With finitely many alternatives, yes. And the proof is a recipe.
+
+00:00:55.827 --> 00:01:01.345
+Take the alternatives that are worst of all, the minimal ones, and give them utility one.
+
+00:01:01.345 --> 00:01:06.182
+Remove them. Among those left, take the minimal ones again, and give them two.
+
+00:01:06.182 --> 00:01:07.918
+Go on until nothing is left.
+
+00:01:08.418 --> 00:01:13.286
+Here d is the worst, so it gets one. Then b and c, which are indifferent,
+
+00:01:13.286 --> 00:01:18.288
+get two. Then a gets three. Each step is a set of indifferent alternatives.
+
+00:01:18.788 --> 00:01:25.004
+Change one answer: now b is strictly better than c. The staircase gains a step, and a climbs to four.
+
+00:01:26.600 --> 00:01:31.801
+A cinema. The rows are numbered from the screen, the columns from left to right.
+
+00:01:31.801 --> 00:01:37.977
+A viewer has lexicographic preferences: first of all, she wants to sit as far back as possible.
+
+00:01:37.977 --> 00:01:41.617
+Within a row, as far left as possible, next to the exit.
+
+00:01:42.117 --> 00:01:46.421
+Now the recipe goes to work. At each step it removes the worst seat left,
+
+00:01:46.421 --> 00:01:48.544
+and gives it the number of the step.
+
+00:01:50.117 --> 00:01:55.392
+The first seat to go is in the front row, last column. The last one is in the back row,
+
+00:01:55.392 --> 00:01:57.271
+column one: her favourite seat.
+
+00:01:59.117 --> 00:02:05.306
+With r the row and c the column, in this ten by ten room the result is u equals ten r,
+
+00:02:05.306 --> 00:02:13.581
+minus c, plus one. In the book’s room, forty rows by fifty columns, the same recipe gives fifty r minus c plus one.
+

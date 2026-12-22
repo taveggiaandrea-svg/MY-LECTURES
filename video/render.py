@@ -1,19 +1,70 @@
-"""Video delle lezioni di Machine Learning: copione -> voce -> ripresa delle scene -> montaggio (vedi README, «Video delle lezioni»).
+"""Video delle lezioni: copione -> voce -> ripresa delle scene -> montaggio (vedi README, «Video delle lezioni»).
    python3 video/render.py script N | tts N | stills N [scena ...] | still N scena t1 t2 ... | film N [scena ...] [--force] | join N | publish N
-   Le scene si filmano sulla pagina vera del sito (site/ml/en), quindi prima va lanciato build.py.
+   Materia: SUBJ=ml (predefinita) oppure SUBJ=micro, per esempio SUBJ=micro python3 video/render.py script 1.
+   ML: le scene si filmano sulla pagina vera del sito (site/ml/en), quindi prima va lanciato build.py.
+   Microeconomia: le scene si filmano su una copia della pagina con le figure in inglese (dizionario video/micro/tr.txt),
+   costruita da questo script in video/.work/site/micro-video/; ogni scena riparte dalla pagina appena caricata.
    I file di lavoro (voce, scene, video montati) stanno in video/.work/, fuori da git."""
 import asyncio, sys, json, os, hashlib, subprocess, time, threading, http.server, functools, base64, re, shutil
 import numpy as np, soundfile as sf
-ROOT = os.path.dirname(os.path.abspath(__file__)); SITE = os.path.join(os.path.dirname(ROOT), 'site'); PORT = 8802
+ROOT = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(ROOT); SITE = os.path.join(REPO, 'site'); PORT = 8802
 WORK = os.environ.get('VIDEO_WORK', os.path.join(ROOT, '.work'))  # voce, modello della voce, caratteri, scene filmate
 VOICE = 'af_heart'; LANG = 'en-us'; SPEED = 0.96; SR = 24000; FPS = 30
 BUDGET = int(os.environ.get('BUDGET', 520))  # secondi per comando: poi ci si ferma e si riprende al comando successivo
 T0 = time.time()
+SUBJ = os.environ.get('SUBJ', 'ml')
+if SUBJ == 'micro':
+    SITE = WORK + '/site'  # copia della pagina con le figure in inglese, costruita da build_micro_video
+    PAGE = '/micro-video/#lezione-%s'; SCRIPTS = ROOT + '/micro'; OUTP = 'micro-l'; SUBJECT = 'Microeconomics'
+else:
+    PAGE = '/ml/en/#lezione-%s'; SCRIPTS = ROOT + '/lezioni'; OUTP = 'l'; SUBJECT = 'Machine Learning'
 
 def serve():
     class Q(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a): pass
     http.server.ThreadingHTTPServer(('127.0.0.1', PORT), functools.partial(Q, directory=SITE)).serve_forever()
+
+# testi in italiano che stanno nell'HTML delle figure (non nei file JavaScript): nella copia da filmare diventano inglesi
+MICRO_HTML = [('>Nessuna violazione<', '>No violation<'), ('>Almeno una<', '>At least one<'), ('>schermo<', '>screen<'),
+              ('>colonna 1, uscita<', '>column 1, exit<'), ('>colonna 10<', '>column 10<'), ('>prima coordinata ', '>first coordinate '),
+              ('>seconda coordinata ', '>second coordinate '), ('Scegli la funzione \\(f\\) da applicare', 'Choose the function \\(f\\) to apply'),
+              ('Scegli quali candidati sono disponibili', 'Choose which candidates are available'), ('>aspirazione ', '>aspiration '),
+              ('>Scelta fra A e B<', '>Choice between A and B<'), ('>Scelta fra A, B e C<', '>Choice among A, B and C<'), ('>Fotocamera ', '>Camera '),
+              ('>Perso il biglietto<', '>Lost the ticket<'), ('>Persi 40 dollari<', '>Lost 40 dollars<')]
+
+MICRO_LESSONS = [1, 2, 3, 4, 5]  # lezioni con le figure tradotte in video/micro/tr.txt
+
+def build_micro_video():
+    """La pagina di Microeconomia da filmare: le lezioni con il video in lavorazione, figure in inglese, numeri con il punto,
+    e gli aiuti che il palco usa (video/micro/expose.js) esposti in window.__ML. Non è pubblicata: sta in video/.work/site/."""
+    sys.path.insert(0, REPO); import build as B
+    B.SITE = SITE
+    if not os.path.isdir(SITE + '/assets'):
+        shutil.copytree(REPO + '/site/assets', SITE + '/assets')
+    shutil.copyfile(REPO + '/shared/style.css', SITE + '/assets/style.css')  # sempre lo stile attuale del sito
+    src = WORK + '/micro-en'; shutil.rmtree(src, ignore_errors=True); os.makedirs(src + '/lezioni'); os.makedirs(src + '/js')
+    tr, res = B.load_tr(ROOT + '/micro/tr.txt'); used = set()
+    nums = MICRO_LESSONS
+    for n in nums:
+        h = open('%s/materie/micro/lezioni/l%d.html' % (REPO, n), encoding='utf-8').read()
+        for a, b in MICRO_HTML: h = h.replace(a, b)
+        open('%s/lezioni/l%d.html' % (src, n), 'w', encoding='utf-8').write(h)
+        t, u = B.translate_js(open('%s/materie/micro/js/l%d.js' % (REPO, n), encoding='utf-8').read(), tr, res); used |= u
+        open('%s/js/l%d.js' % (src, n), 'w', encoding='utf-8').write(t)
+    miss = [k for k in tr if k not in used]
+    if miss: print('  tr.txt: %d voci non trovate nel sorgente, per esempio %s' % (len(miss), miss[0][:80]))
+    meta = dict(json.load(open(REPO + '/materie/micro/materia.json', encoding='utf-8')), lingua='en')
+    B.build_page('micro', meta, src, 'micro-video', '../', 'en', [])
+    p = SITE + '/micro-video/app.js'; js = open(p, encoding='utf-8').read()
+    for a, b in (("const fmt=v=>String(Math.round(v*100)/100).replace('-','−').replace('.',',');", "const fmt=v=>String(Math.round(v*100)/100).replace('-','−');"),
+                 ("const tn=v=>String(Math.round(v*100)/100).replace('.','{,}');", "const tn=v=>String(Math.round(v*100)/100);")):
+        if a not in js: raise SystemExit('build_micro_video: non trovo in core.js ' + a)
+        js = js.replace(a, b)
+    tg = open(REPO + '/shared/topgrid.js', encoding='utf-8').read()
+    js = js.replace(tg, '')  # la griglia animata della barra non serve, e con l'orologio virtuale andrebbe in errore
+    k = js.rstrip().rfind('})();')
+    js = js[:k] + open(ROOT + '/micro/expose.js', encoding='utf-8').read() + '\n})();\n'
+    open(p, 'w', encoding='utf-8').write(js)
 
 def wav_path(text):
     h = hashlib.sha1(('%s|%s|%s' % (VOICE, SPEED, text)).encode()).hexdigest()[:16]
@@ -48,22 +99,30 @@ async def open_stage(p, n):
     ctx = await b.new_context(viewport={'width': 960, 'height': 540}, device_scale_factor=2)
     pg = await ctx.new_page()
     await pg.route('**/*', lambda r: r.continue_() if r.request.url.startswith('http://127.0.0.1') else r.abort())
-    pg.on('console', lambda m: print('  [console]', m.text[:400]) if m.type == 'error' and 'ERR_FAILED' not in m.text else None)
+    pg.on('console', lambda m: print('  [console]', m.text[:900]) if m.type == 'error' and 'ERR_FAILED' not in m.text else None)
     pg.on('pageerror', lambda e: print('  [pageerror]', str(e)[:400]))
-    await pg.goto('http://127.0.0.1:%d/ml/en/#lezione-0' % PORT)
-    await pg.wait_for_timeout(900)
-    await pg.add_style_tag(content=font_css())
-    await pg.evaluate('''Promise.all(['300 20px Figtree','400 20px Figtree','600 20px Figtree','20px "Source Serif 4"','italic 20px "Source Serif 4"'].map(f=>document.fonts.load(f)))''')
-    await pg.evaluate('document.fonts.ready')
-    for f in ('stage.js', 'run.js', 'vfigs.js', 'common.js'):
-        await pg.add_script_tag(path='%s/%s' % (ROOT, f))
-    await pg.wait_for_function('window.V&&V.ready')
-    await pg.evaluate('V.clock.install()')
+    await goto_stage(pg, n if SUBJ == 'micro' else 0)
     cdp = await ctx.new_cdp_session(pg)
     return b, pg, cdp
 
+FONTS = None
+async def goto_stage(pg, n):
+    """carica la pagina alla lezione n e vi monta il palco con l'orologio virtuale"""
+    global FONTS
+    if FONTS is None: FONTS = font_css()
+    await pg.goto('about:blank')
+    await pg.goto('http://127.0.0.1:%d' % PORT + PAGE % n)
+    await pg.wait_for_timeout(900)
+    await pg.add_style_tag(content=FONTS)
+    await pg.evaluate('''Promise.all(['300 20px Figtree','400 20px Figtree','600 20px Figtree','20px "Source Serif 4"','italic 20px "Source Serif 4"'].map(f=>document.fonts.load(f)))''')
+    await pg.evaluate('document.fonts.ready')
+    for f in ('stage.js', 'run.js', 'vfigs.js', 'common.js') + (('micro/vmicro.js',) if SUBJ == 'micro' else ()):
+        await pg.add_script_tag(path='%s/%s' % (ROOT, f))
+    await pg.wait_for_function('window.V&&V.ready')
+    await pg.evaluate('V.clock.install()')
+
 async def load_script(pg, n):
-    await pg.add_script_tag(path='%s/lezioni/l%s.js' % (ROOT, n))
+    await pg.add_script_tag(path='%s/l%s.js' % (SCRIPTS, n))
     return await pg.evaluate('V.script()')
 
 async def shot(cdp):
@@ -72,7 +131,7 @@ async def shot(cdp):
     return base64.b64decode(r['data'])
 
 def out_dir(n):
-    d = '%s/out/l%s' % (WORK, n); os.makedirs(d, exist_ok=True); return d
+    d = '%s/out/%s%s' % (WORK, OUTP, n); os.makedirs(d, exist_ok=True); return d
 
 async def cmd_script(n):
     from playwright.async_api import async_playwright
@@ -108,6 +167,7 @@ def cmd_tts(n):
 
 async def run_scene(pg, cdp, n, i, s, times=None, film=None):
     """times: istanti di cui salvare un fotogramma; film: percorso del file video"""
+    if SUBJ == 'micro': await goto_stage(pg, n)
     await load_script(pg, n)
     durs = [beat_dur(t) for t in s['beats']]
     info = await pg.evaluate('V.start(%d,%s)' % (i, json.dumps(durs)))
@@ -153,6 +213,7 @@ async def cmd_stills(n, only):
         for i, s in enumerate(sc['scenes']):
             if only and s['id'] not in only: continue
             if time.time() - T0 > BUDGET: print('tempo finito a', s['id']); break
+            if SUBJ == 'micro': await goto_stage(pg, n)
             await load_script(pg, n)
             durs = [beat_dur(t) for t in s['beats']]
             info = await pg.evaluate('V.start(%d,%s)' % (i, json.dumps(durs)))
@@ -237,7 +298,7 @@ def cmd_join(n):
     run('-f', 'concat', '-safe', '0', '-i', d + '/list.txt', '-c', 'copy', '-movflags', '+faststart', whole)
     open('%s/Lesson %s.vtt' % (d, n), 'w', encoding='utf-8').write('WEBVTT\n\n' + ''.join('%s --> %s\n%s\n\n' % (vtt_time(a), vtt_time(b), x) for a, b, x in cues))
     run('-ss', '21', '-i', whole, '-frames:v', '1', '-vf', 'scale=1280:720', '-q:v', '3', site + '/poster.jpg')  # la figura di apertura: il titolo è già scritto nella pagina, sopra il video
-    cfg = {'id': 'ml-%s' % n, 'dir': 'video/l%s/' % n, 'title': sc['meta']['title'], 'lang': 'en',
+    cfg = {'id': '%s-%s' % (SUBJ, n), 'dir': 'video/l%s/' % n, 'title': sc['meta']['title'], 'lang': 'en',
            'ch': [[c['title'], 'c%02d.mp4' % k, round(c['dur'], 2)] for k, c in enumerate(chapters)]}
     json.dump(cfg, open(d + '/site.json', 'w'), ensure_ascii=False)
     print('durata %d:%02d' % (t // 60, t % 60), ' capitoli', len(chapters), ' file intero %.1f MB' % (os.path.getsize(whole) / 1e6))
@@ -246,12 +307,13 @@ def cmd_join(n):
 def cmd_publish(n):
     """Porta nel sito il video montato: i file dei capitoli in materie/ml/video/lN/ e il riquadro in cima alla lezione,
     nelle due lingue (prima cosa dentro la prima sezione dopo il titolo). Poi restano build.py, test.py e il commit."""
-    d = out_dir(n); mat = os.path.join(os.path.dirname(ROOT), 'materie', 'ml'); dst = os.path.join(mat, 'video', 'l%s' % n)
+    d = out_dir(n); mat = os.path.join(REPO, 'materie', SUBJ); dst = os.path.join(mat, 'video', 'l%s' % n)
     cfg = json.load(open(d + '/site.json'))
     if os.path.isdir(dst): shutil.rmtree(dst)
     os.makedirs(dst)
     for f in sorted(os.listdir(d + '/site')): shutil.copyfile(os.path.join(d, 'site', f), os.path.join(dst, f))
-    for page, rel in (('lezioni/l%s.html' % n, 'video/l%s/' % n), ('en/lezioni/l%s.html' % n, '../video/l%s/' % n)):
+    pages = [('lezioni/l%s.html' % n, 'video/l%s/' % n)] + ([('en/lezioni/l%s.html' % n, '../video/l%s/' % n)] if os.path.exists(os.path.join(mat, 'en', 'lezioni', 'l%s.html' % n)) else [])
+    for page, rel in pages:
         path = os.path.join(mat, page); h = open(path, encoding='utf-8').read()
         js = json.dumps(dict(cfg, dir=rel), ensure_ascii=False, separators=(',', ':')).replace('&', '&amp;').replace("'", '&#39;')
         div = '  <div class="lvid" data-video=\'%s\'></div>\n' % js
@@ -259,12 +321,14 @@ def cmd_publish(n):
         m = re.search(r'</section>\s*<section><div class="col">\n', h)
         if not m: raise SystemExit('non trovo la prima sezione in ' + page)
         open(path, 'w', encoding='utf-8').write(h[:m.end()] + div + h[m.end():])
-    print('pubblicato: %d file in materie/ml/video/l%s (%.1f MB), riquadro nelle due pagine' % (
-        len(os.listdir(dst)), n, sum(os.path.getsize(os.path.join(dst, f)) for f in os.listdir(dst)) / 1e6))
+    print('pubblicato: %d file in materie/%s/video/l%s (%.1f MB), riquadro in %d pagine' % (
+        len(os.listdir(dst)), SUBJ, n, sum(os.path.getsize(os.path.join(dst, f)) for f in os.listdir(dst)) / 1e6, len(pages)))
 
 if __name__ == '__main__':
     cmd = sys.argv[1]; n = sys.argv[2]; rest = sys.argv[3:]
-    if cmd in ('script', 'still', 'stills', 'film'): threading.Thread(target=serve, daemon=True).start()
+    if cmd in ('script', 'still', 'stills', 'film'):
+        if SUBJ == 'micro': build_micro_video()
+        threading.Thread(target=serve, daemon=True).start()
     if cmd == 'script': asyncio.run(cmd_script(n))
     elif cmd == 'tts': cmd_tts(n)
     elif cmd == 'still': asyncio.run(cmd_still(n, rest[0], [float(x) for x in rest[1:]]))

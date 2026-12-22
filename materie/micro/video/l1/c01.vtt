@@ -1,0 +1,50 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.548
+The first half of the course studies a single person who decides. We assume they do it rationally,
+
+00:00:06.548 --> 00:00:10.371
+but here the word has a narrower meaning than in everyday life.
+
+00:00:10.871 --> 00:00:16.275
+A choice is rational if it is the best according to the preferences of whoever chooses.
+
+00:00:16.275 --> 00:00:21.430
+Which preferences those are is their own business: economics does not judge tastes.
+
+00:00:23.033 --> 00:00:27.439
+Preferences are a mental attitude, and they exist even without a choice.
+
+00:00:27.439 --> 00:00:31.844
+You can prefer one painting to another in a museum you will never visit.
+
+00:00:32.344 --> 00:00:37.399
+In everyday life we say “I prefer a to b”, but also “I love a and I hate b”.
+
+00:00:37.399 --> 00:00:43.583
+The model keeps only the first kind of sentence. What counts is the order, not the intensity.
+
+00:00:45.167 --> 00:00:50.457
+Think of preferences as the answers to a questionnaire. For each pair, x and y,
+
+00:00:50.457 --> 00:00:55.547
+it asks which of three sentences describes you best: I prefer x, I prefer y,
+
+00:00:55.547 --> 00:00:57.690
+or for me they are equally good.
+
+00:00:58.190 --> 00:01:04.031
+The three answers can be coded with one relation. We write this symbol between x and y,
+
+00:01:04.031 --> 00:01:07.053
+and read it: x is at least as desirable as y.
+
+00:01:07.553 --> 00:01:13.141
+The other two relations follow from it. Indifference: x is at least as good as y,
+
+00:01:13.141 --> 00:01:18.522
+and y is at least as good as x. Strict preference: x is at least as good as y,
+
+00:01:18.522 --> 00:01:20.454
+but not the other way round.
+

@@ -4,6 +4,8 @@
 (()=>{
 const M=window.__ML,{FIG,K,S,H,C}=M;
 const V=window.V={W:960,Hh:540,M,FIG:{},scenes:[],meta:{}};
+/* i disegni su cui si trascina: per ML gli svg.plot del motore; un'altra materia può indicarne altri (M.svgSel) */
+V.svgs=()=>[...V.stage.querySelectorAll(M.svgSel||'svg.plot')].filter(s=>!s.closest('.katex'));
 
 /* ---------- orologio virtuale ---------- */
 let vt=0,rafQ=[],rafId=0,tid=1e6,busy=0;const timers=new Map();
@@ -76,7 +78,7 @@ V.info=function(){const sg=V.stage;return {w:V.box.offsetWidth,h:V.box.offsetHei
   sliders:[...sg.querySelectorAll('label.sl')].map(l=>{const i=l.querySelector('input');return [l.querySelector('span').textContent.trim(),+i.min,+i.max,+i.step,+i.value]}),
   buttons:[...sg.querySelectorAll('button')].filter(b=>!b.closest('.player')).map(b=>b.textContent.trim().slice(0,40)),
   player:(()=>{const p=sg.querySelector('.player input');return p?+p.max:null})(),
-  svgs:[...sg.querySelectorAll('svg.plot')].map(s=>s.getAttribute('viewBox')),
+  svgs:V.svgs().map(s=>s.getAttribute('viewBox')),
   drags:[...sg.querySelectorAll('.hd,[style*="touch-action: none"]')].map(e=>e.tagName+(e.getAttribute('class')?'.'+e.getAttribute('class'):'')+'@'+['cx','cy','x','y','width','height'].map(k=>e.getAttribute(k)).filter(x=>x!=null).join(',')).slice(0,12),
   text:(sg.querySelector('.res')||{}).textContent||''}};
 
@@ -91,7 +93,7 @@ V.click=function(match){V.btn(match).click()};
 V.seek=function(pos){const i=V.stage.querySelector('.player input');if(!i)throw new Error('nessun player');if(Math.abs(+i.value-pos)>1e-9){i.value=pos;fire(i,'input')}};
 /* trascinamento: coordinate nel viewBox dell'svg numero k */
 let pid=7,down=null;
-V.ptr=function(type,el,k,x,y){const svg=V.stage.querySelectorAll('svg.plot')[k||0],r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;
+V.ptr=function(type,el,k,x,y){const svg=V.svgs()[k||0],r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;
   const cx=r.left+(x-vb.x)/vb.width*r.width,cy=r.top+(y-vb.y)/vb.height*r.height;
   el.dispatchEvent(new PointerEvent(type,{bubbles:true,cancelable:true,clientX:cx,clientY:cy,pointerId:pid,pointerType:'mouse',isPrimary:true,button:0,buttons:type==='pointerup'?0:1}));return [cx,cy]};
 V.dragStart=function(sel,k,x,y){const el=typeof sel==='string'?V.stage.querySelector(sel):sel;down={el,k};V.ptr('pointerdown',el,k,x,y)};

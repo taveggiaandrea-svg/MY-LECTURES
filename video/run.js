@@ -49,7 +49,7 @@ V.press=(match,u0)=>V.once(u0||0,()=>V.click(match));
 V.dragPath=(k,pts,u0,u1)=>{let st=0,L=null,P=null;u0=u0||0;u1=u1==null?1:u1;
   const prep=()=>{P=typeof pts==='function'?pts(V):pts;L=[0];for(let i=1;i<P.length;i++)L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]))};
   const at=s=>{const d=s*L[L.length-1];let i=1;while(i<L.length-1&&L[i]<d)i++;const f=(d-L[i-1])/((L[i]-L[i-1])||1);return [lerp(P[i-1][0],P[i][0],f),lerp(P[i-1][1],P[i][1],f)]};
-  return u=>{if(u<u0||st===2)return false;if(!P)prep();const q=at(ease(cl((u-u0)/(u1-u0)))),svg=V.stage.querySelectorAll('svg.plot')[k];
+  return u=>{if(u<u0||st===2)return false;if(!P)prep();const q=at(ease(cl((u-u0)/(u1-u0)))),svg=V.svgs()[k];
     if(st===0){st=1;V.dragStart(svg,k,q[0],q[1])}else V.dragMove(q[0],q[1]);if(u>=u1){V.dragEnd(q[0],q[1]);st=2}}};
 V.capOn=(html)=>V.once(0,()=>{V.cap(html,0);V._capT=V._t;V._capA=-1});
 V.capOff=()=>V.once(0,()=>{V._capT=null;V.capEl.style.opacity=0});

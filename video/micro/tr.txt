@@ -1,0 +1,700 @@
+# Dizionario inglese dei testi delle figure di Microeconomia, lezioni 1-5 (materie/micro/js/l1.js ... l5.js).
+# Serve solo ai video: render.py lo applica quando costruisce la copia della pagina da filmare (video/.work/site/micro-video/).
+# Ogni blocco ha il letterale italiano com'è nel sorgente e, sotto, quello inglese. Se un testo italiano cambia, la voce va aggiornata.
+#re (\d)\{,\}(\d)	\1.\2
+
+'preferisco '
+'I prefer '
+
+'indifferente'
+'indifferent'
+
+'<span class="bad">Non è una relazione di preferenza.</span> Hai detto '
+'<span class="bad">Not a preference relation.</span> You said '
+
+', ma anche '
+', but also '
+
+': la transitività salta.'
+': transitivity breaks.'
+
+'<span class="ok">È una relazione di preferenza.</span> L\'ordine è '
+'<span class="ok">A preference relation.</span> The order is '
+
+' Senza transitività può non esserci nessuna minimale da cui partire.'
+' Without transitivity there may be no minimal element to start from.'
+
+'Preferenze: '
+'Preferences: '
+
+'maggioranza'
+'majority'
+
+'unanimità'
+'unanimity'
+
+'Scegli la regola con cui unire i tre criteri'
+'Choose the rule that combines the three criteria'
+
+'Cambia il criterio '
+'Change criterion '
+
+'I tre criteri: tocca un criterio per passare all\'ordinamento successivo'
+'The three criteria: tap a criterion to move to the next ordering'
+
+'batte'
+'beats'
+
+'coppia senza risposta'
+'pair with no answer'
+
+'<span class="bad">Completa, ma non transitiva.</span> '
+'<span class="bad">Complete, but not transitive.</span> '
+
+': un ciclo.'
+': a cycle.'
+
+'<span class="ok">Completa e transitiva.</span> Ne esce '
+'<span class="ok">Complete and transitive.</span> The result is '
+
+'<span class="bad">Transitiva, ma non completa.</span> I criteri non sono unanimi su '
+'<span class="bad">Transitive, but not complete.</span> The criteria are not unanimous on '
+
+': quelle coppie restano senza risposta.'
+': those pairs stay without an answer.'
+
+'<span class="ok">Completa e transitiva.</span> I tre criteri coincidono: '
+'<span class="ok">Complete and transitive.</span> The three criteria agree: '
+
+'utilità bassa'
+'low utility'
+
+'utilità alta'
+'high utility'
+
+'non ancora tolto'
+'not removed yet'
+
+'posto selezionato'
+'selected seat'
+
+'Fila '
+'Row '
+
+', colonna '
+', column '
+
+'. Lo preferisce ad altri <span class="num">'
+'. She prefers it to <span class="num">'
+
+'</span> posti; <span class="num">'
+'</span> seats; <span class="num">'
+
+'</span> sono migliori.'
+'</span> are better.'
+
+'All\'inizio nessun posto ha ancora un numero. La ricetta cerca il posto peggiore di tutti: prima fila, il più lontano dall\'uscita.'
+'At the start no seat has a number yet. The recipe looks for the worst seat of all: front row, the farthest from the exit.'
+
+'Passo <span class="num">'
+'Step <span class="num">'
+
+'</span> di 100. Fra i posti rimasti il peggiore è quello in fila '
+'</span> of 100. Among the seats left, the worst is the one in row '
+
+': viene tolto e riceve '
+': it is removed and gets '
+
+'preferite a z'
+'preferred to z'
+
+'escluse (stessa prima coordinata, più in basso)'
+'excluded (same first coordinate, lower)'
+
+'<text class="g" x="180" y="334" font-size="14" text-anchor="middle">prima coordinata x₁</text>'
+'<text class="g" x="180" y="334" font-size="14" text-anchor="middle">first coordinate x₁</text>'
+
+'<text class="g" x="14" y="160" font-size="14" text-anchor="middle" transform="rotate(-90 14 160)">seconda coordinata x₂</text>'
+'<text class="g" x="14" y="160" font-size="14" text-anchor="middle" transform="rotate(-90 14 160)">second coordinate x₂</text>'
+
+'valore di un\'alternativa'
+'value of an alternative'
+
+'stessa alternativa prima e dopo'
+'same alternative before and after'
+
+'Crescente.'
+'Increasing.'
+
+'Stesso ordine.'
+'Same order.'
+
+'</span> L\'ordine resta '
+'</span> The order stays '
+
+' rappresenta le stesse preferenze.'
+' represents the same preferences.'
+
+'<span class="bad">Non crescente.</span> La garanzia cade, e qui l\'ordine diventa '
+'<span class="bad">Not increasing.</span> The guarantee is gone, and here the order becomes '
+
+' descrive preferenze diverse.'
+' describes different preferences.'
+
+'mancano risposte'
+'missing answers'
+
+'gira in tondo'
+'goes round in circles'
+
+'preferenza'
+'preference'
+
+'Carica un esempio, poi modifica le caselle'
+'Load an example, then edit the cells'
+
+'sì: la riga vale almeno quanto la colonna'
+'yes: the row is at least as good as the column'
+
+' almeno quanto '
+' at least as good as '
+
+'<span class="bad">Non completa:</span> fra '
+'<span class="bad">Not complete:</span> between '
+
+' non c\'è nessun sì.'
+' there is no yes.'
+
+'<span class="ok">Completa:</span> ogni coppia ha almeno un sì.'
+'<span class="ok">Complete:</span> every pair has at least one yes.'
+
+'<span class="bad">Non transitiva:</span> '
+'<span class="bad">Not transitive:</span> '
+
+', ma non '
+', but not '
+
+'<span class="ok">Transitiva:</span> i sì si incastrano.'
+'<span class="ok">Transitive:</span> the yeses fit together.'
+
+'<br>È una relazione di preferenza: '
+'<br>It is a preference relation: '
+
+'talco'
+'talc'
+
+'gesso'
+'gypsum'
+
+'calcite'
+'calcite'
+
+'fluorite'
+'fluorite'
+
+'apatite'
+'apatite'
+
+'ortoclasio'
+'orthoclase'
+
+'quarzo'
+'quartz'
+
+'topazio'
+'topaz'
+
+'corindone'
+'corundum'
+
+'diamante'
+'diamond'
+
+'più tenero'
+'softer'
+
+'più duro'
+'harder'
+
+'Scala di Mohs: talco 1, gesso 2, calcite 3, fluorite 4, apatite 5, ortoclasio 6, quarzo 7, topazio 8, corindone 9, diamante 10'
+'Mohs scale: talc 1, gypsum 2, calcite 3, fluorite 4, apatite 5, orthoclase 6, quartz 7, topaz 8, corundum 9, diamond 10'
+
+'Carica un esempio'
+'Load an example'
+
+'primo: razionale'
+'first: rational'
+
+'secondo: vincitore battuto'
+'second: beaten winner'
+
+'terzo: ciclo'
+'third: cycle'
+
+'Oppure decidi tu la scelta da ogni insieme'
+'Or decide the choice from each set yourself'
+
+' sceglie '
+' chooses '
+
+'<span class="ok">Razionalizzabile.</span> Si comporta come se massimizzasse '
+'<span class="ok">Rationalizable.</span> It behaves as if it maximized '
+
+', che sta anche in '
+', which is also in '
+
+'; ma da lì sceglie '
+'; but from there it chooses '
+
+'<span class="bad">Non razionalizzabile.</span> '
+'<span class="bad">Not rationalizable.</span> '
+
+' È una violazione della proprietà α.'
+' This violates property α.'
+
+'Carica un insieme di alternative disponibili'
+'Load a set of available alternatives'
+
+'tutte e cinque'
+'all five'
+
+'solo a₃, a₄, a₅'
+'only a₃, a₄, a₅'
+
+'disponibile'
+'available'
+
+'tolta'
+'removed'
+
+'scelta: la mediana'
+'choice: the median'
+
+'" aria-label="Alternativa a'
+'" aria-label="Alternative a'
+
+', disponibile'
+', available'
+
+', non disponibile'
+', not available'
+
+'Sceglie '
+'Chooses '
+
+', la mediana di '
+', the median of '
+
+' alternativa'
+' alternative'
+
+' alternative'
+' alternatives'
+
+' (la più a sinistra delle due centrali)'
+' (the leftmost of the two central ones)'
+
+' <span class="bad">Violazione della proprietà α:</span> da tutte e cinque sceglieva '
+' <span class="bad">Violation of property α:</span> from all five it chose '
+
+', che è ancora disponibile.'
+', which is still available.'
+
+' Nessuna violazione rispetto alla scelta dall\'insieme completo.'
+' No violation with respect to the choice from the full set.'
+
+'Candidato '
+'Candidate '
+
+'soddisfacente'
+'satisfactory'
+
+'insoddisfacente'
+'unsatisfactory'
+
+'scelta'
+'choice'
+
+'livello di aspirazione'
+'aspiration level'
+
+')">valutazione v</text>'
+')">evaluation v</text>'
+
+'">scelta</text>'
+'">choice</text>'
+
+'è il primo disponibile con '
+'is the first available one with '
+
+'nessun disponibile raggiunge '
+'no available candidate reaches '
+
+', quindi è l\'ultimo esaminato'
+', so it is the last one examined'
+
+'.<br>Preferenza che razionalizza: '
+'.<br>Preference that rationalizes it: '
+
+'} sceglie '
+'} chooses '
+
+'">paga 1 $</text>'
+'">pays $1</text>'
+
+'<text class="g" x="320" y="22" text-anchor="middle" font-size="14">parte da qui</text>'
+'<text class="g" x="320" y="22" text-anchor="middle" font-size="14">starts here</text>'
+
+'<text class="g" x="320" y="222" text-anchor="middle" font-size="15">un giro completo</text>'
+'<text class="g" x="320" y="222" text-anchor="middle" font-size="15">one full round</text>'
+
+'scambio accettato'
+'accepted trade'
+
+'quanto paga a ogni scambio'
+'how much is paid at each trade'
+
+'Triangolo delle lotterie su tre premi, con le lotterie p e q trascinabili'
+'Triangle of lotteries over three prizes, with draggable lotteries p and q'
+
+'lotteria p'
+'lottery p'
+
+'lotteria q'
+'lottery q'
+
+'stessa utilità attesa'
+'same expected utility'
+
+'valore '
+'value '
+
+'<div class="bar" style="grid-template-columns:7rem 1fr 3rem"><span>probabilità di '
+'<div class="bar" style="grid-template-columns:7rem 1fr 3rem"><span>probability of '
+
+'<tr><td>Pessimista</td><td>peggior premio: '
+'<tr><td>Pessimist</td><td>worst prize: '
+
+'<tr><td>Buoni e cattivi</td><td>'
+'<tr><td>Good and bad</td><td>'
+
+'<tr><td>Meno esiti possibili</td><td>premi possibili: '
+'<tr><td>Fewer possible outcomes</td><td>possible prizes: '
+
+'utilità attesa, con v(b) = 0,6'
+'expected utility, with v(b) = 0.6'
+
+'pessimista'
+'pessimist'
+
+'Scegli la persona che confronta'
+'Choose the person who compares'
+
+'peso '
+'weight '
+
+'la miscela'
+'the mixture'
+
+'punto di indifferenza con b certo'
+'indifference point with b for sure'
+
+'">indifferente a [b]</text>'
+'">indifferent to [b]</text>'
+
+'<span class="ok">Ecco il punto di indifferenza:</span> '
+'<span class="ok">Here is the indifference point:</span> '
+
+'Avvicinati a '
+'Get close to '
+
+'Solo con '
+'Only with '
+
+' la miscela supera '
+' does the mixture beat '
+
+': si salta da peggio a meglio senza passare per l\'indifferenza.'
+': it jumps from worse to better without passing through indifference.'
+
+'<span class="bad">Nessun punto di indifferenza:</span> finché '
+'<span class="bad">No indifference point:</span> as long as '
+
+' è possibile, il peggior premio è '
+' is possible, the worst prize is '
+
+'vittoria W'
+'win W'
+
+'pareggio D'
+'draw D'
+
+'sconfitta L'
+'loss L'
+
+'<span>composta</span>'
+'<span>compound</span>'
+
+'Quale scegli?'
+'Which one do you choose?'
+
+'4.000 dollari con probabilità 0,2; altrimenti nulla'
+'$4,000 with probability 0.2; otherwise nothing'
+
+'3.000 dollari con probabilità 0,25; altrimenti nulla'
+'$3,000 with probability 0.25; otherwise nothing'
+
+'E fra queste due?'
+'And between these two?'
+
+'4.000 dollari con probabilità 0,8; altrimenti nulla'
+'$4,000 with probability 0.8; otherwise nothing'
+
+'3.000 dollari con certezza'
+'$3,000 for sure'
+
+'<div class="out">Rispondi alle due domande per vedere dove ti collochi.</div>'
+'<div class="out">Answer both questions to see where you stand.</div>'
+
+'<span class="ok">Le tue risposte sono compatibili con l\'utilità attesa.</span>'
+'<span class="ok">Your answers are consistent with expected utility.</span>'
+
+'<span class="bad">Le tue risposte violano l\'indipendenza,</span> come quelle di quasi metà dei partecipanti.'
+'<span class="bad">Your answers violate independence,</span> like those of almost half of the participants.'
+
+'<h4>Prima domanda</h4>'
+'<h4>First question</h4>'
+
+'<h4>Seconda domanda</h4>'
+'<h4>Second question</h4>'
+
+'Indifferente in entrambe le domande.'
+'Indifferent in both questions.'
+
+'media ≈ 314'
+'mean ≈ 314'
+
+'media ≈ 333'
+'mean ≈ 333'
+
+'media ≈ 442'
+'mean ≈ 442'
+
+'Tre lotterie: (a) 117 dollari con probabilità 0,57, 377 con 0,22, 781 con 0,21; (b) 0 con 0,27, 456 con 0,73; (c) 167 con 0,07, 310 con 0,62, 689 con 0,25, 1102 con 0,06'
+'Three lotteries: (a) 117 dollars with probability 0.57, 377 with 0.22, 781 with 0.21; (b) 0 with 0.27, 456 with 0.73; (c) 167 with 0.07, 310 with 0.62, 689 with 0.25, 1102 with 0.06'
+
+'2,5 mln'
+'2.5 mln'
+
+'la scelta più comune'
+'the most common choice'
+
+'Le quattro lotterie di Allais come barre di probabilità sui premi 2 500 000, 500 000 e 0'
+'The four Allais lotteries as probability bars over the prizes 2,500,000, 500,000 and 0'
+
+'euro'
+'euros'
+
+'certo'
+'sure'
+
+'azione: 1 o 9'
+'stock: 1 or 9'
+
+'obbligazione: 5'
+'bond: 5'
+
+'Linea del denaro da 0 a 10 euro: l\'azione paga 1 o 9 con probabilità un mezzo, l\'obbligazione paga 5 con certezza'
+'Money line from 0 to 10 euros: the stock pays 1 or 9 with probability one half, the bond pays 5 for sure'
+
+'Alice: il rischio non le piace'
+'Alice: she dislikes risk'
+
+'Carlo: il rischio non gli importa'
+'Carlo: he does not care about risk'
+
+'Bianca: il rischio le piace'
+'Bianca: she likes risk'
+
+'concava'
+'concave'
+
+'lineare'
+'linear'
+
+'convessa'
+'convex'
+
+'Scegli la funzione di Bernoulli'
+'Choose the Bernoulli function'
+
+'Funzione di Bernoulli, lotteria fra x e y e suo valore atteso'
+'Bernoulli function, lottery between x and y and its expected value'
+
+'funzione v'
+'function v'
+
+'corda fra x e y'
+'chord between x and y'
+
+'utilità del valore atteso certo'
+'utility of the expected value for sure'
+
+'utilità attesa della lotteria'
+'expected utility of the lottery'
+
+'somma '
+'amount '
+
+'probabilità '
+'probability '
+
+'<text class="g" x="600" y="306" font-size="14" text-anchor="end">denaro z</text><text x="52" y="22" font-size="17" font-style="italic" text-anchor="end" style="fill:'
+'<text class="g" x="600" y="306" font-size="14" text-anchor="end">money z</text><text x="52" y="22" font-size="17" font-style="italic" text-anchor="end" style="fill:'
+
+'La curva sta sopra la corda: <span class="ok">avversa al rischio</span>.'
+'The curve lies above the chord: <span class="ok">risk averse</span>.'
+
+'Curva e corda coincidono: neutrale al rischio.'
+'Curve and chord coincide: risk neutral.'
+
+'La curva sta sotto la corda: <span class="bad">non avversa al rischio</span>.'
+'The curve lies below the chord: <span class="bad">not risk averse</span>.'
+
+'corda fra 1 e 9'
+'chord between 1 and 9'
+
+'utilità attesa'
+'expected utility'
+
+'equivalente certo c'
+'certainty equivalent c'
+
+'Alice:&nbsp;'
+'Alice:&nbsp;'
+
+'Carlo:&nbsp;'
+'Carlo:&nbsp;'
+
+'Bianca:&nbsp;'
+'Bianca:&nbsp;'
+
+'Costruzione dell\'equivalente certo: '
+'Building the certainty equivalent: '
+
+' euro'
+' euros'
+
+'valore atteso'
+'expected value'
+
+'più avversa al rischio'
+'more risk averse'
+
+'equivalente certo della lotteria «1 o 9»'
+'certainty equivalent of the lottery “1 or 9”'
+
+'Equivalenti certi della lotteria 1 o 9 alla pari: 3 per ln z, 4 per radice di z, 5 per z, circa 6,4 per z al quadrato'
+'Certainty equivalents of the even lottery 1 or 9: 3 for ln z, 4 for root z, 5 for z, about 6.4 for z squared'
+
+'ripartizione di p'
+'CDF of p'
+
+'ripartizione di q'
+'CDF of q'
+
+'premio'
+'prize'
+
+'Premi 1, 10, 100'
+'Prizes 1, 10, 100'
+
+'Funzioni di ripartizione a gradini: quella di p sta sempre sotto o alla pari di quella di q'
+'Step distribution functions: the one of p is always below or equal to the one of q'
+
+' ovunque: <span class="ok">'
+' everywhere: <span class="ok">'
+
+' domina.</span>'
+' dominates.</span>'
+
+'Azione (p) e obbligazione (q)'
+'Stock (p) and bond (q)'
+
+'Funzioni di ripartizione dell\'azione e dell\'obbligazione: si incrociano'
+'Distribution functions of the stock and of the bond: they cross'
+
+'Fra 1 e 5 è più bassa '
+'Between 1 and 5 the lower one is '
+
+', fra 5 e 9 è più bassa '
+', between 5 and 9 the lower one is '
+
+': <span class="bad">nessuna domina.</span>'
+': <span class="bad">neither dominates.</span>'
+
+'stato'
+'state'
+
+'ordine d\'arrivo'
+'order of finish'
+
+'atto f'
+'act f'
+
+'atto g'
+'act g'
+
+'il cavallo che vince'
+'the winning horse'
+
+'la scommessa paga (euro)'
+'the bet pays (euros)'
+
+'la scommessa perde (euro)'
+'the bet loses (euros)'
+
+'Tabella dei sei stati del mondo con i pagamenti degli atti f e g: f paga 10 quando vince Ace, g paga 20 quando vince Challenger, altrimenti si perdono 10'
+'Table of the six states of the world with the payoffs of acts f and g: f pays 10 when Ace wins, g pays 20 when Challenger wins, otherwise you lose 10'
+
+'vince Ace di sicuro'
+'Ace wins for sure'
+
+'vince Challenger di sicuro'
+'Challenger wins for sure'
+
+'vince Bolt di sicuro'
+'Bolt wins for sure'
+
+'sceglie f'
+'chooses f'
+
+'sceglie g'
+'chooses g'
+
+'convinzioni per cui conviene f'
+'beliefs for which f is better'
+
+'convinzioni per cui conviene g'
+'beliefs for which g is better'
+
+'confine: π(vince A) = 1,5 · π(vince C)'
+'boundary: π(A wins) = 1.5 · π(C wins)'
+
+'Triangolo delle probabilità soggettive di vittoria dei tre cavalli, diviso dalla retta in cui la probabilità di Ace è una volta e mezza quella di Challenger'
+'Triangle of subjective probabilities of the three horses winning, split by the line where the probability of Ace is one and a half times that of Challenger'
+
+' e '
+' and '
+
+', su '
+', on '
+
+'sì'
+'yes'
+
+' su '
+' on '
+
+' di '
+' of '

@@ -18,5 +18,5 @@ V.hd=(k,i)=>{const e=V.stage.querySelectorAll('svg.plot')[k].querySelectorAll('.
 V.dragHd=(k,i,pts,u0,u1)=>V.dragPath(k,()=>[V.hd(k,i)].concat(pts),u0,u1);
 /* scene ricorrenti */
 V.build=(id,bid,beats,o)=>V.scene(Object.assign({id,fig:'build',opts:{id:bid},hide:['.res'],w:1000,css:V.BUILDCSS,init:()=>V.seek(0),beats},o||{}));
-V.titleScene=(n,title,sub,say)=>V.scene({id:'title',fig:'title',noTop:true,w:880,scale:1,opts:{kick:'Machine Learning · Lesson '+n,title,sub},beats:[V.B(say,{run:V.tt(v=>V.api.set(v),0,1,0,3.2),min:5.4})]});
+V.titleScene=(n,title,sub,say)=>V.scene({id:'title',fig:'title',noTop:true,w:880,scale:1,opts:{kick:(V.meta.subject||'Machine Learning')+' · Lesson '+n,title,sub},beats:[V.B(say,{run:V.tt(v=>V.api.set(v),0,1,0,3.2),min:5.4})]});
 })();
