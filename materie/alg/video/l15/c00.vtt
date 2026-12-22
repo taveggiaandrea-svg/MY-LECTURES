@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.178
+Lesson fifteen. How do you decide well without knowing the future?
+
+00:00:07.100 --> 00:00:12.756
+In lesson thirteen all the costs were on the table before starting. Now they arrive one piece
+
+00:00:12.756 --> 00:00:18.472
+at a time, and at every piece you must decide at once. You go skiing. Renting costs one a day.
+
+00:00:18.472 --> 00:00:23.216
+Buying costs eight, and then you pay nothing more. How many days will you ski?
+
+00:00:23.216 --> 00:00:27.047
+It depends on the snow, on work, on your knee. You do not know.
+
+00:00:27.547 --> 00:00:32.457
+You rent for four days. Then you buy. The season lasted eleven days: you spent twelve.
+
+00:00:32.457 --> 00:00:35.996
+Whoever knew it would have bought on the first day, for eight.
+
+00:00:41.633 --> 00:00:47.935
+An online algorithm receives the input one piece at a time. We compare it with someone who knows
+
+00:00:47.935 --> 00:00:53.908
+everything in advance. If it always pays at most rho times as much, up to a fixed constant,
+
+00:00:53.908 --> 00:00:55.811
+it is called rho competitive.
+
+00:00:56.311 --> 00:01:02.238
+“For every input” is the important part. No assumption about the snow: it is as if the future
+
+00:01:02.238 --> 00:01:05.297
+were chosen by an adversary who knows your rule.
+

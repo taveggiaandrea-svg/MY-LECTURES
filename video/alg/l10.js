@@ -5,7 +5,7 @@ const R=String.raw;
 /* molti pulsanti di fila, uno ogni s secondi a partire dalla parola segnata */
 const fila=(L,i,s)=>all(...L.map((t,k)=>pressC(t,V.c(i,k*s))));
 
-V.lesson({n:10,title:'Does always taking the best piece work?',subject:'Algorithms'});
+V.lesson({n:10,title:'Does always taking the best piece work?',subject:'Algorithms',poster:['kruskal',.97]});
 
 V.section('Introduction');
 V.titleScene(10,'Does always taking the best piece work?','Connect eleven cities, give change with few coins, visit everybody and go home. The same instinctive move, three different endings.','Lesson ten. Does always taking the best piece work?');

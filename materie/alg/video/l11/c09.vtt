@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.996
+In short. Three inequalities, each one asks for more and gives more. Markov only wants a quantity
+
+00:00:06.996 --> 00:00:12.732
+that is never negative. Chebyshev wants the variance. Chernoff wants independent terms,
+
+00:00:12.732 --> 00:00:14.578
+and goes down exponentially.
+
+00:00:15.078 --> 00:00:19.857
+And counting different elements with little memory: exact is impossible,
+
+00:00:19.857 --> 00:00:24.768
+even with coins. Approximate without coins is impossible too. Approximate,
+
+00:00:24.768 --> 00:00:27.025
+with coins, takes a few kilobytes.
+
+00:00:28.633 --> 00:00:34.518
+If one thing stays with you from this lesson, let it be this: a hash turns “how many?” into “how
+
+00:00:34.518 --> 00:00:40.096
+rare is the rarest thing I saw?”. And the median of a few copies makes the answer reliable.
+
+00:00:41.700 --> 00:00:46.839
+In lesson thirteen we go back to assigning jobs. But now every pair has a cost,
+
+00:00:46.839 --> 00:00:49.441
+and the greedy choice can go very badly.
+

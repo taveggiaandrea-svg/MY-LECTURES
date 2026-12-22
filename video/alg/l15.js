@@ -5,7 +5,7 @@ const R=String.raw,fila=(L,i,s)=>all(...L.map((t,k)=>pressC(t,V.c(i,k*s))));
 /* la stagione di sci è a caso: qui dura sempre 11 giorni, come dice la voce */
 const undici=()=>{const r=Math.random,b=[...V.stage.querySelectorAll('button')].find(x=>x.textContent==='New season');Math.random=()=>.52;b.disabled=false;b.click();Math.random=r;V.LATO()};
 
-V.lesson({n:15,title:'How do you decide well without knowing the future?',subject:'Algorithms'});
+V.lesson({n:15,title:'How do you decide well without knowing the future?',subject:'Algorithms',poster:['dice',.97]});
 
 V.section('Introduction');
 V.titleScene(15,'How do you decide well without knowing the future?','Rent or buy, leave on or turn off, serve this customer or the next. You do not need to guess: you need a rule that cannot go too badly.','Lesson fifteen. How do you decide well without knowing the future?');

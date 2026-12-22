@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.505
+With coins, can we do better? The most obvious idea, choosing at random among the free ones,
+
+00:00:06.505 --> 00:00:12.860
+is not enough. In this trap the first customers accept one resource of their own and all the common
+
+00:00:12.860 --> 00:00:16.069
+ones. The last customers accept only a common one.
+
+00:00:16.569 --> 00:00:21.410
+The more customers there are, the more the random choice falls on the common ones.
+
+00:00:21.410 --> 00:00:25.660
+With one hundred and twenty-eight customers it serves fifty-two percent:
+
+00:00:25.660 --> 00:00:27.490
+it is sliding towards one half.
+
+00:00:28.569 --> 00:00:34.894
+The algorithm by Karp, Vazirani and Vazirani draws lots only once. It puts the resources in a
+
+00:00:34.894 --> 00:00:40.674
+random ranking, the same for everybody, and gives each customer the highest free one.
+
+00:00:40.674 --> 00:00:46.591
+On every input it serves on average at least one minus one over e: sixty-three percent.
+

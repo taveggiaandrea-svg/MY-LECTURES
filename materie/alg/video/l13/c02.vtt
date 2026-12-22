@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:07.070
+There is a road that seems absurd. Let us allow fractions: half of the first person in one place,
+
+00:00:07.070 --> 00:00:12.073
+and half in the other. The only rule is that every person, and every place,
+
+00:00:12.073 --> 00:00:15.208
+adds up to one. Now the cost is six point five.
+
+00:00:15.708 --> 00:00:21.131
+Move the fraction. The cost is a straight line, and a line has its minimum at one end.
+
+00:00:21.131 --> 00:00:22.581
+There, nobody is split.
+
+00:00:25.800 --> 00:00:31.750
+It is a linear program: linear costs and linear constraints, and there are very fast programs
+
+00:00:31.750 --> 00:00:37.252
+for those. For these matchings the corner solutions are always made of zeros and ones.
+
+00:00:37.252 --> 00:00:40.067
+The absurd question gives a sensible answer.
+
+00:00:40.567 --> 00:00:45.218
+Or you can see it as water, as in lesson five. One liter for each person,
+
+00:00:45.218 --> 00:00:52.354
+one for each place, and the pipes in the middle have a price. Among all the maximum flows, we want the cheapest.
+

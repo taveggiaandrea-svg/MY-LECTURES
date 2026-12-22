@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.588
+The costs come back. And with them the question of lesson ten: how can we be sure that an assignment
+
+00:00:06.588 --> 00:00:10.839
+is the best, without trying them all? We need something we can compute,
+
+00:00:10.839 --> 00:00:15.749
+that stays below. Give a number to every person and to every place. One rule only:
+
+00:00:15.749 --> 00:00:19.821
+for every pair, the sum of the two numbers does not exceed the cost.
+
+00:00:20.321 --> 00:00:25.490
+Raise the numbers. In small, what is missing to reach the cost: when it is zero,
+
+00:00:25.490 --> 00:00:30.141
+the box is yellow, and it is called tight. The numbers add up to twelve.
+
+00:00:30.141 --> 00:00:35.633
+And any assignment uses every row and every column once, so it costs at least twelve.
+
+00:00:37.321 --> 00:00:43.601
+Now choose only yellow boxes. The cost is twelve, exactly the sum. The bound from below and the
+
+00:00:43.601 --> 00:00:46.774
+cost touch each other: nothing better can exist.
+
+00:00:48.433 --> 00:00:53.367
+Any matching costs at least the sum of the numbers, and ours costs exactly that.
+
+00:00:53.367 --> 00:00:58.732
+It is called duality: the numbers solve a second linear program, the twin of the first,
+
+00:00:58.732 --> 00:01:01.013
+and the two have the same best value.
+

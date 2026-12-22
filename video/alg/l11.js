@@ -3,7 +3,7 @@
 const V=window.V,{K,C}=V.M,{B,A,all,pressC,sldC,tocchi,markC}=V,c0=V.c(0),c1=V.c(1),c2=V.c(2),c3=V.c(3);
 const R=String.raw;
 
-V.lesson({n:11,title:'How do you count a trillion things with four slots of memory?',subject:'Algorithms'});
+V.lesson({n:11,title:'How do you count a trillion things with four slots of memory?',subject:'Algorithms',poster:['zeros',.95]});
 
 V.section('Introduction');
 V.titleScene(11,'How do you count a trillion things with four slots of memory?','The data pass only once and cannot be saved. And yet you can say how many different ones there were.','Lesson eleven. How do you count a trillion things with four slots of memory?');

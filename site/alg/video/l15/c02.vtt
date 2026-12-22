@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.751
+The adversary wins because it knows on what day you will buy. So do not let it know:
+
+00:00:05.751 --> 00:00:10.350
+choose the day at random. It knows your probabilities, but not the outcome.
+
+00:00:10.350 --> 00:00:16.360
+On one side, the weight of each day. On the other, how many times the minimum you pay, on average.
+
+00:00:16.860 --> 00:00:24.431
+A single coin, day six or day eight, and the worst case goes from one point eight seven five to one point seven five.
+
+00:00:25.860 --> 00:00:30.834
+The best recipe gives every day a little more probability than the previous one.
+
+00:00:30.834 --> 00:00:36.616
+Like this. All the lengths become almost equally bad, and the worst goes below one point six.
+
+00:00:38.967 --> 00:00:45.698
+Here is the exact recipe: from one day to the next, the probability grows always by the same ratio.
+
+00:00:45.698 --> 00:00:51.002
+And the guarantee is less than e over e minus one, about one point five eight.
+
+00:00:51.002 --> 00:00:58.890
+With B equal to eight, one point five two. It holds on average, and only if the season does not depend on your coin.
+

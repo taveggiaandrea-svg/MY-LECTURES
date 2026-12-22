@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.602
+A screen that is on uses one unit per second. Off, it uses nothing, but turning it on again costs
+
+00:00:06.602 --> 00:00:11.490
+six. When do you turn it off, if you do not know when the next touch will come?
+
+00:00:11.490 --> 00:00:14.275
+Staying on is renting. Turning off is buying.
+
+00:00:14.775 --> 00:00:21.011
+Here are ten pauses. In yellow the screen is on, in gray it is off, and the red circles are the
+
+00:00:21.011 --> 00:00:27.181
+times it turns on again. If it turns off after one second, it may pay seven times the minimum.
+
+00:00:27.181 --> 00:00:29.872
+After six seconds, never more than twice.
+
+00:00:30.372 --> 00:00:35.976
+On these pauses it spends a little more than before. But the guarantee holds on any sequence.
+
+00:00:35.976 --> 00:00:40.073
+This is why the screen turns off after a while, and not immediately.
+

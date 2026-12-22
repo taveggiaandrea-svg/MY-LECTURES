@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.470
+Finding the path by eye is not a method. Start from a free person, person one.
+
+00:00:05.470 --> 00:00:10.340
+Add every place they can reach, and right after it the person who occupies it:
+
+00:00:10.340 --> 00:00:14.024
+that person could perhaps move. A tree grows, on the right.
+
+00:00:14.524 --> 00:00:19.564
+Here it is stuck. And it has counted something precise: three people, in blue,
+
+00:00:19.564 --> 00:00:25.833
+know only two places, in pink. There is no way to settle them all, so no perfect matching exists.
+
+00:00:25.833 --> 00:00:28.482
+The failure is a proof, as in lesson six.
+
+00:00:28.982 --> 00:00:34.065
+Add one edge, from person three to place four, which is free. The tree arrives there,
+
+00:00:34.065 --> 00:00:36.577
+and the yellow path is an augmenting path.
+

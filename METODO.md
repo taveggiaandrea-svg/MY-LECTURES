@@ -320,7 +320,7 @@ Il testo resta leggibile e contrastato, i riquadri delle figure restano neri, e 
 
 ## 12 ter. Il video della lezione (richiesta di dicembre 2026)
 
-In cima a una lezione può stare un video che la spiega per intero, nello stesso stile. Regole seguite per quelli di Machine Learning, lezioni da 0 a 18, di Microeconomia, lezioni da 1 a 12, di Computer Programming, lezioni da 1 a 23, e di Algoritmi (gli strumenti sono in `video/`, i passi nel README):
+In cima a una lezione può stare un video che la spiega per intero, nello stesso stile. Regole seguite per quelli di Machine Learning, lezioni da 0 a 18, di Microeconomia, lezioni da 1 a 12, di Computer Programming, lezioni da 1 a 23, e di Algoritmi, lezioni da 1 a 15 (gli strumenti sono in `video/`, i passi nel README):
 
 - il copione segue le sezioni della pagina, una per capitolo, e tocca tutti gli argomenti; frasi brevi, dette a voce, una idea per battuta;
 - sullo schermo c'è una cosa alla volta: una figura della pagina, pilotata come farebbe chi la usa (cursori, play, trascinamenti), oppure una formula che si costruisce pezzo per pezzo mentre la voce dice perché serve ogni pezzo;

@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.770
+Bet ten dollars on red. You win ten with probability eighteen over thirty-seven,
+
+00:00:05.770 --> 00:00:10.616
+otherwise you lose ten. On average you lose twenty-seven cents every round.
+
+00:00:10.616 --> 00:00:16.949
+After six hundred rounds you are still ahead with probability twenty-four percent: the green part.
+
+00:00:17.449 --> 00:00:22.084
+And if you go on? After fifty thousand rounds, less than one in a billion.
+
+00:00:22.084 --> 00:00:25.654
+The curve closes around the mean, and the mean is a loss.
+
+00:00:27.249 --> 00:00:32.964
+Below, on a scale where every mark is a hundred times smaller, there is what the inequalities
+
+00:00:32.964 --> 00:00:38.741
+promise. Chebyshev goes down slowly. The third one collapses. It is called the Chernoff bound.
+
+00:00:40.333 --> 00:00:46.614
+Take the mean of n independent terms, none of them larger than B. The probability of being far
+
+00:00:46.614 --> 00:00:51.492
+from the expected value goes down exponentially with n. Double the terms,
+
+00:00:51.492 --> 00:00:55.901
+and the bound gets squared. In exchange, it asks for independence.
+
+00:00:57.500 --> 00:01:03.384
+Now we can keep the promise about the zeros. Too large an answer: a value should survive four
+
+00:01:03.384 --> 00:01:08.382
+levels deeper than the right one. By Markov, at most one in sixteen. Too small:
+
+00:01:08.382 --> 00:01:13.254
+four levels higher should be empty, where on average more than eight survive.
+
+00:01:13.254 --> 00:01:18.062
+By Chebyshev, at most one in eight. What is left is thirteen out of sixteen.
+

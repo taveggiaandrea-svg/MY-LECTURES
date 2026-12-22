@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.008
+Now let us build an algorithm of our own. First, without costs. Three pairs are made,
+
+00:00:06.008 --> 00:00:12.179
+in blue. One person and one place are alone, in orange, and they are not connected to each other.
+
+00:00:12.179 --> 00:00:14.278
+But we can make a round of swaps.
+
+00:00:14.778 --> 00:00:19.873
+Start from the free person. A dashed edge, a blue one, a dashed one, and so on,
+
+00:00:19.873 --> 00:00:24.194
+until the other free vertex. Three dashed edges, and two blue ones.
+
+00:00:25.778 --> 00:00:30.504
+It is called an augmenting path. Reverse it: what was dashed becomes a pair,
+
+00:00:30.504 --> 00:00:33.987
+and what was a pair is undone. Now there are four pairs.
+
+00:00:35.867 --> 00:00:40.488
+And if there is no such path? Then the matching is already as large as possible.
+
+00:00:40.988 --> 00:00:47.066
+Why? Suppose a larger matching exists, and lay it over ours. What is left are paths and cycles
+
+00:00:47.066 --> 00:00:53.339
+where the two alternate. The larger one has more edges, so at least one path starts and ends with
+
+00:00:53.339 --> 00:00:55.797
+its edges. That is an augmenting path.
+

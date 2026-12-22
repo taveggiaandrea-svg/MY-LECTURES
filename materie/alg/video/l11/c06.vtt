@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.316
+In lesson five we repeated, and kept the smallest cut, because the error went in one direction
+
+00:00:06.316 --> 00:00:11.485
+only. Here the answer can be too large or too small. You would like to take the mean.
+
+00:00:11.985 --> 00:00:17.275
+Look at these copies, each with its own hash. In green the truth, seven thousand.
+
+00:00:17.275 --> 00:00:22.108
+One crazy answer is enough to drag the mean, in red, far away. The median,
+
+00:00:22.108 --> 00:00:26.092
+in yellow, is the answer in the middle, and it does not move.
+
+00:00:26.591 --> 00:00:31.786
+To push the median out of the good zone, more than half of the copies must be wrong.
+
+00:00:31.786 --> 00:00:37.599
+And by Chernoff this quickly becomes very rare. If every copy is right two times out of three,
+
+00:00:37.599 --> 00:00:43.227
+the median of eleven is wrong twelve percent of the times. With one hundred and one copies,
+
+00:00:43.227 --> 00:00:44.959
+three times in ten thousand.
+

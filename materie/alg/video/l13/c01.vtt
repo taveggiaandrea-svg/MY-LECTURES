@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.500
+Two people are enough to tear greedy to pieces. The first one takes the place that costs one,
+
+00:00:06.500 --> 00:00:12.653
+instead of two. The second is left with a place that costs C. Greedy pays nine, the best is four.
+
+00:00:13.153 --> 00:00:19.213
+And if C grows? Greedy pays sixty-one, and the best is still four. Saving one at the beginning
+
+00:00:19.213 --> 00:00:25.337
+costs C later. There is no guarantee like the one for the tours: the ratio grows without limit.
+
+00:00:25.337 --> 00:00:27.916
+Whoever chooses must be able to go back.
+

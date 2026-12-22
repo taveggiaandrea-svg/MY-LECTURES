@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.605
+As long as you rent, you only learn that you are still skiing. So a rule without coins is a single
+
+00:00:06.605 --> 00:00:11.017
+number: the day when you buy. If you buy on day three, the worst season,
+
+00:00:11.017 --> 00:00:14.387
+in red, lasts three days: you pay ten instead of three.
+
+00:00:14.887 --> 00:00:19.319
+Buying on day sixteen is no good either: twenty-three instead of eight.
+
+00:00:19.319 --> 00:00:24.312
+The adversary always does the same thing: it ends the season on the day you buy.
+
+00:00:24.312 --> 00:00:28.869
+In between there is the right point: day eight, fifteen instead of eight.
+
+00:00:31.000 --> 00:00:36.926
+In general: rent for B minus one days, and buy on day B. No rule without coins does better.
+
+00:00:36.926 --> 00:00:41.874
+If you buy earlier, the minimum was small, and you pay the purchase as well.
+
+00:00:41.874 --> 00:00:47.800
+If you buy later, you have already paid too much rent. The two cases meet exactly at day B.
+

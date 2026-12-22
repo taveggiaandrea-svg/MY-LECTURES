@@ -3,7 +3,7 @@
 const V=window.V,{K,C}=V.M,{B,A,all,pressC,sldC,tocchi,markC}=V,c0=V.c(0),c1=V.c(1),c2=V.c(2);
 const R=String.raw,pr=pressC;
 
-V.lesson({n:8,title:'Can a determinant find a job for everybody?',subject:'Algorithms'});
+V.lesson({n:8,title:'Can a determinant find a job for everybody?',subject:'Algorithms',poster:['grid',.98]});
 
 V.section('Introduction');
 V.titleScene(8,'Can a determinant find a job for everybody?','Put a variable on every edge of a graph, compute a determinant at a random point: the result says whether everyone can be paired.','Lesson eight. Can a determinant find a job for everybody?');

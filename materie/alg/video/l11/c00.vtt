@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.032
+Lesson eleven. How do you count a trillion things with four slots of memory?
+
+00:00:07.100 --> 00:00:11.633
+In lesson ten we accepted an answer that is almost right, to save time.
+
+00:00:11.633 --> 00:00:16.933
+Today we do it to save memory. Twenty visitors pass in front of you, one at a time,
+
+00:00:16.933 --> 00:00:21.466
+each with a number. The same one can come back. How many are different?
+
+00:00:30.200 --> 00:00:34.763
+This is a stream: every item is seen once, in order, and then it disappears.
+
+00:00:34.763 --> 00:00:39.927
+How many different addresses contacted this server today? We write that number F zero.
+
+00:00:40.428 --> 00:00:45.468
+Keeping the list of the ones already seen takes almost as much room as the data.
+
+00:00:45.468 --> 00:00:50.193
+Keeping a tick for every possible value, with addresses of sixty-four bits,
+
+00:00:50.193 --> 00:00:54.225
+takes two exabytes: more than two million disks of one terabyte.
+

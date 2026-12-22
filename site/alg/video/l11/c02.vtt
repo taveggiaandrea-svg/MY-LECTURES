@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.038
+Take a hash function: it turns every value into a string of bits that looks random,
+
+00:00:06.038 --> 00:00:11.738
+but the same value always gives the same string. Half of the strings end with one zero.
+
+00:00:11.738 --> 00:00:14.949
+One in four with two. One in a thousand with ten.
+
+00:00:15.449 --> 00:00:21.544
+So if you see a string that ends with ten zeros, probably about a thousand different ones have
+
+00:00:21.544 --> 00:00:27.898
+passed. The algorithm remembers a single number, t: the maximum number of final zeros it has seen.
+
+00:00:27.898 --> 00:00:29.714
+And it answers two to the t.
+
+00:00:30.214 --> 00:00:36.089
+Item after item, a value that comes back gives the same string, so repetitions do not count.
+
+00:00:36.089 --> 00:00:41.709
+At the end the maximum is three: the answer is eight, and the different values are five.
+
+00:00:42.214 --> 00:00:46.865
+To remember t, six or seven bits are enough, even with billions of items.
+
+00:00:46.865 --> 00:00:52.982
+The price is that sometimes it is badly wrong. At least thirteen times out of sixteen the answer
+
+00:00:52.982 --> 00:00:59.800
+is right within a factor sixteen. To believe it, we must know when a random number stays close to its mean.
+

@@ -3,7 +3,7 @@
 const V=window.V,{K,C}=V.M,{B,A,all,pressC,sldC,tocchi,markC,scorri,passo}=V,c0=V.c(0),c1=V.c(1),c2=V.c(2),c3=V.c(3);
 const R=String.raw,volte=(k,n)=>Array(n).fill(k);
 
-V.lesson({n:13,title:'Who goes where, spending as little as possible?',subject:'Algorithms'});
+V.lesson({n:13,title:'Who goes where, spending as little as possible?',subject:'Algorithms',poster:['prices',.97]});
 
 V.section('Introduction');
 V.titleScene(13,'Who goes where, spending as little as possible?','An algorithm that finds the best assignment, together with the proof that no better one exists.','Lesson thirteen. Who goes where, spending as little as possible?');

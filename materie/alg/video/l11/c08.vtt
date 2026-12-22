@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.039
+One trick is left to uncover. A function that is really random does not fit in memory:
+
+00:00:06.039 --> 00:00:12.174
+it is longer than the data. But the proofs only used the variance, and for that it is enough that
+
+00:00:12.174 --> 00:00:16.917
+the values are independent two at a time. A line is enough, modulo a prime.
+
+00:00:17.417 --> 00:00:23.644
+The two knobs are the whole hash. The yellow circles are the values you would like for two inputs.
+
+00:00:23.644 --> 00:00:28.091
+Slope two, start from three: both hit. No other pair of knobs does it.
+
+00:00:29.417 --> 00:00:35.299
+For every pair of targets there is exactly one line. So, if the knobs are chosen at random,
+
+00:00:35.299 --> 00:00:40.471
+all the pairs of results are equally likely. It is called pairwise independence.
+
+00:00:40.471 --> 00:00:42.410
+And two numbers fit in memory.
+

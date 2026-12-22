@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.820
+Suppose there is an exact algorithm, with no coins and a small memory. It has read a secret set
+
+00:00:06.820 --> 00:00:12.778
+of numbers between one and eight. Now copy its memory, and give every copy one more number.
+
+00:00:13.278 --> 00:00:18.391
+One: the count goes up, so it was not there. Two: no change, so it was already there.
+
+00:00:18.391 --> 00:00:21.279
+Go on like this, and you discover the whole set.
+
+00:00:26.278 --> 00:00:30.851
+So the set was all inside the memory. The possible sets are two to the n,
+
+00:00:30.851 --> 00:00:36.301
+and you need at least n bits to tell them apart. And more is true: with a small memory,
+
+00:00:36.301 --> 00:00:43.067
+coins alone are not enough, and approximation alone is not enough. You need to give up both things together.
+

@@ -1,0 +1,50 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.612
+Now the pieces fit together. Look for augmenting paths using only tight edges.
+
+00:00:05.612 --> 00:00:11.009
+When the tree gets stuck, change the numbers just enough to create a new tight edge.
+
+00:00:11.009 --> 00:00:15.828
+Delta is the smallest thing missing. The people in the tree go up by delta,
+
+00:00:15.828 --> 00:00:17.820
+the places in the tree go down.
+
+00:00:18.320 --> 00:00:23.385
+The pairs already made stay tight, because one side goes up and the other goes down.
+
+00:00:23.385 --> 00:00:28.389
+And there is one person more than the places, so the total always goes up by delta.
+
+00:00:30.000 --> 00:00:34.370
+The same problem, from the start. All the numbers are zero. Person one:
+
+00:00:34.370 --> 00:00:39.479
+the smallest thing missing is three. Raise it by three, and the first pair is made.
+
+00:00:42.000 --> 00:00:47.795
+Person two: raise it by one, but that place is taken. So person one enters the tree too.
+
+00:00:47.795 --> 00:00:52.537
+Raise both, lower the place: a new yellow box appears. Reverse the path,
+
+00:00:52.537 --> 00:00:54.117
+and there are two pairs.
+
+00:00:57.000 --> 00:01:01.942
+Person three goes through the same steps. The tree grows, the numbers change,
+
+00:01:01.942 --> 00:01:06.563
+until its box with a free place becomes tight: three pairs. Cost twelve,
+
+00:01:06.563 --> 00:01:09.066
+sum twelve. Finished, and with a proof.
+
+00:01:13.100 --> 00:01:19.487
+With k people you need at most k augmenting paths, and between one and the next at most k updates
+
+00:01:19.487 --> 00:01:24.557
+of the numbers. The time is polynomial: no trace of the two billion billions.
+

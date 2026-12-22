@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.033
+In short. An augmenting path gives one pair more. The tree looks for it,
+
+00:00:05.033 --> 00:00:10.759
+and when it gets stuck it proves that it does not exist. A linear program finds the best with
+
+00:00:10.759 --> 00:00:15.930
+fractions, and the fractions disappear. And the Hungarian algorithm uses the prices,
+
+00:00:15.930 --> 00:00:17.654
+and leaves you with a proof.
+
+00:00:19.267 --> 00:00:24.757
+If one thing stays with you from this lesson, let it be this: the best solution can come with
+
+00:00:24.757 --> 00:00:28.063
+a short proof. Prices that no other assignment can beat.
+
+00:00:29.667 --> 00:00:35.929
+So far we have always seen all the data before deciding. In lesson fifteen people arrive one at
+
+00:00:35.929 --> 00:00:38.303
+a time, and you must decide at once.
+

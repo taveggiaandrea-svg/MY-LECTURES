@@ -1,0 +1,47 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.799
+The factor sixteen is still there. The trouble is that we read the last level that is not empty,
+
+00:00:06.799 --> 00:00:12.868
+where only one value has survived. Here there are thirty-two values. At level six one is left,
+
+00:00:12.868 --> 00:00:18.615
+times two to the six: the estimate is sixty-four. A single survivor tells almost nothing.
+
+00:00:19.115 --> 00:00:24.968
+Stop earlier instead. At level two there are nine survivors: nine times four, thirty-six.
+
+00:00:27.700 --> 00:00:32.535
+The real algorithm does it in a single pass. It has a store with few places,
+
+00:00:32.535 --> 00:00:37.179
+and a level that starts from zero. It saves the values with enough zeros.
+
+00:00:37.179 --> 00:00:44.622
+When the store overflows, it raises the level and throws away those who do not make it anymore. At the end it counts.
+
+00:00:45.122 --> 00:00:50.451
+Here are three hundred tests, with seven thousand different values. With twenty places,
+
+00:00:50.451 --> 00:00:56.208
+twenty-seven times out of one hundred the error is within ten percent. With a thousand places,
+
+00:00:56.208 --> 00:01:00.006
+one hundred out of one hundred. And they take eight kilobytes.
+
+00:01:00.506 --> 00:01:06.208
+With m survivors the typical error is one over the square root of m. Half the error costs four
+
+00:01:06.208 --> 00:01:10.515
+times the memory. And the length of the stream does not appear anymore.
+
+00:01:12.100 --> 00:01:18.303
+Add the median of a few copies, and you have the complete result: an estimate within epsilon,
+
+00:01:18.303 --> 00:01:24.839
+relative to the truth, with probability at least one minus delta. The bits grow with the logarithm
+
+00:01:24.839 --> 00:01:27.507
+of n, and with one over epsilon squared.
+

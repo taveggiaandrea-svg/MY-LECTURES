@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.306
+Lesson thirteen. Who goes where, spending as little as possible?
+
+00:00:07.100 --> 00:00:12.838
+In lesson eight we only asked if a complete matching exists. Now every pair has a cost.
+
+00:00:12.838 --> 00:00:19.169
+Four people, in the rows, four new places, in the columns, and a number that says how unsuitable
+
+00:00:19.169 --> 00:00:22.400
+each pair is. One place each, with no duplicates.
+
+00:00:22.900 --> 00:00:27.708
+If each person, in order, takes the cheapest free place, we spend twenty-seven.
+
+00:00:27.708 --> 00:00:33.368
+But there is an assignment that costs fourteen. It is called a minimum cost perfect matching.
+
+00:00:34.900 --> 00:00:40.618
+With four people there are twenty-four possibilities. With twenty, more than two billion billions.
+
+00:00:40.618 --> 00:00:43.711
+How do we find the best one, without trying them all?
+

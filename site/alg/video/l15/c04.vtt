@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.579
+Back to matchings. The resources are known, in the columns. The customers arrive one at a time,
+
+00:00:06.579 --> 00:00:12.243
+in the rows, and each one says which resources would be fine. You give a free one at once,
+
+00:00:12.243 --> 00:00:16.208
+or you send the customer away. Greedy gives the first free one.
+
+00:00:16.708 --> 00:00:21.813
+Now we are the adversary. The first two customers would accept two resources each.
+
+00:00:21.813 --> 00:00:27.479
+The last two only want the ones that greedy has just given away. Greedy serves two of them,
+
+00:00:27.479 --> 00:00:31.837
+in pink. Whoever knows everything serves four, with the green circles.
+
+00:00:32.337 --> 00:00:37.893
+It cannot get worse than one half. If the best solution serves a customer with a resource,
+
+00:00:37.893 --> 00:00:42.584
+greedy either served that customer, or had already given that resource away.
+
+00:00:42.584 --> 00:00:46.288
+So every pair of greedy ruins at most two pairs of the best.
+

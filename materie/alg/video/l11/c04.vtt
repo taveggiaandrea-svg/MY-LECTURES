@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.725
+Ten people have one hundred euros in total: ten on average. How many of them can have at least
+
+00:00:06.725 --> 00:00:08.941
+twenty-five? One is already there.
+
+00:00:09.441 --> 00:00:15.510
+Two, three, four. And a fifth one? There is not enough money: five times twenty-five is more than
+
+00:00:15.510 --> 00:00:17.825
+one hundred. At most four out of ten.
+
+00:00:20.533 --> 00:00:25.136
+This is the inequality by Markov. For a quantity that is never negative,
+
+00:00:25.136 --> 00:00:30.570
+the probability of reaching a threshold is at most the mean divided by the threshold.
+
+00:00:30.570 --> 00:00:33.510
+It says nothing about those who are far below.
+
+00:00:34.010 --> 00:00:40.279
+For those, apply Markov to the squared distance from the mean. You get the inequality by Chebyshev:
+
+00:00:40.279 --> 00:00:46.040
+being lambda standard deviations away from the mean happens at most once in lambda squared.
+
