@@ -1,0 +1,132 @@
+<article class="lesson" data-n="18" id="lezione-18" data-title="Can a computer take derivatives?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lesson 18 · Lecture code <em>grad_desc1d</em>, versions 1 to 3, and exercises on gradient descent</p>
+  <h1>Can a computer take derivatives?</h1>
+  <p class="desc">Two calls of the function and a subtraction. How close should the two points be, how do you hand a derivative to an algorithm, and how does it know when to stop?</p>
+</div></section>
+
+<section><div class="col">
+  <p>In lesson 17 somebody had worked out the derivative of \(\gg\) by hand. Now take \(k(x) = \log\big(1 + e^{\gg(x)}\big)\), the second example of the lecture. You could do it with the chain rule, and make a mistake. Or you could go back to the definition: the derivative is the slope of the line through two very close points of the curve.</p>
+  <figure>
+    <div class="w" id="c18sec"></div>
+    <figcaption>The function \(k(x)\) of the lecture at the point 1.2. The secant passes through two points of the curve; the smaller the distance \(\dl\), the more it looks like the tangent. Two ways to choose the points.</figcaption>
+  </figure>
+  <p>That is all the computer needs: it does not know what a derivative is, but it can evaluate the function twice and subtract. <strong>Any function you can call is a function you can go down.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Forward or centred?</h2>
+  <p>The first idea is to move forward by \(\dl\), as in the definition with the limit. The second is to take one step on each side:</p>
+  <div class="eq">\[ \frac{\ff(x+\dl) - \ff(x)}{\dl} \qquad\qquad \frac{\ff(x+\dl) - \ff(x-\dl)}{2\,\dl} \]</div>
+  <p>They cost the same, two evaluations, but the second is much better. The error of the first is proportional to \(\dl\), that of the second to \(\dl^2\): dividing \(\dl\) by 10 gains one digit with the first, and two with the second. By symmetry the main part of the error, due to the curvature, is the same on the two sides and cancels.</p>
+<pre class="code">def grad(f, x, delta=1e-6):
+    # forward difference, error of order delta:
+    # return (f(x + delta) - f(x)) / delta
+    # centred difference, error of order delta**2:
+    return (f(x + delta) - f(x - delta)) / (2 * delta)</pre>
+  <div class="quiz inq" data-quiz="18a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Why not make it tiny?</h2>
+  <p>If the error shrinks with \(\dl\), why does the lecture stop at \(10^{-6}\), and not use \(10^{-15}\)? Try.</p>
+  <figure>
+    <div class="w" id="c18err"></div>
+    <figcaption>Error of the numerical derivative for \(\dl = 1, 10^{-1}, 10^{-2}, \dots, 10^{-16}\), computed in your browser with the same 64-bit numbers that Python uses. Both axes are logarithmic. The second derivative is explained below.</figcaption>
+  </figure>
+  <p>The curve goes down and then climbs back up. A computer keeps about 16 digits of each number. When \(\dl\) is tiny, \(\ff(x+\dl)\) and \(\ff(x-\dl)\) are almost equal: their first digits cancel in the subtraction, and what is left is mostly rounding noise, which is then divided by a tiny number. <strong>Large \(\dl\): the secant is not the tangent. Tiny \(\dl\): there are no digits left.</strong> For the centred difference the best compromise is around \(10^{-6}\), and that is where the default value in the code comes from.</p>
+  <p>One exercise of the course asks for the <strong>second derivative</strong> with only three evaluations. It is the difference of two slopes, one after \(x\) and one before:</p>
+  <div class="eq">\[ \ddf(x) \;\approx\; \frac{\ff(x+\dl) - 2\,\ff(x) + \ff(x-\dl)}{\dl^2} \]</div>
+  <p>Here you divide by \(\dl^2\), so the noise explodes earlier: the good choice is about \(10^{-4}\), and with \(10^{-8}\) the result is garbage. Look for it in the figure.</p>
+  <p>The exercise sheet goes on, to the third derivative, the fourth, the \(n\)-th. Applying <code>grad</code> to itself works, but the number of evaluations doubles each time. If you simplify the formula, you find an old acquaintance.</p>
+  <figure>
+    <div class="w" id="c18sten"></div>
+    <figcaption>The derivative of order \(n\) of \(\gg\) at \(x = 1\), with \(n + 1\) evaluations at distance \(\dl\) from each other. The coefficients are those of Pascal's triangle, with alternate signs.</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="col">
+  <h2>A function that makes functions</h2>
+  <p>The algorithm wants a derivative it can call with <em>one</em> argument, <code>grad_f(x)</code>. What you have is <code>grad(f, x)</code>, with two. You need a new function in which <code>f</code> has already been filled in. There are two ways to write it:</p>
+<pre class="code">def grad_k(x):                      # with a name
+    return grad(k, x)
+
+grad_k = lambda x: grad(k, x)       # on the fly</pre>
+  <p>Such a function is a <strong>closure</strong>: it carries with it the variables it needs from the place where it was born. <code>lambda</code> creates it in the middle of an expression, without the ceremony of a <code>def</code>.</p>
+  <figure>
+    <div class="w" id="c18clos"></div>
+    <figcaption>Four small programs. Guess what each one prints. They were written for this page.</figcaption>
+  </figure>
+  <p>The last two hide a detail that is worth knowing: the closure remembers the <em>variable</em>, not the value it had at that moment. The value is read when the function is called.</p>
+  <div class="quiz inq" data-quiz="18b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>When to stop</h2>
+  <p>A hundred iterations may be too many or too few. It is better to stop when the slope is practically zero, below a threshold \(\varepsilon\), and to keep the maximum only as an emergency brake. The final version in the lecture also makes the derivative optional: if you do not provide it, the function computes it numerically.</p>
+<pre class="code">def grad_desc1d(f, x0, grad_f=None,
+                alpha=0.01, max_iters=100, epsilon=1e-8):
+    if grad_f is None:
+        grad_f = lambda xx: grad(f, xx)      # a closure on f
+    x = x0
+    xs = [x0]
+    converged = False
+    for k in range(max_iters):
+        p = -grad_f(x)
+        x = x + alpha * p
+        xs.append(x)
+        if abs(p) &lt; epsilon:
+            converged = True
+            break
+    return x, np.array(xs), converged</pre>
+  <figure>
+    <div class="w" id="c18conv"></div>
+    <figcaption>The run of the lecture: the function \(k\), start at 0.3, \(\al = 0.1\). There the limit is 1,000 iterations; here you can lower it. The slope is on a logarithmic scale.</figcaption>
+  </figure>
+  <p>The slope falls along a straight line: on this scale it means that every iteration multiplies it by the same factor, here about 0.95. Each additional digit costs the same number of iterations. The value <code>converged</code> tells the caller whether to trust the result: <strong>an algorithm that ran out of iterations must say so</strong>.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Follow the parabola: Newton</h2>
+  <p>If you can also compute the second derivative, you can do more than read the slope. Replace the curve with the parabola of lesson 17, and jump straight to its lowest point. This is <strong>Newton's method</strong>:</p>
+  <div class="eq">\[ x \;\leftarrow\; x - \frac{\df(x)}{\ddf(x)} \]</div>
+  <p>There is no \(\al\) to choose: the curvature itself decides how long the step is.</p>
+  <figure>
+    <div class="w" id="c18newton"></div>
+    <figcaption>Newton's method on the lecture's \(\gg(x)\). The purple parabola touches the curve at the current point with the same slope and curvature; the next point is its vertex. Choose where to start.</figcaption>
+  </figure>
+  <p>From a good starting point it needs four or five iterations, where gradient descent needs dozens. But it looks for a point with zero slope, not for a minimum. Where the curve bends downwards the parabola opens downwards, its vertex is a maximum, and the method climbs.</p>
+  <div class="quiz inq" data-quiz="18c"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>When is a valley the only one?</h2>
+  <p>All these methods find <em>a</em> valley. For one family of functions this is enough. A function is <strong>convex</strong> if the segment that joins any two points of its graph never passes below the graph. Then there are no hills between valleys, and every local minimum is the global one.</p>
+  <figure>
+    <div class="w" id="c18conv2"></div>
+    <figcaption>Two functions and a chord between two points of your choice. A function is convex if you can never find a chord that goes below the curve.</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="col">
+  <h2>Your turn: which line is guilty?</h2>
+  <p>Five students wrote the centred derivative. Each program was run on \(\ff(x) = x^2\) at \(x = 3\) with <code>d = 0.001</code>, where the right answer is 6. From what it printed, rounded here, find out which line it contains.</p>
+  <figure>
+    <div class="w" id="lab18"></div>
+    <figcaption>Five outputs in random order, five versions of the same line. Work out what each line really computes, brackets included.</figcaption>
+  </figure>
+  <div class="ex" data-ex="18a"></div>
+  <div class="ex" data-ex="18b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Test yourself</h2>
+  <div class="quiz" data-quiz="18"></div>
+</div></section>
+
+<section><div class="col">
+  <p>If only one thing from this lesson stays with you: <strong>the slope is \(\big(\ff(x+\dl) - \ff(x-\dl)\big) / 2\dl\) with \(\dl\) small but not tiny, wrapped in a closure and handed to an algorithm that stops when the slope is almost zero</strong>.</p>
+  <p>So far \(x\) has been a single number. Real models have two knobs, or two million. Lesson 19 leaves the curve for a landscape, where "downhill" is no longer left or right but a direction among infinitely many.</p>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>

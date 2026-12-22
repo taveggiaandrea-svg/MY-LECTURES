@@ -1,0 +1,134 @@
+<article class="lesson" data-n="8" id="lezione-8" data-title="How do you build a chain that samples what you want?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lesson 8 · L. Saglietti, slides <em>Markov Chain Monte Carlo</em></p>
+  <h1>How do you build a chain that samples what you want?</h1>
+  <p class="desc">Lesson 7 in reverse: first the distribution, then the walker. Propose a move, toss a loaded coin, and the frequencies come out exactly as you ordered them.</p>
+</div></section>
+
+<section><div class="col">
+  <p>A museum has three rooms in a row, and a guard who must spend half of his time in room 1 and a quarter in each of the other two. He has no plan and no memory: at every tick he considers walking to a neighbouring room, and then decides whether to go. From room 2 he looks at both sides with equal probability and always goes. In rooms 1 and 3 he hesitates, and how much he hesitates is up to you.</p>
+  <figure>
+    <div class="w" id="c8rooms"></div>
+    <figcaption>The guard's three rooms. The sliders are the probabilities of really going when he considers leaving rooms 1 and 3. The bars are the stationary distribution of the chain you are building, the dashed marks the one you were asked for. The museum was made up for this page.</figcaption>
+  </figure>
+  <p>You found the two numbers by trial. With three rooms that works; with a million states it does not. This lesson gives the formula that finds them all at once, and the reason why it works. <strong>You can choose the distribution first, and then build a chain that settles on it.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Going in reverse</h2>
+  <p>In lesson 7 the road went forward: a process gives a matrix \(\Qm\), and \(\Qm\) gives a stationary distribution. Suppose now that you want samples from a distribution \(\prho\), and that drawing them directly is hard. Lesson 9 will show a case where even writing down the probabilities is hopeless. Then you travel the same road backwards: from \(\prho\) find a \(\Qm\) that leaves it unchanged, run the process for a long time, and look where it is. This is called <strong>Markov Chain Monte Carlo</strong>, or MCMC.</p>
+  <p>There is no single answer. If the guard becomes lazier in all the rooms alike, he moves less but spends his time in the same proportions.</p>
+  <figure>
+    <div class="w" id="c8lazy"></div>
+    <figcaption>A family of chains with the same stationary distribution (1/2, 1/4, 1/4). At each tick the guard follows the rule of the previous figure with probability \(s\), and does nothing otherwise. The first panel is the matrix, the second the probabilities after 12 steps when he starts in room 3. The family was added on this page.</figcaption>
+  </figure>
+  <p>So there are infinitely many chains for the same target, and one systematic recipe that always gives a good one: the <strong>Metropolis-Hastings algorithm</strong>.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Propose, then decide</h2>
+  <p>The recipe splits every step in two. First a <strong>proposal</strong>: from the current state \(j\), draw a different state \(i\) with probability \(\Cm_{ij}\). You are nearly free to choose this matrix, and it is usually kept simple: a move to somewhere near. Then an <strong>acceptance</strong>: toss a coin that says yes with probability \(\Am_{ij}\). If it says no, you stay where you are, and the tick counts all the same.</p>
+  <figure>
+    <div class="w" id="c8step"></div>
+    <figcaption>One tick at a time, with the slides' three states. First the proposal (purple), then a random number \(u\) between 0 and 1: the move is accepted if \(u\) is smaller than the acceptance (green). The counters record where he is at the end of each tick.</figcaption>
+  </figure>
+  <p>To go from \(j\) to \(i\) the move must be proposed <em>and</em> accepted, so the two probabilities multiply. What is left over is the probability of staying:</p>
+  <div class="eq">\[ \Qm_{ij} = \Cm_{ij}\,\Am_{ij} \quad (i \neq j), \qquad\quad \Qm_{ii} = 1 - \sum_{j \neq i} \Qm_{ji} \]</div>
+  <p>Do not throw the rejections away. <strong>A refused move is a step of the chain that stays in the same place</strong>, and those repeated visits are exactly what makes the good states count more.</p>
+  <div class="quiz inq" data-quiz="8a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Balance the flows</h2>
+  <p>Which acceptances leave \(\prho\) unchanged? Write \(\prho = \Qm\prho\) for one state and take away what stays put. What remains says that, for every state, what flows out equals what flows in. The slides call it <strong>global balance</strong>:</p>
+  <div class="eq">\[ \sum_{j \neq i} \Qm_{ji}\,\prho_i \;=\; \sum_{j \neq i} \Qm_{ij}\,\prho_j \qquad \text{for every } i \]</div>
+  <p>It is one equation per state with many unknowns, awkward to solve. So ask for more than you need: that every <em>pair</em> of states exchange equal amounts. This is <strong>detailed balance</strong>:</p>
+  <div class="eq">\[ \Qm_{ij}\,\prho_j \;=\; \Qm_{ji}\,\prho_i \qquad \text{for every pair } i, j \]</div>
+  <figure>
+    <div class="w" id="c8bal"></div>
+    <figcaption>Three chains on the same three states. The numbers on the arrows are flows: the probability of being at the source times the probability of taking that road. Look at the pairs, then at the totals of each state. Chains invented for this page.</figcaption>
+  </figure>
+  <p>If every pair is even, every state is even too, so detailed balance is enough. It is not necessary: water that goes round in a circle can also leave every level where it is. But a condition on one pair at a time is something you can solve with pen and paper.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>The Metropolis-Hastings rule</h2>
+  <p>Put \(\Qm_{ij} = \Cm_{ij}\Am_{ij}\) into detailed balance, and it becomes a condition on the ratio of the two acceptances of a pair. To waste as few moves as possible, give the larger one the largest value a probability can have, 1. The other follows:</p>
+  <div class="eq">\[ \Am_{ij} \;=\; \min\!\left(1,\ \frac{\Cm_{ji}\,\prho_i}{\Cm_{ij}\,\prho_j}\right) \]</div>
+  <p>Read it as a comparison between the state you may go to, \(i\), and the state you are in, \(j\). If the proposals are <strong>symmetric</strong>, \(\Cm_{ij} = \Cm_{ji}\), they cancel and only the target remains: \(\Am_{ij} = \min(1, \prho_i / \prho_j)\). Going towards a more likely state is always accepted; going towards a less likely one is accepted in proportion.</p>
+  <figure>
+    <div class="w" id="c8ex"></div>
+    <figcaption>The slides' worked example: states 1, 2, 3 and target \(\prho = (\tfrac12, \tfrac14, \tfrac14)\). Only neighbours are linked, so the proposals cannot be symmetric. Step through: choose \(\Cm\), compute \(\Am\), multiply, fill the diagonal, check.</figcaption>
+  </figure>
+  <p>The two acceptances found by the formula, 1/4 and 1/2, are the two sliders of the museum. Now change the order and watch the rule answer.</p>
+  <figure>
+    <div class="w" id="c8any"></div>
+    <figcaption>Same proposals, any target you like. The three matrices are recomputed at every movement. Tap a cell of \(\Am\) to read its calculation. The last row checks that \(\Qm\prho\) gives \(\prho\) back.</figcaption>
+  </figure>
+  <div class="quiz inq" data-quiz="8b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Which proposals are allowed?</h2>
+  <p>Almost any, with three conditions. Always propose a change: no terms on the diagonal of \(\Cm\). From any state it must be possible to reach any other in some number of steps: <strong>connectedness</strong>. And there must be enough randomness not to be trapped in a cycle: <strong>aperiodicity</strong>. A chain with the last two properties is called <em>ergodic</em>, and it forgets its start.</p>
+  <figure>
+    <div class="w" id="c8prop"></div>
+    <figcaption>Six states on a ring, target 1/6 each, so every move is accepted. You start in state 0. Choose the proposal, then move the slider: the bars are the probabilities after \(t\) steps. Example made for this page.</figcaption>
+  </figure>
+  <p>The second trap is less dangerous than it looks: as soon as some move is refused, staying put breaks the rhythm. In practice you propose moves that are close to the current state, simple, uniform when possible, and that mix things well. That last wish is vague, as the slides admit, and lesson 10 gives it a meaning.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>The sampler in code</h2>
+  <p>In the lecture there are five states on a ring with random target probabilities. The proposal goes one step forward or one step back, 1/2 each. The function that computes \(\Am\) and \(\Qm\) visits each pair once:</p>
+<pre class="code">def find_A_Q(p, C):
+    A = np.zeros((M,M))
+    Q = np.zeros((M,M))
+    for i in range(M):
+        for j in range(i+1, M):
+            if C[i,j] == 0.:
+                continue                           # never proposed
+            ratio = C[j,i] / C[i,j] * p[i] / p[j]  # M-H formula
+            A[i,j] = min(1, ratio)
+            A[j,i] = min(1, 1/ratio)
+            Q[i,j] = C[i,j] * A[i,j]
+            Q[j,i] = C[j,i] * A[j,i]
+    for i in range(M):
+        Q[i,i] = 1 - Q[:,i].sum()                  # what is left over
+    return A, Q</pre>
+  <p>The sampler never needs \(\Qm\). It starts from a random state, takes 60 steps of "propose, then decide", and returns the state it is in. That is one sample.</p>
+  <figure>
+    <div class="w" id="c8code"></div>
+    <figcaption>One call of the lecture's sampler, step by step: the ring, the line of code being executed, and the values of the variables. The size of a node follows its target probability. The target was chosen for this page.</figcaption>
+  </figure>
+  <p>To check it, call it 10,000 times and compare the frequencies with the target. How many steps does each walk need? Try with too few.</p>
+  <figure>
+    <div class="w" id="c8freq"></div>
+    <figcaption>Each sample is the end of one independent walk that starts from a random state. Bars: frequencies of the samples. Dashed marks: the target. The lecture uses 60 steps. Same target as in the previous figure.</figcaption>
+  </figure>
+  <p>One detail of the lecture's code to keep in mind: <code>find_A_Q</code> reads the size <code>M</code> from outside the function. It works only because a variable with that name exists. Writing <code>M = len(p)</code> as the first line makes it safe.</p>
+  <div class="quiz inq" data-quiz="8c"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Your turn: tune the coins</h2>
+  <p>Four states on a ring, proposals 1/2 forward and 1/2 back. The target is written on the nodes. Give every arrow its acceptance.</p>
+  <figure>
+    <div class="w" id="lab8"></div>
+    <figcaption>Tap a number on the ring to change it. A pair turns green when its two flows are equal and one of its two coins always says yes, as the rule asks. Example made for this page.</figcaption>
+  </figure>
+  <div class="ex" data-ex="8a"></div>
+  <div class="ex" data-ex="8b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Test yourself</h2>
+  <div class="quiz" data-quiz="8"></div>
+</div></section>
+
+<section><div class="col">
+  <p>If only one thing from this lesson stays with you: <strong>propose a nearby state, accept it with probability \(\min(1, \prho_{\text{new}}/\prho_{\text{old}})\), and in the long run you visit every state as often as \(\prho\) says</strong> (with symmetric proposals; otherwise the ratio of the proposals enters too).</p>
+  <p>Notice what the rule never asks for: only ratios of probabilities appear, never their sum. Lesson 9 uses that to sample from distributions over far too many states to list, and to climb out of local minima.</p>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>

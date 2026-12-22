@@ -1,0 +1,134 @@
+<article class="lesson" data-n="20" id="lezione-20" data-title="How do you get to the bottom faster?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lesson 20 · <em>Notes on Continuous Optimization</em>, sections 3.3 to 3.9 and appendix B</p>
+  <h1>How do you get to the bottom faster?</h1>
+  <p class="desc">Why the steepest way down can be a bad idea, a method that arrives in a single step, one that guesses the curvature, and a ball that remembers how fast it was going.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Imagine a long mountain valley: very steep on the two sides, almost flat along the river. You are on one side and want to reach the lake at the end. The steepest descent takes you straight across, to the river and up the other side. The lake is in a completely different direction.</p>
+  <figure>
+    <div class="w" id="c20zig"></div>
+    <figcaption>Gradient descent in a valley, always with the best possible fixed step. The slider says how many times more the ground curves across the valley than along it. The valley was made up for this page.</figcaption>
+  </figure>
+  <p>Remember lesson 17: along each direction, every step multiplies the distance from the bottom by \(1 - \al \times\) curvature. The <em>most</em> curved direction decides how large \(\al\) can be before the method explodes. The <em>least</em> curved one has to live with that step, and it is ridiculously small for it. <strong>The more elongated the valley, the slower the descent.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>The simplest landscapes</h2>
+  <p>To understand curvature in many dimensions, look at the functions with a constant one: the <strong>quadratic functions</strong>.</p>
+  <div class="eq">\[ \ff(x) = \tfrac12\, x^{\mathsf T}\! A\, x + b^{\mathsf T} x \qquad \gr(x) = A x + b \qquad \xst = -A^{-1} b \]</div>
+  <p>The function of lesson 19 is one of these, with \(A = \begin{pmatrix} 2 & -2 \\ -2 & 8 \end{pmatrix}\), \(b = (3, -1)\) and a constant that does not matter. For any function, the table of all the second derivatives is called the <strong>Hessian</strong>, \(\Hs\). It is the curvature of lesson 17 for many knobs. For a quadratic function it is \(A\) itself, the same everywhere.</p>
+  <figure>
+    <div class="w" id="c20quad"></div>
+    <figcaption>The surface \(\tfrac12 x^{\mathsf T} A x\) for a matrix of your choice. The <strong>eigenvalues</strong> are the curvatures along the two main directions of the surface. Drag to turn it.</figcaption>
+  </figure>
+  <p>If all the eigenvalues are positive, every direction curves upwards and the surface is a bowl. The matrix is then called <strong>positive definite</strong>: \(p^{\mathsf T} A\, p \gt 0\) for every \(p \ne 0\). The function is convex, with a single minimum. With one positive and one negative it is a saddle, where the gradient vanishes but it is not a minimum.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Newton: one step</h2>
+  <p>You are at \(x\) and want to jump to \(\xst = -A^{-1}b\). The jump is \(p = -A^{-1}b - x = -A^{-1}(b + Ax)\). The bracket is the gradient, and \(A\) is the Hessian. So:</p>
+  <div class="eq">\[ p \;=\; -\big(\Hs(x)\big)^{-1}\, \gr(x) \]</div>
+  <p>It is Newton's method of lesson 18, with a matrix in the place of the second derivative. On a quadratic function it arrives <strong>in one step, from anywhere</strong>.</p>
+  <figure>
+    <div class="w" id="c20newton"></div>
+    <figcaption>The function of lesson 19. Tap or drag to move the point: the pink arrow is the direction of gradient descent, the purple one is Newton's step.</figcaption>
+  </figure>
+  <p>Newton's arrow takes into account that the ground bends more in one direction than in the other, and corrects the aim. On other functions it needs several steps, but near a minimum every smooth function looks like a quadratic one, and there it is very fast.</p>
+  <div class="quiz inq" data-quiz="20a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>How fast is fast?</h2>
+  <p>Count the correct digits. Here are three methods on the curve of lessons 17 and 18, all starting from 1.5. The one in the middle comes in the next section.</p>
+  <figure>
+    <div class="w" id="c20rate"></div>
+    <figcaption>The value of \(x\) after each iteration, with the correct decimals in green. Gradient descent uses \(\al = 0.01\), the default value of the lecture. The minimum is at 0.752332176794.</figcaption>
+  </figure>
+  <p>Gradient descent wins a digit every seven iterations or so. Newton roughly <em>doubles</em> the number of digits at each one: 1, 2, 6, 12. In formulas, the distance from the minimum satisfies</p>
+  <div class="eq">\[ \lVert x_{k+1} - \xst \rVert \;\le\; c\, \lVert x_k - \xst \rVert^{\,q} \]</div>
+  <p>with \(q = 1\) for gradient descent, called <strong>linear</strong> convergence, and \(q = 2\) for Newton, called <strong>quadratic</strong>. In the notes the left-hand side of (B.1) contains \(x_k\) in the place of \(\xst\): it is a slip, as you can see from (B.2).</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Guess the curvature</h2>
+  <p>So why not always use Newton? Because of the price. With \(n\) knobs the Hessian has \(n^2\) entries. For a small neural network with a million parameters that means \(10^{12}\) numbers, 8 terabytes, at <em>every</em> step. The gradient takes 8 megabytes.</p>
+  <p>The <strong>quasi-Newton methods</strong> find a way around it. Curvature is how much the slope changes when you move. After a step you have two gradients, the old one and the new one: compare them, and you have measured the curvature along the way without computing a second derivative.</p>
+  <figure>
+    <div class="w" id="c20quasi"></div>
+    <figcaption>With a single knob. The blue curve is the <em>derivative</em> of \(\gg\), and you are looking for the point where it is zero. The purple line passes through the last two slopes. The first move is a step of gradient descent with \(\al = 0.01\).</figcaption>
+  </figure>
+  <p>With \(n\) knobs you keep an estimate \(B\) of the Hessian. It starts from the identity matrix and is corrected at every step, so that it explains the last change: \(B_{k+1} s = y\), where \(s\) is the last move and \(y\) the difference between the two gradients. The simplest correction is called <strong>SR1</strong>, symmetric rank-1; the most used in practice is <strong>BFGS</strong>, which you will meet again in lesson 21.</p>
+  <div class="eq">\[ B_{k+1} = B_k + \frac{a\,a^{\mathsf T}}{a^{\mathsf T} s}, \qquad a = y - B_k\, s \]</div>
+  <p>In the notes, formula (3.51) also has a sign \(\sigma\) in front of the fraction. It must not be there: it is already included in the sign of \(a^{\mathsf T}s\). You can check it by multiplying by \(s\): you must get \(y\). The three methods share the same formula, \(p = -B^{-1}\gr(x)\), and differ only in \(B\):</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Method</th><th>\(B\)</th><th>Convergence</th><th>Needs</th></tr></thead>
+    <tbody>
+      <tr><td>Gradient descent</td><td>the identity</td><td>linear</td><td>gradient</td></tr>
+      <tr><td>Quasi-Newton</td><td>an estimate of the Hessian</td><td>superlinear</td><td>gradient, and memory of the past</td></tr>
+      <tr><td>Newton</td><td>the Hessian</td><td>quadratic</td><td>gradient and \(n^2\) second derivatives</td></tr>
+    </tbody>
+  </table></div>
+  <div class="quiz inq" data-quiz="20b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Give it a mass</h2>
+  <p>With millions of parameters even \(B\) is too large. A cheaper idea comes from physics. Gradient descent has no memory: when the ground becomes flat, it stops. A real ball would keep rolling. Add a <strong>velocity</strong> \(v\), which keeps a fraction \(\bbt\) of itself at every step:</p>
+  <div class="eq">\[ v \;\leftarrow\; \bbt\, v \;-\; \al\, \gr(x) \qquad\qquad x \;\leftarrow\; x + v \]</div>
+  <figure>
+    <div class="w" id="c20mom"></div>
+    <figcaption>The lecture's \(\gg(x)\), from −3.6 with \(\al = 0.005\). Press play. A common choice is \(\bbt = 0.9\).</figcaption>
+  </figure>
+  <p>With \(\bbt = 0\) there is no memory, and you are back to gradient descent. With \(\bbt = 1\) nothing slows the ball down, and it never stops. In between, it can cross small hills and flat areas; in a narrow valley the pushes across it cancel, while those along it add up. This is the method of <strong>momentum</strong>. Note that a step can now go <em>uphill</em>: it is not always a descent direction.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Look where you are going</h2>
+  <p>The ball has one defect: it arrives at the bottom too fast and passes it. <strong>Nesterov's</strong> variant changes one thing. You know that the velocity will carry you to \(x + \bbt v\) anyway, so measure the slope <em>there</em>:</p>
+  <div class="eq">\[ v \;\leftarrow\; \bbt\, v \;-\; \al\, \gr(x + \bbt\, v) \qquad\qquad x \;\leftarrow\; x + v \]</div>
+  <figure>
+    <div class="w" id="c20nest"></div>
+    <figcaption>One step of the two methods from the same point with the same velocity, as in figure 3.3 of the notes, with \(\al = 0.2\). Move the ball around the valley.</figcaption>
+  </figure>
+  <p>It brakes <em>before</em> passing the bottom, not after. Now put the methods in the same valley and tune them yourself.</p>
+  <figure>
+    <div class="w" id="c20race"></div>
+    <figcaption>A valley 40 times more curved across than along. The start is (−9, 2), and the run ends within 0.05 of the minimum. For each method the best result you have found is kept.</figcaption>
+  </figure>
+  <div class="quiz inq" data-quiz="20c"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Shorter and shorter steps</h2>
+  <p>The step size does not have to stay fixed. You can start with long steps and then shorten them, in one of two ways: slowly, \(\al_k = \al_0/k^{\gamma}\), or quickly, \(\al_k = \rho^k \al_0\) with \(\rho \lt 1\).</p>
+  <figure>
+    <div class="w" id="c20sched"></div>
+    <figcaption>Two hundred iterations with three rules for the step, in a valley 12 times more curved across than along. The bars show the first forty values of \(\al_k\).</figcaption>
+  </figure>
+  <p>Shortening calms the oscillations. But if the steps shrink too fast, their sum is finite: the ball has a limited distance to travel, and may freeze halfway without being at a minimum.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Your turn: footprints</h2>
+  <p>Someone has gone down this valley and left footprints. From the shape of the trail, recognize the method.</p>
+  <figure>
+    <div class="w" id="lab20"></div>
+    <figcaption>Six trails, five possible answers: at least one appears twice. The pink ring is the minimum, the white dot is the start.</figcaption>
+  </figure>
+  <div class="ex" data-ex="20a"></div>
+  <div class="ex" data-ex="20b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Test yourself</h2>
+  <div class="quiz" data-quiz="20"></div>
+</div></section>
+
+<section><div class="col">
+  <p>If only one thing from this lesson stays with you: <strong>every method is \(-B^{-1}\gr\): the closer \(B\) is to the true curvature, the fewer steps you need, and the more each one costs</strong>.</p>
+  <p>You now have the engine. In lesson 21 it is time to use it for the thing it was built for: a cloud of noisy points, a formula with some unknown numbers in it, and the question of which numbers explain the points best.</p>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>

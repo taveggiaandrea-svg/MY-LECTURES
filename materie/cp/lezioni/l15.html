@@ -1,0 +1,112 @@
+<article class="lesson" data-n="15" id="lezione-15" data-title="What is the shortest route between every pair of nodes?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lesson 15 · L. Saglietti, notes <em>Floyd-Warshall algorithm</em></p>
+  <h1>What is the shortest route between every pair of nodes?</h1>
+  <p class="desc">Roads that may even pay you, a recursive relation that bites its own tail, and three nested loops that solve all the trips at once.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Four towns and some one-way roads, each with a cost. Some costs are negative: on those roads somebody pays you. The cheapest way from one town to another may be the direct road, or a detour. Look for the detours.</p>
+  <figure>
+    <div class="w" id="c15graph"></div>
+    <figcaption>The small graph of the notes. Tap a town to start, then tap the next ones along the arrows. The table keeps the best cost found so far from each town (row) to each other (column); it starts from the direct roads, and ∞ means "no road".</figcaption>
+  </figure>
+  <p>In lesson 11 the network had layers, and you could only go forward. Here you can go back, and you want the answer for <em>every</em> pair: sixteen trips in this graph, a million with a thousand towns. This is the <strong>all-pairs shortest paths</strong> problem. <strong>The Floyd-Warshall algorithm solves all of them together, with three loops and one line of code.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>What must not happen</h2>
+  <p>Costs may be negative, but there is one thing that would ruin everything: a loop that pays. If going round in a circle earned you something, you would go round for ever, and "the cheapest trip" would not exist.</p>
+  <figure>
+    <div class="w" id="c15neg"></div>
+    <figcaption>A trip from A to C with a road back from C to A. Change its cost and look at what each extra lap does to the total. Example made for this page.</figcaption>
+  </figure>
+  <p>So the notes assume <strong>no negative cycles</strong>. Then a loop never helps, and there is always a best route that touches each node at most once. It has at most \(\Npts\) nodes, ends included.</p>
+  <div class="quiz inq" data-quiz="15a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Good routes are made of good pieces</h2>
+  <p>Call \(w_{ij}\) the cost of the direct road and \(\Cst_{ij}\) the cost of the best route, still unknown. Surely \(\Cst_{ij} \le w_{ij}\), since the direct road is one of the possibilities. And if the best route from \(i\) to \(j\) passes through \(k\), its two pieces must be the best routes from \(i\) to \(k\) and from \(k\) to \(j\): otherwise you could replace a piece with a cheaper one.</p>
+  <figure>
+    <div class="w" id="c15piece"></div>
+    <figcaption>The larger graph of the notes, with six nodes. Choose a trip, then tap a town \(k\) to pass through: the sum uses the best routes for the two halves.</figcaption>
+  </figure>
+  <p>No intermediate stop ever beats the best cost, and those that lie on a best route equal it. This suggests a recursive relation:</p>
+  <div class="eq">\[ \Cst_{ij} \;=\; \min_{k} \big( \Cst_{ik} + \Cst_{kj} \big) \]</div>
+</div></section>
+
+<section><div class="col">
+  <h2>A relation that bites its tail</h2>
+  <p>It is true, and it is useless. To compute \(\Cst_{05}\) you need \(\Cst_{03}\); to compute \(\Cst_{03}\) you need \(\Cst_{05}\). In lesson 14 every value depended on smaller ones that were already done. Here nobody can go first.</p>
+  <figure>
+    <div class="w" id="c15loop"></div>
+    <figcaption>The unknown costs of the graph with six nodes. Tap one: the cells it needs light up, a whole row and a whole column. Go on tapping one of the lit cells.</figcaption>
+  </figure>
+  <p>In the notes: <strong>the recursion is not closed</strong>. You have to change the question so that the answers depend on something <em>smaller</em>. One way is to limit the number of steps: best routes with at most two roads, then three, and so on. It works, but there is something better.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Open one town at a time</h2>
+  <p>Here is the idea. At the beginning no intermediate stop is allowed: the best you can do is the direct road. Then declare that routes may also pass <em>through</em> town 0, and see which trips improve. Then through town 1 too, then 2, until all are open. Call \(\rv^{k}_{ij}\) the best cost from \(i\) to \(j\) when only the first \(k\) towns may be used as stops.</p>
+  <p>When you open town \(k\), a trip has two choices: ignore it, and then nothing changes, or pass through it once. In the second case both halves use only towns opened before, and their best costs are already in the table.</p>
+  <div class="eq">\[ \rv^{0}_{ij} = w_{ij}, \qquad \rv^{k+1}_{ij} \;=\; \min\big( \rv^{k}_{ij},\ \ \rv^{k}_{ik} + \rv^{k}_{kj} \big) \]</div>
+  <figure>
+    <div class="w" id="c15allow"></div>
+    <figcaption>The small graph again. Towns already open are filled. The highlighted row and column are the ones used by the town that is about to open. Tap a cell to compare the two choices.</figcaption>
+  </figure>
+  <p>Now each table depends only on the previous one, and the circle is broken. After the last town has been opened there is no restriction left: \(\rv^{\Npts}_{ij} = \Cst_{ij}\).</p>
+  <div class="quiz inq" data-quiz="15b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Three loops</h2>
+<pre class="code">def floyd_warshall(w):
+    n = w.shape[0]
+    r = w.copy()                 # base case; r = w would change w too
+    for k in range(n):           # the town being opened
+        for i in range(n):       # from
+            for j in range(n):   # to
+                r[i,j] = min(r[i,j], r[i,k] + r[k,j])
+    return r</pre>
+  <p>There is a small liberty here. The formula speaks of a new table for each \(k\), but the code overwrites the old one. It is allowed: while town \(k\) is being opened, its own row and column do not change, because passing through \(k\) to reach \(k\) saves nothing. So the numbers being read are always the right ones, and a single table is enough.</p>
+  <figure>
+    <div class="w" id="c15big"></div>
+    <figcaption>The algorithm on the graph with six nodes, one value of \(k\) per step. In green, the trips that got cheaper. There is no road from 0 to 5, and the trip ends up costing 83.</figcaption>
+  </figure>
+  <p>Three nested loops of length \(\Npts\): the work grows like \(\Npts^3\). Twice as many towns, eight times the time. It sounds like a lot, but it buys \(\Npts^2\) answers.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Does the order of the loops matter?</h2>
+  <p>The three loops look alike, and it is tempting to write them in the natural order <code>i, j, k</code>. Try it.</p>
+  <figure>
+    <div class="w" id="c15order"></div>
+    <figcaption>The same line of code inside the three loops, in the six possible orders, on the graph with six nodes. Wrong costs are in red, with the right one below. Experiment added on this page.</figcaption>
+  </figure>
+  <p>The loop over \(k\) must be the outermost: open a town, update <em>everybody</em>, and only then open the next one. It is the loop that follows the dependencies, the one that in every dynamic programming algorithm stays outside. The other two can be exchanged freely.</p>
+  <div class="quiz inq" data-quiz="15c"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Your turn: be the algorithm</h2>
+  <p>A new map at every visit. Open the towns one at a time: each time, tap all the trips that get cheaper, then go on.</p>
+  <figure>
+    <div class="w" id="lab15"></div>
+    <figcaption>Random costs, made for this page. For each cell, add the number in the highlighted column on its row and the one in the highlighted row on its column, and compare.</figcaption>
+  </figure>
+  <div class="ex" data-ex="15a"></div>
+  <div class="ex" data-ex="15b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Test yourself</h2>
+  <div class="quiz" data-quiz="15"></div>
+</div></section>
+
+<section><div class="col">
+  <p>If only one thing from this lesson stays with you: <strong>allow one more intermediate node at a time, and ask of every pair whether passing through it is cheaper: \(\rv_{ij} \leftarrow \min(\rv_{ij},\ \rv_{ik} + \rv_{kj})\), with \(k\) in the outer loop</strong>.</p>
+  <p>You know that the trip from 0 to 5 costs 83, but not which roads to take. And three loops in Python are slow. Lesson 16 fixes both: one more table of integers, and no loops except the one that must stay.</p>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>

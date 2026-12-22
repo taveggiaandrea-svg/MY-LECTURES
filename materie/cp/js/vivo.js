@@ -23,7 +23,7 @@ function stima(h,d){if(!h)return;const fg=h.closest('figure'),L=[...h.children,.
   b.onclick=()=>{try{localStorage.setItem(key,String(v))}catch(e){}if(Math.abs(v-d.vero)<=d.vicino)coriandoli(box);apri()};let z=null;try{z=localStorage.getItem(key)}catch(e){}if(z!==null){v=+z;s.set(v);apri()}}
 
 /* ================= Lesson 1 ================= */
-STELLE[1]=['limite','retta','ruota','somma8','testo','forma'];
+STELLE[1]=['limite','retta','ruota','somma8','testo','forma','sfida|cp|valigia'];
 VIVO[1]=function(){
   /* powers in int64: base and exponent */
   (function(){
@@ -104,7 +104,7 @@ VIVO[1]=function(){
 };
 
 /* ================= Lesson 2 ================= */
-STELLE[2]=['byte','lettura','sposta','ordine','asse','arco'];
+STELLE[2]=['byte','lettura','sposta','ordine','asse','arco','sfida|cp|postino'];
 VIVO[2]=function(){
   (function(){
     const h=prendi('c2bin');if(!h)return;let v=14;const W=600,H=150,cw=64,x0=(W-8*cw)/2,svg=tela(W,H,'The 8 bits of a byte with their place values; tap a bit to flip it','38rem'),o=out();const bs=[2,14,3,8].map(k=>{const b=btn(String(k));b.onclick=()=>{v=k;draw(1)};return b});
@@ -170,7 +170,7 @@ VIVO[2]=function(){
 };
 
 /* ================= Lesson 3 ================= */
-STELLE[3]=['pigreco','maschera','booleani','copie','regole','fetta','vista'];
+STELLE[3]=['pigreco','maschera','booleani','copie','regole','fetta','vista','sfida|cp|cambia'];
 VIVO[3]=function(){
   /* throw the points yourself */
   (function(){
@@ -250,7 +250,7 @@ VIVO[3]=function(){
 };
 
 /* ================= Lesson 4 ================= */
-STELLE[4]=['nove','anno','cubo','riparti','delta','strada'];
+STELLE[4]=['nove','anno','cubo','riparti','delta','strada','sfida|cp|monetine'];
 VIVO[4]=function(){
   const sc=.78,GX=v=>(G4.P[v][0]-190)*sc+18,GY=v=>(G4.P[v][1]-215)*sc+30,V=Object.keys(G4.cost).map(Number),C=G4.cost,loc=v=>G4.nb[v].every(w=>C[w]>C[v]);
   const grafo=(o)=>{let s='';G4.E.forEach(([a,b])=>{s+=line(GX(a).toFixed(1),GY(a).toFixed(1),GX(b).toFixed(1),GY(b).toFixed(1),'#555',2)});if(o.sotto)s+=o.sotto;
@@ -318,7 +318,7 @@ VIVO[4]=function(){
 };
 
 /* ================= Lesson 5 ================= */
-STELLE[5]=['giro','vicino','ritorno','incroci','distanza','dieci'];
+STELLE[5]=['giro','vicino','ritorno','incroci','distanza','dieci','sfida|cp|quattro'];
 VIVO[5]=function(){
   /* draw your own tour */
   (function(){
@@ -383,7 +383,7 @@ VIVO[5]=function(){
 };
 
 /* ================= Lesson 6 ================= */
-STELLE[6]=['interfaccia','alias','copia','anello','storto','latino'];
+STELLE[6]=['interfaccia','alias','copia','anello','storto','latino','sfida|cp|bachi'];
 VIVO[6]=function(){
   /* who does what */
   (function(){

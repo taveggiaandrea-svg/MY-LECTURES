@@ -1,0 +1,150 @@
+<article class="lesson" data-n="22" id="lezione-22" data-title="How do you keep data sorted while it keeps changing?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lesson 22 · Lecture code <em>BST</em>, versions 0 and 1, and theory questions 8, 10 and 18</p>
+  <h1>How do you keep data sorted while it keeps changing?</h1>
+  <p class="desc">A tree where every node says "smaller this way, larger that way", and where a new arrival finds its place without disturbing anyone.</p>
+</div></section>
+
+<section><div class="col">
+  <p>A tournament keeps its scores in order, and a new score arrives every minute. In a sorted array, finding where it goes is quick: you halve the interval each time. Putting it there is the problem, because the cells are next to each other in memory, as you saw in lesson 2. Somebody has to move.</p>
+  <figure>
+    <div class="w" id="c22list"></div>
+    <figcaption>A sorted array with twelve scores. Choose the one that arrives: all the larger ones must shift by one cell.</figcaption>
+  </figure>
+  <p>On average half of the elements move. With a million scores that is half a million copies for each arrival. You need a structure where <em>order does not depend on position in memory</em>.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>One rule</h2>
+  <p>Put each value in a <strong>node</strong>, and let each node point to at most two others, its <strong>children</strong>. The node at the top is the <strong>root</strong>; a node with everything that hangs below it is a <strong>subtree</strong>. A <strong>binary search tree</strong>, or BST, is a tree of this kind in which every node obeys one rule:</p>
+  <p class="stmt">Everything in the left subtree is smaller than the key of the node, and everything in the right subtree is larger.</p>
+  <p>Read it well: <em>everything in the subtree</em>, not just the child. It is the most common mistake.</p>
+  <figure>
+    <div class="w" id="c22prop"></div>
+    <figcaption>Four trees invented for this page. In each, one node breaks the rule. Tap it.</figcaption>
+  </figure>
+  <div class="quiz inq" data-quiz="22a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>What a node knows</h2>
+  <p>In Python a node is an object with four attributes: its key and three references to other nodes. A missing neighbour is <code>None</code>.</p>
+<pre class="code">class Node:
+    def __init__(self, key, parent=None, left=None, right=None):
+        self.key = key
+        self.parent = parent
+        self.left = left
+        self.right = right
+
+class BST:
+    def __init__(self):
+        self.root = None        # an empty tree
+        self.size = 0</pre>
+  <p>The tree itself knows only its root and how many nodes it has. All the rest is found by following the references.</p>
+  <figure>
+    <div class="w" id="c22node"></div>
+    <figcaption>The tree of the lecture, with twenty random keys. Tap a node to see what it contains, and what Python prints. The horizontal position follows the sorted order.</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="col">
+  <h2>Go down until there is room</h2>
+  <p>To insert a key, start from the root and ask one question at each node: am I smaller or larger? Go to that side. When you find <code>None</code>, that is your place. The new node becomes a child of the last node visited, and <strong>nobody else moves</strong>.</p>
+  <figure>
+    <div class="w" id="c22ins"></div>
+    <figcaption>Six keys to insert, one after the other. You are the <code>while</code> loop: choose where to go. All the keys come from the tree of the lecture.</figcaption>
+  </figure>
+  <p>The code needs two variables that go down together: <code>open_spot</code>, which looks for a free place, and <code>parent</code>, one step behind. When <code>open_spot</code> becomes <code>None</code> you still know who the parent is. Equal keys are not allowed, and the method raises an exception.</p>
+  <div class="quiz inq" data-quiz="22b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Search is the same walk</h2>
+  <p>To know whether a key is present, take the same path. If you meet it, it is there; if you end up on <code>None</code>, it is not, because if it were it would have to be exactly there.</p>
+<pre class="code">def search(self, key):
+    parent = self.root
+    while parent is not None:
+        if key &lt; parent.key:
+            parent = parent.left
+        elif key &gt; parent.key:
+            parent = parent.right
+        else:
+            return parent
+    return parent                    # None: not found</pre>
+  <figure>
+    <div class="w" id="c22search"></div>
+    <figcaption>The larger tree of the lecture, with fifty keys. Choose a number and follow the search.</figcaption>
+  </figure>
+  <p>Each comparison discards an entire subtree. The cost is not the number of nodes but the length of the path: at most the <strong>depth</strong> of the tree.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Sorted, for free</h2>
+  <p>How do you print all the keys in order? The rule says it: first everything on the left, then the node, then everything on the right. And "everything on the left" is a tree too, so the method calls itself.</p>
+<pre class="code">def in_order_print(self, node=None):
+    if node is None:
+        node = self.root
+    if node.left is not None:
+        self.in_order_print(node=node.left)
+    print(node)
+    if node.right is not None:
+        self.in_order_print(node=node.right)</pre>
+  <figure>
+    <div class="w" id="c22order"></div>
+    <figcaption>Be the recursion: tap the nodes in the order in which they are printed. The tree is new every time.</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="col">
+  <h2>The shape depends on the order of arrival</h2>
+  <p>The same keys can give very different trees. If they arrive already sorted, each one is larger than all the others and goes to the right of the last: the tree becomes a chain.</p>
+  <figure>
+    <div class="w" id="c22shape"></div>
+    <figcaption>The keys from 1 to \(n\), inserted in three different orders.</figcaption>
+  </figure>
+  <p>In a perfectly balanced tree each level holds twice as many nodes as the one before, so \(n\) nodes need about \(\log_2 n\) levels: 10 for a thousand, 20 for a million. In a chain you need \(n\). If the order is random you are in a good situation: with a thousand keys, about 22 levels on average, measured here on sixty random orders. This is why the lecture says that search costs \(O(\log n)\), but the precise answer is \(O(\text{depth})\).</p>
+  <p>The code of the lecture ends with a suggestion: write a recursive function that orders the keys so that the tree is balanced. The idea is to insert the middle one first, then do the same with the two halves. The solution is written here:</p>
+<pre class="code">def balanced_order(a):               # a is a sorted list
+    if len(a) == 0:
+        return []
+    m = len(a) // 2
+    return [a[m]] + balanced_order(a[:m]) + balanced_order(a[m+1:])</pre>
+  <div class="quiz inq" data-quiz="22c"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Is it always worth it?</h2>
+  <p>No, and an exam question asks precisely this. If the data never change, a sorted array is better: it searches just as fast, takes less memory and has everything close by. The tree is worth it when insertions and deletions keep coming.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Operation</th><th>Unsorted list</th><th>Sorted array</th><th>BST</th></tr></thead>
+    <tbody>
+      <tr><td>Insert</td><td>\(O(1)\)</td><td>\(O(n)\), others must move</td><td>\(O(\text{depth})\)</td></tr>
+      <tr><td>Search</td><td>\(O(n)\)</td><td>\(O(\log n)\)</td><td>\(O(\text{depth})\)</td></tr>
+      <tr><td>Previous and next</td><td>\(O(n)\)</td><td>\(O(1)\), they are next to it</td><td>\(O(\text{depth})\)</td></tr>
+      <tr><td>Memory per key</td><td>one cell</td><td>one cell</td><td>an object with four attributes</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Your turn: choose who goes first</h2>
+  <p>Fifteen keys, sorted. Tap them in the order in which you would insert them. Every key goes to its place by itself: your job is to end up with the lowest possible tree.</p>
+  <figure>
+    <div class="w" id="lab22"></div>
+    <figcaption>Fifteen nodes fit in four levels, 1 + 2 + 4 + 8, only if every level is full.</figcaption>
+  </figure>
+  <div class="ex" data-ex="22a"></div>
+  <div class="ex" data-ex="22b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Test yourself</h2>
+  <div class="quiz" data-quiz="22"></div>
+</div></section>
+
+<section><div class="col">
+  <p>If only one thing from this lesson stays with you: <strong>smaller on the left, larger on the right, for the whole subtree; so every operation is a walk down from the root, and costs as much as the tree is deep</strong>.</p>
+  <p>Keys can now arrive whenever they like. In lesson 23 they also want to leave, and it is harder: if you remove a node in the middle, who takes care of its children?</p>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>

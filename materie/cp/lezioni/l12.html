@@ -1,0 +1,145 @@
+<article class="lesson" data-n="12" id="lezione-12" data-title="How do you shrink a picture without squashing it?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lesson 12 · L. Saglietti, slides <em>Dynamic Programming</em>, part II</p>
+  <h1>How do you shrink a picture without squashing it?</h1>
+  <p class="desc">Seam carving: find the wiggling line of pixels that nobody will miss, take it out, repeat. The scheme of lesson 11, now with real code.</p>
+</div></section>
+
+<section><div class="col">
+  <p>You have a wide picture and a narrow space. You can squash it, and everybody gets thin. You can cut off a side, and lose whatever was there. Or you can take away, one after another, the lines of pixels where nothing is happening.</p>
+  <figure>
+    <div class="w" id="c12carve"></div>
+    <figcaption>Above, seam carving, computed here in your browser with the lecture's algorithm; the pink line is the next one to go. Below, the same picture squashed to the same width. The scene was drawn for this page; in class the picture is the Bocconi building. You can also load a photo of yours: it stays on your device.</figcaption>
+  </figure>
+  <p>The castle keeps its shape because the lines go around it, through the sky and the grass. Each line is a <strong>seam</strong>: a path from top to bottom that takes exactly one pixel from every row. <strong>Finding the best seam is the cheapest path problem of lesson 11, with pixels in the place of nodes.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Where is nothing happening?</h2>
+  <p>First you need a number for each pixel that says how much we would miss it. The lecture uses a simple edge detector: look at how different a pixel is from its neighbours in the same row. In a flat area the difference is 0; on the border of an object it is large.</p>
+  <p>For a pixel in the middle of a row, take the average of the two absolute differences, with the neighbour on one side and with the one on the other. At the borders there is only one neighbour, so take that difference alone.</p>
+  <figure>
+    <div class="w" id="c12grad"></div>
+    <figcaption>The lecture's test image, five rows and four columns, and its filtered version \(g\). Tap a pixel of the image to change its value; tap a cell of \(g\) to see where it comes from.</figcaption>
+  </figure>
+<pre class="code">def xgrad(img):
+    n, m = img.shape
+    g = np.zeros((n, m))
+    g[:,0]    = np.abs(img[:,0] - img[:,1])                   # first column
+    g[:,1:-1] = (np.abs(img[:,1:-1] - img[:,0:-2])            # the middle:
+               + np.abs(img[:,1:-1] - img[:,2:])) / 2         # two neighbours
+    g[:,-1]   = np.abs(img[:,-1] - img[:,-2])                 # last column
+    return g</pre>
+  <p>In the first version the lecture writes this with two loops, one over the rows and one over the columns. This is the vectorized one: the three slices <code>1:-1</code>, <code>0:-2</code> and <code>2:</code> are the same columns shifted by one, so each subtraction works on the whole picture at once.</p>
+  <div class="quiz inq" data-quiz="12a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>A seam and its cost</h2>
+  <p>A seam goes from the top row to the bottom row, and from one row to the next it can move by at most one column: \(-1\), 0 or \(+1\). Its cost is the sum of \(g\) along the way. You want the cheapest.</p>
+  <figure>
+    <div class="w" id="c12seam"></div>
+    <figcaption>The matrix \(g\) of the slides. Tap one cell per row, from the top down. In Python the seam is an array with one column number per row.</figcaption>
+  </figure>
+  <p>Compared with lesson 11 there are two small differences: the costs sit on the nodes and not on the links, and every node has the same three ways in. In a picture with 200 rows, each starting pixel opens about \(3^{199}\) seams. You will not try them all.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>The same scheme</h2>
+  <p>Ask the small question: what is the minimum cost \(\Cst_{ij}\) of a seam that starts at the top and ends in pixel \((i,j)\)? In the first row it is \(g\) itself: that is the base case. Below, you pay the pixel and arrive from the cheapest of the three above.</p>
+  <div class="eq">\[ \Cst_{0j} = g_{0j}, \qquad \Cst_{ij} \;=\; g_{ij} + \min\big( \Cst_{i-1,\,j-1},\ \Cst_{i-1,\,j},\ \Cst_{i-1,\,j+1} \big) \]</div>
+  <figure>
+    <div class="w" id="c12fill"></div>
+    <figcaption>The forward pass, cell by cell. In \(\wh\) each cell stores how the column changes when you go up: \(-1\), 0 or \(+1\). A pixel at the border has only two pixels above.</figcaption>
+  </figure>
+  <p>At the borders one of the three does not exist. The code gives it an infinite cost, so it can never win:</p>
+<pre class="code">c_left  = c[i-1, j-1] if j &gt; 0   else np.inf
+c_top   = c[i-1, j]
+c_right = c[i-1, j+1] if j &lt; m-1 else np.inf</pre>
+  <p>The first row of <code>whence</code> has no origin. The lecture fills it with \(-10000\), a <strong>sentinel</strong>: a value so absurd that, if a bug ever used it, you would notice at once.</p>
+  <div class="quiz inq" data-quiz="12b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Climb back up</h2>
+  <p>The last row now contains the costs of complete seams. The smallest one is the optimum, and its column is where the seam ends. From there, <code>whence</code> takes you up one row at a time.</p>
+  <figure>
+    <div class="w" id="c12back"></div>
+    <figcaption>The backward pass is yours: tap the end of the best seam in the last row, then follow the numbers of \(\wh\) up to the first row.</figcaption>
+  </figure>
+<pre class="code">seam = np.zeros(n, dtype=int)
+col = np.argmin(c[-1,:])           # best end
+seam[-1] = col
+row = n - 1
+while row &gt; 0:
+    col += whence[row, col]        # how the column changes going up
+    row -= 1
+    seam[row] = col</pre>
+  <p>Mind the order of the lines in the loop: first read <code>whence</code> in the current cell, then change row. The other way round, you would read the note of a pixel you have not reached.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>One row at a time</h2>
+  <p>The inner loop can go. For row \(i\), put three copies of the previous row in a small matrix with three rows: as it is, shifted one way, and shifted the other way. Each column of this matrix contains the three candidates of one pixel, and <code>argmin</code> along the columns picks all the winners together.</p>
+  <figure>
+    <div class="w" id="c12aux"></div>
+    <figcaption>The matrix <code>c_aux</code> of the lecture: row 0 for the pixel above, row 1 for the one above on the right, row 2 for the one above on the left. Tap the winner of a column.</figcaption>
+  </figure>
+<pre class="code">for i in range(1, n):
+    c_aux[0, :]   = c[i-1, :]          # top
+    c_aux[1, :-1] = c[i-1, 1:]         # right
+    c_aux[2, 1:]  = c[i-1, :-1]        # left
+    whence[i,:] = np.argmin(c_aux, axis=0)
+    c[i,:] = g[i,:] + c_aux[whence[i,:], np.arange(m)]</pre>
+  <p>Now <code>whence</code> stores 0, 1 or 2, the row of the winner, and the backward pass translates it with the list <code>shifts = [0, 1, -1]</code>. The two infinities, at the end of row 1 and at the beginning of row 2, are written once before the loop. The outer loop stays: row \(i\) needs row \(i-1\) finished.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Cut and repeat</h2>
+  <p>Removing the seam is the easy part. The new picture has one column less, and in each row you copy what comes before the seam and what comes after:</p>
+<pre class="code">def carve(img, seam):
+    n, m = img.shape
+    carved = np.zeros((n, m-1))
+    for i in range(n):
+        j = seam[i]                        # the pixel to remove
+        carved[i, :j] = img[i, :j]
+        carved[i, j:] = img[i, (j+1):]
+    return carved
+
+def seam_carve(img, to_be_removed=1):
+    img_reduced = img.copy()
+    for i in range(to_be_removed):
+        g = xgrad(img_reduced)             # the filter changes every time
+        seam = get_seam(g)
+        img_reduced = carve(img_reduced, seam)
+    return img_reduced</pre>
+  <figure>
+    <div class="w" id="c12cut"></div>
+    <figcaption>The test image losing one seam after another. The pixels on the seam are pink; the numbers are the values of the image.</figcaption>
+  </figure>
+  <p>After each cut, pixels that were apart become neighbours, so \(g\) must be computed again. Each single step is optimal; the whole sequence is not guaranteed to be. The lecture simply goes on, and the results are good.</p>
+  <div class="quiz inq" data-quiz="12c"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Your turn: make it vanish</h2>
+  <p>If you can choose the costs, you can choose what disappears. Paint over something: its pixels get a cost of \(-1000\), and every seam will want to pass through them.</p>
+  <figure>
+    <div class="w" id="lab12"></div>
+    <figcaption>Paint the balloon with your finger or the mouse, then carve. The idea of negative costs comes from the original paper on seam carving, by S. Avidan and A. Shamir (2007); it is not in the slides.</figcaption>
+  </figure>
+  <div class="ex" data-ex="12a"></div>
+  <div class="ex" data-ex="12b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Test yourself</h2>
+  <div class="quiz" data-quiz="12"></div>
+</div></section>
+
+<section><div class="col">
+  <p>If only one thing from this lesson stays with you: <strong>fill the table of the costs row by row, store next to each minimum where it came from, and read the solution backwards</strong>.</p>
+  <p>You will meet the same three moves, base case, recursive relation and backward pass, in every problem of this kind. Lesson 13 applies them to a rod of iron that must be cut and sold, and starts from the most dangerous word in programming: recursion.</p>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>

@@ -1,0 +1,119 @@
+<article class="lesson" data-n="21" id="lezione-21" data-title="How do you fit a curve to noisy data?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lesson 21 · Lecture code <em>fit_test</em>, versions 0 and 1, exercises 6 and 7, and three past exams</p>
+  <h1>How do you fit a curve to noisy data?</h1>
+  <p class="desc">Thirty scattered points, a formula with three unknown numbers, and five lines of Python that find them. Almost always.</p>
+</div></section>
+
+<section><div class="col">
+  <p>You have measured something thirty times, and every measurement is a bit wrong. You suspect that behind the points there is a wave, \(a + b\,\sin(c\,x)\), but you do not know its height, its amplitude or its frequency. Try to find them by hand.</p>
+  <figure>
+    <div class="w" id="c21hand"></div>
+    <figcaption>The data of the lecture: 30 points, with the same random seed. The red segments are the errors of your curve. MSE is explained right below.</figcaption>
+  </figure>
+  <p>By eye you know when it is going well. To hand the job to a computer you need a single number that says <em>how</em> well. Then finding the curve becomes finding a minimum, and you have spent four lessons on that.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>One number for thirty errors</h2>
+  <p>The most common choice is the <strong>mean squared error</strong>, or MSE: for each point take the distance between the data and the curve, square it, and average.</p>
+  <div class="eq">\[ \mathrm{MSE}(z) \;=\; \frac1n \sum_{i=1}^{n} \big( y_i - s(x_i;\, z) \big)^2, \qquad z = (a, b, c) \]</div>
+  <p>Squares have no sign, so errors above and below do not cancel out, and a large error weighs much more than many small ones. They are also smooth, which is what a method based on slopes needs.</p>
+  <figure>
+    <div class="w" id="c21mean"></div>
+    <figcaption>The simplest model there is, a constant: \(s(x; a) = a\). Each error is drawn as a real square. On the side, the MSE for each value of \(a\). Five points invented for this page.</figcaption>
+  </figure>
+  <p>Look at the two pictures together: <strong>one curve on the data is one point of the landscape</strong>. For the constant the bottom is exactly the mean of the points. With three parameters the landscape has three knobs, and cannot be drawn, but the idea does not change. Note also that the roles are swapped: \(x\) and \(y\) are fixed now, they are the data. The unknowns are \(a\), \(b\), \(c\).</p>
+</div></section>
+
+<section><div class="col">
+  <h2>From three arguments to one</h2>
+  <p>A minimizer wants a function of <em>one</em> argument, an array with all the unknowns. Your cost needs the data too. This is where the closure of lesson 18 comes in:</p>
+<pre class="code">def s(x, a, b, c):
+    return a + b * np.sin(c * x)
+
+def MSE_loss(z, x_train, y_train):
+    y_pred = s(x_train, z[0], z[1], z[2])        # all the points at once
+    return ((y_train - y_pred)**2).mean()
+
+f = lambda z: MSE_loss(z, x_train, y_train)      # the data are inside</pre>
+  <p>No loop: <code>x_train</code> is an array, so <code>y_pred</code> is an array, and so is the difference. Now \(\ff\) can go to your <code>grad_desc</code>, or to the function that everybody uses in practice.</p>
+<pre class="code">from scipy.optimize import minimize
+
+z_guess = np.array([0.5, 1.5, 2.8])
+r = minimize(f, z_guess)
+z_min = r.x</pre>
+  <div class="quiz inq" data-quiz="21a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Two engines, same road</h2>
+  <figure>
+    <div class="w" id="c21gd"></div>
+    <figcaption>The two runs of the lecture from the same guess, (0.5, 1.5, 2.8). On the map the frequency \(c\) and the amplitude \(b\), with \(a\) kept at its final value. For <code>minimize</code> the points are the ones that scipy produced.</figcaption>
+  </figure>
+  <p>They end in the same place: \(a = 0.577\), \(b = 0.982\), \(c = 3.322\), with MSE 0.357. But gradient descent with \(\al = 0.01\) needs almost 1,800 iterations, and each one calls the function six times for the numerical gradient. <code>minimize</code> needs 9 iterations and 40 calls in all.</p>
+  <p>The reason is in lesson 20. By default <code>minimize</code> uses <strong>BFGS</strong>, a quasi-Newton method: it builds an estimate of the curvature from the gradients, and so it chooses both a better direction and a suitable length for each step. You do not even have to give it an \(\al\). This was a question of the exam of December 2022.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Read the answer</h2>
+  <p><code>minimize</code> returns an object, not an array. In the exam you will be asked to print something from it, so it is good to know where things are.</p>
+  <figure>
+    <div class="w" id="c21res"></div>
+    <figcaption>What <code>print(r)</code> shows for the fit above, with scipy 1.18. Answer by tapping the right line.</figcaption>
+  </figure>
+  <p>Two options are often useful. With <code>jac=grad_f</code> you provide the gradient, and it stops calculating it with finite differences. With <code>callback=save</code> your function <code>save</code> is called at every iteration with the current point: it is how you store the trajectory.</p>
+<pre class="code">traj = [z_guess]
+r = minimize(f, z_guess, callback=lambda zk: traj.append(zk))</pre>
+</div></section>
+
+<section><div class="col">
+  <h2>It fits, but not to zero</h2>
+  <p>The true values, those used to generate the points, were 0.5, 1.2 and 3.3. The fit found others. Not only that: with the <em>true</em> values the MSE is 0.388, <em>worse</em> than the 0.357 of the fit. It is not a mistake. The minimum is that of these thirty points, noise included, and a slightly different curve follows them slightly better.</p>
+  <p>The more knobs you give to the model, the more noise it can follow. In the exam of August 2023 the model is a polynomial, and the number of knobs is its degree plus one.</p>
+  <figure>
+    <div class="w" id="c21over"></div>
+    <figcaption>Twelve noisy points around a cubic curve, and 40 new points generated in the same way that the fit has never seen. Data generated for this page.</figcaption>
+  </figure>
+  <p>On the data used for the fit the error can only go down: with twelve knobs the curve passes through all twelve points. On the new ones it goes down, and then explodes. This is called <strong>overfitting</strong>, and it is the reason why a small MSE is not enough to trust a model.</p>
+  <div class="quiz inq" data-quiz="21b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>The wrong valley</h2>
+  <p>A guess of 2.8 for the frequency was a good one. What if you start from 5?</p>
+  <figure>
+    <div class="w" id="c21basin"></div>
+    <figcaption>Below, the lowest MSE that can be reached for each frequency \(c\). Choose where to start: a quasi-Newton method written for this page runs in your browser and shows where it lands.</figcaption>
+  </figure>
+  <p>It converges, it says <code>success: True</code>, and the fit is garbage. "Success" only means that the slope is zero. A wave with the wrong frequency goes in and out of phase with the points, and every partial agreement is a small valley: <strong>the cost of a non-linear fit is full of local minima</strong>. The last exercise of the course suggests the remedy you know from lesson 4: start many times at random, and keep the best.</p>
+  <figure>
+    <div class="w" id="c21many"></div>
+    <figcaption>Random starts with \(a\) between −2 and 2, \(b\) between 0 and 3, \(c\) between 0 and 10. Each dot is the end of a run. The probability uses the success rate of 20,000 runs made for this page.</figcaption>
+  </figure>
+  <div class="quiz inq" data-quiz="21c"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Your turn: look before you launch</h2>
+  <p>Better still, read the starting guess from the plot. The mean of the points gives \(a\), half of the distance between top and bottom gives \(b\), and the distance \(P\) between two peaks gives \(c = 2\pi/P\). Then press the button: you have two launches.</p>
+  <figure>
+    <div class="w" id="lab21"></div>
+    <figcaption>New data every time, from a wave with random parameters. You win if the launch ends in the deepest valley.</figcaption>
+  </figure>
+  <div class="ex" data-ex="21a"></div>
+  <div class="ex" data-ex="21b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Test yourself</h2>
+  <div class="quiz" data-quiz="21"></div>
+</div></section>
+
+<section><div class="col">
+  <p>If only one thing from this lesson stays with you: <strong>write the model, write the mean of the squared errors, close over the data with a lambda, call <code>minimize</code> and read <code>r.x</code>; then look at the plot, because "success" does not mean that it is right</strong>.</p>
+  <p>This closes the part on continuous optimization. The last part of the course changes scene completely: no more functions to minimize, but data to keep in order while they come and go. Lesson 22 begins with a question that a sorted list answers badly: how do you insert something in the middle?</p>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>

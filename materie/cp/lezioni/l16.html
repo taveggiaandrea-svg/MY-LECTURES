@@ -1,0 +1,132 @@
+<article class="lesson" data-n="16" id="lezione-16" data-title="How do you remember the route and lose the loops?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lesson 16 · L. Saglietti, notes <em>Floyd-Warshall algorithm</em> and lecture code</p>
+  <h1>How do you remember the route and lose the loops?</h1>
+  <p class="desc">One table of integers holds all the best routes. One line of numpy replaces two loops, and runs two hundred times faster.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Lesson 15 told you that the best trip from 0 to 5 costs 83, but not where it goes. Writing down the whole route for each pair would be a waste. It is enough to know, for each trip, <strong>the last town before the destination</strong>. If somebody tells you that before 5 comes 1, you only have to ask the same question again: from 0 to 1, which one comes last?</p>
+  <figure>
+    <div class="w" id="c16pred"></div>
+    <figcaption>The table <code>pred</code> of the graph with six towns: row = where you leave from, column = where you arrive, value = the last town before arriving; −1 means that there is no way. Rebuild the route backwards by tapping the cells to read.</figcaption>
+  </figure>
+  <p>You never left row 0. The start stays the same, and the destination moves back one town at a time. <strong>A table of \(\Npts \times \Npts\) integers contains all the best routes of the graph.</strong> In the lecture's code it is called <code>pred</code>, for predecessor.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Update two tables together</h2>
+  <p>How do you fill it? At the beginning only direct roads exist, so the last town before \(j\) is \(i\) itself, or nobody if the road is missing. Then, each time a trip improves by passing through \(k\), its last stretch becomes that of the route from \(k\) to \(j\):</p>
+<pre class="code">for k in range(n):
+    for i in range(n):
+        for j in range(n):
+            r_new = r[i,k] + r[k,j]
+            if r_new &lt; r[i,j]:
+                r[i,j] = r_new
+                pred[i,j] = pred[k,j]        # not k!</pre>
+  <p>The last line is where everybody slips. It is natural to write <code>pred[i,j] = k</code>, since the route now passes through \(k\). But \(k\) is somewhere in the middle, not necessarily just before the end.</p>
+  <figure>
+    <div class="w" id="c16rule"></div>
+    <figcaption>The graph with six towns, with the two ways of writing the last line. Choose a trip by tapping the start and then the destination. The bill is computed on the roads actually travelled. Figure made for this page.</figcaption>
+  </figure>
+  <div class="quiz inq" data-quiz="16a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Rebuild the route</h2>
+  <p>The function of the lecture starts from the end, appends one predecessor after another, and turns the list round when it is finished:</p>
+<pre class="code">def reconstruct_path(i, j, pred):
+    if pred[i,j] == -1:
+        return []                  # no way from i to j
+    path = [j]
+    p = j
+    while p != i:
+        p = pred[i,p]              # always row i
+        path.append(p)
+    path.reverse()
+    return np.array(path)</pre>
+  <p>Why not insert each town at the front, and avoid the final <code>reverse</code>? Because <code>insert</code> in a list has to shift all the elements after the point of insertion, while <code>append</code> adds one at the end and moves nothing. For a route of six towns nobody notices; for a long one, appending and reversing once is cheaper.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>All the pairs at once</h2>
+  <p>Now the speed. Fix \(k\), and look at what the two inner loops do: for each pair they add a number of column \(k\) and a number of row \(k\). It is a sum of a column and a row, exactly what <strong>broadcasting</strong> does in one go, as in lesson 3.</p>
+  <figure>
+    <div class="w" id="c16vec"></div>
+    <figcaption>One step on the small graph: column \(k\) of <code>r</code>, reshaped to be a real column, plus row \(k\), gives the table of all the costs "through \(k\)". Green: where it is lower than <code>r</code>.</figcaption>
+  </figure>
+<pre class="code">r_new[:,:] = r[:,k].reshape(n,1) + r[k,:]    # (n,1) + (n,) gives (n,n)
+to_update = r_new &lt; r                        # a table of True and False
+r[to_update] = r_new[to_update]</pre>
+  <p>Without the <code>reshape</code> the result would be quite different: <code>r[:,k]</code> and <code>r[k,:]</code> are both arrays with shape <code>(n,)</code>, and numpy would add them element by element, giving \(\Npts\) numbers instead of \(\Npts^2\). And since <code>r_new[:,:] = ...</code> gladly copies those numbers into every row of the table, no error appears: only wrong costs.</p>
+  <div class="quiz inq" data-quiz="16b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>A mask to change only what improves</h2>
+  <p>The comparison of two tables gives a table of booleans, a <strong>mask</strong>. Used as an index, it selects the cells where it is true. On the left of an assignment it says "write only here"; on the right, "take only these".</p>
+  <figure>
+    <div class="w" id="c16mask"></div>
+    <figcaption>The example written on the lecture notes. Predict the mask: tap the cells of <code>r</code> that will be overwritten.</figcaption>
+  </figure>
+  <p>The same mask updates the predecessors. The new values are row \(k\) of <code>pred</code>, repeated \(\Npts\) times one below the other, because \(\text{pred}_{kj}\) does not depend on \(i\):</p>
+<pre class="code">pred_new = pred[k,:] + np.zeros((n,1), dtype=int)
+pred[to_update] = pred_new[to_update]</pre>
+  <p>The initial table is built with the same trick, turned by 90 degrees: every row \(i\) is full of \(i\), then a mask puts −1 where the road is missing.</p>
+<pre class="code">pred = np.arange(n).reshape(n,1) + np.zeros(n, dtype=int)
+pred[w == np.inf] = -1</pre>
+</div></section>
+
+<section><div class="col">
+  <h2>What do you gain?</h2>
+  <p>The loop over \(k\) stays, as you expected: it follows the dependencies. The other two are gone, and the work is still \(\Npts^3\) operations. They are simply done by numpy, in compiled code, instead of by Python one at a time.</p>
+  <figure>
+    <div class="w" id="c16time"></div>
+    <figcaption>Times measured for this page on one computer, with random costs, in Python 3 with numpy; both axes are logarithmic. On another machine the numbers change, the picture does not.</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="col">
+  <h2>Catch a negative cycle</h2>
+  <p>In lesson 15 negative cycles were forbidden. How do you notice if there is one? Look at the diagonal: \(\rv_{ii}\) is the cost of going from \(i\) back to \(i\). It starts at 0, doing nothing. If it ever becomes negative, somebody has found a loop that pays.</p>
+  <figure>
+    <div class="w" id="c16neg"></div>
+    <figcaption>The small graph, where you can change the cost of the road from 2 to 1. In the lecture notes it is 3.3. This check is one of the tasks left at the end of the lecture's code.</figcaption>
+  </figure>
+<pre class="code">if np.any(r.diagonal() &lt; 0):
+    raise Exception("negative cycle detected")</pre>
+  <div class="quiz inq" data-quiz="16c"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>When a negative cycle is good news</h2>
+  <p>Change euros into dollars, dollars into pounds, pounds back into euros. If you end up with more than you started with, you have found an <strong>arbitrage</strong>: money from nothing. Exchange rates are multiplied along the way, while Floyd-Warshall adds. A logarithm turns products into sums, and a minus sign turns the largest gain into the smallest cost: the weight of an arrow is \(-\ln(\text{rate})\).</p>
+  <figure>
+    <div class="w" id="c16arb"></div>
+    <figcaption>Four currencies with invented rates. The number on an arrow is how much of the arriving currency you get for one unit of the starting one. Example added for this page.</figcaption>
+  </figure>
+  <p>A profitable loop is a cycle whose weights add up to less than zero. The check on the diagonal finds it, without trying all the possible tours. In real markets such loops last for fractions of a second, and commissions eat most of them.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Your turn: be the navigator</h2>
+  <p>New map, new table. Rebuild three routes in a row without reading a wrong cell.</p>
+  <figure>
+    <div class="w" id="lab16"></div>
+    <figcaption>Random graphs with six towns and their table <code>pred</code>. You see the map only when the route is complete. Made for this page.</figcaption>
+  </figure>
+  <div class="ex" data-ex="16a"></div>
+  <div class="ex" data-ex="16b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Test yourself</h2>
+  <div class="quiz" data-quiz="16"></div>
+</div></section>
+
+<section><div class="col">
+  <p>If only one thing from this lesson stays with you: <strong>store the last step of each best route, and rebuild it backwards; replace the loops that do not depend on each other with one array operation and a mask</strong>.</p>
+  <p>Dynamic programming ends here. So far every problem had a finite number of configurations: routes, colourings, cuts. From lesson 17 the unknown is a real number, there are no neighbours to try, and you will find the way down by asking for the slope.</p>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>

@@ -1,0 +1,157 @@
+<article class="lesson" data-n="23" id="lezione-23" data-title="Who comes next, and how do you remove a node?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lesson 23 · Lecture code <em>BST</em>, versions 1 and 2, and theory questions 2, 5 and 6</p>
+  <h1>Who comes next, and how do you remove a node?</h1>
+  <p class="desc">Finding the next key without looking at the others, five ways of leaving a tree, and a line missing from the code of the lecture that can make a program run forever.</p>
+</div></section>
+
+<section><div class="col">
+  <p>In the tree of lesson 22 the keys are in order, but not written in a row. If you are on 97, who comes right before? In a sorted array you would look at the cell next to it. Here you have to walk, and before learning how, you need the simplest walk of all.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>All the way to the left</h2>
+  <p>Where is the smallest key of a subtree? Smaller always means left. So go left until there is no left any more. The largest is all the way to the right.</p>
+<pre class="code">def minimum_sub_tree(self, root):
+    while root.left is not None:
+        root = root.left
+    return root</pre>
+  <figure>
+    <div class="w" id="c23min"></div>
+    <figcaption>The tree of the lecture with twenty keys. Tap a node: the search for the minimum and the maximum starts from there, not from the root.</figcaption>
+  </figure>
+  <p>No comparison between keys is needed: the shape of the tree already says everything.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>The next one</h2>
+  <p>The <strong>successor</strong> of a node is the smallest key among those larger than it. There are two cases.</p>
+  <p>If the node has a right subtree, all the keys in there are larger, and nothing outside is closer. The successor is the minimum of the right subtree. If it has none, you must go <em>up</em>. While you climb from a right child, the parent is smaller than you. The first time you arrive from a <em>left</em> child, that parent is larger: it is the successor. If you get to the root without this ever happening, you started from the maximum, and nobody comes next.</p>
+<pre class="code">def successor(self, node):
+    if node.right is not None:                      # case 1: go down
+        return self.minimum_sub_tree(node.right)
+    parent = node.parent                            # case 2: climb
+    while parent is not None:
+        if parent.left is node:
+            return parent
+        node = parent
+        parent = node.parent
+    return None                                     # it was the maximum</pre>
+  <figure>
+    <div class="w" id="c23succ"></div>
+    <figcaption>Tap a node and see the walk towards its successor or its predecessor. At the start, the example of the lecture: the predecessor of 97.</figcaption>
+  </figure>
+  <p>The <strong>predecessor</strong> is the mirror image: exchange left and right everywhere. Both cost at most the depth of the tree.</p>
+  <div class="quiz inq" data-quiz="23a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>You cannot just cut</h2>
+  <p>To remove a node it seems enough to make its parent forget it: <code>parent.left = None</code>. Try.</p>
+  <figure>
+    <div class="w" id="c23naive"></div>
+    <figcaption>The naive deletion: the parent's reference becomes <code>None</code>. Tap the node to remove.</figcaption>
+  </figure>
+  <p>Everything that hung from the node hung <em>only</em> from it. No one can reach it any more. Somebody has to take the place of the node and look after the orphans.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Transplant</h2>
+  <p>The basic operation is to take a subtree and hang it in the place of another. It is called <strong>transplant</strong>. An arrow of the drawing is made of <em>two</em> references, one going down from parent to child, and one going up. Both must be corrected.</p>
+<pre class="code">def transplant(self, root, old_root):
+    parent = old_root.parent
+    if parent is None:                  # old_root was the top of the tree
+        self.root = root
+        return
+    if parent.left is old_root:         # on which side was it?
+        parent.left = root
+    else:
+        parent.right = root
+    if root is not None:                # None has no parent to update
+        root.parent = parent
+        old_root.parent = None</pre>
+  <figure>
+    <div class="w" id="c23trans"></div>
+    <figcaption>References going down are solid, those going up are dashed. Choose the situation and go through the code.</figcaption>
+  </figure>
+  <p>Note what it does <em>not</em> do: it does not touch the children of the old node, and does not check that the order is respected. Whoever calls it must know what they are doing.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Five cases</h2>
+  <p>Now deletion. If the node has at most one child, a single transplant is enough: the child, or <code>None</code>, takes its place. The order is safe, because the whole subtree was already on the right side of the parent.</p>
+  <p>With two children, who can replace the node? Someone larger than everything on its left and smaller than everything else on its right: <strong>the successor</strong>. It has another virtue: it has no left child, otherwise that child would come before it. So it can be moved easily.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Case</th><th>The node has</th><th>Who takes its place</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>no children</td><td>nobody</td></tr>
+      <tr><td>2</td><td>only a right child</td><td>the right child</td></tr>
+      <tr><td>3</td><td>only a left child</td><td>the left child</td></tr>
+      <tr><td>4</td><td>two children, and the right one is the successor</td><td>the right child, which takes the left subtree with it</td></tr>
+      <tr><td>5</td><td>two children, and the successor is further down</td><td>the successor, after leaving its own place to its right child</td></tr>
+    </tbody>
+  </table></div>
+  <figure>
+    <div class="w" id="c23del"></div>
+    <figcaption>Tap a node to see which case it is, then delete it. The tree rearranges itself as the code of the lecture would do.</figcaption>
+  </figure>
+  <p>The best situation is the first: a node without children, one reference to change. It is the answer to an exam question. In the worst case you also have to look for the successor, which costs at most the depth.</p>
+  <div class="quiz inq" data-quiz="23b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>The delicate case</h2>
+  <p>In case 5 the order of the operations matters. First free the successor, then load it with the two subtrees.</p>
+<pre class="code"># l = node.left,  r = node.right,  s = successor of node
+y = s.right
+self.transplant(y, s)        # 1. s leaves its place to its right child
+s.left = l                   # 2. s takes the two subtrees of node
+s.right = r
+r.parent = s
+l.parent = s
+self.transplant(s, node)     # 3. s goes to the place of node</pre>
+  <figure>
+    <div class="w" id="c23five"></div>
+    <figcaption>Deleting 50. The successor is 60, which has a right child, 65. Go through the steps in the right order, then in the wrong one.</figcaption>
+  </figure>
+  <p>The node is not "deleted" by anyone: when no reference points to it any more, Python frees its memory by itself.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>A missing line</h2>
+  <p>Look at <code>transplant</code> again, at the case in which the old node was the top of the tree. The function writes <code>self.root = root</code> and returns. But the new root still has a <code>parent</code>: the old one, or worse, the node it was attached to before. A root should have <code>None</code>.</p>
+  <figure>
+    <div class="w" id="c23root"></div>
+    <figcaption>The tree 50, 30, 70, 60, 80. The root has been deleted, and we ask for the successor of 80, the maximum. The right answer is <code>None</code>.</figcaption>
+  </figure>
+  <p>The tree looks right, searches work, the printout is sorted. A climb reveals the error. So does deleting the root a second time: <code>transplant</code> finds a parent that should not be there and never updates <code>self.root</code>, so the deleted key stays in the tree and others can get lost. In a test made for this page, with 3,000 random trees of twelve keys and up to eight deletions in each, the root ended up with a wrong parent in about six trees out of ten. With one more line, never:</p>
+<pre class="code">    if parent is None:
+        self.root = root
+        if root is not None:
+            root.parent = None      # the missing line
+        return</pre>
+  <div class="quiz inq" data-quiz="23c"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Your turn: name the heir</h2>
+  <p>Six trees, six nodes to delete. For each one say who takes the empty place.</p>
+  <figure>
+    <div class="w" id="lab23"></div>
+    <figcaption>Random trees, all the cases mixed. If nobody takes the place, use the button.</figcaption>
+  </figure>
+  <div class="ex" data-ex="23a"></div>
+  <div class="ex" data-ex="23b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Test yourself</h2>
+  <div class="quiz" data-quiz="23"></div>
+</div></section>
+
+<section><div class="col">
+  <p>If only one thing from this lesson stays with you: <strong>the next key is at the far left of the right subtree, or at the first ancestor you reach from the left; and it is the one that inherits the place of a deleted node with two children</strong>.</p>
+  <p>The contents of the course end here. Lesson 24 puts them all on one map, and then asks you the questions of the exam.</p>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>

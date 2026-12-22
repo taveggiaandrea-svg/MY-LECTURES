@@ -1,0 +1,124 @@
+<article class="lesson" data-n="19" id="lezione-19" data-title="Which way is down when there are two knobs?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lesson 19 · <em>Notes on Continuous Optimization</em>, sections 3.1 and 3.2, and lecture code <em>grad_descNd</em></p>
+  <h1>Which way is down when there are two knobs?</h1>
+  <p class="desc">From a curve to a landscape. The slope becomes an arrow, the code changes by three lines, and an array of integers can ruin everything without a single error.</p>
+</div></section>
+
+<section><div class="col">
+  <p>A machine has two knobs, and its cost depends on both. With one knob you could go left or right. Now you can change the first, the second, or both together in any proportion. Try to find the bottom by turning one knob at a time.</p>
+  <figure>
+    <div class="w" id="c19knobs"></div>
+    <figcaption>The function of the lecture, \(\gg(x) = x_0^2 + 4x_1^2 - 2x_0x_1 + 3x_0 - x_1 - 1\). The two knobs are the coordinates of the white ball. Drag the surface to turn it.</figcaption>
+  </figure>
+  <p>Turning one knob at a time you come down in steps, because the best position of each depends on the other. It would be better to know, wherever you are, in which direction the ground falls most steeply. <strong>There is an arrow that says it, and it is made of ordinary derivatives, one per knob.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Freeze all the knobs but one</h2>
+  <p>Keep \(x_1\) still and move only \(x_0\): the landscape becomes a curve, and you know how to take the derivative of a curve. This is the <strong>partial derivative</strong> with respect to \(x_0\), written \(\partial \ff/\partial x_0\). Then freeze \(x_0\) and do the same with \(x_1\). The vector that collects all the partial derivatives is the <strong>gradient</strong>:</p>
+  <div class="eq">\[ \gr(x) = \left( \frac{\partial \ff}{\partial x_0},\ \frac{\partial \ff}{\partial x_1},\ \dots \right) \qquad\quad \nabla \gg(x) = \big(2x_0 - 2x_1 + 3,\ \ 8x_1 - 2x_0 - 1\big) \]</div>
+  <p>To see where you are you need a map. Cut the landscape with a horizontal plane: the edge of the cut is a curve, along which the height is always the same. Many cuts at different heights, all drawn on the ground, make a <strong>contour plot</strong>, like the lines on a hiking map.</p>
+  <figure>
+    <div class="w" id="c19cut"></div>
+    <figcaption>The surface of \(\gg\) cut at a height of your choice, and the same cut seen from above.</figcaption>
+  </figure>
+  <figure>
+    <div class="w" id="c19slice"></div>
+    <figcaption>Tap or drag to move the point on the map. The two curves on the side are the slices along the two dashed lines.</figcaption>
+  </figure>
+  <p>At a minimum every slice is flat, so all the components are zero: \(\gr(\xst) = 0\). It is the stationarity condition of lesson 17, one equation per knob. Here you can solve it by hand: the two equations give \(\xst = (-11/6,\ -1/3)\).</p>
+</div></section>
+
+<section><div class="col">
+  <h2>The arrow is perpendicular to the contour</h2>
+  <p>Walk along a contour line: the height does not change. So in that direction the slope is zero, and the gradient cannot have any component along it. <strong>The gradient is perpendicular to the contour line, and points uphill</strong>, where the ground rises fastest. Its length says how steep it is.</p>
+  <p>Any other direction \(p\) is a compromise. The first-order Taylor expansion says how the cost changes for a small move:</p>
+  <div class="eq">\[ \ff(x + p) \;\approx\; \ff(x) + \langle \gr(x),\, p \rangle, \qquad \langle u, v \rangle = \sum_i u_i v_i = \lVert u \rVert\, \lVert v \rVert \cos\theta \]</div>
+  <p>The scalar product \(\langle u, v\rangle\) is positive if the two arrows point the same way, zero if they are perpendicular, negative if they point opposite ways. So the <strong>descent condition</strong> becomes \(\langle \gr(x),\, p\rangle \lt 0\): half of all directions go down.</p>
+  <figure>
+    <div class="w" id="c19dir"></div>
+    <figcaption>Turn the arrow \(p\), of fixed length. In the green half you go down, in the red half you go up. The bar shows how much, as a share of the steepest descent.</figcaption>
+  </figure>
+  <p>The best of all is the one opposite to the gradient, \(\theta = 180°\). That is why the method uses \(p = -\gr(x)\).</p>
+  <div class="quiz inq" data-quiz="19a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>A gradient computed by the machine</h2>
+  <p>The numerical derivative of lesson 18 works for one knob at a time. For \(N\) knobs, repeat it \(N\) times: move the first by \(\dl\) in both directions, put it back, move the second, and so on.</p>
+<pre class="code">def grad(f, x, delta=1e-6):
+    N = len(x)
+    g = np.zeros(N)
+    for i in range(N):
+        xi = x[i]                      # remember the original value
+        x[i] = xi + delta
+        f_plus = f(x)
+        x[i] = xi - delta
+        f_minus = f(x)
+        g[i] = (f_plus - f_minus) / (2 * delta)
+        x[i] = xi                      # and put it back
+    return g</pre>
+  <figure>
+    <div class="w" id="c19num"></div>
+    <figcaption>The function at work at the point (1, 2), step by step. Try also with an array of integers, written without the decimal points. For the screen \(\dl\) is 0.001.</figcaption>
+  </figure>
+  <p>Note the style: the function modifies <code>x</code> itself, one element at a time, and restores it. No copies, no memory wasted. But it relies on being able to write \(1.001\) in the place of 1, and an array of integers cannot hold it: it drops the decimals and says nothing, so 1.001 becomes 1 and 0.999 becomes 0. The price is \(2N\) evaluations of the function for each gradient. With two million knobs you would not do it this way.</p>
+  <div class="quiz inq" data-quiz="19b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Gradient descent on a map</h2>
+  <p>The algorithm of lesson 18 needs almost no change. The variable <code>x</code> is an array, \(-\)<code>grad_f(x)</code> is an array, and numpy adds them. Only the stopping test is different: "the slope is almost zero" becomes "the gradient is almost the zero vector", which you measure with its length, the <strong>norm</strong>.</p>
+<pre class="code">def norm(x):
+    return np.sqrt((x**2).sum())
+
+for k in range(max_iters):
+    p = -grad_f(x)
+    x = x + alpha * p              # a new array every time
+    xs.append(x)
+    if norm(p) &lt; epsilon:
+        converged = True
+        break</pre>
+  <figure>
+    <div class="w" id="c19gd"></div>
+    <figcaption>The run of the lecture: it starts from (0.1, 2.3) with \(\al = 0.05\). Tap the map to choose another start.</figcaption>
+  </figure>
+  <p>Every step leaves perpendicular to the contour. With a small \(\al\) the path bends gently towards the bottom; with a large one it jumps from side to side of the valley; beyond a certain value it runs away.</p>
+  <p>The comment in the code matters. <code>x = x + alpha*p</code> creates a new array, so the list <code>xs</code> collects different points. With <code>x += alpha*p</code> you would modify the same array at every turn, and the list would contain the same object a hundred times: the whole trajectory would be equal to the last point.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>A chain of functions</h2>
+  <p>The second example of the lecture is a composition, \(k(x) = \gg(h(x))\), where \(h\) takes two numbers and returns two. The derivative of \(h\) is then a table, one row for each output and one column for each input, called the <strong>Jacobian</strong>. The chain rule becomes a product between a matrix and a vector:</p>
+  <div class="eq">\[ \nabla k(x) \;=\; J_h(x)^{\mathsf T}\ \nabla \gg\big(h(x)\big) \]</div>
+  <figure>
+    <div class="w" id="c19chain"></div>
+    <figcaption>The line <code>return gh.T @ gg</code> of the lecture, at the point (1, 2). Compare it with the ordinary product <code>*</code>.</figcaption>
+  </figure>
+  <p>With <code>*</code> numpy does not complain: it stretches the vector over the matrix and returns four numbers. A gradient with the wrong shape is a bug that shows up much later, somewhere else.</p>
+  <div class="quiz inq" data-quiz="19c"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Your turn: no map</h2>
+  <p>The landscape is hidden, and different every time. Wherever you tap you learn two things: the height, and the arrow of steepest <em>descent</em>. Find the bottom in at most seven taps.</p>
+  <figure>
+    <div class="w" id="lab19"></div>
+    <figcaption>The arrow is longer where the ground is steeper. The bottom is reached when you are within 0.15 of the minimum height. The map appears at the end.</figcaption>
+  </figure>
+  <div class="ex" data-ex="19a"></div>
+  <div class="ex" data-ex="19b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Test yourself</h2>
+  <div class="quiz" data-quiz="19"></div>
+</div></section>
+
+<section><div class="col">
+  <p>If only one thing from this lesson stays with you: <strong>the gradient collects one derivative per knob, points where the ground rises fastest, and is perpendicular to the contour; go the opposite way, and stop when it vanishes</strong>.</p>
+  <p>In the last figure of the descent you saw the path zigzag. In a long narrow valley it can take thousands of steps to cover a short distance. Lesson 20 explains why the steepest direction is often a bad one, and what to use in its place.</p>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>

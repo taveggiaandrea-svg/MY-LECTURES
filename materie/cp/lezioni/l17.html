@@ -1,0 +1,115 @@
+<article class="lesson" data-n="17" id="lezione-17" data-title="How do you walk downhill on a curve?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lesson 17 · <em>Notes on Continuous Optimization</em>, section 2, and lecture code</p>
+  <h1>How do you walk downhill on a curve?</h1>
+  <p class="desc">You cannot see the valley, only the slope under your feet. A formula of one line, one number to choose, and three ways to choose it badly.</p>
+</div></section>
+
+<section><div class="col">
+  <p>You are on a mountain in thick fog, and you want to go down. You do not see where the valley is. You know only two things: how high you are, and how steep the ground is where you stand.</p>
+  <figure>
+    <div class="w" id="c17fog"></div>
+    <figcaption>The mountain is a curve you cannot see. The short lines show the ground where you have already been. Choose how far to jump, to one side or the other. The curve is the one used in the lecture's code.</figcaption>
+  </figure>
+  <p>Until lesson 16 you chose among a finite number of configurations: you proposed a neighbour and compared the costs. Now the unknown is a real number, and between two values there are infinitely many others. In exchange you have something new: a slope, which tells you <em>where</em> it is worth going before you try. <strong>Read the slope, step against it, repeat: this is gradient descent.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>What are we looking for?</h2>
+  <p>A cost function \(\ff(x)\) of one variable, continuous and with a derivative. We want the point \(\xst\) where it is smallest. There the curve is flat: if it sloped, one of the two sides would be lower. So the derivative is zero:</p>
+  <div class="eq">\[ \df(\xst) = 0 \]</div>
+  <p>Points with this property are called <strong>stationary</strong>. But the condition is necessary, not sufficient: a hilltop is flat too.</p>
+  <figure>
+    <div class="w" id="c17flat"></div>
+    <figcaption>The lecture's function \(\gg(x) = x^4 + 4x^3 + x^2 - 10x + 1\), with its tangent at the chosen point, and below its derivative. Where the derivative crosses zero, the curve is flat.</figcaption>
+  </figure>
+  <p>The deepest valley is the <strong>global minimum</strong>. The other valley is a <strong>local minimum</strong>: the best point only if you do not look too far. Between them there is a <strong>local maximum</strong>. There can also be flat points that are neither, called saddles, like \(x^3\) at 0. Solving \(\df(x) = 0\) with pen and paper is possible in few cases; one is the parabola \(\frac12 a x^2 + b x + c\) with \(a \gt 0\), where \(ax + b = 0\) gives \(\xst = -b/a\). For everything else you need an algorithm.</p>
+  <div class="quiz inq" data-quiz="17a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>What a derivative knows about the neighbourhood</h2>
+  <p>You are at \(\bar x\), and you know \(\ff(\bar x)\) and \(\df(\bar x)\). They are facts about a single point, and yet they say something about the points nearby: close to \(\bar x\) the curve looks like its tangent. If you also know the second derivative, you can do better, with a parabola. These are the first terms of the <strong>Taylor expansion</strong>:</p>
+  <div class="eq">\[ \ff(x) \;\approx\; \ff(\bar x) + \df(\bar x)\,(x - \bar x) + \tfrac12\, \ddf(\bar x)\,(x - \bar x)^2 \]</div>
+  <figure>
+    <div class="w" id="c17taylor"></div>
+    <figcaption>The example of the lecture, \(\ff(x) = x^6 - 5x^2 - 3x + 0.5\). The tangent uses the first derivative, the parabola also the second. Move the point, then the distance at which you compare them.</figcaption>
+  </figure>
+  <p>The further you go, the less you can trust them. This is the most important warning of the whole lesson: the slope is a piece of <em>local</em> information.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>In which direction, and how far</h2>
+  <p>Build a sequence \(x^0 \to x^1 \to x^2 \to \dots\) where each point is the previous one plus a step: \(x^{k+1} = x^k + \al\, p^k\). The number \(p^k\) says in which direction you go, and \(\al \gt 0\), the <strong>step size</strong> or learning rate, how much of it you take. To go down, the direction must be opposite to the slope. The notes call it the <strong>descent condition</strong>:</p>
+  <div class="eq">\[ \df(x^k)\; p^k \;\lt\; 0 \]</div>
+  <p>If it holds, and \(\al\) is small enough, the cost decreases: the tangent says so, and near the point the tangent is right. The simplest choice that always satisfies it is \(p^k = -\df(x^k)\), and it has a second merit: where the ground is steep the step is long, near the bottom it becomes short by itself.</p>
+  <figure>
+    <div class="w" id="c17step"></div>
+    <figcaption>One step from \(x = -0.5\) on the lecture's curve. Choose the direction and the step size. The dashed line is what the tangent promises.</figcaption>
+  </figure>
+  <div class="quiz inq" data-quiz="17b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Gradient descent</h2>
+<pre class="code">def g(x):
+    return x**4 + 4 * x**3 + x**2 - 10 * x + 1
+
+def grad_g(x):
+    return 4 * x**3 + 12 * x**2 + 2 * x - 10
+
+def grad_desc1d(f, df, x0, max_iters=100, alpha=0.01):
+    x = x0
+    xs = [x0]                       # keep the whole trajectory
+    for t in range(max_iters):
+        p = -df(x)
+        x = x + alpha * p
+        xs.append(x)
+    return x, np.array(xs)</pre>
+  <p>Notice that the function <code>f</code> is never evaluated: to go down only the derivative is needed. It is passed along because sooner or later you want to know how high you are.</p>
+  <figure>
+    <div class="w" id="c17gd"></div>
+    <figcaption>Gradient descent on the lecture's function. The lecture starts from \(x_0 = 0.1\) with \(\al = 0.01\), the values you see at the beginning. Each dot is one iteration.</figcaption>
+  </figure>
+  <p>The algorithm is as local as the greedy optimizer of lesson 4: it ends in the valley where it happens to be. Starting on the other side of the hill, it finds the local minimum and stops there, perfectly satisfied.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>The step size</h2>
+  <p>Small steps are safe and slow. Long steps are fast, until they jump over the valley. Too long, and each jump lands higher than the previous one: the numbers explode in a handful of iterations.</p>
+  <figure>
+    <div class="w" id="c17alpha"></div>
+    <figcaption>How many iterations it takes from \(x_0 = 0.1\) to bring the slope below 0.01, for each value of \(\al\). The upper drawing shows the first steps of the trajectory near the bottom, for the chosen step size.</figcaption>
+  </figure>
+  <p>The curve is almost flat at the bottom, and then there is a cliff. Near the minimum the function looks like a parabola with curvature \(\ddf(\xst) \approx 26.9\), and there each step multiplies the distance from the minimum by \(1 - \al\,\ddf\). If this number is between −1 and 1 the distance shrinks; beyond \(\al = 2/26.9 \approx 0.074\) it grows. <strong>The curvature of the valley decides how long your steps can be.</strong> The explanation with the parabola was added here; lesson 20 uses it again.</p>
+  <p>And just beyond the limit? You would expect an explosion. Something stranger happens.</p>
+  <figure>
+    <div class="w" id="c17map"></div>
+    <figcaption>For each step size the walker starts from \(x_0 = 0.3\), and its first iterations are not shown; the points on the vertical line are the places it keeps visiting afterwards. Computed for this page.</figcaption>
+  </figure>
+  <p>The walker does not converge and does not escape. First it jumps forever between two points, on the two sides of the valley; then between four; then in a disorder that never repeats. If you see the cost going up and down without end, this is what you are looking at. The cure is always the same: a shorter step.</p>
+  <div class="quiz inq" data-quiz="17c"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Your turn: one step size for five walkers</h2>
+  <p>Five walkers leave from five different points, all with the same \(\al\). Each must reach the valley on its own side of the hill, without jumping into the other one, and in at most 30 iterations.</p>
+  <figure>
+    <div class="w" id="lab17"></div>
+    <figcaption>The lecture's function and five starting points: −4.5, −3, −1, 1 and 2.5. A walker has arrived when the slope is below 0.01. The hill is at −1.43.</figcaption>
+  </figure>
+  <div class="ex" data-ex="17a"></div>
+  <div class="ex" data-ex="17b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Test yourself</h2>
+  <div class="quiz" data-quiz="17"></div>
+</div></section>
+
+<section><div class="col">
+  <p>If only one thing from this lesson stays with you: <strong>\(x \leftarrow x - \al\, \df(x)\), until the slope is zero; it finds the valley you are in, if the step is not too long for its curvature</strong>.</p>
+  <p>All this needs the derivative, and here somebody had computed it by hand. What if the function is a hundred lines of code, or somebody else's? Lesson 18 lets the computer take the derivative, and shows why asking for too much precision gives you less.</p>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>

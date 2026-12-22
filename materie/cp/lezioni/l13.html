@@ -1,0 +1,126 @@
+<article class="lesson" data-n="13" id="lezione-13" data-title="Where should you cut the rod?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lesson 13 · L. Saglietti, slides <em>Dynamic Programming: rod cutting</em></p>
+  <h1>Where should you cut the rod?</h1>
+  <p class="desc">A function that calls itself, a tree that explodes, and a dictionary that tames it. Plus two bugs that everybody writes at least once.</p>
+</div></section>
+
+<section><div class="col">
+  <p>You have an iron rod and a price list. You may cut the rod into pieces of whole length, for free, and sell the pieces. A long piece is not always worth more than two short ones, so where do you cut to earn the most?</p>
+  <figure>
+    <div class="w" id="c13rod"></div>
+    <figcaption>The lecture's price list, for lengths from 1 to 10. Tap a dashed line on the rod to cut there, tap again to join the pieces.</figcaption>
+  </figure>
+  <p>In the slides this is called optimal partitioning, and the same question returns wherever something must be divided: cloth, time, a budget. This lesson solves it with recursion and a memo, the top-down way. <strong>The key is to decide only the first cut, and to trust that somebody will deal well with the rest.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>How many ways are there?</h2>
+  <p>A rod of length \(\Npts\) has \(\Npts - 1\) places where you can cut, and at each one you say yes or no. So there are \(2^{\Npts-1}\) ways to cut it. For length 4 they are eight.</p>
+  <figure>
+    <div class="w" id="c13ways"></div>
+    <figcaption>All the ways to cut a rod of length 4, one row for each number of cuts, as in the slides. Two ways are linked when they differ by one cut. Tap one to see what it earns.</figcaption>
+  </figure>
+  <p>A link means "one cut more or one cut less": it is a neighbourhood, like those of lessons 5 and 10. The slides remark that you could run simulated annealing on this graph. It would probably work. But here you can do better, and be certain.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Decide the first piece only</h2>
+  <p>Call \(\rv_j\) the best revenue you can get from a rod of length \(j\). Sell a first piece of length \(i\) for \(p_i\); a rod of length \(j-i\) remains, and the best you can do with it is \(\rv_{j-i}\), <strong>the same problem in a smaller size</strong>. You do not know the right \(i\), so you try them all and keep the best. Leaving the rod whole is the case \(i = j\), if you agree that a rod of length 0 earns nothing.</p>
+  <div class="eq">\[ \rv_0 = 0, \qquad \rv_j \;=\; \max_{1 \le i \le j} \big( p_i + \rv_{j-i} \big) \]</div>
+  <figure>
+    <div class="w" id="c13first"></div>
+    <figcaption>For a rod of length \(j\), every possible first piece, sold at its price, and the best revenue of what is left. Tap a row to see the cut. The largest total is \(\rv_j\).</figcaption>
+  </figure>
+  <div class="quiz inq" data-quiz="13a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>A function that calls itself</h2>
+  <p>The formula becomes a function almost word for word. The rod does not appear at all: its length is the length of the price list, and a shorter rod is a shorter list, <code>p[:j-i]</code>.</p>
+<pre class="code">def opt_cut_rec1(p):
+    j = len(p)                          # length of the rod
+    if j == 0:                          # base case
+        return 0.0
+    best_r = -np.inf
+    for i in range(1, j+1):
+        r_j = p[i-1] + opt_cut_rec1(p[:j-i])
+        if r_j &gt; best_r:
+            best_r = r_j                # found a better way of cutting
+    return best_r</pre>
+  <p>Two details. Python counts from 0, so the price of length \(i\) is <code>p[i-1]</code>. And there must be a base case, where the function answers without calling itself: here, length 0. Follow it on a rod of length 3: every call opens a new sheet of paper, with its own <code>j</code>, <code>i</code> and <code>best_r</code>, and the caller waits.</p>
+  <figure>
+    <div class="w" id="c13stack"></div>
+    <figcaption>The pile of open calls (the call stack). The top one is working, the ones below wait for its answer. When a call returns, its sheet is thrown away and the number goes to the one below.</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="col">
+  <h2>The tree explodes</h2>
+  <p>It works for length 4, 7 and 10. Try 30, and you can go for lunch. Every call of length \(j\) makes \(j\) more calls, of all the smaller lengths. Altogether they are \(2^{\Npts}\).</p>
+  <figure>
+    <div class="w" id="c13tree"></div>
+    <figcaption>The tree of the calls (the slides call it the decision tree). The number in a node is the length it has to deal with. In red, the calls that ask something another call has already worked out.</figcaption>
+  </figure>
+  <p>The remedy is the notebook of lesson 11. In Python the natural notebook is a <strong>dictionary</strong>: the key is the length, the value is the best revenue. With it, whole branches are cut and the nodes that remain are about \(\Npts^2/2\). In the slides' example the levels have 4, 3, 2 and 1 nodes instead of an exponential number.</p>
+<pre class="code">key = j - i
+if key in memo:
+    r_j_i = memo[key]                             # solved before
+else:
+    r_j_i = opt_cut_rec1_memo(p[:j-i], memo)      # solve it now...
+    memo[key] = r_j_i                             # ...and write it down</pre>
+  <p>The same dictionary must travel through all the calls: that is why it is passed as an argument. A dictionary is <strong>mutable</strong>, so what one call writes, the others see.</p>
+  <div class="quiz inq" data-quiz="13b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>First bug: the notebook that never gets empty</h2>
+  <p>Who creates the dictionary? It is tempting to write <code>def f(p, memo={})</code>. But Python creates that empty dictionary <em>once</em>, when it reads the definition, and uses the same one in every later call.</p>
+  <figure>
+    <div class="w" id="c13def"></div>
+    <figcaption>Two shops with different prices. Call the function for one and then for the other, with the two ways of writing the default value. Below, what the dictionary contains when the call begins. The prices of shop B were made up for this page.</figcaption>
+  </figure>
+<pre class="code">def opt_cut_rec1_memo(p, memo=None):
+    if memo is None:
+        memo = {}          # a new notebook for every new problem</pre>
+  <p>The lecture's version uses <code>None</code> as a signal: if nobody gave me a notebook, I am the first call, and I open a new one.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Second bug: scribbling in somebody else's notebook</h2>
+  <p>Now you want the cuts too, not only the money. Store in the memo a pair: the revenue and the list of the cuts. When a first piece \(i\) wins, the best cuts are \(i\) plus those of the remainder. The first attempt in class was this:</p>
+<pre class="code">r_j_i, cuts_j_i = memo[key]
+...
+cuts_j_i.append(i)          # WRONG!
+best_cuts = cuts_j_i</pre>
+  <p>The list <code>cuts_j_i</code> is not a copy: it is the very list that lives in the memo. Appending to it ruins the answer already stored for the shorter rod.</p>
+  <figure>
+    <div class="w" id="c13list"></div>
+    <figcaption>The function at work on a rod of length 4, with the contents of the memo after each step. Compare the wrong version with the right one.</figcaption>
+  </figure>
+  <p>The cure is to build a new list: <code>best_cuts = cuts_j_i.copy()</code> and then append, or in one line <code>best_cuts = [i] + cuts_j_i</code>, since the sum of two lists always creates a third one. It is the difference between a name and a copy that you met in lesson 3, and it will bite again.</p>
+  <div class="quiz inq" data-quiz="13c"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Your turn: make greed pay</h2>
+  <p>A hurried shopkeeper has a simpler rule: compute the price per unit of length, cut off the piece with the best ratio, repeat with the rest. With the lecture's prices, on a rod of length 4, he sells 3 + 1 for 9 and misses the 10 of 2 + 2. Can you hurt him more?</p>
+  <figure>
+    <div class="w" id="lab13"></div>
+    <figcaption>Choose the four prices, from 0 to 20. The greedy rule prefers the longer piece when two ratios are equal. The rule was added on this page, as an example of the second kind of greedy of lesson 4.</figcaption>
+  </figure>
+  <div class="ex" data-ex="13a"></div>
+  <div class="ex" data-ex="13b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Test yourself</h2>
+  <div class="quiz" data-quiz="13"></div>
+</div></section>
+
+<section><div class="col">
+  <p>If only one thing from this lesson stays with you: <strong>choose the first piece in every possible way, let the same function solve the rest, and keep its answers in a notebook you never scribble on</strong>.</p>
+  <p>Recursion is elegant, but every call has a cost, and the order in which things get solved is hidden. Lesson 14 turns the same formula upside down: two loops, one array, no calls. Then it uses the scheme on problems from past exams.</p>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>

@@ -1,0 +1,120 @@
+<article class="lesson" data-n="11" id="lezione-11" data-title="What if you never solved the same subproblem twice?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lesson 11 · L. Saglietti, slides <em>Dynamic Programming</em>, part I</p>
+  <h1>What if you never solved the same subproblem twice?</h1>
+  <p class="desc">A network with a billion paths, solved exactly with fewer than two hundred additions. Dynamic programming is recursion with a notebook.</p>
+</div></section>
+
+<section><div class="col">
+  <p>A network of roads goes from left to right in layers. At each layer you choose the next node, and every link has a cost. Which path is the cheapest? Try to count them first.</p>
+  <figure>
+    <div class="w" id="c11count"></div>
+    <figcaption>Layers of three nodes, each linked to all the nodes of the next layer. The two numbers below are what matters: how many complete paths there are, and how many links. Example made for this page.</figcaption>
+  </figure>
+  <p>The paths multiply, the links only add up. Checking the paths one at a time is hopeless, and in lesson 4 you saw that taking the cheapest link at each step can trap you. This lesson finds the best path, exactly, with an effort proportional to the number of <em>links</em>. <strong>The trick is to never solve the same small problem twice.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Ask a smaller question</h2>
+  <p>Here is again the network of lesson 4. There, building the path one link at a time gave 2.6 instead of 1.6. The slides change the question. Not "what is the best path?", but: <strong>given a node, what is the minimum cost to get there?</strong></p>
+  <p>Suppose you know the answer for every node of the previous layer. The best way to reach this node comes from one of them, so try them all and keep the smallest sum:</p>
+  <div class="eq">\[ \Cst(\text{node}) \;=\; \min_{\text{previous}} \Big( \Cst(\text{previous}) + \text{cost of the link} \Big), \qquad \Cst(\text{start}) = 0 \]</div>
+  <figure>
+    <div class="w" id="c11hand"></div>
+    <figcaption>The slides' network. Go from left to right: for the highlighted node, tap the previous node that gives the cheapest way in. Then come back from the finish. The number under a node is its minimum cost.</figcaption>
+  </figure>
+  <p>You have just done dynamic programming by hand. The formula is called the <strong>recursive relation</strong>, and the zero at the start is the <strong>base case</strong>. It works because an optimal path is made of optimal partial paths: if there were a cheaper way to reach a node in the middle, you could swap it in and the whole path would get cheaper.</p>
+  <div class="quiz inq" data-quiz="11a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Recursion forgets</h2>
+  <p>The formula calls itself, so it is natural to write it as a function that calls itself. To know the cost of a finish node, it asks for the costs of the nodes before it, which ask for those before them, down to the start.</p>
+  <figure>
+    <div class="w" id="c11tree"></div>
+    <figcaption>All the calls needed for the first finish node, F1. Each circle is one call of the function; the calls below it are the ones it makes. The letters are the nodes of the network: S1 and S2 are the starts.</figcaption>
+  </figure>
+  <p>Twenty-three calls for thirteen different nodes. The same question is asked again and again, and each time the answer is worked out from scratch. In a larger network the calls grow like the paths: exponentially. These are <strong>overlapping subproblems</strong>, and they are the opportunity: write each answer down the first time, and look it up afterwards. The notebook is called a <strong>memo</strong>, and the technique <strong>memoization</strong>.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Top-down: recursion with a notebook</h2>
+  <p>A function with a memo starts by checking whether the answer is already there. Only if it is not, it does the work, and it writes the result before returning.</p>
+<pre class="code">def best_cost(node, memo):
+    if node in memo:                   # solved before: just look
+        return memo[node]
+    if node in starts:                 # base case
+        memo[node] = 0.
+        return 0.
+    best = np.inf
+    for prev in links_into[node]:      # recursive step
+        new = best_cost(prev, memo) + cost[prev, node]
+        best = min(best, new)
+    memo[node] = best                  # write it down
+    return best</pre>
+  <figure>
+    <div class="w" id="c11top"></div>
+    <figcaption>The same computation as the slides, call by call. A question mark is a call in progress, two bars a call waiting for an answer; a solved node shows its cost underneath. The code was written for this page.</figcaption>
+  </figure>
+  <p>Every node is solved once, and every link is looked at once. The number of partial solutions to remember is one per node: that is what makes the whole thing <strong>polynomial</strong>.</p>
+  <div class="quiz inq" data-quiz="11b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Bottom-up: fill the table in order</h2>
+  <p>Look at the ticks: the first ones appear at the start and the last at the finish. So why begin from the end at all? Allocate a table with one cell per node, and fill it from the first layer to the last. When you reach a node, everything it needs is already there. This is the <strong>bottom-up</strong> approach: no recursion, only loops. It is always possible, and usually a little faster and easier to debug.</p>
+  <p>One of the course's exercises stores a network as a list of matrices: row \(k\) and column \(j\) of <code>g[l]</code> hold the cost from node \(k\) of one layer to node \(j\) of the next, with \(\infty\) where there is no link.</p>
+  <figure>
+    <div class="w" id="c11mat"></div>
+    <figcaption>The network of the course's exercise sheet. Above, the graph with the costs found so far; below, the step in progress: the old costs are added to each column of the matrix, and each column keeps its smallest number. The purple number says from which row it came.</figcaption>
+  </figure>
+<pre class="code">for l in range(1, L+1):
+    w = c[l-1][:,np.newaxis] + g[l-1]     # old costs + links, all at once
+    c[l]      = np.min(w, axis=0)         # best cost of each new node
+    whence[l] = np.argmin(w, axis=0)      # where it came from</pre>
+  <p>The inner loops disappeared into numpy, thanks to the broadcasting of lesson 3. The outer one cannot: layer 3 needs layer 2 finished. <strong>In dynamic programming the loop that follows the dependencies always stays.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Forward for the cost, backward for the path</h2>
+  <p>The recursive relation speaks only of costs. But you usually want the path too. The remedy is to remember, next to each minimum, <em>which</em> previous node gave it: an array often called \(\wh\), from an old word for "from where". Then the algorithm has two parts. The <strong>forward pass</strong> computes the costs and records the decisions. The <strong>backward pass</strong> starts from the best finish and follows the records back to the start.</p>
+  <figure>
+    <div class="w" id="c11ties"></div>
+    <figcaption>A tiny network with two routes. The two programs differ in one character: how they treat a tie while looking for the minimum. Example made for this page.</figcaption>
+  </figure>
+  <p>So two correct programs may return two different paths. They cannot return two different <em>costs</em>: dynamic programming is exact, and if one of them gave a higher cost, it would have a bug.</p>
+  <div class="quiz inq" data-quiz="11c"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>When can you use it?</h2>
+  <p>Dynamic programming is not an algorithm but a pattern, and there is no universal function to call as with <code>simann</code>. The name, by the way, means nothing: Richard Bellman, who invented it, chose it because it sounded good. Two properties decide whether it applies. An optimal solution must be made of optimal solutions of smaller problems of the same kind: <strong>optimal substructure</strong>. And those smaller problems must be few and shared, so that storing them pays: <strong>overlapping subproblems</strong>.</p>
+  <figure>
+    <div class="w" id="c11when"></div>
+    <figcaption>Four problems to judge. They are not in the slides: they were added here to practise the two properties.</figcaption>
+  </figure>
+  <p>When the pattern applies, it is often the best possible approach. The slides say that sometimes it feels like magic, and in the next lesson it will.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Your turn: find the bug</h2>
+  <p>A distracted student ran the forward pass by hand, and in one node kept a sum that was not the smallest. Everything after it was then computed correctly from the wrong number.</p>
+  <figure>
+    <div class="w" id="lab11"></div>
+    <figcaption>Random networks, new at every round. Tap the node where the mistake was made: the first wrong one, not those that inherited it.</figcaption>
+  </figure>
+  <div class="ex" data-ex="11a"></div>
+  <div class="ex" data-ex="11b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Test yourself</h2>
+  <div class="quiz" data-quiz="11"></div>
+</div></section>
+
+<section><div class="col">
+  <p>If only one thing from this lesson stays with you: <strong>write the answer to a problem in terms of the answers to smaller ones, solve each of them once, and remember where each minimum came from</strong>.</p>
+  <p>Lesson 12 uses exactly this scheme on a photograph: the nodes are pixels, the path is a wiggling line from top to bottom, and removing it makes the picture narrower without squashing anybody.</p>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>

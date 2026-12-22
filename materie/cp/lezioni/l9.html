@@ -1,0 +1,127 @@
+<article class="lesson" data-n="9" id="lezione-9" data-title="How do you climb out of a local minimum?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lesson 9 · L. Saglietti, slides <em>Simulated Annealing</em></p>
+  <h1>How do you climb out of a local minimum?</h1>
+  <p class="desc">Melt it, then cool it slowly. How a trick from metalworking turns the sampler of lesson 8 into an optimizer that can climb before it descends.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Take a piece of metal, heat it until its atoms move freely, and cool it. If you do it slowly, the atoms settle into one regular crystal. If you plunge it into cold water, each region freezes the way it happened to be, and the metal is full of defects. The atoms of a perfect crystal have less energy; to get there they need time.</p>
+  <figure>
+    <div class="w" id="c9metal"></div>
+    <figcaption>A toy metal. Each of the 3,600 grains points in one of three directions, shown by three shades; the energy is the share of neighbours that point in different directions. The glow is the temperature. A simplified model added on this page: the slides show photographs of real metal.</figcaption>
+  </figure>
+  <p>Slow cooling has a name, <strong>annealing</strong>. Read it with other eyes: the arrangement of the atoms is a configuration \(x\), its energy is a cost \(\Cst(x)\), and nature has just minimized it. No atom had a plan. <strong>Simulated annealing copies the process: it is an optimization algorithm made of random moves and a temperature that slowly drops.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Why greedy gets stuck</h2>
+  <p>The optimizer of lessons 4 to 6 proposes a move and accepts it only when the cost does not go up. On a landscape with two valleys, where it ends depends only on where it starts.</p>
+  <figure>
+    <div class="w" id="c9trap"></div>
+    <figcaption>A cost for each of 41 states in a row, with two valleys like the drawing in the slides. Tap a state to drop the ball there. It only moves to a neighbour with a lower cost.</figcaption>
+  </figure>
+  <p>The left valley is a <strong>local minimum</strong>: every neighbour costs more, yet a better state exists further away. To leave it you must accept, for a while, moves that make things worse. The question is how many, and how bad.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>A distribution that prefers low costs</h2>
+  <p>In lesson 8 you built a chain for any target distribution. So choose a target that is high where the cost is low, and the chain will spend its time there. Physics has one ready. At temperature \(\Tt\) the probability of finding the atoms in configuration \(x\), with energy \(\En(x)\), is the <strong>Boltzmann distribution</strong>:</p>
+  <div class="eq">\[ \PP_{\Tt}(x) \;=\; \frac{1}{Z_{\Tt}}\; e^{-\En(x)/\Tt} \]</div>
+  <p>The exponential decreases when the energy grows. The constant \(Z_{\Tt}\) is the sum of all the exponentials, so that the probabilities add up to 1. There is very little physics in it: put your cost in the place of the energy and it works for any problem.</p>
+<pre class="code">c = np.array([12, 2, 5, 8, 21])    # five states, five costs
+
+def boltzmann(c, T):
+    p = np.exp(-c / T)
+    Z = p.sum()
+    return p / Z</pre>
+  <figure>
+    <div class="w" id="c9boltz"></div>
+    <figcaption>The lecture's five costs (yellow) and their Boltzmann probabilities (teal). The temperature slider is logarithmic, from 0.5 to 200.</figcaption>
+  </figure>
+  <p>At very high temperature the exponent is almost 0 for everybody and all states are equally likely. At very low temperature only the cheapest one survives. In the two-valley landscape you see the same thing: the probability starts flat and ends as a spike on the global minimum \(\xst\).</p>
+  <figure>
+    <div class="w" id="c9land"></div>
+    <figcaption>Cost (yellow) and Boltzmann probability (teal, its own scale: the tallest value fills the panel) on the landscape of the previous section.</figcaption>
+  </figure>
+  <div class="quiz inq" data-quiz="9a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Good states are rare</h2>
+  <p>At a middling temperature something surprising happens. Each cheap state is more likely than each expensive one, and yet if you look at the system you will probably find a state of <em>medium</em> cost. There are simply so many more of them.</p>
+  <figure>
+    <div class="w" id="c9many"></div>
+    <figcaption>Twenty switches, each one off or on; the cost is the number of switches that are on. Only 1 configuration costs 0, but 184,756 cost 10. Multiply how many there are by how likely each one is, and you get what you will actually see. Example made for this page.</figcaption>
+  </figure>
+  <p>This is why a warm chain wanders among mediocre solutions, and why you have to cool it to reach the good ones.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>The constant nobody can compute</h2>
+  <p>Could you skip the chain, compute all the probabilities and draw from them? You would need \(Z_{\Tt}\), one term for each configuration. For the traveling salesman the configurations are the routes, \((n-1)!/2\) for \(n\) cities.</p>
+  <figure>
+    <div class="w" id="c9z"></div>
+    <figcaption>Number of different routes, and the time to add up one exponential per route at a billion per second. Both the rate and the comparison are ours.</figcaption>
+  </figure>
+  <p>Now look at what Metropolis-Hastings asks for, with symmetric proposals: the ratio between the probability of the proposed state \(x'\) and that of the current one \(x\). The two have the same \(Z_{\Tt}\), and it cancels:</p>
+  <div class="eq">\[ \Am(x \to x') = \min\!\left(1,\ \frac{e^{-\Cst(x')/\Tt}\,/\,Z_{\Tt}}{e^{-\Cst(x)/\Tt}\,/\,Z_{\Tt}}\right) = \min\!\left(1,\ e^{-\bbt\,\Dc}\right), \qquad \Dc = \Cst(x') - \Cst(x), \quad \bbt = \frac{1}{\Tt} \]</div>
+  <p>The slides call this the miracle of Metropolis-Hastings. <strong>You can sample from a distribution that you are unable to write down, using only differences of cost.</strong> The parameter \(\bbt\) is the <strong>inverse temperature</strong>: small when it is hot, large when it is cold.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>From "everything goes" to "picky"</h2>
+  <p>If the move does not worsen the cost, \(\Dc \le 0\), the exponential is at least 1 and the move is certain. If it worsens it, the move is accepted with a probability that shrinks with the damage and with \(\bbt\).</p>
+  <figure>
+    <div class="w" id="c9acc"></div>
+    <figcaption>The acceptance as a function of how much the move worsens the cost. The dot is the move you are considering.</figcaption>
+  </figure>
+  <p>With \(\bbt = 0\) you accept everything: a random walk. With \(\bbt = \infty\) you refuse every worsening: that is precisely the greedy algorithm. All the rest lies in between.</p>
+  <figure>
+    <div class="w" id="c9walk"></div>
+    <figcaption>One chain on the two-valley landscape at a fixed temperature, starting at the bottom of the left valley. The proposals are one step to either side. Teal bars: where it has been so far. The landscape was drawn for this page.</figcaption>
+  </figure>
+  <div class="quiz inq" data-quiz="9b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Cool slowly</h2>
+  <p>Neither extreme is good. Hot, the chain visits the deep valley and leaves it at once. Cold, it never gets there. So do both in order: start hot, sample for a while, lower the temperature a little, and <strong>continue from where you are</strong>. Repeat until \(\bbt\) goes to infinity. The last stretch is again the greedy algorithm, but now it starts from a state that is already good.</p>
+<pre class="code">initialize x at random
+for i in 0, 1, ..., L-1:            # annealing steps
+    beta = betas[i]                 # a little colder each time
+    for t in 1, ..., it[i]:         # MCMC steps at this temperature
+        given x, propose x'
+        compute the cost difference and the acceptance rate A
+        with probability A: x = x'
+return x</pre>
+  <figure>
+    <div class="w" id="c9cool"></div>
+    <figcaption>A hundred independent chains, one dot each, start in random states and cool down together from the temperature you choose to 0. The number at the end says how many finished in the deep valley. Computed for this page.</figcaption>
+  </figure>
+  <p>In the limit of infinitely slow cooling the optimum is guaranteed. That is little comfort, since in the same time you could check every configuration. In practice you cut it short: simulated annealing is a <strong>heuristic</strong>, with no useful guarantees, but general, easy to write, and often very good.</p>
+  <div class="quiz inq" data-quiz="9c"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Your turn: be the thermostat</h2>
+  <p>Four valleys, one chain, 12,000 steps. You hold the temperature. When the time is over it drops to 0 and the ball rolls to the nearest bottom.</p>
+  <figure>
+    <div class="w" id="lab9"></div>
+    <figcaption>Press start and move the slider while the ball moves. The landscape was made for this page. No strategy wins every time, but a good one wins about twice in three.</figcaption>
+  </figure>
+  <div class="ex" data-ex="9a"></div>
+  <div class="ex" data-ex="9b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Test yourself</h2>
+  <div class="quiz" data-quiz="9"></div>
+</div></section>
+
+<section><div class="col">
+  <p>If only one thing from this lesson stays with you: <strong>accept every improvement, accept a worsening of \(\Dc\) with probability \(e^{-\bbt\Dc}\), and let \(\bbt\) grow slowly</strong>.</p>
+  <p>The idea fits in a sentence. Lesson 10 turns it into a program that solves any problem you can describe with seven functions, and teaches you to tell from one number whether the cooling is right.</p>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>

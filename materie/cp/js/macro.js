@@ -1,13 +1,20 @@
 /* Computer Programming: interface in English and small drawing helpers shared by the lessons */
 Object.assign(UI,{check:'Check',pickFirst:'Pick an answer first.',right:'Correct.',wrong:'Not quite.',play:'Play',pause:'Pause',seek:'Position in the animation',
   prev:'Previous lesson',next:'Next lesson',toLight:'Switch to light theme',toDark:'Switch to dark theme',ask:'Ask AI',askSend:'Ask',askKey:'Change key',askPrompt:'Gemini API key (kept only in this browser):',
-  qnum:'Question',dl:'Download the lessons (Markdown, for NotebookLM)',dlFig:'Figure',dlMap:'Mind map',dlQuiz:'Quiz',dlAns:'Correct answer',dlExp:'Explanation',dlHint:'Hint',dlLesson:'Lesson',dlInq:'In-text quiz',reveal:'Show the solution',stelle:'stars',stella:'Star earned!',misTag:'Mission',tuQui:'you',progQuiz:'quizzes solved',progEx:'exercises',progAll:'Lesson completed!',expl:'Why',askSys:'You are a tutor. Answer in English, briefly and clearly, based on the lessons provided: first the open lesson, then the course map and the excerpts from other lessons. When you use another lesson, say which one. If the question goes beyond the course, say so.',
+  qnum:'Question',dl:'Download the lessons (Markdown, for NotebookLM)',dlFig:'Figure',dlMap:'Mind map',dlQuiz:'Quiz',dlAns:'Correct answer',dlExp:'Explanation',dlHint:'Hint',dlLesson:'Lesson',dlInq:'In-text quiz',reveal:'Show the solution',toc:'In this lesson',noLang:'This lesson is not available in this language yet',exTag:'Work it out',exCheck:'Check',exEmpty:'Type a number in each box.',exRight:'Correct!',exWrong:'Not yet.',exSol:'Solution',
+  vTitle:'Lesson video',vLang:{en:'in English',it:'in Italian'},vCC:'Captions',vSpeed:'Speed',vFull:'Full screen',vChapters:'Chapters',stelle:'stars',stella:'Star earned!',misTag:'Mission',tuQui:'you',progQuiz:'quizzes solved',progEx:'exercises',progAll:'Lesson completed!',expl:'Why',askSys:'You are a tutor. Answer in English, briefly and clearly, based on the lessons provided: first the open lesson, then the course map and the excerpts from other lessons. When you use another lesson, say which one. If the question goes beyond the course, say so.',
   askSlow:'no reply in time, trying the next model.',
   askFmt:'Write formulas in LaTeX between \\( \\) or \\[ \\], never with dollar signs.'});
 /* colour roles of this subject: ndarray and its data BLUE, Python list PUR, header and metadata ORG, pointers and results PINK,
    bits set to 1 and the estimate of pi YEL, views TEAL, correct GRN, overflow and errors RED, virtual copies dashed grey */
 const ARR=BLUE,LST=PUR,HDR=ORG,PTR=PINK,ONE=YEL,VW=TEAL;
 Object.assign(MAC,{'\\bits':col(ORG,'b'),'\\Npts':col(ORG,'n'),'\\Nin':col(PINK,R`n_{\text{in}}`),'\\piest':col(YEL,R`\hat\pi`),'\\dimd':col(ORG,'d')});
+/* lessons 7 to 24: costs and energies YEL, probabilities TEAL, the transition matrix and derivatives BLUE, proposals and the record of past decisions PUR,
+   acceptance GRN, parameters of the methods (temperature, step size, k) ORG, the optimum PINK */
+Object.assign(MAC,{'\\Cst':col(YEL,'c'),'\\En':col(YEL,'E'),'\\ff':col(YEL,'f'),'\\gg':col(YEL,'g'),'\\Dc':col(YEL,R`\Delta c`),'\\rv':col(YEL,'r'),
+  '\\prho':col(TEAL,R`\rho`),'\\PP':col(TEAL,'P'),'\\Qm':col(BLUE,'Q'),'\\Cm':col(PUR,'C'),'\\Am':col(GRN,'A'),
+  '\\Tt':col(ORG,'T'),'\\bbt':col(ORG,R`\beta`),'\\al':col(ORG,R`\alpha`),'\\dl':col(ORG,R`\delta`),'\\kk':col(ORG,'k'),'\\prz':col(ORG,'p'),
+  '\\xst':col(PINK,'x^*'),'\\gr':col(BLUE,R`\nabla f`),'\\df':col(BLUE,"f'"),'\\ddf':col(PUR,"f''"),'\\Hs':col(PUR,R`\nabla^2 f`),'\\wh':col(PUR,R`\text{whence}`),'\\wij':col(ORG,'w'),'\\pk':col(GRN,'p')});
 /* numbers in English: point as decimal separator, trailing zeros removed; fk adds thousands separators */
 const fe=(v,d)=>{const p=Math.pow(10,d===undefined?2:d);return String(Math.round(v*p)/p).replace('-','−')};
 const fk=v=>Math.round(v).toLocaleString('en-US');

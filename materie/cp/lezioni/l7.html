@@ -1,0 +1,146 @@
+<article class="lesson" data-n="7" id="lezione-7" data-title="What can a drunk walker compute?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lesson 7 · L. Saglietti, slides <em>Markov Chain Monte Carlo</em></p>
+  <h1>What can a drunk walker compute?</h1>
+  <p class="desc">From random points to random walks: processes that only remember the present, probability that flows like water, and the distribution a long walk settles on.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Lesson 6 ended with a generic optimizer that only goes downhill. To let it climb out of a trap we need randomness with a memory: draws where each one starts from where the last one ended. The lecture's picture is a drunk man on a grid. At every tick he takes one step in one of the four directions, all equally likely.</p>
+  <figure>
+    <div class="w" id="c7walk"></div>
+    <figcaption>Walkers on a square grid, all leaving from the centre. With one or ten walkers you see each path; with 1,000 the colour of a square says how many walkers stand on it. The slides show the same two rows, one trajectory and 1,000 in parallel, at steps 1, 10, 50 and 100. The random numbers change at every visit.</figcaption>
+  </figure>
+  <p>Where will one walker be after 100 steps? Nobody can say. Where will the crowd be? In a round cloud, every time, with almost the same size. <strong>A single random path is unpredictable; the distribution of many paths is not.</strong> This lesson learns to compute that distribution, and lesson 8 runs the idea in reverse: choose the cloud you want, then build a walker that draws it.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Random points measure any volume</h2>
+  <p>In lesson 3 you estimated the area of a quarter circle by throwing \(\Npts\) points into a square and counting those inside. Nothing in that recipe needs a circle, or two dimensions. Take any region in \(m\) dimensions, put a box of known volume around it, throw points uniformly in the box, and check each point.</p>
+  <div class="eq">\[ \text{volume} \;\approx\; \frac{\text{points inside}}{\text{total points}} \times \text{volume of the box} \]</div>
+  <p>Two things are needed: a fairly tight box, so that points have a good chance of hitting the region, and a fast check of whether a point is inside. In return you get something remarkable: the error shrinks like \(1/\sqrt{\Npts}\) whatever the number of dimensions. A regular grid of points, the way you first meet integrals, shrinks its error only like \(1/\sqrt[m]{\Npts}\).</p>
+  <figure>
+    <div class="w" id="c7vol"></div>
+    <figcaption>Error against number of points, both on logarithmic scales, so a power of \(n\) is a straight line. Only the slopes are meaningful: the constants in front are set to 1. The random line (teal) never moves; the grid line (purple) gets flatter as you add dimensions.</figcaption>
+  </figure>
+  <p>The same trick computes integrals. Instead of counting a point as in or out, weigh it by the value of the function there: the integral is about \(\left(\frac{1}{n}\sum_i f(x_i)\right) \times\) volume of the box.</p>
+  <div class="quiz inq" data-quiz="7a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>When throwing blindly fails</h2>
+  <p>The slides point at the weak spot. What if the function is almost 0 almost everywhere, except in tiny regions where it is large? Then most points land where nothing happens.</p>
+  <figure>
+    <div class="w" id="c7needle"></div>
+    <figcaption>A function on a square box that is 0 outside the yellow disc and constant inside. Its height is chosen so that the integral is exactly 1, whatever the size of the disc. Each throw uses 100 random points; the dots below are the last twelve estimates. Example made for this page.</figcaption>
+  </figure>
+  <p>With a wide disc the estimates huddle around 1. With a narrow one they are almost all 0, and now and then enormous. The points know nothing about where the function is large. But if the function is smooth enough, a point that has found some height could look around itself for more. That is a <strong>walk</strong>, not a throw: the next point depends on the current one.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>A process that only remembers now</h2>
+  <p>A <strong>stochastic process</strong> is a sequence of random variables \(X^0, X^1, X^2, \dots\) that take values in the same space \(\mathcal{X}\), here a discrete one. The index is time. One sequence of values \(x^0, x^1, x^2, \dots\) is a <strong>trajectory</strong>: a point that moves inside \(\mathcal{X}\) in random steps.</p>
+  <p>In general, where you go next may depend on the whole past, and such processes are often impossible to analyze. At the other extreme, if every variable is independent of the others, as in repeated coin tosses, time means nothing. The simplest interesting case sits in between.</p>
+  <p class="stmt"><strong>Markov property.</strong> The next state depends only on the current one, and all the more distant past is forgotten: \(\PP(x^{t+1} \mid x^t, x^{t-1}, \dots, x^0) = \PP(x^{t+1} \mid x^t)\). A process with this property is a <strong>Markov chain</strong>.</p>
+  <p>The bar in \(\PP(a \mid b)\) reads "given": the probability of \(a\) when you know that \(b\) happened. The drunk walker is a Markov chain: his next position depends on where he is, not on how he got there.</p>
+  <figure>
+    <div class="w" id="c7memo"></div>
+    <figcaption>Five processes. For each one, decide whether knowing the present is enough, or whether the past still matters. The examples were added on this page.</figcaption>
+  </figure>
+  <p>The name "chain" comes from what happens to the probability of a whole trajectory. It breaks into links, one per step: \(\PP(x^0, x^1, \dots, x^t) = \PP(x^t \mid x^{t-1}) \cdots \PP(x^1 \mid x^0)\, \PP(x^0)\).</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Probability flows like water</h2>
+  <p>Now stop following one walker and follow the probability. How likely is it to be in a given state at time \(t\)? You must have been somewhere at time \(t-1\), and then moved here. Add up all the possible origins:</p>
+  <div class="eq">\[ \PP(x^t) \;=\; \sum_{x^{t-1}} \PP(x^t \mid x^{t-1})\, \PP(x^{t-1}) \]</div>
+  <p>The slides suggest reading it as an incoming flow. Each state holds a mass of probability. At each tick every state sends its mass away along the arrows, split according to the <strong>transition probabilities</strong> \(\PP(x^t \mid x^{t-1})\), and each state collects what arrives.</p>
+  <figure>
+    <div class="w" id="c7flow"></div>
+    <figcaption>Three states as three tanks; the height of the water is the probability of being there. The number on an arrow is the fraction of a tank that takes that road at each step; the rest stays. For every tank the outgoing fractions and the one that stays add up to 1. The chain was invented for this page.</figcaption>
+  </figure>
+  <p>No water is ever created or lost: the three levels always add up to 1. And after a few steps something happens that no single walker would ever show you: the levels stop changing.</p>
+  <div class="quiz inq" data-quiz="7b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>The walk in code, on a grid with no edges</h2>
+  <p>The lecture's script moves a crowd of walkers. A step is a row of the array <code>moves</code>, chosen with <code>np.random.choice</code>:</p>
+<pre class="code">moves = np.array([[0,1], [0,-1], [1,0], [-1,0]])
+prob = np.ones(len(moves)) / len(moves)        # 1/4 each
+pos = np.zeros((num_walkers, 2), dtype=int)
+pos[:,:] = grid_size // 2                      # everyone in the middle
+for i in range(steps):
+    for j in range(num_walkers):
+        m = moves[np.random.choice(len(moves), p=prob)]
+        pos[j, :] += m
+    pos %= grid_size                           # stay in 0, ..., grid_size-1</pre>
+  <p>The interesting line is the last one. The computer's grid is finite, so what happens at the edge? The remainder operation <code>%</code> sends 7 to 0 and −1 to 6 on a grid of size 7: whoever leaves from one side comes back from the other. These are called <strong>periodic boundary conditions</strong>, and thanks to them every point of the grid has exactly four neighbours.</p>
+  <figure>
+    <div class="w" id="c7torus"></div>
+    <figcaption>A 7 by 7 grid with periodic boundary conditions. The first number is the row, the second the column, both from 0 to 6, as in the array <code>pos</code>.</figcaption>
+  </figure>
+  <p>The script leaves a task: remove the inner loop. One call can draw all the moves at once, <code>pos += moves[np.random.choice(4, size=num_walkers)]</code>, by indexing <code>moves</code> with a list of row numbers, as in lesson 3.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>One step is one matrix product</h2>
+  <p>If \(\mathcal{X}\) has \(M\) elements, give each a label from 1 to \(M\). The probabilities at time \(t\) become a vector \(\prho^{(t)}\) with \(M\) entries, and the transition probabilities become a matrix \(\Qm\) of size \(M \times M\).</p>
+  <p class="stmt"><strong>Convention.</strong> \(\Qm_{ji}\) is the probability of going from \(i\) to \(j\): the <strong>column</strong> is where you are, the <strong>row</strong> is where you go.</p>
+  <figure>
+    <div class="w" id="c7Q"></div>
+    <figcaption>The slides' 3 by 3 grid with its nine labels, here with periodic boundary conditions, and its 9 by 9 matrix. Tap a node to see the column that describes its moves, or tap a cell to see which move it stands for. Empty cells are 0.</figcaption>
+  </figure>
+  <p>With this order of the indices, the flow formula is exactly the rule for multiplying a matrix by a vector, and many steps are many products:</p>
+  <div class="eq">\[ \prho^{(t+1)} = \Qm\, \prho^{(t)} \qquad\Longrightarrow\qquad \prho^{(t)} = \Qm^{\,t}\, \prho^{(0)} \]</div>
+  <p>From any state you must end up somewhere, so <strong>each column of \(\Qm\) adds up to 1</strong>. A matrix of non-negative numbers with this property is a <strong>stochastic matrix</strong>. It follows that the diagonal is never free: \(\Qm_{ii} = 1 - \sum_{j \neq i} \Qm_{ji}\), what stays is what does not leave.</p>
+  <div class="quiz inq" data-quiz="7c"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Where the walk settles</h2>
+  <p>The lecture then runs an experiment. Take a random stochastic matrix with five states, start from different probability vectors, and apply <code>p[:] = Q @ p</code> again and again.</p>
+<pre class="code">def transition_matrix(M):
+    Q = np.random.rand(M, M)
+    Q /= Q.sum(axis=0)      # each column divided by its own sum
+    return Q
+
+def evolve(p, Q, steps=20):
+    for i in range(steps):
+        p[:] = Q @ p        # @ is the matrix product
+    return p</pre>
+  <figure>
+    <div class="w" id="c7conv"></div>
+    <figcaption>One random matrix, built as in the lecture's code, and four different starting vectors. The bars are the five probabilities after \(t\) steps, with their values below; the dashed marks are the vector they all approach.</figcaption>
+  </figure>
+  <p>Whatever the start, the vectors converge to the same limit \(\prho^\star\). It no longer changes when you apply \(\Qm\):</p>
+  <p class="stmt"><strong>Stationary distribution.</strong> A distribution \(\prho^\star\) such that \(\prho^\star = \Qm\,\prho^\star\). In the language of linear algebra, an eigenvector of \(\Qm\) with eigenvalue 1.</p>
+  <p>Be careful about what settles. A single trajectory never does: it keeps jumping forever. It is the probability that stops moving. And not every chain settles: two states that swap places at every step go on swapping for ever. Lesson 8 says which chains are safe. For those, in rough practical terms: run a simulation long enough, look at which state you find it in, and you can treat that state as drawn from \(\prho^\star\).</p>
+  <figure>
+    <div class="w" id="c7time"></div>
+    <figcaption>One walker on the three-state chain of the tanks. The bars are the fractions of time spent in each state so far, the dashed marks the stationary probabilities 1/7, 2/7 and 4/7. The strip shows its last 40 states.</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="col">
+  <h2>Your turn: find the water that does not move</h2>
+  <p>In the tanks you waited for the water to settle. Now find the resting point directly: choose the levels so that one step leaves them as they are.</p>
+  <figure>
+    <div class="w" id="lab7"></div>
+    <figcaption>Two chains, one after the other, both invented for this page. Set the first two levels, the third takes the rest. Then press the button and watch whether anything moves. A hint for both: in every tank, what comes in must equal what goes out.</figcaption>
+  </figure>
+  <div class="ex" data-ex="7a"></div>
+  <div class="ex" data-ex="7b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Test yourself</h2>
+  <div class="quiz" data-quiz="7"></div>
+</div></section>
+
+<section><div class="col">
+  <p>If only one thing from this lesson stays with you: <strong>a Markov chain forgets where it came from: when it settles, the chance of finding it in a state depends only on \(\Qm\), not on the start</strong>.</p>
+  <p>So far the matrix came first and the distribution followed. Lesson 8 turns the arrow around: you choose the distribution, and build a chain that settles on it.</p>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>

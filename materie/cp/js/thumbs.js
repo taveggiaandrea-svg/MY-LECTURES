@@ -33,4 +33,41 @@
   for(let k=0;k<4;k++)t+='<rect x="'+(62+k*10)+'" y="28" width="9" height="16" fill="'+BLUE+'" fill-opacity=".75"/>';
   t+='<path d="M44 19C56 19 54 32 62 34" fill="none" stroke="'+PINK+'" stroke-width="2"/><path d="M44 53C56 53 54 40 62 38" fill="none" stroke="'+PINK+'" stroke-width="2"/>';
   THUMB[6]=sv(t);
+  const L=(a,b,c,d,k,w,o)=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+k+'" stroke-width="'+(w||2)+'"'+(o||'')+'/>',C=(x,y,q,f,st,w)=>'<circle cx="'+(+x).toFixed(1)+'" cy="'+(+y).toFixed(1)+'" r="'+q+'" fill="'+f+'"'+(st?' stroke="'+st+'" stroke-width="'+(w||2)+'"':'')+'/>',B=(x,y,w,h,f,st,o)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'"'+(st?' stroke="'+st+'"':'')+(o||'')+'/>',P=(d,k,w,o)=>'<path d="'+d+'" fill="none" stroke="'+k+'" stroke-width="'+(w||2)+'"'+(o||'')+'/>';
+  /* 7: a cloud of walkers */
+  t='';sd=5;for(let k=1;k<7;k++)t+=L(0,k*12-6,108,k*12-6,'#1f1f1f',1)+L(k*18-9,0,k*18-9,72,'#1f1f1f',1);for(let k=0;k<110;k++){const a=2*Math.PI*r(),q=Math.sqrt(-2*Math.log(1-r()))*13;t+=C(54+q*Math.cos(a),36+q*.8*Math.sin(a),1.5,TEAL)}t+=P('M54 36v-6h7v-7h6v7h7v6h-7','#fff',1.8);THUMB[7]=sv(t);
+  /* 8: three states and their flows */
+  t=P('M26 30Q40 14 54 30',GRN,2.4)+P('M54 42Q40 58 26 42',PUR,2.4)+P('M58 30Q72 14 84 30',GRN,2.4)+P('M84 42Q72 58 58 42',PUR,2.4)+C(22,36,11,'#111',TEAL,2.6)+C(56,36,8,'#111',TEAL,2.6)+C(88,36,8,'#111',TEAL,2.6);THUMB[8]=sv(t);
+  /* 9: a ball over an energy landscape */
+  t=P('M6 14C16 52 28 56 38 42S52 20 62 40 78 70 88 52 98 24 102 12',YEL,2.4)+C(37,34,5,ORG,'#000')+P('M42 28Q52 8 64 30',ORG,1.8,' stroke-dasharray="3 3"')+C(79,60,3,PINK);THUMB[9]=sv(t);
+  /* 10: cost going down with beta going up */
+  t=L(14,60,100,60,'#888',1.5)+L(14,8,14,60,'#888',1.5)+P('M16 14C30 15 34 30 48 40S80 54 98 55',YEL,2.6)+P('M16 58L98 14',ORG,2,' stroke-dasharray="4 3"');THUMB[10]=sv(t);
+  /* 11: layered graph with its best path */
+  t='';const g11=[[14,22],[14,50],[40,14],[40,36],[40,58],[68,22],[68,50],[94,36]],e11=[[0,2],[0,3],[1,3],[1,4],[2,5],[3,5],[3,6],[4,6],[5,7],[6,7]],b11=[[0,3],[3,5],[5,7]];e11.forEach(([a,b])=>{const on=b11.some(e=>e[0]===a&&e[1]===b);t+=L(...g11[a],...g11[b],on?PINK:'#555',on?3:1.6)});g11.forEach((p,k)=>{t+=C(p[0],p[1],5,'#111',[0,3,5,7].includes(k)?PINK:'#aaa')});THUMB[11]=sv(t);
+  /* 12: an image with a seam */
+  t='';for(let i=0;i<6;i++)for(let j=0;j<9;j++){const v=Math.round(40+60*Math.abs(Math.sin(i*.9+j*.7)));t+=B(9+j*10,6+i*10,10,10,'rgb('+v+','+(v+14)+','+(v+24)+')')}[4,4,5,4,3,4].forEach((j,i)=>{t+=B(9+j*10,6+i*10,10,10,RED)});THUMB[12]=sv(t);
+  /* 13: a rod and its cuts */
+  t=B(8,16,40,14,ORG,null,' rx="3"')+B(52,16,20,14,PINK,null,' rx="3"')+B(76,16,24,14,TEAL,null,' rx="3"')+L(54,38,30,50,'#777',1.6)+L(54,38,54,50,'#777',1.6)+L(54,38,78,50,'#777',1.6)+C(54,38,4,YEL)+C(30,54,4,'#999')+C(54,54,4,'#999')+C(78,54,4,'#999');THUMB[13]=sv(t);
+  /* 14: a table filled from the left */
+  t='';for(let k=0;k<5;k++)t+=B(12+k*17,34,17,17,k<3?'#3d3d12':'#111','#888');t+=P('M71 32Q58 12 46 30',PUR,2.2)+P('M71 32Q50 2 29 30',PUR,2.2)+'<text x="71.500" y="47" font-size="12" text-anchor="middle" style="fill:#fff">?</text>';THUMB[14]=sv(t);
+  /* 15: a directed graph */
+  t=P('M22 46Q36 18 52 14',BLUE,2)+P('M60 16Q84 24 88 46',BLUE,2)+P('M26 50L84 50',BLUE,2)+P('M54 20L24 46',PUR,2)+C(20,50,8,'#111','#bbb')+C(56,14,8,'#111',ORG,2.6)+C(90,50,8,'#111','#bbb');THUMB[15]=sv(t);
+  /* 16: a matrix with a mask */
+  t='';for(let i=0;i<4;i++)for(let j=0;j<4;j++){const on=(i*3+j*5)%7<2;t+=B(26+j*14,8+i*14,14,14,on?ORG:i===1?'#1d3a44':j===1?'#23391f':'#111','#777',on?' fill-opacity=".8"':'')}THUMB[16]=sv(t);
+  /* 17: descent on a curve */
+  t=P('M6 10C20 60 34 66 48 48S70 30 80 44 96 40 102 8',YEL,2.4);[[14,30],[20,43],[26,51],[31,55]].forEach(([x,y],k,A)=>{t+=C(x,y,3.4,k===3?PINK:ORG);if(k)t+=L(A[k-1][0],A[k-1][1],x,y,ORG,1.4)});THUMB[17]=sv(t);
+  /* 18: secant and tangent */
+  t=P('M8 62Q54 60 100 8',YEL,2.4)+L(22,64,98,22,BLUE,2)+C(40,54.5,3.4,ORG)+C(84,29.5,3.4,ORG);THUMB[18]=sv(t);
+  /* 19: contour lines and gradient */
+  t='';[30,22,14,7].forEach((q,k)=>{t+='<ellipse cx="50" cy="38" rx="'+q*1.35+'" ry="'+q*.8+'" fill="none" stroke="'+[YEL,'#c9c926','#8f9a3a','#5f7d48'][k]+'" stroke-width="1.8" transform="rotate(-20 50 38)"/>'});t+=L(74,46,94,58,BLUE,2.6)+C(74,46,4,ORG)+C(50,38,3,PINK);THUMB[19]=sv(t);
+  /* 20: two trajectories in a valley */
+  t='';[30,20,11].forEach(q=>{t+='<ellipse cx="54" cy="36" rx="'+q*1.6+'" ry="'+q*.62+'" fill="none" stroke="#555" stroke-width="1.5"/>'});t+=P('M10 26L18 46 26 28 34 44 42 31 50 40',RED,2)+P('M10 26Q30 40 54 36',GRN,2.6)+C(54,36,3.4,PINK);THUMB[20]=sv(t);
+  /* 21: noisy points and the fitted curve */
+  t=P('M6 40C16 8 24 8 32 36S48 66 58 38 76 10 84 36 98 62 104 44',PINK,2.4);sd=9;[[10,22],[17,16],[24,20],[32,38],[40,54],[48,52],[56,44],[64,24],[72,16],[80,24],[88,46],[96,56]].forEach(p=>{t+=C(p[0],p[1]+(r()-.5)*10,2.4,'#fff')});THUMB[21]=sv(t);
+  /* 22: a binary search tree */
+  t='';const g22=[[54,12],[30,32],[78,32],[18,54],[42,54],[66,54],[92,54]];[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]].forEach(([a,b])=>{t+=L(...g22[a],...g22[b],'#666',1.8)});g22.forEach((p,k)=>{t+=C(p[0],p[1],7,'#111',k===0?PINK:k===1||k===3||k===4?BLUE:ORG,2.2)});THUMB[22]=sv(t);
+  /* 23: a node leaves, its successor moves up */
+  t='';[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]].forEach(([a,b])=>{t+=L(...g22[a],...g22[b],'#666',1.8)});g22.forEach((p,k)=>{t+=C(p[0],p[1],7,k===5?GRN:'#111',k===0?RED:k===5?GRN:'#999',2.2)});t+=P('M66 45Q74 20 62 14',GRN,2,' stroke-dasharray="3 3"')+L(49,7,59,17,RED,2)+L(59,7,49,17,RED,2);THUMB[23]=sv(t);
+  /* 24: a checklist */
+  t='';[14,32,50].forEach((y,k)=>{t+=B(20,y,11,11,k<2?GRN:'#111',k<2?GRN:'#999',' rx="2"')+B(40,y+3,[48,38,44][k],5,'#777',null,' rx="2"');if(k<2)t+=P('M22.500 '+(y+5.5)+'l3 3 5-6','#000',1.8)});THUMB[24]=sv(t);
 })();

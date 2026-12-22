@@ -206,6 +206,7 @@ Tutto ciò che avanza a passi si mostra con i **controlli da video** (funzione `
 - Le alternative sbagliate sono plausibili e nessuna deve poter essere corretta anch'essa. La posizione della risposta giusta varia (non sempre la prima).
 - Almeno una domanda per lezione chiede un calcolo con i numeri di un esempio della lezione. Le domande della fonte («Is X true?», «Which one would you choose?») diventano quiz.
 - Formato dei dati (appendice B): `QZ['3a']=()=>[{q:'domanda', o:['opz. 1','opz. 2','opz. 3','opz. 4'], a:1, e:'spiegazione', h:'suggerimento'}]`, con `a` indice da 0. Nell'HTML: `<div class="quiz inq" data-quiz="3a"></div>` nel testo, `<div class="quiz" data-quiz="3"></div>` alla fine.
+- La risposta giusta non si deve riconoscere dalla lunghezza: anche le sbagliate portano il loro motivo, plausibile e falso, e la spiegazione vera va nel testo che compare dopo. Nelle banche di domande le opzioni si mescolano: la spiegazione non dice mai «la prima» o «l'ultima».
 
 ---
 
@@ -303,6 +304,7 @@ Restano le regole di fondo:
 - dove il testo va avanti a lungo senza figure se ne aggiunge una, con la prova di utilità del principio 1;
 - la riga di risultato deve essere vera in ogni stato raggiungibile, compresi gli estremi dei cursori, e dopo la vittoria dice che cosa si è imparato;
 - in ogni lezione le missioni si vincono tutte almeno una volta con un programma, a larghezza piena e a larghezza telefono, prima di pubblicare.
+- la missione si prova anche dal lato sbagliato: una risposta giusta che non accende la stella, o una sbagliata che la accende, è un errore da correggere come un numero sbagliato.
 
 Il codice e gli attrezzi sono spiegati nel README, «Figure vive e stelle».
 

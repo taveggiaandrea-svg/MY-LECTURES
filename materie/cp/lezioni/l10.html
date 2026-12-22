@@ -1,0 +1,123 @@
+<article class="lesson" data-n="10" id="lezione-10" data-title="How do you teach the annealer a new problem?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Lesson 10 · L. Saglietti, slides <em>Simulated Annealing</em>, lecture code and past exams</p>
+  <h1>How do you teach the annealer a new problem?</h1>
+  <p class="desc">One optimizer, seven functions, and one number to watch. From the traveling salesman to map colouring, the exercise of three of the past exams.</p>
+</div></section>
+
+<section><div class="col">
+  <p>Here is a tangled tour of 80 cities. In lesson 5 you gave tours like this one to the greedy optimizer, which refused every move that made them longer and stopped in a local minimum. Now give the same tour, and the same number of proposals, to simulated annealing.</p>
+  <figure>
+    <div class="w" id="c10tsp"></div>
+    <figcaption>Both start from the same random tour and try 150,000 moves of the kind you built in lesson 5. Greedy keeps \(\bbt = \infty\) all the time; the annealer goes from \(\bbt = 2\) to 100 in 49 steps and finishes with \(\infty\). The lecture runs the same thing with 200 cities.</figcaption>
+  </figure>
+  <p>At first the annealer looks foolish: the tour stays a mess while greedy is already done. Then it overtakes. <strong>The time spent accepting bad moves is what buys the better ending.</strong> This lesson opens the program, teaches it other problems, and shows how to tell whether it is cooling well.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>An optimizer that knows nothing about cities</h2>
+  <p>The lecture's function <code>simann</code> receives a problem object and talks to it only through its methods. First, the coin of lesson 9:</p>
+<pre class="code">def accept(delta_c, beta):
+    if delta_c &lt;= 0:           # not worse: always yes
+        return True
+    if beta == np.inf:         # greedy: never worse
+        return False
+    prob = np.exp(-beta * delta_c)
+    return np.random.rand() &lt; prob</pre>
+  <p>Then the two loops: one over the temperatures, one over the moves at each temperature. Follow them on a tour of seven cities.</p>
+  <figure>
+    <div class="w" id="c10code"></div>
+    <figcaption>The core of <code>simann</code>, with three temperatures and four moves each. Red: the two links the move would remove. Green: the two it would add. On top, the best cost found so far.</figcaption>
+  </figure>
+  <p>Two details earn their place. The function keeps the <strong>best</strong> configuration it has ever seen, because the last one is not always the best. And it stores a <strong>copy</strong>: writing <code>best_probl = probl</code> would only give a second name to the same object, which goes on changing.</p>
+  <div class="quiz inq" data-quiz="10a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>The list of temperatures</h2>
+  <p>The slides describe a schedule with four numbers: the first value \(\bbt_0\), the last finite one \(\bbt_1\), how many annealing steps, and how many moves in each. The values in between are equally spaced, and the last step is greedy.</p>
+<pre class="code">betas = np.zeros(annealing_steps)
+betas[:-1] = np.linspace(beta0, beta1, annealing_steps-1)
+betas[-1] = np.inf</pre>
+  <figure>
+    <div class="w" id="c10betas"></div>
+    <figcaption>The array <code>betas</code>, one dot per annealing step. The last one, at infinity, is drawn at the top in red.</figcaption>
+  </figure>
+  <p>In the file <code>SimAnn.py</code> that comes with the exams the same argument is called <code>anneal_steps</code>, and it comes before the two betas: pass it by name. The only thing valid in general is \(0 \lt \bbt_0 \lt \bbt_1\). Everything else depends on the problem, because a temperature is hot or cold only compared with the typical change of cost. So how do you choose? You look.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>One number to watch</h2>
+  <p>At every annealing step the function prints the <strong>acceptance rate</strong>: the fraction of proposed moves that were accepted. It is the thermometer of the run. To estimate it decently you need at least 100 moves per step.</p>
+  <figure>
+    <div class="w" id="c10rate"></div>
+    <figcaption>Three real runs on the same 60 cities, with the same number of moves. Green: acceptance rate at each annealing step. Yellow: cost at the end of the step. Decide what is wrong, if anything. The runs were made for this page.</figcaption>
+  </figure>
+  <p>The rules of thumb of the slides: start with an acceptance between 30% and 80%, watch it <strong>decrease gracefully</strong> together with the cost, and arrive at a few percent by the last step. If it stays high until the end, you wasted time roaming around: raise \(\bbt_1\). If it is low from the beginning, you are nearly stuck in a local minimum: lower \(\bbt_0\). If everything looks right and the result is still poor, do more iterations.</p>
+  <div class="quiz inq" data-quiz="10b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Seven functions, any problem</h2>
+  <p>To solve something new you do not touch <code>simann</code>. You write a class with seven methods: <code>init_config</code>, <code>display</code>, <code>cost</code>, <code>compute_delta_cost</code>, <code>propose_move</code>, <code>accept_move</code> and <code>copy</code>. The exam of August 2024 asks for map colouring. The points of a graph are countries, the links are borders, and each country must get one of three colours; the cost is the number of borders with the same colour on both sides.</p>
+  <figure>
+    <div class="w" id="c10color"></div>
+    <figcaption>Sixteen points in a jittered grid, each linked to its three nearest ones, as in the exam's code. Tap a point to change its colour. Borders that break the rule are red. Can you do what the annealer does?</figcaption>
+  </figure>
+  <p>What you did with your finger, the class must say in Python. A move is a pair: which point, and its new colour.</p>
+  <figure>
+    <div class="w" id="c10seven"></div>
+    <figcaption>Lines from a solution of that exam, slightly shortened. For each one, say which method it belongs to.</figcaption>
+  </figure>
+  <p>Look at the proposal: adding a random number from 1 to \(\text{c}-1\) and taking the remainder always gives a <em>different</em> colour, each with the same probability. No wasted moves, and the proposal is symmetric, as the simple acceptance rule requires.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>The change of cost, not the cost</h2>
+  <p>The function called most often is <code>compute_delta_cost</code>: once per proposal, half a million times in the lecture's run. The safe version computes the whole cost before and after. But a move touches a few terms of the sum, and the others cancel. In the exam of August 2023 the problem is a <strong>matching</strong>: pair each blue point with a red one so that the total length of the segments is as short as possible. A move swaps the partners of two blue points.</p>
+  <figure>
+    <div class="w" id="c10match"></div>
+    <figcaption>Tap two blue points to swap their partners. Only four distances matter: the two that disappear and the two that appear. Points generated for this page.</figcaption>
+  </figure>
+<pre class="code">def compute_delta_cost(self, move):
+    dist, neighb = self.dist, self.neighb
+    j1, j2 = move
+    delta_c  = dist[j1, neighb[j2]] + dist[j2, neighb[j1]]    # new pairs
+    delta_c -= dist[j1, neighb[j1]] + dist[j2, neighb[j2]]    # old pairs
+    return delta_c</pre>
+  <p><strong>With \(\Npts\) points the full cost takes \(\Npts\) additions, the difference always takes four.</strong> While you write it, keep the slow version next to it and check that they agree: <code>assert abs(delta_c - delta_c_slow) &lt; 1e-12</code>. The exam of August 2023 has this very line, and the exams' <code>SimAnn.py</code> has an option that does the same check for you, <code>debug_delta_cost=True</code>.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>How far should a move go?</h2>
+  <p>The proposal is where your judgement enters. In the exam of January 2024 you place \(\kk\) shops among \(\Npts\) houses so that everyone walks as little as possible to the nearest shop (the points chosen as centres are called <strong>medoids</strong>). A move takes one shop and shifts it to one of the \(D\) houses closest to it.</p>
+  <figure>
+    <div class="w" id="c10kmed"></div>
+    <figcaption>200 houses, 20 shops, 1,200 moves per run. The bars compare the average cost of twelve runs for each \(D\) you have tried; the drawing shows the last run. Lower is better. The houses are random and the runs were made for this page.</figcaption>
+  </figure>
+  <p>The advanced question of that exercise asks exactly this. With \(D = 1\) a shop bounces between two houses that are each other's nearest. With \(D\) as large as possible it jumps anywhere, most jumps are bad, and they are refused. A small neighbourhood with more than one house changes a little and keeps the rest: that is what "mix well" meant in lesson 8.</p>
+  <div class="quiz inq" data-quiz="10c"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Your turn: tune it</h2>
+  <p>Sixty cities, 60,000 moves per run. The defaults written in the lecture's function, <code>beta0=0.1</code> and <code>beta1=10.</code>, are wrong for this problem. Read the thermometer and correct them.</p>
+  <figure>
+    <div class="w" id="lab10"></div>
+    <figcaption>Each press runs the annealer five times with different random numbers. The best tour we know for these cities has length 6.23. Bring the average of five runs to 6.45 or less.</figcaption>
+  </figure>
+  <div class="ex" data-ex="10a"></div>
+  <div class="ex" data-ex="10b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Test yourself</h2>
+  <div class="quiz" data-quiz="10"></div>
+</div></section>
+
+<section><div class="col">
+  <p>If only one thing from this lesson stays with you: <strong>the optimizer never changes; you describe your problem with seven small functions, and you tune \(\bbt\) by watching the acceptance rate go from about half to a few percent</strong>.</p>
+  <p>Annealing asks for patience and gives no guarantee. Some problems, though, have a structure that lets you find the best solution exactly, and fast. Lesson 11 starts from a network with a billion paths and the discovery that you keep solving the same small problem again and again.</p>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>
