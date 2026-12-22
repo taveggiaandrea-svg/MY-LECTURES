@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.560
+Lesson six. Can you stagger your way to the solution?
+
+00:00:07.100 --> 00:00:11.880
+In lesson five the algorithm guessed, failed, and started again from zero.
+
+00:00:11.880 --> 00:00:16.789
+This time it does not start again: it takes a wrong solution and adjusts it.
+
+00:00:16.789 --> 00:00:18.727
+But first, let us try by hand.
+
+00:00:19.227 --> 00:00:23.896
+You have six guests for dinner and two rooms, the kitchen and the garden.
+
+00:00:23.896 --> 00:00:28.565
+Everyone is in one of the two. And everyone, being a person, has demands:
+
+00:00:28.565 --> 00:00:32.210
+the rules respected are in green, the broken ones in red.
+
+00:00:32.710 --> 00:00:38.001
+Bruno goes to the kitchen, Clara to the garden, Elif to the kitchen, Finn to the garden.
+
+00:00:38.001 --> 00:00:39.504
+Eight rules out of eight.
+
+00:00:41.110 --> 00:00:45.993
+Only one arrangement works. With six people there are sixty-four combinations,
+
+00:00:45.993 --> 00:00:50.563
+and you find it. With sixty people there are more than a billion billion,
+
+00:00:50.563 --> 00:00:53.192
+and trying them all is no longer a method.
+

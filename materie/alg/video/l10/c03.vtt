@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.841
+Take any spanning tree, even a terrible one. This is the heaviest: forty-eight.
+
+00:00:05.841 --> 00:00:10.750
+Add the lightest edge, C F. Between its two ends there was already a road,
+
+00:00:10.750 --> 00:00:15.461
+so exactly one cycle closes. Now remove another edge of the cycle, F G.
+
+00:00:15.461 --> 00:00:18.446
+It is a spanning tree again, and we save ten.
+
+00:00:18.946 --> 00:00:23.715
+If the edge you add is the lightest of all, the swap never makes the weight worse.
+
+00:00:23.715 --> 00:00:28.716
+So there is a minimum spanning tree with that edge inside: taking it is a safe choice.
+
+00:00:29.216 --> 00:00:35.268
+Three more swaps, and we are at the minimum, twenty-five. With coins this swap does not exist:
+
+00:00:35.268 --> 00:00:37.908
+no best way to pay six contains the four.
+
+00:00:39.216 --> 00:00:44.032
+And the edges after the first one? Merge its two ends into a single vertex,
+
+00:00:44.032 --> 00:00:50.261
+as in lesson five. It is the same problem with one vertex less, and the first move is safe again.
+

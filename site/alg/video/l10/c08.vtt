@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.880
+In short. Kruskal is greedy and exact, thanks to a swap. Double tree is at most twice the best
+
+00:00:06.880 --> 00:00:11.890
+tour, because the tree is below it. Christofides goes down to three halves,
+
+00:00:11.890 --> 00:00:13.961
+by pairing only the odd cities.
+
+00:00:15.567 --> 00:00:20.762
+If one thing stays with you from this lesson, let it be this: to be sure you are close to the
+
+00:00:20.762 --> 00:00:24.952
+best, you do not need to know the best. You need something you can compute,
+
+00:00:24.952 --> 00:00:26.517
+and that surely is below it.
+
+00:00:28.100 --> 00:00:33.086
+In lesson eleven the data pass in front of you only once, and there are billions of them.
+
+00:00:33.086 --> 00:00:35.103
+How many different ones did you see?
+

@@ -18,24 +18,24 @@ Now six people. There is a triple, in yellow. You may change the lines as you li
 00:00:31.044 --> 00:00:32.906
 with six, one always remains.
 
-00:00:35.713 --> 00:00:41.295
+00:00:34.513 --> 00:00:40.095
 Why? Take one person, Ada. The others are five, so between the people she knows and the people
 
-00:00:41.295 --> 00:00:44.146
+00:00:40.095 --> 00:00:42.946
 she does not know, one group has at least three.
 
-00:00:44.646 --> 00:00:50.243
+00:00:43.446 --> 00:00:49.043
 Here she does not know four of them: Bo, Cleo, Eva and Fred. If two of the four are strangers
 
-00:00:50.243 --> 00:00:54.817
+00:00:49.043 --> 00:00:53.617
 to each other, like Cleo and Fred, with Ada they form a triple of strangers.
 
-00:00:54.817 --> 00:01:01.016
+00:00:53.617 --> 00:00:59.816
 If instead they all knew each other, they would be a clique. One way or the other, the triple is there.
 
-00:01:01.516 --> 00:01:07.687
+00:01:00.316 --> 00:01:06.487
 It is the first example of Ramsey theory: a graph that is large enough must contain a piece that
 
-00:01:07.687 --> 00:01:10.258
+00:01:06.487 --> 00:01:09.058
 is completely full, or completely empty.
 

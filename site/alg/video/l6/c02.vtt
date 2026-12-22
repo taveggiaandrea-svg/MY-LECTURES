@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.492
+Every rule hides two threats. If Ana is in the kitchen, Dev is forced into the garden.
+
+00:00:06.492 --> 00:00:12.590
+And if Dev is in the kitchen, Ana is forced. Two arrows. Eight rules give sixteen arrows,
+
+00:00:12.590 --> 00:00:15.742
+among twelve boxes: every guest in every room.
+
+00:00:16.242 --> 00:00:22.327
+Suppose that Ana is in the kitchen, and follow the arrows. In yellow, a chain of consequences
+
+00:00:22.327 --> 00:00:28.804
+that ends at Ana in the garden. So the assumption contradicts itself: Ana cannot be in the kitchen.
+
+00:00:29.304 --> 00:00:35.510
+Now add a ninth rule: Ana and Clara are not both in the garden. This time the other assumption
+
+00:00:35.510 --> 00:00:40.593
+fails too. One path goes, the other comes back: neither room is good for Ana,
+
+00:00:40.593 --> 00:00:42.508
+and the dinner is impossible.
+
+00:00:43.008 --> 00:00:48.119
+The converse is true as well: if nobody has the two paths, a solution exists.
+
+00:00:48.119 --> 00:00:54.558
+This method is fast, of the order of n plus m, and it is never wrong. But finding all the vicious
+
+00:00:54.558 --> 00:01:00.399
+circles quickly takes an algorithm worth a lesson of its own. Is there anything simpler?
+

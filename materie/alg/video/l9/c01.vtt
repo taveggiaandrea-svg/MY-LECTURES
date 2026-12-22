@@ -1,0 +1,47 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.422
+One out of four: a discount of twenty-five percent. But the three multiplications that are left
+
+00:00:06.422 --> 00:00:11.509
+are between shorter numbers, and on those we can do the same trick. And then again,
+
+00:00:11.509 --> 00:00:13.102
+down to the single digits.
+
+00:00:13.602 --> 00:00:18.241
+Every small square is a product between digits. In gray the school method,
+
+00:00:18.241 --> 00:00:24.009
+in yellow what is left: at every level a quarter disappears, and then a quarter of the rest.
+
+00:00:24.009 --> 00:00:29.463
+With eight digits, twenty-seven products instead of sixty-four. With sixty-four digits,
+
+00:00:29.463 --> 00:00:33.350
+five point six times fewer. And the ratio never stops growing.
+
+00:00:34.967 --> 00:00:40.736
+This is the algorithm by Karatsuba, from 1960. The extra additions cost little.
+
+00:00:40.736 --> 00:00:46.651
+What counts is how many pieces every split creates: a pieces, each half as large,
+
+00:00:46.651 --> 00:00:52.494
+plus a linear amount of work. The total is n to the power of the logarithm of a.
+
+00:00:52.994 --> 00:00:57.699
+With four pieces we are back at n squared: cutting alone gains nothing.
+
+00:00:57.699 --> 00:01:04.922
+With three, the exponent goes down to one point five eight five. The number of branches decides the exponent.
+
+00:01:05.421 --> 00:01:11.628
+It is not a game. A security key of two thousand and forty-eight bits takes thirty-two registers
+
+00:01:11.628 --> 00:01:16.347
+of the processor: one thousand and twenty-four multiplications at school,
+
+00:01:16.347 --> 00:01:19.128
+two hundred and forty-three with Karatsuba.
+

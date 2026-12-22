@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.733
+It is almost too simple to be right. And the suspicion is healthy, because elsewhere the same
+
+00:00:06.733 --> 00:00:12.339
+move fails. A cashier always gives back the largest coin that fits. With these coins,
+
+00:00:12.339 --> 00:00:17.681
+one, five, ten and twenty-five, the result is always the minimum number of coins.
+
+00:00:18.181 --> 00:00:23.489
+It really happened: from 1875 the United States had a coin of twenty cents.
+
+00:00:23.489 --> 00:00:30.283
+Now fifteen amounts out of a hundred are wrong, in red. For forty cents the greedy cashier gives
+
+00:00:30.283 --> 00:00:34.458
+twenty-five, ten and five. Two coins of twenty were enough.
+
+00:00:34.959 --> 00:00:39.761
+The smallest system that fails has coins of one, three and four. To pay six,
+
+00:00:39.761 --> 00:00:44.310
+the greedy cashier takes four, one, one. But three and three are enough.
+
+00:00:45.959 --> 00:00:51.313
+A greedy algorithm is a promise, not a proof. For coins it depends on the coins.
+
+00:00:51.313 --> 00:00:54.258
+For trees, instead, it is always right. Why?
+

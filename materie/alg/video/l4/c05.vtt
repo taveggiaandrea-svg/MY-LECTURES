@@ -27,21 +27,21 @@ Each bar is the conductance of a cut. We take two vertices, then three,
 00:00:41.933 --> 00:00:44.445
 then four, and we go on until the end.
 
-00:00:47.240 --> 00:00:52.019
+00:00:46.040 --> 00:00:50.819
 The lowest bar is the fifth. Two edges cut, against a volume of eighteen:
 
-00:00:52.019 --> 00:00:56.143
+00:00:50.819 --> 00:00:54.943
 one over nine. And it is exactly the cut you would make by eye.
 
-00:00:56.643 --> 00:01:02.602
+00:00:55.443 --> 00:01:01.402
 The two dashed blue lines are a guarantee. The conductance of the network always lies between them.
 
-00:01:04.200 --> 00:01:10.002
+00:01:03.000 --> 00:01:08.802
 It is Cheeger’s inequality: half of lambda two on one side, the square root of twice lambda two
 
-00:01:10.002 --> 00:01:15.864
+00:01:08.802 --> 00:01:14.664
 on the other. And the group found by the algorithm has conductance at most twice the square root
 
-00:01:15.864 --> 00:01:21.971
+00:01:14.664 --> 00:01:20.771
 of the best one. Maybe it is not the perfect cut, but if the network has a weak point, it finds one.
 

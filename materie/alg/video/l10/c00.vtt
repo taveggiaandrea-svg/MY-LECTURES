@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.647
+Lesson ten. Does always taking the best piece work?
+
+00:00:07.100 --> 00:00:12.803
+Today we try the simplest strategy there is: at every step take what looks best right now,
+
+00:00:12.803 --> 00:00:18.632
+and never go back. It is called greedy. First problem: eleven cities to connect with cables.
+
+00:00:18.632 --> 00:00:24.081
+Every cable costs its length, and you can go from one city to another in several hops.
+
+00:00:24.581 --> 00:00:29.584
+Lay the cables one at a time. Cities of the same color are already connected.
+
+00:00:29.584 --> 00:00:35.367
+If a cable closes a cycle, one is too much: remove it, and everything is still connected.
+
+00:00:36.981 --> 00:00:42.012
+So the best network is connected and has no cycles. It is a spanning tree:
+
+00:00:42.012 --> 00:00:47.586
+a tree that touches every vertex. With n vertices it always has n minus one edges.
+
+00:00:47.586 --> 00:00:53.637
+The shortest one is the minimum spanning tree. Here it measures nineteen point three one.
+

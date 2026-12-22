@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.277
+In short. Karatsuba cuts numbers into two halves, and does three pieces instead of four.
+
+00:00:06.277 --> 00:00:10.987
+Strassen cuts matrices into four blocks, and does seven instead of eight.
+
+00:00:10.987 --> 00:00:14.793
+The additions increase, but they do not touch the exponent.
+
+00:00:16.400 --> 00:00:21.546
+If one thing stays with you from this lesson, let it be this: when you split a problem,
+
+00:00:21.546 --> 00:00:26.811
+look at how many pieces come out. Removing one is worth more than any other optimization.
+
+00:00:28.400 --> 00:00:34.474
+In lesson ten we try the simplest strategy of all: do the most obvious thing at every step.
+
+00:00:34.474 --> 00:00:40.414
+Sometimes it is perfect, sometimes it is a disaster. How do you tell the two cases apart?
+

@@ -11,7 +11,7 @@ V.scene(V.pg('a6cena',{id:'dinner',w:760,
   beats:[
     B('In lesson five the algorithm guessed, failed, and started again from zero. This time it does not start again: it takes a wrong solution and adjusts it. But first, let us try by hand.'),
     B('You have six guests for dinner and two rooms, the kitchen and the garden. Everyone is in one of the two. And everyone, being a person, has demands: the rules respected are in green, the broken ones in red.'),
-    B('^Bruno goes to the kitchen, Clara to the garden, Elif to the kitchen, Finn to the garden. Eight rules out of eight.',{run:tocchi(nn([1,2,4,5]),c0,1.15),min:9}),
+    B('^Bruno goes to the kitchen, Clara to the garden, Elif to the kitchen, Finn to the garden. Eight rules out of eight.',{run:tocchi(nn([1,2,4,5]),c0,1.15),min:8.4}),
     B('Only one arrangement works. With six people there are sixty-four combinations, and you find it. With sixty people there are more than a billion billion, and trying them all is no longer a method.')
   ]}));
 
@@ -39,7 +39,7 @@ V.scene(V.pg('a6moneta',{id:'coin',w:780,
   beats:[
     B('The algorithm by Christos Papadimitriou, from nineteen ninety-one, has three lines. Place the guests in any way. As long as there is a broken rule, take one: it names two people, here in yellow. Toss a coin, and move one of the two.'),
     B('Ana and Elif are both in the garden, and they should not be. ^The coin says Ana. That rule is now fine, but Ana was in the right room: the curve below goes down. And the algorithm does not see that curve.',{run:pressC('Move Ana',c0),min:10}),
-    B('It goes on. ^Bruno, ^Clara, ^Ana again, ^Elif, ^and Finn. No broken rule, after six moves.',{run:all(pressC('Move Bruno',c0),pressC('Move Clara',c1),pressC('Move Ana',c2),pressC('Move Elif',V.c(3)),pressC('Move Finn',V.c(4))),min:9}),
+    B('It goes on. ^Bruno, ^Clara, ^Ana again, ^Elif, ^and Finn. No broken rule, after six moves.',{run:all(pressC('Move Bruno',c0),pressC('Move Clara',c1),pressC('Move Ana',c2),pressC('Move Elif',V.c(3)),pressC('Move Finn',V.c(4))),min:7.6}),
     B('And which broken rule should we choose? The first, the last, the one an enemy picks: it does not matter. The guarantee holds anyway.')
   ]}));
 

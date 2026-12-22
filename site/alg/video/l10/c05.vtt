@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.273
+You do not need to know it. You need something that you can compute, and that surely is below.
+
+00:00:06.273 --> 00:00:12.007
+Take the best tour, whatever it is, in green, and cut one edge. What is left touches every city
+
+00:00:12.007 --> 00:00:16.352
+and has no cycles: it is a spanning tree. So it cannot beat the minimum.
+
+00:00:16.852 --> 00:00:21.819
+Cut another edge, even the longest: what is left measures twenty point six six.
+
+00:00:21.819 --> 00:00:25.151
+The minimum spanning tree, in blue, is still shorter.
+
+00:00:26.967 --> 00:00:32.626
+The minimum spanning tree is at most the best tour minus one edge, so it is less than the best
+
+00:00:32.626 --> 00:00:38.828
+tour. We compute it in a moment. Now we only have to turn it into a tour without making it much longer.
+

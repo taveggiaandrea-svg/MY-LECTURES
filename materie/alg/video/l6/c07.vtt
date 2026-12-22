@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.594
+Two ways to the same dinner. The implication graph is fast and always right,
+
+00:00:05.594 --> 00:00:11.771
+but only with two people per rule. The random walk is simpler. It is wrong at most once in two
+
+00:00:11.771 --> 00:00:18.933
+to the r, after r rounds, and it adapts to harder problems. But it never notices that a dinner is impossible.
+
+00:00:20.533 --> 00:00:26.278
+If one thing stays with you from this lesson, let it be this: a random walk with even just a fifty
+
+00:00:26.278 --> 00:00:31.377
+percent chance of going ahead gets to the end, and it takes the square of the distance.
+
+00:00:32.967 --> 00:00:37.815
+So far we have used chance to search. In lesson seven we will use it to check:
+
+00:00:37.815 --> 00:00:42.478
+how do you verify that a huge calculation is right, without doing it again?
+

@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.029
+Lesson eight. Can a determinant find a job for everybody?
+
+00:00:07.100 --> 00:00:12.820
+In lesson seven a random point was enough to tell apart two polynomials of one variable.
+
+00:00:12.820 --> 00:00:18.345
+And if the variables are two, or two hundred? Let us start from a suspicious formula:
+
+00:00:18.345 --> 00:00:22.570
+someone claims that a plus b, cubed, equals a cubed plus b cubed.
+
+00:00:23.070 --> 00:00:28.276
+Every box is a choice of a and b. Here one side gives one, the other seven:
+
+00:00:28.276 --> 00:00:34.106
+the formula is false, and anybody can check it. Here, instead, both sides give zero.
+
+00:00:34.106 --> 00:00:36.397
+Here twenty-seven, on both sides.
+
+00:00:36.897 --> 00:00:42.153
+One disagreement is a proof. Agreement is only a hint: maybe the formula is true,
+
+00:00:42.153 --> 00:00:48.383
+maybe you were unlucky. How many boxes deceive? Let us try them all: nineteen out of forty-nine.
+
+00:00:48.883 --> 00:00:54.368
+That is why the point must be chosen at random. If someone knows in advance where you will look,
+
+00:00:54.368 --> 00:00:57.454
+they can build a false formula that works right there.
+

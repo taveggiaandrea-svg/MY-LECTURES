@@ -26,7 +26,7 @@ V.scene({id:'phi',fig:'formula',w:920,scale:1,opts:{head:'Vertex expansion',size
 V.scene(V.pg('a4quattro',{id:'four',w:860,init:V.LATO,
   beats:[
     B('Four networks with eight vertices. In a path, ^take the first half: four vertices, and a single neighbor outside. The expansion is one quarter. And if the path gets longer it gets worse, because the cut in the middle always costs one vertex.',{run:tocchi(nn([0,1,2,3]),c0,.6),min:9}),
-    B('In a cycle, ^four vertices in a row have two neighbors: one half.',{run:all(pressC('cycle',.1),tocchi(nn([0,1,2,3]),c0,.55)),min:7}),
+    B('In a cycle, ^four vertices in a row have two neighbors: one half.',{run:all(pressC('cycle',.1),tocchi(nn([0,1,2,3]),c0,.55)),min:5.6}),
     B('In a cube, the most isolated group is ^a corner with its three neighbors: three outside for four members, three quarters.',{run:all(pressC('cube',.1),tocchi(nn([0,1,3,4]),c0,.55)),min:8}),
     B('And when everybody is joined to everybody, ^any four vertices see the other four: the expansion is one.',{run:all(pressC('all joined',.1),tocchi(nn([0,1,2,3]),c0,.5)),min:7})
   ]}));
@@ -95,7 +95,7 @@ V.scene({id:'laplacian',fig:'formula',w:920,scale:1,opts:{head:'The normalized L
 V.scene(V.pg('a4fila',{id:'row',w:880,init:V.LATO,
   beats:[
     B('The algorithm is called spectral partitioning. It puts the vertices in a row, following the second eigenvector. Then it tries every cut of the row. With thirteen vertices, the cuts are only twelve; the possible groups would be thousands.'),
-    B('^Each bar is the conductance of a cut. We take two vertices, then three, then four, and we go on until the end.',{run:sldC('taken',2,12,c0,6),min:10}),
+    B('^Each bar is the conductance of a cut. We take two vertices, then three, then four, and we go on until the end.',{run:sldC('taken',2,12,c0,6),min:8.8}),
     B('^The lowest bar is the fifth. Two edges cut, against a volume of eighteen: one over nine. And it is exactly the cut you would make by eye.',{run:sldC('taken',12,5,c0,2),min:8}),
     B('The two dashed blue lines are a guarantee. The conductance of the network always lies between them.',markC(()=>[...svg().querySelectorAll('line')].filter(l=>l.getAttribute('stroke-dasharray')==='5 5'),1.2,{box:true,hold:3}))
   ]}));

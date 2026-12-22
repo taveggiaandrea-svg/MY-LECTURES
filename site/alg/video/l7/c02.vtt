@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.525
+One half is too much, but you already know the cure from lesson five: repeat.
+
+00:00:05.525 --> 00:00:11.026
+With t independent checks, you are fooled with probability at most two to the minus t.
+
+00:00:11.026 --> 00:00:12.945
+Ten checks: one in a thousand.
+
+00:00:13.445 --> 00:00:18.726
+There is a second knob. Instead of zeros and ones, choose each box among N values.
+
+00:00:18.726 --> 00:00:23.556
+With one thousand and twenty-four values, a single check is as good as ten,
+
+00:00:23.556 --> 00:00:29.287
+for the same number of operations as one. Two checks, and you are below one in a million.
+
+00:00:29.788 --> 00:00:35.467
+Look at what we have done. We never compared A with B times C. We compared how they behave on
+
+00:00:35.467 --> 00:00:41.146
+an input chosen at random. Instead of asking “are they equal?”, we ask “do they give the same
+
+00:00:41.146 --> 00:00:42.795
+result at a random point?”.
+

@@ -1,0 +1,47 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.894
+This check is due to Freivalds, and z is chosen at random. The secret is in the brackets:
+
+00:00:06.894 --> 00:00:12.339
+a times z, against B times, C times z. We only multiply a matrix by a column,
+
+00:00:12.339 --> 00:00:15.734
+three times. That is three n squared operations.
+
+00:00:16.234 --> 00:00:21.153
+How often are we fooled? In our example the mistake is in the second column,
+
+00:00:21.153 --> 00:00:25.877
+and it comes out only when the second box of z is one: half of the times.
+
+00:00:25.877 --> 00:00:31.702
+And it is a general rule: a check misses a wrong matrix with probability at most one half.
+
+00:00:33.300 --> 00:00:39.332
+Why at most one half? Call D the difference between A and B C. If the answer is wrong,
+
+00:00:39.332 --> 00:00:45.994
+somewhere D has a number that is not zero, in row i and column j. The two results agree only if
+
+00:00:45.994 --> 00:00:49.501
+D times z is all zero, in particular in its box i.
+
+00:00:50.001 --> 00:00:56.313
+Toss first all the coins except number j: you get some number y. The last coin decides whether
+
+00:00:56.313 --> 00:01:02.021
+to add D i j. The two possible results are different, so at most one of them is zero.
+
+00:01:02.021 --> 00:01:05.916
+The last coin falls on the wrong side at most once in two.
+
+00:01:07.500 --> 00:01:13.521
+Is it worth it? In red the multiplications to redo everything, in green the ones for a check.
+
+00:01:13.521 --> 00:01:16.823
+With sixty rows, the check costs twenty times less.
+
+00:01:17.323 --> 00:01:22.437
+With a thousand rows, more than three hundred times less. The ratio is n over three.
+

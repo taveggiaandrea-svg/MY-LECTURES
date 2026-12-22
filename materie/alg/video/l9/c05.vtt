@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:07.377
+So look only at the diagonal of the cube. Every triangle is counted by each of its three vertices,
+
+00:00:07.377 --> 00:00:13.808
+in both directions: six times. Here the diagonal adds up to twelve, and twelve divided by six
+
+00:00:13.808 --> 00:00:15.329
+is two. Two triangles.
+
+00:00:15.829 --> 00:00:20.700
+Add the edge between one and four. The sum becomes twenty-four: four triangles.
+
+00:00:20.700 --> 00:00:22.242
+We never looked for them.
+
+00:00:23.829 --> 00:00:30.129
+Checking all the triples costs n cubed. This way, two matrix products: about n to the two point
+
+00:00:30.129 --> 00:00:36.695
+three seven. And it also works for larger groups: six people who all know each other are a triangle
+
+00:00:36.695 --> 00:00:39.082
+whose vertices are pairs of friends.
+

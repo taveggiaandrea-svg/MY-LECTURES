@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.140
+Last question: how far apart are all the pairs of vertices? The idea by Seidel,
+
+00:00:06.140 --> 00:00:12.101
+in 1995, is to take two steps at a time. Join the vertices that were at distance two,
+
+00:00:12.101 --> 00:00:17.151
+with the dashed edges: one matrix product. All the distances are halved,
+
+00:00:17.151 --> 00:00:21.499
+rounded up. Repeat, and after a few rounds everybody is close.
+
+00:00:21.999 --> 00:00:27.115
+The hard part is coming back. D prime is the halved distance from vertex one.
+
+00:00:27.115 --> 00:00:32.497
+For vertex four it is one: was the true distance one, or two? The neighbors know.
+
+00:00:32.497 --> 00:00:38.742
+Add up their halved distances: three. The threshold is two, the number of neighbors times one.
+
+00:00:38.742 --> 00:00:41.998
+Three is at least two: even. The distance is two.
+
+00:00:42.498 --> 00:00:48.753
+Vertex five: the halved distance is two, so three or four. The sum of the neighbors is three again,
+
+00:00:48.753 --> 00:00:53.744
+but now the threshold is four. Below the threshold: odd. The distance is three.
+
+00:00:55.333 --> 00:01:01.718
+Why does it work? If the distance is even, one step back is still rounded up to the same number:
+
+00:01:01.718 --> 00:01:07.904
+no neighbor is smaller. If it is odd, nobody is larger, and the neighbor on the shortest path
+
+00:01:07.904 --> 00:01:13.225
+is smaller by one. The sums for all pairs are one more matrix product. In total,
+
+00:01:13.225 --> 00:01:15.087
+n to the omega, times log n.
+

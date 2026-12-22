@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:07.269
+This graph has only seven vertices, and yet one hundred and forty-four different spanning trees.
+
+00:00:07.269 --> 00:00:13.382
+Trying them all is not a method. In 1956 Joseph Kruskal proposes the most obvious thing:
+
+00:00:13.382 --> 00:00:18.245
+sort the edges by weight, and take each one, unless it closes a cycle.
+
+00:00:18.745 --> 00:00:24.657
+The colors tell which pieces are already joined. The first four edges join different colors:
+
+00:00:24.657 --> 00:00:30.248
+take them all. The next two have both ends of the same color: skip. Then take two more.
+
+00:00:33.745 --> 00:00:39.621
+Six edges, seven vertices, weight twenty-five. The other edges are not even looked at.
+
+00:00:39.621 --> 00:00:43.242
+Almost all the cost is in sorting the edges: m log m.
+

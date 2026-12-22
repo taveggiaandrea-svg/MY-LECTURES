@@ -1,0 +1,50 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.132
+Fix a true solution, and count how many guests are already in the right room.
+
+00:00:05.132 --> 00:00:10.370
+If a rule is broken, the two people are placed in a way that the solution does not allow.
+
+00:00:10.370 --> 00:00:16.491
+So at least one of the two is in the wrong room. And the coin picks that one at least half of the times.
+
+00:00:16.991 --> 00:00:22.970
+So the count is a pawn on a row from zero to n. At every move it takes one step to the right or
+
+00:00:22.970 --> 00:00:28.949
+one to the left, and to the right with probability at least one half. How long does such a pawn
+
+00:00:28.949 --> 00:00:30.522
+take to go n steps ahead?
+
+00:00:32.133 --> 00:00:37.601
+Forty walks with a fair coin: one step up or one step down. On average they go nowhere,
+
+00:00:37.601 --> 00:00:43.571
+but they do not stand still either. The yellow curve is the square root of the number of steps:
+
+00:00:43.571 --> 00:00:47.153
+after nine hundred steps, the typical distance is thirty.
+
+00:00:47.653 --> 00:00:53.093
+To go twice as far, sixty, we need four times as many steps: three thousand six hundred.
+
+00:00:55.653 --> 00:00:59.685
+So to travel n steps of road, the pawn needs about n squared moves.
+
+00:01:01.300 --> 00:01:06.992
+We can even compute it. Let h of j be the average number of moves from position j,
+
+00:01:06.992 --> 00:01:13.864
+with a fair coin. We make one move, and then we are at j minus one or at j plus one, half and half.
+
+00:01:14.364 --> 00:01:20.517
+Try n squared minus j squared. The average of the two neighboring squares is j squared plus one,
+
+00:01:20.517 --> 00:01:25.836
+and the one cancels with the move. The worst start is zero, and it costs n squared.
+
+00:01:25.836 --> 00:01:29.425
+If the coin is better than fair, we only finish earlier.
+

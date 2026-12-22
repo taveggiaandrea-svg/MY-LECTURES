@@ -9,7 +9,7 @@ V.section('Introduction');
 V.titleScene(11,'How do you count a trillion things with four slots of memory?','The data pass only once and cannot be saved. And yet you can say how many different ones there were.','Lesson eleven. How do you count a trillion things with four slots of memory?');
 V.scene(V.pg('a11flusso',{id:'stream',w:900,init:V.LATO,
   beats:[
-    B('In lesson ten we accepted an answer that is almost right, to save time. Today we do it to save memory. ^Twenty visitors pass in front of you, one at a time, each with a number. The same one can come back. How many are different?',{run:pressC('Let them pass',c0),min:24}),
+    B('In lesson ten we accepted an answer that is almost right, to save time. Today we do it to save memory. ^Twenty visitors pass in front of you, one at a time, each with a number. The same one can come back. How many are different?',{run:pressC('Let them pass',c0),min:23.1}),
     B('This is a stream: every item is seen once, in order, and then it disappears. How many different addresses contacted this server today? We write that number F zero.'),
     B('Keeping the list of the ones already seen takes almost as much room as the data. Keeping a tick for every possible value, with addresses of sixty-four bits, takes two exabytes: more than two million disks of one terabyte.')
   ]}));
@@ -35,7 +35,7 @@ V.section('When the mean tells you something');
 V.scene(V.pg('a11banda',{id:'band',w:880,init:V.LATO,
   beats:[
     B('You can always compute the mean, but it does not always describe someone. Above, the income of American families. Below, the height of American women. In a band of thirty percent around the mean there are practically all the women, and only a quarter of the families.'),
-    B('^Even with a band of eight percent, there are nine women out of ten, and fewer than one family out of ten.',{run:sldC('band',30,8,c0,3),min:9}),
+    B('^Even with a band of eight percent, there are nine women out of ten, and fewer than one family out of ten.',{run:sldC('band',30,8,c0,3),min:7.5}),
     B('The typical distance from the mean is called standard deviation. A quantity is concentrated if this distance is small compared to the mean. Now we have to measure the tails.')
   ]}));
 
@@ -43,7 +43,7 @@ V.section('Markov: not everybody can be above the mean');
 V.scene(V.pg('a11markov',{id:'markov',w:900,init:V.LATO,
   beats:[
     B('Ten people have one hundred euros in total: ten on average. How many of them can have at least twenty-five? One is already there.'),
-    B('^Two, three, four. ^And a fifth one? There is not enough money: five times twenty-five is more than one hundred. At most four out of ten.',{run:all(tocchi(['p1','p2','p3'],c0,.45),tocchi(['p4'],c1,1)),min:11})
+    B('^Two, three, four. ^And a fifth one? There is not enough money: five times twenty-five is more than one hundred. At most four out of ten.',{run:all(tocchi(['p1','p2','p3'],c0,.45),tocchi(['p4'],c1,1)),min:10})
   ]}));
 V.scene({id:'ineq',fig:'cards',w:920,opts:{cols:2,items:[
     {k:'Markov',h:K(R`\mathbb{P}[\,Z \ge \lam\,] \;\le\; \dfrac{\mathbb{E}[Z]}{\lam}`),d:'only if '+K('Z')+' is never negative',c:C.blue},
@@ -57,7 +57,7 @@ V.section('The casino wins because the player does not stop');
 V.scene(V.pg('a11casino',{id:'casino',w:880,init:V.LATO,
   beats:[
     B('Bet ten dollars on red. You win ten with probability eighteen over thirty-seven, otherwise you lose ten. On average you lose twenty-seven cents every round. After six hundred rounds you are still ahead with probability twenty-four percent: the green part.'),
-    B('And if you go on? ^After fifty thousand rounds, less than one in a billion. The curve closes around the mean, and the mean is a loss.',{run:sldC('rounds',4,10,c0,5),min:11}),
+    B('And if you go on? ^After fifty thousand rounds, less than one in a billion. The curve closes around the mean, and the mean is a loss.',{run:sldC('rounds',4,10,c0,5),min:9.8}),
     B('Below, on a scale where every mark is a hundred times smaller, there is what the inequalities promise. Chebyshev goes down slowly. The third one collapses. It is called the Chernoff bound.')
   ]}));
 V.scene({id:'chernoff',fig:'formula',w:920,scale:1,opts:{head:'Chernoff bound',size:40,
@@ -86,7 +86,7 @@ V.section('Stop earlier, and count who is left');
 V.scene(V.pg('a11livelli',{id:'levels',w:900,init:V.LATO,
   beats:[
     B('The factor sixteen is still there. The trouble is that we read the last level that is not empty, where only one value has survived. Here there are thirty-two values. At level six one is left, times two to the six: the estimate is sixty-four. A single survivor tells almost nothing.'),
-    B('^Stop earlier instead. At level two there are nine survivors: nine times four, thirty-six.',{run:sldC('I stop at level',6,2,c0,3),min:9})
+    B('^Stop earlier instead. At level two there are nine survivors: nine times four, thirty-six.',{run:sldC('I stop at level',6,2,c0,3),min:7.5})
   ]}));
 V.scene(V.pg('a11magazzino',{id:'store',w:900,init:V.LATO,
   beats:[

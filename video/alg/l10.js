@@ -12,7 +12,7 @@ V.titleScene(10,'Does always taking the best piece work?','Connect eleven cities
 V.scene(V.pg('a10citta',{id:'cities',w:900,init:V.LATO,
   beats:[
     B('Today we try the simplest strategy there is: at every step take what looks best right now, and never go back. It is called greedy. First problem: eleven cities to connect with cables. Every cable costs its length, and you can go from one city to another in several hops.'),
-    B('^Lay the cables one at a time. Cities of the same color are already connected. ^If a cable closes a cycle, one is too much: ^remove it, and everything is still connected.',{run:all(tocchi(['n8','n10','n6','n8','n4','n6','n4','n2','n2','n1','n1','n0','n4','n3','n3','n5','n5','n7','n7','n9'],c0,.28),tocchi(['n3','n2'],c1,.5),tocchi(['n3','n2'],c2,.5)),min:17}),
+    B('^Lay the cables one at a time. Cities of the same color are already connected. ^If a cable closes a cycle, one is too much: ^remove it, and everything is still connected.',{run:all(tocchi(['n8','n10','n6','n8','n4','n6','n4','n2','n2','n1','n1','n0','n4','n3','n3','n5','n5','n7','n7','n9'],c0,.28),tocchi(['n3','n2'],c1,.5),tocchi(['n3','n2'],c2,.5)),min:12.4}),
     B('So the best network is connected and has no cycles. It is a spanning tree: a tree that touches every vertex. With n vertices it always has n minus one edges. The shortest one is the minimum spanning tree. Here it measures nineteen point three one.')
   ]}));
 
@@ -73,7 +73,7 @@ V.section('Twice the tree, then the shortcuts');
 V.scene(V.pg('a10cammino',{id:'double',w:900,init:V.LATO,
   beats:[
     B('Double every edge of the tree. Now all the degrees are even, and in lesson two we saw that then there is a tour that uses every edge exactly once. It is like walking all around the tree, and it measures twice the tree.'),
-    B('^In orange the walk. When the next city was already visited, we skip it, and we go straight to the first new one: the shortcuts, in pink. At the end the walk is thirty-eight point six two, and the tour thirty-two point nine six.',{run:scorri(0,20,c0,12),min:16}),
+    B('^In orange the walk. When the next city was already visited, we skip it, and we go straight to the first new one: the shortcuts, in pink. At the end the walk is thirty-eight point six two, and the tour thirty-two point nine six.',{run:scorri(0,20,c0,12),min:15.5}),
     B('^Skipping never makes the road longer, because going straight is never longer than passing through somewhere else. It is the triangle inequality. Our tour is one point three six times the best one.',{run:passo(21,c0),min:10})
   ]}));
 V.scene({id:'two',fig:'formula',w:920,scale:1,opts:{head:'Double tree',size:50,

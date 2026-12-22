@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.566
+In short. With two teams, a variable for each edge, and nothing cancels.
+
+00:00:05.566 --> 00:00:12.049
+In any graph, a minus below the diagonal, and odd cycles cancel. In both cases the error is at
+
+00:00:12.049 --> 00:00:15.222
+most n over p, and only when the answer is no.
+
+00:00:15.722 --> 00:00:21.302
+Can we do without coins? For matchings yes, with a longer algorithm by Jack Edmonds.
+
+00:00:21.302 --> 00:00:26.152
+For checking formulas nobody knows: it is one of the great open problems.
+
+00:00:27.767 --> 00:00:33.807
+If one thing stays with you from this lesson, let it be this: a question about a graph can become
+
+00:00:33.807 --> 00:00:39.163
+“is this polynomial always zero?”. And a point chosen at random answers that question.
+
+00:00:40.767 --> 00:00:45.914
+We have used products and determinants as if they cost n cubed by a law of nature.
+
+00:00:45.914 --> 00:00:53.259
+In lesson nine we discover that it is not true: not even the multiplication you learned at school is the fastest one.
+

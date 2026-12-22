@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.409
+Now remove the difference between people and jobs: any graph, to be divided into pairs.
+
+00:00:06.409 --> 00:00:12.619
+Rows and columns of the table are the same vertices. The obvious thing is to put the variable
+
+00:00:12.619 --> 00:00:17.093
+of an edge in both of its boxes. On this prism the answer is right.
+
+00:00:17.593 --> 00:00:22.784
+But on two separate triangles it is wrong. Three is odd, so no matching exists,
+
+00:00:22.784 --> 00:00:25.150
+and yet the determinant is not zero.
+
+00:00:25.650 --> 00:00:30.702
+William Tutte puts a minus below the diagonal, in pink. And the lie disappears:
+
+00:00:30.702 --> 00:00:34.475
+three determinants, all zero. How can a sign know all this?
+

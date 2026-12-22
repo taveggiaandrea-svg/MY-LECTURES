@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.481
+Same cities, another question: the shortest closed tour that visits each one exactly once.
+
+00:00:06.481 --> 00:00:12.231
+It is the travelling salesman problem. This is the best tour: twenty-four point two two.
+
+00:00:12.731 --> 00:00:17.967
+With eleven cities there are more than one point eight million possible tours.
+
+00:00:17.967 --> 00:00:23.807
+With sixty, about as many as the atoms in the universe. And nobody knows a fast method:
+
+00:00:23.807 --> 00:00:28.707
+the problem is NP-hard, at least as difficult as the 3-SAT of lesson six.
+
+00:00:30.300 --> 00:00:36.007
+So let us change the request. Not the best tour, but one that surely is not much worse.
+
+00:00:36.007 --> 00:00:43.748
+An algorithm is an alpha approximation if it is fast, and on every input its tour is at most alpha times the best one.
+
+00:00:44.248 --> 00:00:48.254
+There is a problem: we do not know the best one. How can we compare with it?
+

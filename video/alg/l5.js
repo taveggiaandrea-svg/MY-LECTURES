@@ -23,7 +23,7 @@ V.section('How it was done before: water in the pipes');
 V.scene(V.pg('a5acqua',{id:'water',w:860,init:V.LATO,
   beats:[
     B('The classical way, from the fifties, changes the question. Fix two vertices, s and t, and let water flow from one to the other. Each edge is a pipe that carries at most one unit. How much water gets through?'),
-    B('^One route, one unit. ^A second route, two units. ^A third free route does not exist.',{run:all(pressC('Open',c0),pressC('Open',c1),pressC('Open',c2)),min:8}),
+    B('^One route, one unit. ^A second route, two units. ^A third free route does not exist.',{run:all(pressC('Open',c0),pressC('Open',c1),pressC('Open',c2)),min:7}),
     B('Now draw a border around s, in green. Every drop has to cross it, so the water can never be more than the pipes that the border crosses. ^We move the border, until it crosses only two pipes. Two units of water, two pipes: neither can be improved.',{run:tocchi(nn([1,2,3,4,5]),c0,.8),min:13})
   ]}));
 V.scene({id:'maxflow',fig:'formula',w:920,scale:1,opts:{head:'Ford and Fulkerson, 1956',size:46,
@@ -38,7 +38,7 @@ V.section('Pinching an edge');
 V.scene(V.pg('a5pizzica',{id:'pinch',w:860,init:V.LATO,
   beats:[
     B('The only move is the contraction. Take an edge, ^and merge its two ends into a single vertex. The parallel edges that appear are all kept, because we are counting edges. The ones that end up inside the merged vertex are thrown away: they no longer separate anything.',{run:pizzica([['1','2']],c0,1),min:12}),
-    B('^We go on until only two vertices are left. ^The edges between them are a cut of the original network, and here it is the minimum one.',{run:pizzica([['3','4'],['5','6'],['7','8'],['1','3'],['5','7']],c0,1),min:11}),
+    B('^We go on until only two vertices are left. ^The edges between them are a cut of the original network, and here it is the minimum one.',{run:pizzica([['3','4'],['5','6'],['7','8'],['1','3'],['5','7']],c0,1),min:10.1}),
     B('Karger’s algorithm is all here, with a coin in place of your finger: as long as there are more than two vertices, choose an edge at random and contract it.'),
     B('Contracting never invents a new cut. So the answer can be too large, never too small. And there is only one way to go wrong: ^pinching an edge that the minimum cut had to sever. From there you cannot come back, and the algorithm does not even notice.',{run:all(pressC('Start again',.3),pizzica([['3','5']],c0,1)),min:14})
   ]}));

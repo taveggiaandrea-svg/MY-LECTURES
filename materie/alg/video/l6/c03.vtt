@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.901
+The algorithm by Christos Papadimitriou, from nineteen ninety-one, has three lines.
+
+00:00:05.901 --> 00:00:10.564
+Place the guests in any way. As long as there is a broken rule, take one:
+
+00:00:10.564 --> 00:00:15.290
+it names two people, here in yellow. Toss a coin, and move one of the two.
+
+00:00:15.790 --> 00:00:20.883
+Ana and Elif are both in the garden, and they should not be. The coin says Ana.
+
+00:00:20.883 --> 00:00:26.040
+That rule is now fine, but Ana was in the right room: the curve below goes down.
+
+00:00:26.040 --> 00:00:28.748
+And the algorithm does not see that curve.
+
+00:00:29.248 --> 00:00:35.242
+It goes on. Bruno, Clara, Ana again, Elif, and Finn. No broken rule, after six moves.
+
+00:00:36.848 --> 00:00:41.823
+And which broken rule should we choose? The first, the last, the one an enemy picks:
+
+00:00:41.823 --> 00:00:44.607
+it does not matter. The guarantee holds anyway.
+

@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.644
+Doubling everything was a waste. It was only needed to make the degrees even,
+
+00:00:05.644 --> 00:00:10.294
+and almost all of them already were. The odd ones, in orange, are four:
+
+00:00:10.294 --> 00:00:14.093
+always an even number. So let us fix only those, in pairs.
+
+00:00:14.593 --> 00:00:19.913
+One pairing. All the degrees are even, but we can spend less. This is the shortest:
+
+00:00:19.913 --> 00:00:21.323
+seven point two seven.
+
+00:00:23.593 --> 00:00:29.411
+Then the same shortcuts as before, and here is the tour. In this case, by luck,
+
+00:00:29.411 --> 00:00:35.082
+it is exactly the best one. This is the algorithm by Christofides, from 1976.
+
+00:00:36.667 --> 00:00:42.539
+Why three halves? The tree costs at most the best tour. For the pairs, take the best tour and
+
+00:00:42.539 --> 00:00:47.654
+skip the even cities: a cycle on the odd ones, not longer than before. Its edges,
+
+00:00:47.654 --> 00:00:52.138
+one yes and one no, form two pairings, and the shorter is at most half.
+
+00:00:52.638 --> 00:00:59.079
+For forty-four years nobody did better. In 2020 three researchers went below three halves.
+
+00:00:59.079 --> 00:01:01.727
+By about ten to the minus thirty-six.
+

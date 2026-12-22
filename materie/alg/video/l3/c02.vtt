@@ -12,21 +12,21 @@ The one with the white border knows the news.
 00:00:14.315 --> 00:00:19.882
 After one round, seven people know it. After two, twenty-one. After three, thirty-five.
 
-00:00:22.315 --> 00:00:26.406
+00:00:21.515 --> 00:00:25.606
 After four, only one is missing. After five, everybody knows.
 
-00:00:28.315 --> 00:00:34.398
+00:00:27.515 --> 00:00:33.598
 The largest number of steps needed to go from one vertex to another, always by the shortest way,
 
-00:00:34.398 --> 00:00:38.896
+00:00:33.598 --> 00:00:38.096
 is called the diameter. Here it is five. If the graph is not connected,
 
-00:00:38.896 --> 00:00:40.290
+00:00:38.096 --> 00:00:39.490
 we say it is infinite.
 
-00:00:40.790 --> 00:00:46.745
+00:00:39.990 --> 00:00:45.945
 With so few friends each, a few steps are enough, because at every round the number of informed
 
-00:00:46.745 --> 00:00:50.757
+00:00:45.945 --> 00:00:49.957
 people multiplies. In lesson four this remark becomes a theorem.
 

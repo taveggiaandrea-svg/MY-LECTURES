@@ -1,0 +1,68 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.355
+Why not expand everything, and compare term by term? Look at this identity.
+
+00:00:05.355 --> 00:00:09.919
+On the left, n squares. On the right, n brackets with three pieces each.
+
+00:00:09.919 --> 00:00:15.371
+A few symbols. But if you expand, at every bracket you choose one of the three pieces:
+
+00:00:15.371 --> 00:00:17.400
+the terms become three to the n.
+
+00:00:19.000 --> 00:00:23.473
+In green the symbols of the formula, in red the terms of the expansion.
+
+00:00:23.473 --> 00:00:27.820
+With twelve variables: forty-eight symbols, and half a million terms.
+
+00:00:28.320 --> 00:00:33.276
+With thirty-seven variables, the terms are more than the seconds since the Big Bang.
+
+00:00:33.276 --> 00:00:39.884
+The formula has one hundred and forty-eight symbols, and computing it at a point takes a few hundred operations.
+
+00:00:41.500 --> 00:00:47.684
+So the only question is how much we risk. The total degree is the largest sum of exponents in
+
+00:00:47.684 --> 00:00:51.076
+a term: for x one squared times x two, it is three.
+
+00:00:51.576 --> 00:00:56.894
+The lemma of Schwartz and Zippel says: take a polynomial that is not always zero,
+
+00:00:56.894 --> 00:01:03.328
+and compute it at a point with random coordinates, taken from a set S. It is zero with probability
+
+00:01:03.328 --> 00:01:06.282
+at most the degree, divided by the size of S.
+
+00:01:06.782 --> 00:01:12.566
+In our grid the degree is three and the possible values are seven: at most forty-three percent.
+
+00:01:12.566 --> 00:01:17.680
+We had counted nineteen out of forty-nine, thirty-nine percent. The number of terms,
+
+00:01:17.680 --> 00:01:21.516
+even when it is astronomical, does not appear in the guarantee.
+
+00:01:23.100 --> 00:01:28.869
+Why is it true? One variable at a time. With a single variable it is the rule of the roots.
+
+00:01:28.869 --> 00:01:33.941
+With more, collect the powers of x one, and look at the highest, x one to the k,
+
+00:01:33.941 --> 00:01:39.711
+multiplied by a polynomial q in the other variables. Either q vanishes at the chosen point,
+
+00:01:39.711 --> 00:01:45.987
+or it does not, and then the point must be one of k roots. Add the two risks: d over the size of S.
+
+00:01:46.487 --> 00:01:51.859
+One warning: if we work with remainders, the divisor must be prime. With twelve,
+
+00:01:51.859 --> 00:01:57.969
+three times four gives zero, and nobody is zero. That is why we always work modulo a prime.
+

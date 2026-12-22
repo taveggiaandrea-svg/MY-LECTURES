@@ -24,12 +24,12 @@ worse, because the cut in the middle always costs one vertex.
 00:00:43.831 --> 00:00:47.860
 In a cycle, four vertices in a row have two neighbors: one half.
 
-00:00:50.831 --> 00:00:55.130
+00:00:49.431 --> 00:00:53.730
 In a cube, the most isolated group is a corner with its three neighbors:
 
-00:00:55.130 --> 00:00:57.935
+00:00:53.730 --> 00:00:56.535
 three outside for four members, three quarters.
 
-00:00:58.831 --> 00:01:05.072
+00:00:57.431 --> 00:01:03.672
 And when everybody is joined to everybody, any four vertices see the other four: the expansion is one.
 

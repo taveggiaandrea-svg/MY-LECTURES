@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.219
+Two long rows of numbers go by. Do they contain the same elements, the same number of times,
+
+00:00:06.219 --> 00:00:12.022
+perhaps in a different order? You cannot store them. You can keep a single number for each row.
+
+00:00:12.022 --> 00:00:15.564
+Here the two piles are the same, and both registers match.
+
+00:00:16.064 --> 00:00:21.928
+The first idea is the sum. But if one number goes up by one, and another goes down by one,
+
+00:00:21.928 --> 00:00:23.492
+the sum does not notice.
+
+00:00:24.064 --> 00:00:28.757
+The second register does. The trick is to turn every number into a root:
+
+00:00:28.757 --> 00:00:33.775
+we multiply r minus y, for all the numbers y of the row, at a random point r.
+
+00:00:33.775 --> 00:00:38.598
+Same pile, same polynomial, because in a product the order does not count.
+
+00:00:38.598 --> 00:00:44.203
+Different piles, different polynomials, and at a random point they almost never agree.
+

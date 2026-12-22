@@ -86,7 +86,7 @@ V.scene(V.pg('a8cicli',{id:'cycles',w:860,init:V.LATO,
   beats:[
     B('A piece of the determinant sends every vertex to another one, and every vertex is reached once. Follow the arrows: sooner or later you are back where you started. So every piece is a way to cover the graph with cycles. A cycle of two is one edge, back and forth.'),
     B('Every arrow from a larger number to a smaller one carries a minus. ^Take a cover made of two triangles, ^and reverse one. The edges are the same, but three arrows change sign: the piece becomes the opposite of what it was, and the two cancel out.',{run:all(pr('3 + 3',c0),tocchi(['n0'],c1,1)),min:14}),
-    B('^With a cycle of four, ^the arrows that change sign are four: the sign stays the same, and nothing cancels.',{run:all(pr('2 + 4',c0),tocchi(['n0'],c1,1)),min:9})
+    B('^With a cycle of four, ^the arrows that change sign are four: the sign stays the same, and nothing cancels.',{run:all(pr('2 + 4',c0),tocchi(['n0'],c1,1)),min:8.2})
   ]}));
 V.scene({id:'tutte',fig:'cards',w:920,opts:{cols:2,head:'Theorem (Tutte, 1947): with the signs, for any graph',headOn:true,items:[
     {k:'No matching',h:'The determinant is zero',d:'every cover has an odd cycle, and each piece has a twin that cancels it',c:C.red},

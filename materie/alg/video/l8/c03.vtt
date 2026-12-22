@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.524
+Writing that polynomial is impossible: with n people it can have n factorial pieces.
+
+00:00:06.524 --> 00:00:13.224
+But computing it at one point is easy: the determinant of a table of numbers costs of the order
+
+00:00:13.224 --> 00:00:20.136
+of n cubed. This is the algorithm by László Lovász: a random value for every edge, modulo a prime.
+
+00:00:20.636 --> 00:00:26.322
+If the result is not zero, the matching surely exists. If it is zero, probably not:
+
+00:00:26.322 --> 00:00:29.748
+the degree is n, so the error is at most n over p.
+
+00:00:31.333 --> 00:00:35.979
+The test says yes or no. But we want to know who does what. So we insist.
+
+00:00:35.979 --> 00:00:41.324
+Here are five people and five jobs, and the determinant says that a matching exists.
+
+00:00:41.824 --> 00:00:47.721
+Remove an edge, and compute the determinant again. It is not zero: that edge was not needed,
+
+00:00:47.721 --> 00:00:53.490
+away. Remove the next one: now it is zero. So this edge is needed, and it stays, in green.
+
+00:00:53.990 --> 00:01:00.609
+We go on, one edge after the other. After fourteen determinants, five edges are left: here is the matching.
+
+00:01:05.990 --> 00:01:11.535
+A yes or no question, repeated while removing one piece at a time, builds the solution.
+
+00:01:11.535 --> 00:01:16.315
+The trick is called self-reducibility, and it works for very many problems.
+

@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.647
+A piece of the determinant sends every vertex to another one, and every vertex is reached once.
+
+00:00:06.647 --> 00:00:12.567
+Follow the arrows: sooner or later you are back where you started. So every piece is a way to
+
+00:00:12.567 --> 00:00:17.150
+cover the graph with cycles. A cycle of two is one edge, back and forth.
+
+00:00:17.650 --> 00:00:24.086
+Every arrow from a larger number to a smaller one carries a minus. Take a cover made of two triangles,
+
+00:00:24.086 --> 00:00:30.459
+and reverse one. The edges are the same, but three arrows change sign: the piece becomes the opposite
+
+00:00:30.459 --> 00:00:32.920
+of what it was, and the two cancel out.
+
+00:00:33.420 --> 00:00:40.009
+With a cycle of four, the arrows that change sign are four: the sign stays the same, and nothing cancels.
+
+00:00:42.733 --> 00:00:48.701
+The pieces that survive have only even cycles. And from an even cycle you get a matching:
+
+00:00:48.701 --> 00:00:54.534
+take one edge yes and one no. So if there is no matching, every cover has an odd cycle,
+
+00:00:54.534 --> 00:00:58.356
+everything cancels in pairs, and the determinant is zero.
+
+00:00:58.856 --> 00:01:03.676
+And if a matching exists, can it cancel too? No. Its edges, back and forth,
+
+00:01:03.676 --> 00:01:08.946
+give a product where every variable is squared, and no other cover can produce it.
+
+00:01:08.946 --> 00:01:12.738
+So with the signs the determinant never lies, on any graph.
+

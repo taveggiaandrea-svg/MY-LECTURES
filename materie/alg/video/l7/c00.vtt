@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.263
+Lesson seven. How do you check a calculation without redoing it?
+
+00:00:07.100 --> 00:00:12.991
+In lessons five and six chance was used to look for an answer. Today you already have the answer:
+
+00:00:12.991 --> 00:00:18.761
+someone else gave it to you, and you do not know whether to trust it. You asked for the product
+
+00:00:18.761 --> 00:00:23.194
+of two matrices, B and C. They hand you A, and swear that A is B times C.
+
+00:00:23.694 --> 00:00:29.454
+To check, you could do the multiplication again, but it is about n cubed operations:
+
+00:00:29.454 --> 00:00:35.489
+all the work from scratch. Try this instead. Choose a small column z, of zeros and ones.
+
+00:00:35.489 --> 00:00:40.701
+Multiply it by A. Then multiply it by C, and the result by B. If A is right,
+
+00:00:40.701 --> 00:00:42.964
+the two results must be the same.
+
+00:00:43.464 --> 00:00:48.043
+Here one number in A is wrong, the eight in the middle. With this column,
+
+00:00:48.043 --> 00:00:53.123
+one, zero, one, the two results are equal. Everything looks right, but it is not.
+
+00:00:53.123 --> 00:00:57.263
+Now put a one in the second box. Fourteen against fifteen: caught.
+
+00:00:57.763 --> 00:01:03.566
+If the two results are different, the matrix is surely wrong. If they are equal, maybe it is right.
+

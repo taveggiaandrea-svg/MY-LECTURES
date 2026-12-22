@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.052
+If each rule names three people, the problem is called 3-SAT, and its nature changes.
+
+00:00:06.052 --> 00:00:12.466
+Now only one in three is surely out of place: in the worst case the pawn goes ahead with probability
+
+00:00:12.466 --> 00:00:16.186
+one third, and back with two thirds. Left alone, it sinks.
+
+00:00:16.686 --> 00:00:22.373
+In nineteen ninety-nine Uwe Schöning saved it with one line: walk for only three n moves,
+
+00:00:22.373 --> 00:00:28.443
+then start again from a new arrangement. Almost all attempts sink, but some start close enough.
+
+00:00:28.443 --> 00:00:31.191
+It takes about four thirds, to the power n.
+
+00:00:32.800 --> 00:00:38.478
+In red, trying everything. In green, Schöning. The vertical scale goes in powers of ten.
+
+00:00:38.478 --> 00:00:44.994
+At a million attempts per second, with thirty variables: eighteen minutes against less than a second.
+
+00:00:45.494 --> 00:00:50.038
+With sixty, thirty-six thousand years against half a minute. With eighty-seven,
+
+00:00:50.038 --> 00:00:51.648
+it is still less than a day.
+
+00:00:54.494 --> 00:01:00.890
+It is still exponential, and nobody expects much better: for 3-SAT no fast algorithm is known,
+
+00:01:00.890 --> 00:01:07.763
+and almost nobody believes that one exists. But the base went down from two to one point three three.
+

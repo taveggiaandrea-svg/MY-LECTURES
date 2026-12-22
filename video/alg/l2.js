@@ -67,7 +67,7 @@ V.scene(V.pg('a2ramsey',{id:'ramsey',w:860,init:V.LATO,
   beats:[
     B('Before going back to the bridges, a surprise. Five people at dinner. A blue line means that two people know each other, a dashed gray line that they do not. We want no triple of people who all know each other, a clique, and no triple of complete strangers, an independent set.'),
     B('Tap a line to change it. ^Three changes, and with five people we succeed.',{run:tocchi(['e2','e8','e3'],c0,1),min:7}),
-    B('Now six people. ^There is a triple, in yellow. ^You may change the lines as you like: with six, one always remains.',{run:all(pressC('six',c0),V.toc(dt('e0'),V.c(1,.8)),V.toc(dt('e7'),V.c(1,2)),V.toc(dt('e12'),V.c(1,3.2))),min:10}),
+    B('Now six people. ^There is a triple, in yellow. ^You may change the lines as you like: with six, one always remains.',{run:all(pressC('six',c0),V.toc(dt('e0'),V.c(1,.8)),V.toc(dt('e7'),V.c(1,2)),V.toc(dt('e12'),V.c(1,3.2))),min:8.8}),
     B('Why? ^Take one person, Ada. The others are five, so between the people she knows and the people she does not know, one group has at least three.',V.markC(()=>[ch(0)],c0,{hold:4,r:30})),
     B('Here she does not know four of them: ^Bo, Cleo, Eva and Fred. If two of the four are strangers to each other, like Cleo and Fred, with Ada they form a triple of strangers. If instead they all knew each other, they would be a clique. One way or the other, the triple is there.',V.markC(()=>[1,2,4,5].map(ch),c0,{hold:4,r:30})),
     B('It is the first example of Ramsey theory: a graph that is large enough must contain a piece that is completely full, or completely empty.')

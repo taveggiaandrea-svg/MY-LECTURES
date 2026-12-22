@@ -15,18 +15,18 @@ We go on until only two vertices are left. The edges between them are a cut of t
 00:00:24.114 --> 00:00:26.132
 and here it is the minimum one.
 
-00:00:28.604 --> 00:00:34.359
+00:00:27.704 --> 00:00:33.459
 Karger’s algorithm is all here, with a coin in place of your finger: as long as there are more
 
-00:00:34.359 --> 00:00:38.033
+00:00:33.459 --> 00:00:37.133
 than two vertices, choose an edge at random and contract it.
 
-00:00:38.533 --> 00:00:43.802
+00:00:37.633 --> 00:00:42.902
 Contracting never invents a new cut. So the answer can be too large, never too small.
 
-00:00:43.802 --> 00:00:49.382
+00:00:42.902 --> 00:00:48.482
 And there is only one way to go wrong: pinching an edge that the minimum cut had to sever.
 
-00:00:49.382 --> 00:00:53.845
+00:00:48.482 --> 00:00:52.945
 From there you cannot come back, and the algorithm does not even notice.
 

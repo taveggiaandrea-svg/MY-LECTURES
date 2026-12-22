@@ -34,7 +34,7 @@ V.section('How fast does news travel?');
 V.scene(V.pg('a3voce',{id:'rumor',w:900,init:()=>{V.LATO();V.seek(0)},
   beats:[
     B('The question “does it reach everybody?” means: is the graph connected? The question “how long does it take?” has a name too. Here are forty students, with about four friends each. The one with the white border knows the news.'),
-    B('^After one round, seven people know it. ^After two, twenty-one. ^After three, thirty-five.',{run:all(passo(1,c0),passo(2,c1),passo(3,c2)),min:8}),
+    B('^After one round, seven people know it. ^After two, twenty-one. ^After three, thirty-five.',{run:all(passo(1,c0),passo(2,c1),passo(3,c2)),min:7.2}),
     B('^After four, only one is missing. ^After five, everybody knows.',{run:all(passo(4,c0),passo(5,c1)),min:6}),
     B('The largest number of steps needed to go from one vertex to another, always by the shortest way, is called the diameter. Here it is five. If the graph is not connected, we say it is infinite.'),
     B('With so few friends each, a few steps are enough, because at every round the number of informed people multiplies. In lesson four this remark becomes a theorem.')

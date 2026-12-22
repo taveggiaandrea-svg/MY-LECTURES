@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:07.559
+Multiplying two matrices with n rows means filling n squared boxes, and every box costs n products:
+
+00:00:07.559 --> 00:00:12.832
+n cubed. Cut them into four blocks: you need eight products between blocks.
+
+00:00:12.832 --> 00:00:16.206
+The logarithm of eight is three. Again, no gain.
+
+00:00:16.706 --> 00:00:25.451
+In 1969 Volker Strassen finds seven products, very strange ones, from which you obtain all four blocks of the result.
+
+00:00:27.067 --> 00:00:31.990
+The grid has the sixteen possible products between a block of A and a block of B.
+
+00:00:31.990 --> 00:00:37.826
+The yellow frames are what we want: the first block of the result. There must be plus one there,
+
+00:00:37.826 --> 00:00:44.330
+and nothing anywhere else. Now only M one is in the sum, and it leaves a lot of things in the wrong places.
+
+00:00:44.830 --> 00:00:50.571
+Add M four. Subtract M five. Add M seven. Everything that was left over cancels,
+
+00:00:50.571 --> 00:00:56.313
+and only the two yellow boxes remain. None of these products looks useful alone.
+
+00:00:56.313 --> 00:00:58.969
+Together they give exactly the block.
+
+00:00:59.468 --> 00:01:03.965
+Seven instead of eight, at every level. With a thousand and twenty-four rows,
+
+00:01:03.965 --> 00:01:08.229
+that is two hundred and eighty-two million products instead of a billion.
+

@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.583
+Lesson nine. Is the multiplication you learned at school the fastest?
+
+00:00:07.100 --> 00:00:13.197
+For four lessons a coin has helped us. Today nothing is random, and no answer is approximate.
+
+00:00:13.197 --> 00:00:16.147
+We count multiplications, and we do one less.
+
+00:00:16.647 --> 00:00:23.038
+Take twelve hundred thirty-four times fifty-six hundred seventy-eight. At school you multiply
+
+00:00:23.038 --> 00:00:28.329
+every digit by every digit: sixteen small products. With n digits, n squared.
+
+00:00:28.329 --> 00:00:29.910
+Is it really necessary?
+
+00:00:30.410 --> 00:00:35.877
+Split every number into two halves. The four boxes are the four products between halves.
+
+00:00:35.877 --> 00:00:41.779
+The result needs three parts: the first box, the last box, and in the middle the sum of the two
+
+00:00:41.779 --> 00:00:45.258
+crossed products. Doing all four gives the right result.
+
+00:00:45.758 --> 00:00:52.024
+But look at the product of the two sums, twelve plus thirty-four, times fifty-six plus seventy-eight.
+
+00:00:52.024 --> 00:00:56.863
+It covers all four boxes at once. So the crossed products can be switched off,
+
+00:00:56.863 --> 00:01:01.578
+both of them: take the big product, subtract the first box and the last one,
+
+00:01:01.578 --> 00:01:05.487
+and the middle is there. Three multiplications instead of four.
+

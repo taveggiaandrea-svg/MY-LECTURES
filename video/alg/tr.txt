@@ -1233,22 +1233,22 @@
 '  (mod '
 
 'esce «'
-'leaves «'
+'leaves “'
 
 '», entra «'
-'», enters «'
+'”, enters “'
 
 'primo blocco: si calcola per intero'
 'first block: computed in full'
 
 'Blocco «'
-'Block «'
+'Block “'
 
 '», impronta '
-'», fingerprint '
+'”, fingerprint '
 
 '; «abra» ha '
-'; «abra» has '
+'; “abra” has '
 
 'Diverse: qui di sicuro non c\'è.'
 'Different: it is surely not here.'
@@ -2743,3 +2743,5 @@
 ' dell\'ottimo, la classifica il '
 ' of the best, the ranking '
 
+'»'
+'”'

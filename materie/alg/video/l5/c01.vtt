@@ -12,24 +12,24 @@ unit. How much water gets through?
 00:00:14.658 --> 00:00:20.036
 One route, one unit. A second route, two units. A third free route does not exist.
 
-00:00:22.658 --> 00:00:28.710
+00:00:21.658 --> 00:00:27.710
 Now draw a border around s, in green. Every drop has to cross it, so the water can never be more
 
-00:00:28.710 --> 00:00:34.509
+00:00:27.710 --> 00:00:33.509
 than the pipes that the border crosses. We move the border, until it crosses only two pipes.
 
-00:00:34.509 --> 00:00:37.976
+00:00:33.509 --> 00:00:36.976
 Two units of water, two pipes: neither can be improved.
 
-00:00:39.567 --> 00:00:46.035
+00:00:38.567 --> 00:00:45.035
 It is not a coincidence. A famous theorem says that the largest amount of water is exactly the
 
-00:00:46.035 --> 00:00:48.031
+00:00:45.035 --> 00:00:47.031
 smallest cut between s and t.
 
-00:00:48.531 --> 00:00:54.463
+00:00:47.531 --> 00:00:53.463
 It always works, but it is expensive: you have to repeat it for n minus one choices of t,
 
-00:00:54.463 --> 00:01:01.795
+00:00:53.463 --> 00:01:00.795
 and finding the maximum flow is itself real work. In nineteen ninety-three David Karger threw everything away.
 

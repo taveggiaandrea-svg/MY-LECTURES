@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.439
+Double every edge of the tree. Now all the degrees are even, and in lesson two we saw that then
+
+00:00:06.439 --> 00:00:11.972
+there is a tour that uses every edge exactly once. It is like walking all around the tree,
+
+00:00:11.972 --> 00:00:13.877
+and it measures twice the tree.
+
+00:00:14.377 --> 00:00:18.763
+In orange the walk. When the next city was already visited, we skip it,
+
+00:00:18.763 --> 00:00:24.941
+and we go straight to the first new one: the shortcuts, in pink. At the end the walk is thirty-eight
+
+00:00:24.941 --> 00:00:28.277
+point six two, and the tour thirty-two point nine six.
+
+00:00:29.877 --> 00:00:35.735
+Skipping never makes the road longer, because going straight is never longer than passing through
+
+00:00:35.735 --> 00:00:41.653
+somewhere else. It is the triangle inequality. Our tour is one point three six times the best one.
+
+00:00:43.267 --> 00:00:48.914
+Put the facts in a row. The tour is at most twice the tree, and the tree is below the best tour.
+
+00:00:48.914 --> 00:00:52.149
+So we are never more than twice the best, on any input.
+
+00:00:52.649 --> 00:00:58.978
+And without the triangle inequality? Then no guarantee is possible: with lengths one and enormous,
+
+00:00:58.978 --> 00:01:05.308
+any guarantee would also tell us if a graph has a cycle through every vertex, and that is NP-hard.
+

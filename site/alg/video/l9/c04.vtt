@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.705
+Write a graph as a table: one where there is an edge, zero where there is not.
+
+00:00:05.705 --> 00:00:10.810
+Then multiply the table by itself. The box in row one and column four adds up,
+
+00:00:10.810 --> 00:00:15.588
+over all vertices k, the ways of going from one to k, and from k to four.
+
+00:00:15.588 --> 00:00:20.038
+There are two of them: through vertex two, and through vertex three.
+
+00:00:20.538 --> 00:00:25.105
+With the cube, the walks have three steps. From three to four there are six.
+
+00:00:25.105 --> 00:00:29.491
+A walk can go back on its steps, so counting walks is not counting paths.
+
+00:00:30.538 --> 00:00:35.344
+There is one case where they coincide: three steps, and you are back at the start.
+
+00:00:35.344 --> 00:00:36.633
+It must be a triangle.
+

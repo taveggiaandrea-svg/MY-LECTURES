@@ -1,0 +1,62 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.029
+Where does a word appear in a text? Comparing letter by letter, at every position,
+
+00:00:06.029 --> 00:00:11.854
+takes n times k comparisons. Instead, turn each block of k letters into a single number:
+
+00:00:11.854 --> 00:00:17.283
+the letters become the coefficients of a polynomial, computed at a random point x.
+
+00:00:17.783 --> 00:00:23.514
+And keep only the remainder of the division by a prime number p, so that the numbers stay small.
+
+00:00:23.514 --> 00:00:27.633
+With the remainders of a prime, the rule about the roots still holds.
+
+00:00:29.233 --> 00:00:34.246
+We look for the word abra. Each stick is the fingerprint of a block of four letters,
+
+00:00:34.246 --> 00:00:38.661
+and the yellow line is the fingerprint of abra. In green the true matches.
+
+00:00:39.161 --> 00:00:45.031
+The window slides, and the next fingerprint comes from the one before: remove the letter that
+
+00:00:45.031 --> 00:00:49.828
+leaves, multiply by x, add the one that enters. Three operations per letter.
+
+00:00:51.161 --> 00:00:55.890
+Here is a false alarm, in red: the fingerprint matches, the letters do not.
+
+00:00:55.890 --> 00:01:01.817
+The prime is thirty-one, small on purpose, so that you can see a few. At another random point,
+
+00:01:01.817 --> 00:01:04.023
+x equal to fifteen, there are none.
+
+00:01:04.523 --> 00:01:11.040
+It is the algorithm of Karp and Rabin. It costs of the order of n plus k, instead of n times k.
+
+00:01:12.633 --> 00:01:18.994
+With a real prime there are almost no false alarms. For a library of a billion letters and a word
+
+00:01:18.994 --> 00:01:24.240
+of a thousand, a prime of forty bits guarantees almost nothing. With sixty bits,
+
+00:01:24.240 --> 00:01:28.895
+the probability of even a single false alarm is below one in a million.
+
+00:01:28.895 --> 00:01:32.698
+And sixty bits still fit in one register of the processor.
+
+00:01:33.198 --> 00:01:38.877
+Doubling the bits doubles the work, but it squares the safety. And looking for a hundred words
+
+00:01:38.877 --> 00:01:44.615
+of the same length costs almost as much as looking for one: their fingerprints go into a table,
+
+00:01:44.615 --> 00:01:46.548
+and the window slides only once.
+

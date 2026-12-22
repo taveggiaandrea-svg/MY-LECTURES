@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.085
+The same move works whenever the things to compare can be turned into polynomials.
+
+00:00:06.085 --> 00:00:12.641
+Here is x to the fifth, minus five x cubed, plus four x. The highest exponent is its degree: five.
+
+00:00:13.141 --> 00:00:19.199
+Below the curve there are twenty-five candidate points. At this one the polynomial is not zero,
+
+00:00:19.199 --> 00:00:26.661
+and you see it. At this one, instead, it is worth zero: from here it looks like nothing at all, and you are deceived.
+
+00:00:27.161 --> 00:00:32.733
+How many points deceive you? One, two, four more. Five in all, and never a sixth:
+
+00:00:32.733 --> 00:00:38.304
+a polynomial of degree d, if it is not always zero, vanishes at d points at most.
+
+00:00:39.900 --> 00:00:45.386
+Now take two different polynomials of degree at most d. Their difference is not zero,
+
+00:00:45.386 --> 00:00:50.614
+so they agree at d points at most. Choose the point at random among N candidates:
+
+00:00:50.614 --> 00:00:55.261
+they look equal, without being equal, with probability at most d over N.
+
+00:00:55.761 --> 00:01:01.299
+This is the principle of the fingerprint. And for a better guarantee you do not need more work:
+
+00:01:01.299 --> 00:01:03.922
+it is enough to choose among more candidates.
+

@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.514
+Read the rules again: they all say the same thing, that two particular positions cannot happen
+
+00:00:06.514 --> 00:00:12.366
+together. Give each guest a switch: a is true if Ana is in the garden, false if she is in the
+
+00:00:12.366 --> 00:00:16.330
+kitchen. At least one of Ana and Dev is in the garden: a, or d.
+
+00:00:16.830 --> 00:00:23.667
+Dev is in the garden only if Elif is there too: not d, or e. Either Dev is not there, or Elif is.
+
+00:00:24.167 --> 00:00:30.488
+Every rule is a clause made of two pieces. Finding values that make all the clauses true at once
+
+00:00:30.488 --> 00:00:36.151
+is the problem called 2-SAT. And the clauses only say “or”: once Ana is in the garden,
+
+00:00:36.151 --> 00:00:40.695
+the first one tells us nothing about Dev. That is why we have to try.
+
