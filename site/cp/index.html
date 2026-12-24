@@ -13,12 +13,14 @@
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('lp')</script>
+<style>:root,.top,.stage{--acc:var(--orange)}</style>
 <script>try{if(localStorage.getItem('tema')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 </head>
 <body>
 <header class="top">
   <a class="name" href="../" title="All subjects"><span class="home">Le mie lezioni</span><span class="rest"> · CP</span></a>
   <div class="right">
+  <button class="idxb" id="idxb" type="button" aria-label="Course index"><span class="idxi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></span><span class="idxt"></span></button>
   <nav aria-label="Lessons">
     <a href="#lezione-1" data-go="1">1 · Numpy</a>
     <a href="#lezione-2" data-go="2">2 · Memory</a>
@@ -45,6 +47,7 @@
     <a href="#lezione-23" data-go="23">23 · Delete a node</a>
     <a href="#lezione-24" data-go="24">24 · Exam</a>
   </nav>
+  <button class="tog" id="cercab" type="button" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.2 4.2"/></svg></button>
   <button class="tog" id="tog" type="button"></button>
   </div>
 </header>

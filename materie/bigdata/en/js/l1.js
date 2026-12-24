@@ -41,7 +41,7 @@ INIT[1]=function(){
     [['No reports',0.3],['8 reports on the same server',0.82],['8 reports on a copy',0.3]].forEach(([title,u])=>{
       const mean=4/(1-u),W=230,H=180,L=34,B=150,T=12,Y=v=>B-v/40*(B-T);let s='';
       [0,10,20,30,40].forEach(v=>{s+=line(L,Y(v),W-6,Y(v),'#222',1)+tx(L-6,Y(v)+4,v,{s:13,f:GRAY,a:'end'})});
-      const avg=jit.reduce((a,j)=>a+Math.min(39.5,mean*j),0)/jit.length;s+=tx(12,(T+B)/2,'ms',{s:13,f:GRAY,x:' transform="rotate(-90 12 '+(T+B)/2+')"'});
+      const avg=jit.reduce((a,j)=>a+Math.min(39.5,mean*j),0)/jit.length;s+=tx(9,(T+B)/2,'ms',{s:13,f:GRAY,x:' transform="rotate(-90 9 '+(T+B)/2+')"'});
       jit.forEach((j,i)=>{const v=Math.min(39.5,mean*j),bw=(W-6-L)/12;s+=rect(L+i*bw+2,Y(v),bw-4,B-Y(v),v>15?RED:BLUE)});
       s+=line(L,B,W-6,B,'#777',1.5)+tx((L+W)/2,B+20,'incoming orders',{s:13,f:GRAY});
       cell(trio,title,s,W,H,title,'Average <b>'+fe(avg,1)+' ms</b> per order.')});

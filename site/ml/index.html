@@ -15,12 +15,14 @@
 <script>try{var p=localStorage.getItem('lingua-ml'),m={it:'./',en:'en/'},L={it:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],en:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]},h=location.hash.match(/lezione-(\d+)/);if(!document.prerendering&&p&&p!=='it'&&m[p]&&!(h&&L[p].indexOf(+h[1])<0))location.replace(m[p]+location.hash)}catch(e){}</script>
 <script type="speculationrules">{"prerender":[{"where":{"selector_matches":".lang a:not([aria-current])"},"eagerness":"eager"}]}</script>
 <script>document.documentElement.classList.add('lp')</script>
+<style>:root,.top,.stage{--acc:var(--pink)}</style>
 <script>try{if(localStorage.getItem('tema')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 </head>
 <body>
 <header class="top">
   <a class="name" href="../" title="Tutte le materie"><span class="home">Le mie lezioni</span><span class="rest"> · Machine Learning</span></a>
   <div class="right">
+  <button class="idxb" id="idxb" type="button" aria-label="Indice del corso"><span class="idxi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></span><span class="idxt"></span></button>
   <nav aria-label="Lezioni">
     <a href="#lezione-0" data-go="0">Mappa</a>
     <a href="#lezione-1" data-go="1">1 · Imparare</a>
@@ -43,6 +45,7 @@
     <a href="#lezione-18" data-go="18">18 · RL</a>
   </nav>
   <div class="lang" role="group" aria-label="Lingua / Language"><a href="./" data-lang="it" data-mid="ml" data-nums="0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18" aria-current="true">IT</a><a href="en/" data-lang="en" data-mid="ml" data-nums="0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18">EN</a></div>
+  <button class="tog" id="cercab" type="button" aria-label="Cerca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.2 4.2"/></svg></button>
   <button class="tog" id="tog" type="button"></button>
   </div>
 </header>

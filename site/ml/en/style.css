@@ -114,7 +114,7 @@ sup a{text-decoration:none;font-family:Figtree,sans-serif;font-size:.8em}
 
 /* annullamenti: classi che nel sito hanno un altro significato */
 .stage .ctl{flex-wrap:nowrap;justify-content:normal;flex-direction:column;align-items:center;gap:.5rem}
-.stage .sl{grid-template-columns:minmax(6rem,auto) 1fr 4.6rem;max-width:33rem;gap:.8rem}
+.stage .sl{grid-template-columns:var(--lw,minmax(6rem,auto)) 1fr 4.6rem;max-width:33rem;gap:.8rem}
 .stage svg.plot{position:static;max-width:none;touch-action:auto;cursor:auto}
 .stage .duo{align-items:center}
 .stage :is(.duo,.trio,.quad)>div{max-width:none;justify-self:auto;width:auto}
@@ -142,3 +142,8 @@ sup a{text-decoration:none;font-family:Figtree,sans-serif;font-size:.8em}
 .sortt small{display:block;color:#83C167;font-size:.9rem}
 .stage button.nope{background:rgba(252,98,85,.45);animation:shake .4s}
 .stage .cellb{display:grid;gap:3px;touch-action:manipulation}
+/* etichette degli assi e del disegno (senza un colore proprio): un contorno nero le stacca dalle linee che ci passano sotto */
+.stage svg.plot text:not([fill]):not([style*="fill"]){paint-order:stroke;stroke:#000;stroke-width:3.5px;stroke-linejoin:round}
+/* disegni con una scritta che arriva oltre il bordo: si lascia uscire nel margine del riquadro invece di tagliarla */
+:is([data-fig="plane3d"],[data-fig="logp"],[data-fig="proj1"],[data-fig="ridgefit"],[data-fig="pbound"]) .stage svg.plot{overflow:visible}
+@media (max-width:640px){.stage table{display:block;max-width:100%;overflow-x:auto}}

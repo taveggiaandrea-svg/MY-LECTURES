@@ -13,12 +13,14 @@
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('lp')</script>
+<style>:root,.top,.stage{--acc:var(--green)}</style>
 <script>try{if(localStorage.getItem('tema')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 </head>
 <body>
 <header class="top">
   <a class="name" href="../" title="Tutte le materie"><span class="home">Le mie lezioni</span><span class="rest"> · Algoritmi</span></a>
   <div class="right">
+  <button class="idxb" id="idxb" type="button" aria-label="Indice del corso"><span class="idxi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></span><span class="idxt"></span></button>
   <nav aria-label="Lezioni">
     <a href="#lezione-1" data-go="1">1 · Pensare</a>
     <a href="#lezione-2" data-go="2">2 · Grafi</a>
@@ -35,6 +37,7 @@
     <a href="#lezione-15" data-go="15">15 · Online</a>
     <a href="#lezione-115" data-go="115">Ripasso</a>
   </nav>
+  <button class="tog" id="cercab" type="button" aria-label="Cerca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.2 4.2"/></svg></button>
   <button class="tog" id="tog" type="button"></button>
   </div>
 </header>

@@ -5664,7 +5664,7 @@ function mountFigs(root){root.querySelectorAll('figure[data-fig]').forEach(f=>{
 })}
 const TITLES={};
 document.querySelectorAll('article.lesson').forEach(a=>{const n=+a.dataset.n;TITLES[n]=a.dataset.title;
-  INIT[n]=function(){mountFigs(a);if(n===0)map0()}});
+  INIT[n]=function(art){mountFigs(art||a);if(n===0)map0()}});
 function map0(){
 document.querySelectorAll('[data-cards]').forEach(c=>{c.innerHTML=LESS.filter(L=>L.go&&TITLES[L.go]).map(L=>`<a href="#lezione-${L.go}" data-go="${L.go}">${thumb(L.go)}<small>Lezione ${L.go} · ${L.t}</small><span>${TITLES[L.go]}</span><span class="d">${L.d}</span></a>`).join('')});
 document.querySelectorAll('[data-upcoming]').forEach(t=>{const rest=LESS.filter(L=>!(L.go&&TITLES[L.go])&&L.p);const wrap=t.closest('[data-upwrap]');if(!rest.length){if(wrap)wrap.hidden=true;return}t.innerHTML='<thead><tr><th>Su Blackboard</th><th>Argomento</th><th>Parte del corso</th></tr></thead><tbody>'+

@@ -63,6 +63,13 @@ def senza_vivo(h, n):
         return '' if t != m.group(0) and not re.search(r'<(div|table|svg|p)\b', t.split('<figcaption>')[0]) else t
     return re.sub(r'[ \t]*<figure>.*?</figure>\n', fig, h, flags=re.S)
 
+def senza_comodi(js):
+    """Toglie dalla copia da filmare la griglia animata della barra (con l'orologio virtuale andrebbe in errore) e le comodità di lettura
+    (shared/comodi.js: indici, stelle da fare, figure da ingrandire): nel video non servono e toccherebbero le figure."""
+    for f in ('topgrid.js', 'comodi.js'):
+        js = js.replace(open(REPO + '/shared/' + f, encoding='utf-8').read(), '')
+    return js
+
 def build_micro_video():
     """La pagina di Microeconomia da filmare: le lezioni con il video in lavorazione, figure in inglese, numeri con il punto,
     e gli aiuti che il palco usa (video/micro/expose.js) esposti in window.__ML. Non è pubblicata: sta in video/.work/site/."""
@@ -95,10 +102,9 @@ def build_micro_video():
     for a, b in CORE_EN:  # scritte italiane disegnate da shared/core.js (assi del piano dei panieri)
         if a not in js: raise SystemExit('build_micro_video: non trovo in core.js ' + a)
         js = js.replace(a, b)
-    tg = open(REPO + '/shared/topgrid.js', encoding='utf-8').read()
     vv = REPO + '/materie/micro/js/vivo.js'
     if os.path.exists(vv): js = js.replace(open(vv, encoding='utf-8').read(), '')  # i video usano le figure ferme di lN.js, non quelle interattive che le sostituiscono nella pagina
-    js = js.replace(tg, '')  # la griglia animata della barra non serve, e con l'orologio virtuale andrebbe in errore
+    js = senza_comodi(js)
     k = js.rstrip().rfind('})();')
     js = js[:k] + open(ROOT + '/micro/expose.js', encoding='utf-8').read() + '\n})();\n'
     open(p, 'w', encoding='utf-8').write(js)
@@ -113,7 +119,7 @@ def build_cp_video():
     if not os.path.isdir(SITE + '/assets'): shutil.copytree(REPO + '/site/assets', SITE + '/assets')
     shutil.copyfile(REPO + '/shared/style.css', SITE + '/assets/style.css')
     h = re.sub(r'[ \t]*<div class="lvid"[^\n]*\n', '', open(src + '/index.html', encoding='utf-8').read())
-    js = open(src + '/app.js', encoding='utf-8').read().replace(open(REPO + '/shared/topgrid.js', encoding='utf-8').read(), '')
+    js = senza_comodi(open(src + '/app.js', encoding='utf-8').read())
     k = js.rstrip().rfind('})();'); js = js[:k] + open(ROOT + '/micro/expose.js', encoding='utf-8').read() + '\n})();\n'
     # numeri casuali sempre uguali: la voce può citare quelli che si vedono, e una scena rifilmata è identica
     js = '(()=>{let s=20261222;Math.random=()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296}})();\n' + js
@@ -148,7 +154,7 @@ def build_alg_video():
     for a, b in ALG_JS:
         if a not in js: raise SystemExit('build_alg_video: non trovo ' + a)
         js = js.replace(a, b)
-    js = js.replace(open(REPO + '/shared/topgrid.js', encoding='utf-8').read(), '')
+    js = senza_comodi(js)
     k = js.rstrip().rfind('})();')
     js = js[:k] + open(ROOT + '/micro/expose.js', encoding='utf-8').read() + '\n})();\n'
     open(p, 'w', encoding='utf-8').write(js)

@@ -1,4 +1,4 @@
-/* Big Data: solo la banca di domande della lezione 21 (il resto sta in shared/style.css) */
+/* Big Data: la banca di domande della lezione 21 e poche correzioni (il resto sta in shared/style.css) */
 .banca21 [hidden]{display:none!important}
 .b21head{border:1px solid var(--frame);border-radius:14px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.2rem}
 .b21cnt{display:flex;flex-direction:column;gap:.35rem;font:400 .92rem/1.4 var(--sans);color:var(--gray)}
@@ -25,3 +25,5 @@
 .b21past{color:#FC6255;font-size:.9rem}
 .b21empty{color:var(--dim);font-family:var(--sans)}
 @media (max-width:640px){.b21lab{min-width:100%}}
+/* disegni con una scritta che arriva oltre il bordo: si lascia uscire nel margine del riquadro invece di tagliarla */
+#b7gq svg,#lab13gini svg,#b17odds svg,#b20bow svg{overflow:visible}

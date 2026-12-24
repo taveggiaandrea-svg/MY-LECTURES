@@ -52,7 +52,7 @@ INIT[12]=function(){
     [.7,.8,.9,1].forEach(v=>s+=line(X(v),10,X(v),I.length*40+14,'#1d1d1d',1)+tx(X(v),I.length*40+30,fi(v,1),{s:12,f:GRAY}));
     I.forEach(([n,a,b],i)=>{const y=14+i*40;s+=tx(L-12,y+18,n,{s:13,f:'#ddd',a:'end'})+rect(L,y,X(a)-L,14,DTC)+rect(L,y+16,X(b)-L,14,RFC)+tx(X(a)+6,y+12,fi(a,3),{s:11.5,f:'#ccc',a:'start'})+tx(X(b)+6,y+28,fi(b,3),{s:11.5,f:RFC,a:'start',w:600})});
     s+=rect(L,I.length*40+42,12,12,DTC)+tx(L+18,I.length*40+53,'albero di decisione',{s:12.5,f:'#ddd',a:'start'})+rect(L+180,I.length*40+42,12,12,RFC)+tx(L+198,I.length*40+53,'random forest',{s:12.5,f:'#ddd',a:'start'});
-    s+=tx(R,I.length*40+30,'(l\'asse parte da 0,7)',{s:11.5,f:GRAY,a:'end'});
+    s+=tx(R,I.length*40+53,'(l\'asse parte da 0,7)',{s:11.5,f:GRAY,a:'end'});
     svgBox($('#b12cmp'),660,I.length*40+64,s,'Albero e foresta sugli stessi indici','42rem');
   })();
   /* cut-off */

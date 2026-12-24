@@ -2,6 +2,7 @@
 node_modules/
 __pycache__/
 site/.thumb.js
+site/.chiavi.js
 .dev.vars
 .wrangler/
 

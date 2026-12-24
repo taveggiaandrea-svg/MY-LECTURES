@@ -31,6 +31,8 @@ document.querySelectorAll('.lang a[data-lang]').forEach(a=>a.addEventListener('c
 const lessons=[...document.querySelectorAll('.lesson')],links=[...document.querySelectorAll('.top nav a')];
 /* le lezioni si cercano per numero (data-n), così una materia può cominciare da una lezione 0 */
 const NUMS=lessons.map(l=>+l.dataset.n),byN=n=>lessons[NUMS.indexOf(n)],done={};
+/* PRIMA[n]: la lezione com'era prima di montare le figure (serve a rimetterne una da capo) */
+const PRIMA={},aperta=()=>lessons.find(l=>!l.hidden);
 /* stacco fra docenti: se data-docente cambia fra una lezione e la successiva, etichetta nell'apertura, riquadro di chiusura e segno nel menu */
 const fill=(t,o)=>t.replace(/\{(\w+)\}/g,(_,k)=>String(o[k]).replace(/\. /g,'.\u00a0'));
 (function(){let p=1,from=0;const parts=[];
@@ -57,43 +59,76 @@ lessons.forEach((l,i)=>{
   const nx=lessons[i+1],cross=nx&&l.dataset.parte&&nx.dataset.parte&&nx.dataset.parte!==l.dataset.parte;
   nav.innerHTML=(i>0?card(NUMS[i-1],'prev',UI.prev):'')+(i<NUMS.length-1?card(NUMS[i+1],'next'+(cross?' cross':''),cross?fill(UI.partStart,{d:nx.dataset.docente}):UI.next):'');
 });
+/* la lezione aperta sta al centro del menu */
+const centraVoce=a=>{const m=a.parentNode;m.scrollTo({left:a.offsetLeft-(m.clientWidth-a.offsetWidth)/2,behavior:'instant'})};
 function show(n,scroll){
   lessons.forEach(l=>{l.hidden=+l.dataset.n!==n});
   /* lingua senza questa lezione (per esempio Big Data 10-16 solo in italiano): link spento */
   document.querySelectorAll('.lang a[data-nums]').forEach(a=>{if(a.hasAttribute('aria-current')||!a.dataset.nums)return;const off=!a.dataset.nums.split(',').includes(String(n));
     a.classList.toggle('off',off);if(off){a.title=UI.noLang;a.setAttribute('aria-disabled','true')}else{a.removeAttribute('title');a.removeAttribute('aria-disabled')}});
-  links.forEach(a=>{if(+a.dataset.go===n){a.setAttribute('aria-current','page');try{a.scrollIntoView({block:'nearest',inline:'nearest'})}catch(_){}}else a.removeAttribute('aria-current')});
-  if(!done[n]){done[n]=true;const art=byN(n);
+  links.forEach(a=>{if(+a.dataset.go===n){a.setAttribute('aria-current','page');try{centraVoce(a);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(a.hasAttribute('aria-current'))centraVoce(a)})}catch(_){}}else a.removeAttribute('aria-current')});
+  if(!done[n]){done[n]=true;const art=byN(n);PRIMA[n]=art.cloneNode(true);monta(n,art)}
+  if(scroll)window.scrollTo({top:0,behavior:'instant'});
+  if(typeof paintBar==='function')paintBar();
+  if(typeof paintThumb==='function')paintThumb();
+  if(typeof paintProgress==='function')paintProgress();
+  APRI.forEach(f=>{try{f(n)}catch(e){console.error(e)}});
+}
+/* formule, figure, quiz ed esercizi di una lezione */
+function monta(n,art){
     renderMath(art);
-    try{if(INIT[n])INIT[n]()}catch(e){console.error(e)}
-    try{if(LAB[n])LAB[n]()}catch(e){console.error(e)}
-    try{if(VIVO[n])VIVO[n]()}catch(e){console.error(e)}
+    try{if(INIT[n])INIT[n](art)}catch(e){console.error(e)}
+    try{if(LAB[n])LAB[n](art)}catch(e){console.error(e)}
+    try{if(VIVO[n])VIVO[n](art)}catch(e){console.error(e)}
     art.querySelectorAll('[data-quiz]').forEach(q=>{const f=QZ[q.dataset.quiz];if(f)quiz(q,f())});
     art.querySelectorAll('[data-mappa]').forEach(q=>{const m=MAPPA[q.dataset.mappa];if(m)try{mappa(q,m)}catch(e){console.error(e)}});
     art.querySelectorAll('[data-ex]').forEach(q=>{const f=EX[q.dataset.ex];if(f)try{esercizio(q,f())}catch(e){console.error(e)}});
     art.querySelectorAll('[data-sql]').forEach(q=>{const f=SQLX[q.dataset.sql];if(f)try{sqlbox(q,f())}catch(e){console.error(e)}});
     art.querySelectorAll('.quiz,.exbox').forEach(q=>renderMath(q));
-  }
-  if(scroll)window.scrollTo(0,0);
-  if(typeof paintBar==='function')paintBar();
-  if(typeof paintThumb==='function')paintThumb();
-  if(typeof paintProgress==='function')paintProgress();
 }
+/* titoli delle sezioni di una lezione, nell'ordine dell'indice: la sezione s dell'indirizzo #lezione-N/sK è la K-esima (1, 2, …) */
+const titoli=l=>[...l.querySelectorAll('h2')].filter(h=>!h.closest('.hero'));
+/* l'indirizzo dice la lezione ed eventualmente la sezione (#lezione-4/s3) o «qui», cioè il punto lasciato l'ultima volta (#lezione-4/qui) */
+const leggiHash=()=>{const m=location.hash.match(/lezione-(\d+)(?:\/(?:s(\d+)|(qui)))?/);return m&&NUMS.includes(+m[1])?{n:+m[1],s:+m[2]||0,qui:!!m[3]}:null};
+/* ogni cambio di lezione è una pagina della cronologia: Indietro riporta alla lezione di prima, nello stesso punto (l'altezza sta in history.state) */
+try{history.scrollRestoration='manual'}catch(_){}
+const segnaY=()=>{try{history.replaceState({y:Math.round(window.scrollY)},'')}catch(_){}};
+let yT=0;window.addEventListener('scroll',()=>{clearTimeout(yT);yT=setTimeout(segnaY,350)},{passive:true});
+window.addEventListener('pagehide',segnaY);
+/* porta la pagina in un punto e ce la tiene per poco più di un secondo: mentre finisce di caricarsi il browser può riportarla all'inizio della lezione
+   (l'ancora dell'indirizzo, o una pagina preparata in background che diventa visibile). Al primo gesto del lettore smette. */
+let fermaN=0;
+function fermaA(go){const io=++fermaN;let n=0;const via=()=>{if(fermaN===io)fermaN++};['wheel','touchstart','keydown','pointerdown'].forEach(t=>addEventListener(t,via,{once:true,passive:true}));
+  go();requestAnimationFrame(()=>{if(fermaN===io)go()});(function ancora(){if(fermaN!==io||n++>12)return;go();setTimeout(ancora,100)})()}
+const alTitolo=(n,s,dolce)=>{const h=titoli(byN(n))[s-1];if(!h)return;const go=b=>window.scrollTo({top:Math.max(0,h.getBoundingClientRect().top+window.scrollY-(document.querySelector('.top')||{offsetHeight:0}).offsetHeight-28),behavior:b});
+  if(dolce)go('smooth');else fermaA(()=>go('instant'));
+  h.classList.remove('eccolo');void h.offsetWidth;h.classList.add('eccolo')};
+/* apre la lezione n: o.s = sezione, o.y = altezza della pagina */
+function vai(n,o){o=o||{};const l=aperta();if(!byN(n))return;
+  fermaN++;if(!l||+l.dataset.n!==n){clearTimeout(yT);segnaY();try{history.pushState({y:0},'','#lezione-'+n)}catch(_){}show(n,true)}
+  if(o.s){alTitolo(n,o.s,l&&+l.dataset.n===n&&!quieto());try{history.replaceState(history.state,'','#lezione-'+n+'/s'+o.s)}catch(_){}}
+  else if(o.s===0&&l&&+l.dataset.n===n)window.scrollTo({top:0,behavior:quieto()?'instant':'smooth'})}
+window.addEventListener('popstate',e=>{if(location.hash&&!/lezione-/.test(location.hash))return;document.querySelectorAll('dialog[open]').forEach(d=>d.close());const h=leggiHash()||{n:NUMS[0],s:0},y=e.state&&e.state.y;clearTimeout(yT);fermaN++;
+  if(+aperta().dataset.n!==h.n)show(h.n,false);
+  if(y===undefined||y===null){if(h.s)alTitolo(h.n,h.s);else window.scrollTo({top:0,behavior:'instant'})}
+  else{const go=()=>window.scrollTo({top:y,behavior:'instant'});go();requestAnimationFrame(go)}});
 document.addEventListener('click',e=>{
-  const a=e.target.closest('[data-go]');if(!a)return;
-  e.preventDefault();const n=+a.dataset.go;
-  try{history.replaceState(null,'','#lezione-'+n)}catch(_){}
-  show(n,true);
+  /* note e altri rimandi dentro la pagina (#n3-1): si scorre fino a lì senza cambiare l'indirizzo, che dice la lezione */
+  const r=e.target.closest('a[href^="#"]:not([data-go])'),d=r&&r.getAttribute('href').length>1&&document.getElementById(r.getAttribute('href').slice(1));
+  if(d&&!e.metaKey&&!e.ctrlKey){e.preventDefault();d.scrollIntoView({block:'center',behavior:quieto()?'instant':'smooth'});d.classList.remove('eccolo');void d.offsetWidth;d.classList.add('eccolo');return}
+  const a=e.target.closest('[data-go]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  e.preventDefault();vai(+a.dataset.go,a.dataset.sec?{s:+a.dataset.sec}:{s:0});
 });
 /* ---------- Indice iniziale di ogni lezione: i titoli delle sezioni (h2), cliccabili, sotto il titolo della lezione ---------- */
 lessons.forEach(l=>{
-  const hs=[...l.querySelectorAll('h2')].filter(h=>!h.closest('.hero')),col=l.querySelector('section.hero .col');if(hs.length<2||!col)return;
+  const hs=titoli(l),col=l.querySelector('section.hero .col');if(hs.length<2||!col)return;
   const t=el('nav','toc');t.setAttribute('aria-label',UI.toc);
-  t.innerHTML='<div class="toch">'+UI.toc+'</div><div class="tocl">'+hs.map((h,k)=>'<a href="#" data-sec="'+k+'"><b>'+(k+1)+'</b><span>'+h.innerHTML+'</span></a>').join('')+'</div>';
+  t.innerHTML='<div class="toch">'+UI.toc+'</div><div class="tocl">'+hs.map((h,k)=>'<a href="#lezione-'+l.dataset.n+'/s'+(k+1)+'" data-go="'+l.dataset.n+'" data-sec="'+(k+1)+'"><b>'+(k+1)+'</b><span>'+h.innerHTML+'</span></a>').join('')+'</div>';
   col.append(t);
-  t.addEventListener('click',e=>{const a=e.target.closest('[data-sec]');if(!a)return;e.preventDefault();hs[+a.dataset.sec].scrollIntoView({behavior:'smooth',block:'start'})});
 });
-(function(){const m=location.hash.match(/lezione-(\d+)/);show(m&&NUMS.includes(+m[1])?+m[1]:NUMS[0],false)})();
+(function(){const h=leggiHash(),st=history.state;show(h?h.n:NUMS[0],false);
+  if(st&&st.y!==undefined&&st.y!==null)fermaA(()=>window.scrollTo({top:st.y,behavior:'instant'}));
+  else if(h&&h.s)alTitolo(h.n,h.s)})();
 renderMath(document.querySelector('footer'));
 /* arrivo dal selettore di lingua: stessa lezione, stesso punto (subito, o quando la pagina preparata in background diventa visibile) */
 function applyJump(){let j=null;try{j=JSON.parse(localStorage.getItem('salto-lingua')||'null')}catch(_){}
@@ -104,7 +139,7 @@ function applyJump(){let j=null;try{j=JSON.parse(localStorage.getItem('salto-lin
   const sec=byN(j.n).querySelectorAll(':scope > section')[j.i];if(!sec)return;
   const go=()=>{const hd=(document.querySelector('.top')||{offsetHeight:0}).offsetHeight;
     window.scrollTo({top:Math.max(0,sec.getBoundingClientRect().top+window.scrollY+j.f*sec.offsetHeight-hd),behavior:'instant'})};
-  go();requestAnimationFrame(go);setTimeout(go,120)}
+  fermaA(go)}
 if(document.prerendering)document.addEventListener('prerenderingchange',applyJump,{once:true});else applyJump();
 
 /* blocchi di esercizi di una lezione: i quiz nel testo e la sezione del quiz finale («Mettiti alla prova»), che conta tutta */
@@ -156,11 +191,12 @@ var paintThumb=(function(){
   return go})();
 
 /* ---------- Avanzamento della lezione: percentuale a decine (0%, 10%, … 100%) ----------
-   Su schermi larghi l'etichetta segue il cursore della barra di scorrimento; su telefono sta in basso a sinistra.
+   Su schermi larghi l'etichetta segue il cursore della barra di scorrimento; sugli altri sta in basso a sinistra ed è un pulsante che apre l'elenco delle sezioni (comodi.js).
    La percentuale conta solo il testo da studiare: della lezione aperta si tolgono i quiz, la sezione del quiz finale
    e i riquadri «lezione precedente / successiva», poi si misura quanta parte del resto è passata sopra il bordo inferiore dello schermo. */
+var LETTO=0;
 var paintProgress=(function(){
-  const tag=el('div','prog');tag.setAttribute('aria-hidden','true');document.body.append(tag);
+  const tag=el('button','prog');tag.type='button';tag.tabIndex=-1;tag.setAttribute('aria-hidden','true');document.body.append(tag);
   let raf=0;const root=document.documentElement;
   function paint(){raf=0;
     const art=lessons.find(l=>!l.hidden);if(!art){tag.hidden=true;return}tag.hidden=false;
@@ -171,12 +207,13 @@ var paintProgress=(function(){
     const study=y=>{const Y=Math.min(Math.max(y,top),bot);let v=Y-top;cut.forEach(([a,b])=>{v-=Math.max(0,Math.min(b,Y)-Math.max(a,top))});return v};
     const tot=study(bot),line=sy+vh;
     let p=tot>0?Math.min(1,Math.max(0,study(line)/tot)):0;if(line>=H-2)p=1;
-    tag.textContent=Math.floor(p*10+1e-9)*10+'%';
-    if(window.innerWidth>=900){
+    LETTO=p;tag.textContent=Math.floor(p*10+1e-9)*10+'%';
+    if(window.innerWidth>=1280){
       /* centro del cursore: (scroll + metà schermo) / altezza pagina, riportato all'altezza dello schermo */
       const c=(sy+vh/2)/H*vh,hd=(document.querySelector('.top')||{offsetHeight:0}).offsetHeight;
-      tag.style.top=Math.round(Math.min(vh-72,Math.max(hd+8,c-14)))+'px';tag.classList.remove('low')}
-    else{tag.style.top='';tag.classList.add('low')}}
+      tag.style.top=Math.round(Math.min(vh-104,Math.max(hd+8,c-14)))+'px';tag.classList.remove('low')}
+    else{tag.style.top='';tag.classList.add('low')}
+    const b=tag.classList.contains('low');tag.tabIndex=b?0:-1;if(b){tag.removeAttribute('aria-hidden');tag.setAttribute('aria-label',UI.toc+', '+tag.textContent)}else{tag.setAttribute('aria-hidden','true');tag.removeAttribute('aria-label')}}
   const go=()=>{if(!raf)raf=requestAnimationFrame(paint)};
   window.addEventListener('scroll',go,{passive:true});window.addEventListener('resize',go);
   try{new ResizeObserver(go).observe(document.body)}catch(e){}
@@ -186,22 +223,28 @@ var paintProgress=(function(){
    Veloce: risposta in streaming (il testo compare mentre arriva), ragionamento al livello «low»,
    modelli non disponibili ricordati e saltati. Contesto: la lezione aperta per intero, la mappa del corso
    e i passaggi delle altre lezioni più vicini alla domanda (o le lezioni citate per numero), così la richiesta resta piccola. */
+var chiediAI;
 (function(){
   const b=el('button','askbtn',UI.ask),p=el('div','askp');b.type='button';p.hidden=true;
-  p.innerHTML='<div class="askh"><b>'+UI.ask+'</b><button type="button" class="askx" aria-label="×">×</button></div><div class="asko" aria-live="polite"></div>'+
-    '<textarea rows="3" aria-label="'+UI.ask+'"></textarea><div class="ctl"><button type="button" class="btn solid">'+UI.askSend+'</button><button type="button" class="btn askk">'+UI.askKey+'</button></div>';
+  p.innerHTML='<div class="askh"><b>'+UI.ask+'</b><button type="button" class="askx" aria-label="'+TX.chiudi+'">'+icona.x+'</button></div><div class="asko" aria-live="polite"></div>'+
+    '<div class="askq"></div><textarea rows="3" aria-label="'+UI.ask+'"></textarea><div class="ctl"><button type="button" class="btn solid">'+UI.askSend+'</button><button type="button" class="btn askk">'+UI.askKey+'</button></div>';
   document.body.append(b,p);
   const o=p.querySelector('.asko'),ta=p.querySelector('textarea'),go=p.querySelector('.solid');
   const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v)}catch(e){return ''}};
   const key=ask=>{let k=ls('gemini-key');if(!k||ask){k=(prompt(UI.askPrompt)||'').trim();if(k)ls('gemini-key',k)}return k};
   b.onclick=()=>{p.hidden=!p.hidden;if(!p.hidden)ta.focus()};
-  p.querySelector('.askx').onclick=()=>{p.hidden=true};
+  p.querySelector('.askx').onclick=()=>{p.hidden=true;b.focus()};
+  p.addEventListener('keydown',e=>{if(e.key==='Escape'){p.hidden=true;b.focus()}});
+  /* domande pronte: un tocco e partono. chiediAI(testo) apre il riquadro con il testo già scritto (comodi.js: passaggio selezionato, tasto A) */
+  p.querySelector('.askq').append(...TX.aiRapide.map(t=>{const c=el('button','',t);c.type='button';c.onclick=()=>{ta.value=(ta.value.trim()?ta.value.trim()+'\n':'')+t;go.click()};return c}));
+  /* il passaggio si mette davanti a quello che c'era già scritto; un passaggio citato prima viene sostituito */
+  chiediAI=t=>{p.hidden=false;if(t)ta.value=t+ta.value.replace(new RegExp('^'+TX.aiCita.split('{t}')[0]+'[^»]*»\\n?'),'');ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)};
   p.querySelector('.askk').onclick=()=>{ls('gemini-skip','');key(true)};
 
   /* testo pulito di un nodo: niente figure, pulsanti o quiz; le formule già disegnate tornano in TeX */
   const BLK='p,h1,h2,h3,h4,li,div,figcaption,summary,tr,td,th,br,section,details';
   function clean(node){const c=node.cloneNode(true);
-    c.querySelectorAll('.stage,svg,canvas,script,style,button,input,select,.navend,.toc,.parttag,.partend,.partstart,.q,.ctl').forEach(x=>x.remove());
+    c.querySelectorAll('.stage,svg,canvas,script,style,button,input,select,.navend,.toc,.parttag,.partend,.partstart,.q,.ctl,.hart,.hstat,.fine,.qsum').forEach(x=>x.remove());
     c.querySelectorAll('.katex-display,.katex').forEach(k=>{if(!k.isConnected&&!c.contains(k))return;
       const a=k.querySelector('annotation'),d=k.classList.contains('katex-display');
       k.replaceWith(a?(d?'\\['+a.textContent+'\\]':'\\('+a.textContent+'\\)'):k.textContent)});
@@ -301,12 +344,10 @@ var paintProgress=(function(){
 })();
 
 /* ---------- Scarica le lezioni in Markdown (fonte per NotebookLM e simili, che non possono entrare nel sito protetto) ----------
-   Testo, tabelle, codice, formule in LaTeX, didascalie delle figure, mappe mentali e quiz con risposta e spiegazione. */
+   Testo, tabelle, codice, formule in LaTeX, didascalie delle figure, mappe mentali e quiz con risposta e spiegazione. Si chiede dall'indice del corso. */
+var scaricaMd;
 (function(){
-  const tog=document.getElementById('tog');if(!tog||!lessons.length)return;
-  const b=document.createElement('button');b.type='button';b.className='tog dlbtn';b.title=UI.dl;b.setAttribute('aria-label',UI.dl);
-  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>';
-  tog.parentNode.insertBefore(b,tog);
+  if(!lessons.length)return;
   const sp=t=>t.replace(/[ \t ]+/g,' ');
   function inl(n){let o='';n.childNodes.forEach(c=>{
     if(c.nodeType===3){o+=c.nodeValue;return}if(c.nodeType!==1)return;
@@ -322,7 +363,7 @@ var paintProgress=(function(){
     const w=Math.max(...rows.map(r=>r.length));rows.forEach(r=>{while(r.length<w)r.push('')});
     return ['| '+rows[0].join(' | ')+' |','|'+rows[0].map(()=>' --- |').join('')].concat(rows.slice(1).map(r=>'| '+r.join(' | ')+' |')).join('\n')+'\n'}
   function block(n){let o='';[...n.children].forEach(c=>{const t=c.tagName,cl=c.classList;
-    if(cl.contains('toc')||cl.contains('parttag')||cl.contains('navend')||cl.contains('partstart')||cl.contains('partend')||cl.contains('lvid')||t==='SCRIPT')return;
+    if(cl.contains('toc')||cl.contains('parttag')||cl.contains('navend')||cl.contains('partstart')||cl.contains('partend')||cl.contains('lvid')||cl.contains('fine')||cl.contains('qsum')||t==='SCRIPT')return;
     if(/^H[1-4]$/.test(t)){o+='#'.repeat(+t[1]+1)+' '+inl(c).trim()+'\n\n';return}
     if(t==='P'){const x=inl(c).trim();if(x)o+=x+'\n\n';return}
     if(t==='PRE'){o+='```\n'+c.textContent.replace(/\n+$/,'')+'\n```\n\n';return}
@@ -338,7 +379,7 @@ var paintProgress=(function(){
     if(c.querySelector('table')&&cl.contains('scroll')){c.querySelectorAll('table').forEach(x=>o+=tableMd(x)+'\n');return}
     if(cl.contains('examend')){o+='> '+inl(c).trim()+'\n\n';return}
     o+=block(c)});return o}
-  b.addEventListener('click',()=>{
+  scaricaMd=()=>{
     let md='# '+document.title+'\n\n';const fo=document.querySelector('footer');
     lessons.forEach(l=>{const lab=l.dataset.label||(UI.dlLesson+' '+l.dataset.n),d=l.dataset.docente;
       md+='\n---\n\n## '+lab+' · '+l.dataset.title+(d?' ('+d+')':'')+'\n\n';
@@ -350,6 +391,6 @@ var paintProgress=(function(){
     const mid=(document.querySelector('.lang a[data-mid]')||{dataset:{}}).dataset.mid||location.pathname.split('/').filter(Boolean)[0]||'lezioni';
     const lang=document.documentElement.lang||'it',a=document.createElement('a');
     a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown;charset=utf-8'}));a.download=mid+'-'+lang+'.md';document.body.append(a);a.click();
-    setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)});
+    setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)};
 })();
 try{progresso()}catch(e){console.error(e)}

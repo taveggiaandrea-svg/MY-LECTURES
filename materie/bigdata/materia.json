@@ -1,9 +1,10 @@
 {
   "titolo": "30416 Big Data and Databases",
   "breve": "Big Data",
-  "descrizione": "Lezioni da 1 a 20: l'evoluzione dell'analisi dei dati, i database relazionali e SQL, NoSQL, Hadoop, Spark e i data lake (A. Rezzani); i dati dietro l'AI, KNIME, la preparazione dei dati, la valutazione dei modelli, alberi, random forest e boosting, due casi applicati, testi e immagini (L. Molteni); regressione logistica, reti neurali, CNN per le immagini e deep learning per il testo (D. Tonini). In fondo, 240 domande d'esame su tutto il corso, con le sbagliate da esportare per il ripasso. Laboratori interattivi, esercizi e palestre SQL. Lezioni 1-9 anche in inglese.",
+  "descrizione": "Database e SQL, NoSQL, Hadoop e Spark, preparazione dei dati, valutazione dei modelli, alberi e boosting, reti neurali, testi e immagini.",
   "fonte": "A. Rezzani, slide, script SQL e Spark di 30416 Big Data and Databases, lezioni da 1 a 8; L. Molteni, slide e workflow KNIME delle lezioni da 9 a 16; D. Tonini, slide delle lezioni 17, 18 e 22 e casi d'uso (Bocconi)",
   "ordine": 2,
+  "colore": "purple",
   "miniatura": 3,
   "lingua": "it",
   "nome_lingua": "IT",

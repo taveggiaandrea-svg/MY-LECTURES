@@ -22,6 +22,15 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&display=swap">\n')
 THEME = "<script>try{if(localStorage.getItem('tema')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>\n"
 
+COLORI = ('blue', 'yellow', 'pink', 'green', 'orange', 'teal', 'purple', 'red')
+
+def accento(meta):
+    """Colore d'accento della materia («colore» in materia.json, uno dei colori di Manim): apertura delle lezioni, avanzamento, voce corrente del menu."""
+    c = meta.get('colore', 'blue')
+    if c not in COLORI:
+        raise SystemExit('colore sconosciuto in materia.json: ' + c)
+    return c
+
 def head(title, up, lang='it', extra=''):
     return ('<!DOCTYPE html>\n<html lang="' + lang + '">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
@@ -159,6 +168,16 @@ def lang_redirect(mid, cur, langs):
             "if(!document.prerendering&&p&&p!=='%s'&&m[p]&&!(h&&L[p].indexOf(+h[1])<0))location.replace(m[p]+location.hash)}catch(e){}</script>\n"
             '<script type="speculationrules">{"prerender":[{"where":{"selector_matches":".lang a:not([aria-current])"},"eagerness":"eager"}]}</script>\n') % (mid, m, ln, cur)
 
+ICO = {
+    'indice': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>',
+    'cerca': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.2 4.2"/></svg>',
+}
+
+def pulsanti(lang):
+    it = lang != 'en'
+    return ('<button class="idxb" id="idxb" type="button" aria-label="%s"><span class="idxi">%s</span><span class="idxt"></span></button>\n  ' % ('Indice del corso' if it else 'Course index', ICO['indice']),
+            '<button class="tog" id="cercab" type="button" aria-label="%s">%s</button>\n  ' % ('Cerca' if it else 'Search', ICO['cerca']))
+
 def build_page(mid, meta, src, out, up, cur, langs):
     """Costruisce una pagina della materia dalla cartella src (la materia o una sua lingua) in site/<out>/.
     I file che una lingua non ha (miniature, componenti, stile) vengono presi dalla cartella principale della materia."""
@@ -167,7 +186,9 @@ def build_page(mid, meta, src, out, up, cur, langs):
     rf = lambda path: open(path, encoding='utf-8').read()
     nums = lessons_of(src)
     body = rf(pick('top.html'))
-    body = body.replace('<button class="tog"', lang_bar(mid, cur, langs) + '<button class="tog"', 1)
+    idx, cerca = pulsanti(meta.get('lingua', 'it'))
+    body = body.replace('<nav ', idx + '<nav ', 1)
+    body = body.replace('<button class="tog"', lang_bar(mid, cur, langs) + cerca + '<button class="tog"', 1)
     if src != main:
         # lezioni che esistono solo nella lingua principale: nel menu di questa lingua, link alla pagina principale (badge con la lingua)
         mtop, mcode = rf(os.path.join(main, 'top.html')), meta.get('_main_code', 'it')
@@ -186,6 +207,7 @@ def build_page(mid, meta, src, out, up, cur, langs):
     extra += lang_redirect(mid, cur, langs)
     # pagine delle lezioni: la barra di scorrimento la disegna boot.js; la classe va messa subito, così la pagina non cambia larghezza al caricamento
     extra += "<script>document.documentElement.classList.add('lp')</script>\n"
+    extra += '<style>:root,.top,.stage{--acc:var(--%s)}</style>\n' % accento(meta)
     page = (head(meta['titolo'], up, meta.get('lingua', 'it'), extra) + body +
             '<script src="' + up + 'assets/katex/katex.min.js"></script>\n'
             '<script src="' + up + 'assets/katex/contrib/auto-render.min.js"></script>\n'
@@ -208,16 +230,88 @@ def build_page(mid, meta, src, out, up, cur, langs):
             print('    non trovata:', k[:100])
     js += [rf(os.path.join(src, 'js', 'l%d.js' % n)) for n in nums if os.path.exists(os.path.join(src, 'js', 'l%d.js' % n))]
     js.append(rd('shared', 'video.js'))  # dopo macro.js della materia: usa i testi dell'interfaccia nella lingua della pagina
+    js.append(js_cerca())  # prima di boot.js, che ne usa i testi (TX)
     js.append(rd('shared', 'boot.js'))
+    js.append(rd('shared', 'comodi.js'))
     js.append(rd('shared', 'topgrid.js'))
     write(os.path.join(SITE, out, 'index.html'), page)
     write(os.path.join(SITE, out, 'app.js'), '(function(){\n' + '\n'.join(js) + '\n})();\n')
-    titles = [re.search(r'data-title="([^"]*)"', rf(os.path.join(src, 'lezioni', 'l%d.html' % n))).group(1) for n in nums]
-    return nums, titles
+    arts = [rf(os.path.join(src, 'lezioni', 'l%d.html' % n)) for n in nums]
+    titles = [html.unescape(re.search(r'data-title="([^"]*)"', t).group(1)) for t in arts]
+    write(os.path.join(SITE, 'cerca', out.replace('/', '-') + '.json'), json.dumps({
+        'm': mid, 'u': out + '/', 'c': meta.get('breve', meta['titolo']), 'col': accento(meta), 'lang': meta.get('lingua', 'it'),
+        'l': [[n, label_of(t, n), ti, sezioni(t)] for n, t, ti in zip(nums, arts, titles)]}, ensure_ascii=False, separators=(',', ':')))
+    return nums, titles, chiavi(js, body, meta.get('lingua', 'it')), [label_of(t, n) for n, t in zip(nums, arts)]
+
+def js_cerca():
+    """shared/cerca.js preceduto dall'elenco dei file della ricerca: [file, materia, lingua], nell'ordine della pagina iniziale."""
+    e = []
+    for mid in sorted(os.listdir(os.path.join(HERE, 'materie'))):
+        if not os.path.exists(os.path.join(HERE, 'materie', mid, 'materia.json')): continue
+        m = json.loads(rd('materie', mid, 'materia.json'))
+        e.append((m.get('archiviata', False), m.get('ordine', 99), [[mid, mid, m.get('lingua', 'it')]] + [[mid + '-' + v, mid, v] for v in variants_of(mid)]))
+    return 'const CERCA=' + json.dumps([x for _, _, r in sorted(e) for x in r]) + ';\n' + rd('shared', 'cerca.js')
+
+def label_of(t, n):
+    m = re.search(r'<article[^>]*data-label="([^"]*)"', t)
+    return html.unescape(m.group(1)) if m else str(n)
+
+def testo(h):
+    """Testo semplice di un pezzo di HTML, per la ricerca: niente disegni, le formule diventano puntini."""
+    h = re.sub(r'<!--.*?-->|<svg.*?</svg>|<script.*?</script>|<style.*?</style>', ' ', h, flags=re.S)
+    h = re.sub(r'\\\[.*?\\\]|\\\(.*?\\\)', '\u2026', h, flags=re.S)
+    h = re.sub(r'</?(?:strong|b|em|i|code|span|a|sup|sub|small)\b[^>]*>', '', h)
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h))).strip()
+
+def sezioni(t):
+    """[[titolo della sezione, testo], ...]: il pezzo prima del primo h2 ha titolo vuoto, poi uno per h2, nello stesso ordine dell'indice della lezione."""
+    t = re.sub(r'<section class="hero.*?</section>', '', t, flags=re.S)
+    t = re.sub(r'<div class="lvid"[^\n]*', '', t)
+    parti = re.split(r'<h2[^>]*>(.*?)</h2>', t, flags=re.S)
+    return [['', testo(parti[0])]] + [[testo(parti[i]), testo(parti[i + 1])] for i in range(1, len(parti), 2)]
+
+# Chiavi con cui il browser salva quiz, esercizi e stelle, lezione per lezione: la pagina iniziale le usa per mostrare i progressi di ogni corso.
+# Si ottengono eseguendo in Node gli stessi file della pagina, con un documento finto; se Node manca, la pagina iniziale non mostra i progressi.
+CHIAVI_JS = r"""
+const nul=()=>{const f=function(){return P};const P=new Proxy(f,{get:(t,k)=>k===Symbol.toPrimitive?()=>'':k===Symbol.iterator?function*(){}:k==='length'?0:k==='then'?undefined:P,apply:()=>P,construct:()=>P,set:()=>true});return P};
+const de=nul(),dc=nul();globalThis.document=new Proxy(function(){},{get:(t,k)=>k==='documentElement'?new Proxy(function(){},{get:(t,k)=>k==='lang'?'@LANG@':de}):dc[k]});globalThis.window=globalThis;globalThis.location={pathname:'/@MID@/',hash:''};globalThis.localStorage={getItem:()=>null,setItem(){}};
+globalThis.katex=require('@KATEX@');globalThis.matchMedia=()=>({matches:false});globalThis.addEventListener=()=>{};globalThis.MutationObserver=globalThis.ResizeObserver=class{observe(){}};
+@JS@
+const W=@W@,OUT={};
+for(const [n,qs,ex] of W){const o={q:[],s:[]};
+  qs.forEach(d=>{const f=QZ[d];if(f)try{f().forEach((q,i)=>o.q.push([quizKey({dataset:{quiz:d}},i,q),q.a]))}catch(e){}});
+  ex.forEach(d=>{const f=EX[d];if(f)try{o.q.push([exKey(d,f())])}catch(e){}});
+  o.s=(STELLE[n]||[]).map(stKey);OUT[n]=o}
+process.stdout.write(JSON.stringify(OUT));
+"""
+
+def chiavi(js, body, lang):
+    """{lezione: {q: [[chiave, risposta giusta] oppure [chiave]], s: [chiavi delle stelle]}} per la pagina appena costruita."""
+    import subprocess
+    lez = []
+    for a in re.split(r'(?=<article class="lesson)', body)[1:]:
+        a = a.split('</article>')[0]
+        lez.append([int(re.search(r'data-n="(\d+)"', a).group(1)), re.findall(r'data-quiz="([^"]+)"', a), re.findall(r'data-ex="([^"]+)"', a)])
+    cod = '\n'.join(j for j in js[:-5])  # senza video.js, cerca.js, boot.js, comodi.js, topgrid.js: servono solo i dati
+    tmp = os.path.join(SITE, '.chiavi.js')
+    write(tmp, CHIAVI_JS.replace('@MID@', MID_ORA[0]).replace('@LANG@', lang).replace('@KATEX@', os.path.join(HERE, 'site', 'assets', 'katex', 'katex.min.js')).replace('@W@', json.dumps(lez)).replace('@JS@', cod))
+    try:
+        r = subprocess.run(['node', tmp], capture_output=True, text=True, timeout=60)
+        if r.returncode:
+            print('  chiavi dei progressi non calcolate:', r.stderr.strip().split('\n')[-1][:200])
+            return {}
+        return json.loads(r.stdout)
+    except (OSError, subprocess.TimeoutExpired):
+        return {}
+    finally:
+        os.remove(tmp)
+
+MID_ORA = ['']  # materia in costruzione, per le chiavi
 
 def build_subject(mid):
     meta = json.loads(rd('materie', mid, 'materia.json'))
     main = os.path.join(HERE, 'materie', mid)
+    MID_ORA[0] = mid
     cur = meta.get('lingua', 'it')
     vars_ = [(v, dict(meta, **json.loads(rd('materie', mid, v, 'materia.json'))) if os.path.exists(os.path.join(main, v, 'materia.json')) else dict(meta, lingua=v))
              for v in variants_of(mid)]
@@ -227,10 +321,13 @@ def build_subject(mid):
     LANGNUMS.clear(); LANGNUMS[cur] = lessons_of(main)
     for v, _ in vars_:
         LANGNUMS[v] = lessons_of(os.path.join(main, v))
-    nums, titles = build_page(mid, meta, main, mid, '../', cur, rel(''))
+    nums, titles, keys, labels = build_page(mid, meta, main, mid, '../', cur, rel(''))
+    info = {'nums': nums, 'titoli': titles, 'chiavi': [keys], 'etichette': labels}
     for v, m in vars_:
-        build_page(mid, dict(m, _main_code=cur), os.path.join(main, v), os.path.join(mid, v), '../../', v, rel(v + '/'))
-    return meta, nums, titles
+        r = build_page(mid, dict(m, _main_code=cur), os.path.join(main, v), os.path.join(mid, v), '../../', v, rel(v + '/'))
+        info['chiavi'].append(r[2])
+    info['video'] = any(os.path.isdir(os.path.join(b, 'video')) for b in [main] + [os.path.join(main, v) for v, _ in vars_])
+    return meta, nums, info
 
 def thumb_svg(mid, k):
     """Estrae la miniatura k della materia eseguendo thumbs.js in Node, se disponibile."""
@@ -250,46 +347,55 @@ def thumb_svg(mid, k):
     finally:
         os.remove(tmp)
 
-# pagina iniziale: le materie con più lingue portano direttamente alla lingua scelta l'ultima volta (niente doppio caricamento)
-LANGLINKS = ("document.querySelectorAll('.subj[data-alt]').forEach(function(a){try{var p=localStorage.getItem('lingua-'+a.dataset.mid),"
-             "m=JSON.parse(a.dataset.alt);if(p&&m[p])a.href=a.dataset.mid+'/'+m[p]}catch(e){}});")
-
-def subject_card(mid, meta, nums, extra_class=''):
+def subject_card(mid, meta, nums, info, extra_class=''):
+    """Scheda di un corso: miniatura nel riquadro, titolo, una riga di argomenti, un quadratino per lezione (si tocca e apre la lezione)
+    e i progressi, che home.js calcola dalle risposte salvate nel browser."""
     alt = {v: v + '/' for v in variants_of(mid)}
-    return ('<a class="subj' + extra_class + '" href="' + mid + '/"' + (' data-mid="' + mid + '" data-alt=\'' + json.dumps(alt) + '\'' if alt else '') + '>'
-            '<span class="th" aria-hidden="true">' + thumb_svg(mid, meta.get('miniatura', 1)) + '</span>'
-            '<span class="tx"><b>' + html.escape(meta['titolo']) + '</b>'
-            '<span>' + html.escape(meta['descrizione']) + '</span>'
-            '<small>' + str(len(nums)) + ' lezioni · ' + html.escape(meta.get('fonte', '')) + '</small></span></a>\n')
+    q = ''.join('<a href="%s/#lezione-%d" data-n="%d" title="%s">%s</a>' % (mid, n, n, html.escape(e + ' · ' + t), html.escape((re.match(r'\d+', e) or re.match('.', e)).group(0)))
+                for n, e, t in zip(nums, info['etichette'], info['titoli']))
+    dati = ['%d lezioni' % len(nums)] + (['video'] if info['video'] else [])
+    lingue = [meta.get('lingua', 'it')] + list(alt)
+    dati.append({'it': 'in italiano', 'en': 'in inglese'}.get(lingue[0], lingue[0]) if len(lingue) == 1 else 'in italiano e in inglese')
+    return ('<article class="subj' + extra_class + '" style="--acc:var(--' + accento(meta) + ')" data-mid="' + mid + '" data-corso="' + html.escape(meta.get('breve', meta['titolo'])) + '"' +
+            (" data-alt='" + json.dumps(alt) + "'" if alt else '') + '>\n'
+            '<a class="sj" href="' + mid + '/"><span class="sjq" aria-hidden="true">' + thumb_svg(mid, meta.get('miniatura', 1)) + '</span>'
+            '<b>' + re.sub(r'^(\d{5}) ', r'<i>\1</i> ', html.escape(meta['titolo'])) + '</b><span class="sjd">' + html.escape(meta['descrizione']) + '</span></a>\n'
+            '<div class="sjl" role="group" aria-label="Lezioni">' + q + '</div>\n'
+            '<div class="sjf"><span class="sji">' + ' · '.join(dati) + '</span></div>\n</article>\n')
 
 def build_home(subjects):
     # Un corso con "archiviata": true in materia.json resta online, ma nella pagina iniziale
     # finisce in fondo, dentro il blocco richiudibile «Corsi archiviati».
     attivi = [s for s in subjects if not s[1].get('archiviata')]
     archiviati = [s for s in subjects if s[1].get('archiviata')]
-    cards = ''.join(subject_card(mid, meta, nums) for mid, meta, nums, titles in attivi)
+    cards = ''.join(subject_card(*s) for s in attivi)
     archivio = ''
     if archiviati:
         archivio = ('<details class="archivio">\n<summary>Corsi archiviati (' + str(len(archiviati)) + ')</summary>\n'
-                    '<div class="subjects">\n' + ''.join(subject_card(mid, meta, nums, ' arch') for mid, meta, nums, titles in archiviati) +
+                    '<div class="subjects">\n' + ''.join(subject_card(*s, ' arch') for s in archiviati) +
                     '</div>\n</details>\n')
+    dati = {mid: {'c': meta.get('breve', meta['titolo']), 'k': info['chiavi'], 't': dict(zip(nums, info['titoli'])), 'e': dict(zip(nums, info['etichette']))} for mid, meta, nums, info in subjects}
     page = (head('Le mie lezioni', '') +
             '<header class="top solo">\n  <a class="name" href="./">Le mie lezioni</a>\n  <div class="right">\n'
+            '  <button class="tog" id="cercab" type="button" aria-label="Cerca">' + ICO['cerca'] + '</button>\n'
             '  <button class="tog" id="tog" type="button"></button>\n  </div>\n</header>\n<main>\n'
-            '<section class="hero"><div class="col">\n  <p class="chap">Un posto solo per tutte le materie</p>\n'
-            '  <h1>Le mie lezioni</h1>\n  <p class="desc">Lezioni interattive costruite dalle fonti di ciascun corso: '
-            'figure da guardare, formule colorate, quiz per verificarsi.</p>\n</div></section>\n'
-            '<section><div class="col">\n<h2>Materie</h2>\n<div class="subjects">\n' + cards + '</div>\n' + archivio +
+            '<section class="hero casa"><div class="casac">\n'
+            '  <h1>Che cosa studiamo oggi?</h1>\n  <p class="desc">Lezioni con figure da muovere, video e quiz, costruite dalle fonti di ciascun corso.</p>\n'
+            '  <div id="riprendi"></div>\n'
+            '  <button class="cercone" id="cercone" type="button">' + ICO['cerca'] + '<span>Cerca in tutte le lezioni</span><kbd>/</kbd></button>\n</div></section>\n'
+            '<section class="corsi"><div class="largo">\n<h2>I corsi</h2>\n<div class="subjects">\n' + cards + '</div>\n' + archivio +
             '<p class="domlink"><a href="domande/">Le domande fatte a «Chiedi all\'AI»</a></p>\n</div></section>\n</main>\n'
             '<footer><div class="col"><p>Rielaborazioni a scopo di studio personale. Le fonti di ogni materia sono indicate in fondo alle sue lezioni; '
             'alcune licenze non permettono di distribuire opere derivate, quindi questo sito non va reso pubblico.</p></div></footer>\n'
-            '<script>' + rd('shared', 'home.js') + rd('shared', 'topgrid.js') + LANGLINKS + '</script>\n</body>\n</html>\n')
+            '<script>(function(){const CORSI=' + json.dumps(dati, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\n' +
+            js_cerca() + rd('shared', 'home.js') + rd('shared', 'topgrid.js') + '})();</script>\n</body>\n</html>\n')
     write(os.path.join(SITE, 'index.html'), page)
 
 def build_questions():
     """Pagina privata con l'archivio delle domande all'assistente (i dati vengono da /api/domande, nel Worker)."""
     page = (head("Domande all'AI", '../') +
             '<header class="top solo">\n  <a class="name" href="../">Le mie lezioni</a>\n  <div class="right">\n'
+            '  <button class="tog" id="cercab" type="button" aria-label="Cerca">' + ICO['cerca'] + '</button>\n'
             '  <button class="tog" id="tog" type="button"></button>\n  </div>\n</header>\n<main>\n'
             '<section class="hero"><div class="col">\n  <p class="chap">Archivio di «Chiedi all\'AI»</p>\n'
             '  <h1>Che cosa ho chiesto all\'AI?</h1>\n  <p class="desc">Ogni domanda fatta all\'assistente, con la lezione da cui è nata e la risposta: '
@@ -299,7 +405,7 @@ def build_questions():
             '<input id="domq" type="search" placeholder="Cerca nel testo" aria-label="Cerca">'
             '<a class="btn" href="../api/domande?formato=csv" download>Esporta CSV</a><a class="btn" href="../api/domande" target="_blank" rel="noopener">JSON</a></div>\n'
             '<div id="dom"><p>Caricamento…</p></div>\n</div></section>\n</main>\n'
-            '<script>' + rd('shared', 'home.js') + rd('shared', 'domande.js') + rd('shared', 'topgrid.js') + '</script>\n</body>\n</html>\n')
+            '<script>(function(){const CORSI=null;\n' + js_cerca() + rd('shared', 'home.js') + rd('shared', 'domande.js') + rd('shared', 'topgrid.js') + '})();</script>\n</body>\n</html>\n')
     write(os.path.join(SITE, 'domande', 'index.html'), page)
 
 def copy_videos(mid):
@@ -333,9 +439,9 @@ def main():
     mids = sorted(d for d in os.listdir(os.path.join(HERE, 'materie')) if os.path.exists(os.path.join(HERE, 'materie', d, 'materia.json')))
     subjects = []
     for mid in mids:
-        meta, nums, titles = build_subject(mid)
+        meta, nums, info = build_subject(mid)
         copy_videos(mid)
-        subjects.append((mid, meta, nums, titles))
+        subjects.append((mid, meta, nums, info))
         print('materia', mid, len(nums), 'lezioni')
     subjects.sort(key=lambda s: s[1].get('ordine', 99))
     build_home(subjects)

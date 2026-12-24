@@ -12,11 +12,13 @@ Leggere prima `METODO.md`: contiene tutte le regole di scrittura, di stile, di d
 shared/style.css     foglio di stile comune (non duplicarlo nelle materie)
 shared/core.js       colori, macro KaTeX, funzioni di base, quiz (le risposte verificate restano salvate nel browser), player, componenti (piani, alberi, matrici), mappe mentali dei riepiloghi (`MAPPA[N]` nel js della lezione, `<div class="w" data-mappa="N"></div>` nella sezione `recap`)
 shared/boot.js       riquadri neri, tema, navigazione fra le lezioni, montaggio pigro, assistente «Chiedi all'AI» (Gemini in streaming, lezione aperta + mappa del corso + estratti delle altre lezioni), barra di scorrimento come mappa della lezione (quiz in azzurro velato, sezioni `recap` in ambra velato), barra disegnata dal sito al posto di quella del browser (clic o tocco = salto esatto al punto, cursore trascinabile), indice iniziale di ogni lezione generato dai titoli h2 (UI.toc), percentuale di avanzamento a decine accanto al cursore, calcolata solo sul testo da studiare (esclusi quiz e navigazione)
-shared/home.js       tema della pagina iniziale
+shared/cerca.js      fogli (finestre sopra la pagina, `foglio(classe,titolo)`), ricerca in tutte le lezioni, testi in due lingue delle parti di navigazione (`TX`); in tutte le pagine
+shared/comodi.js     comodità di lettura nelle pagine delle lezioni (vedi «Pagina iniziale, indici e comodità di lettura»)
+shared/home.js       pagina iniziale: tema, «Riprendi», progressi di ogni corso
 shared/video.js      video della lezione in cima alla pagina: più file (uno per capitolo) suonati come un video solo, con capitoli, sottotitoli, velocità, schermo intero e ripresa dal punto lasciato (vedi «Video delle lezioni»)
-shared/topgrid.js    griglia animata nella barra superiore (una griglia che subisce lente trasformazioni lineari), in tutte le pagine
+shared/topgrid.js    griglia animata nella barra superiore (una griglia che subisce lente trasformazioni lineari), in tutte le pagine; la stessa, grande e con i due vettori di base da trascinare, nell'apertura della pagina iniziale
 materie/<id>/
-  materia.json       titolo, breve, descrizione, fonte, ordine nella pagina iniziale, numero della miniatura, lingua (facoltativa, "it" se manca), nome_lingua per il selettore (facoltativo, per esempio "IT"), archiviata (facoltativo: con `true` il corso resta online ma nella pagina iniziale va in fondo, nel blocco richiudibile «Corsi archiviati»; per riattivarlo basta togliere il campo)
+  materia.json       titolo, breve, descrizione (una riga di argomenti, per la scheda nella pagina iniziale), fonte, ordine nella pagina iniziale, colore (il colore d'accento della materia: blue, yellow, pink, green, orange, teal, purple o red), numero della miniatura, lingua (facoltativa, "it" se manca), nome_lingua per il selettore (facoltativo, per esempio "IT"), archiviata (facoltativo: con `true` il corso resta online ma nella pagina iniziale va in fondo, nel blocco richiudibile «Corsi archiviati»; per riattivarlo basta togliere il campo)
   top.html           barra superiore della materia (il nome porta alla pagina iniziale) e apertura di <main>
   lezioni/lN.html    una lezione per file (si può partire da l0, per esempio una mappa del corso): <article class="lesson" data-n="N" id="lezione-N" data-title="...">
   foot.html          chiusura di <main> e piè di pagina con le fonti
@@ -32,7 +34,8 @@ shared/domande.js    pagina «Domande all'AI» (site/domande/): legge l'archivio
 build.py             costruisce site/ (pagina iniziale, una pagina per materia, pagina delle domande) e copia i video delle lezioni
 video/               strumenti per produrre i video delle lezioni (palco, regia, copioni, montaggio); i file di lavoro stanno in video/.work/, fuori da git
 worker/index.js      password del sito, archivio /api/domande (Durable Object con SQLite) e risposte parziali (Range) per i video
-test.py              test in browser di tutto il sito
+test.py              test in browser di tutto il sito, una lezione alla volta
+test_uso.py          prove d'uso: cronologia, ricerca, ripasso degli errori, figure ingrandite, lingua, chiavi dei progressi
 site/                il sito pubblicato: si genera con build.py, non si modifica a mano
 ```
 
@@ -41,7 +44,7 @@ site/                il sito pubblicato: si genera con build.py, non si modifica
 1. Creare `materie/<id>/` con `materia.json`, `top.html` (copiare quello di `micro` e cambiare nome e link alle lezioni), `foot.html` con le fonti, le lezioni in `lezioni/` e il codice in `js/`.
 2. Gli id degli elementi devono essere unici dentro la materia.
 3. `python3 build.py <cartella dist di katex@0.16.9>` la prima volta (poi basta `python3 build.py`).
-4. `python3 test.py shots` e guardare gli screenshot in `.shots/`.
+4. `python3 test.py shots` e guardare gli screenshot in `.shots/`; poi `python3 test_uso.py`.
 5. Salvare le modifiche e caricarle: il sito si aggiorna da solo.
 
 ### Aggiungere una lezione a una materia esistente
@@ -144,6 +147,25 @@ La copia da filmare (`video/.work/site/cp-video/`) è la pagina costruita da `bu
 **Algoritmi (dicembre 2026).** Le lezioni di Algoritmi dalla 1 alla 15 hanno il video in inglese (da 6 a 9 minuti l'uno; il ripasso finale no), con `SUBJ=alg` davanti a ogni comando (`SUBJ=alg python3 video/render.py script 2`, e così via). Funziona come Microeconomia: `render.py` costruisce una copia della pagina che non viene pubblicata, `video/.work/site/alg-video/`, con le sole lezioni che hanno un copione in `video/alg/lN.js` e i testi delle figure tradotti da `video/alg/tr.txt` (una voce ogni riga vuota: il testo com'è scritto in `materie/alg/js/`, poi la traduzione; numeri con la virgola per le migliaia e il punto per i decimali). **Se cambia un testo italiano dentro una figura, va aggiornata la sua voce in `video/alg/tr.txt`**: `render.py` segnala le voci che non trova più. Agli aiuti di `vmicro.js` se ne aggiungono altri in `video/alg/valg.js`: `V.LATO` (o `V.lato({...})`) nella `init` mette i disegni a sinistra e comandi e riga di risultato a destra; `V.tocchi(['n1','n4'], quando, intervallo)` tocca uno dopo l'altro nodi e archi (gli elementi con `data-t`) con un cerchio bianco che si vede; `V.batti('testo del pulsante', volte, quando, intervallo)` preme più volte; `V.passo(k, quando)` e `V.scorri(a, b, quando, durata)` muovono un lettore «passo per passo»; la figura del palco `code` mostra codice Python con le righe che si accendono (`V.luce`); `V.chiusura({...})` fa le due scene finali. Una figura che estrae a caso va fermata su un caso scelto, altrimenti la voce e il disegno possono non dire lo stesso numero (così la stagione di sci nella lezione 15). Con `VIDEO_PORT` diverso per ogni processo si filmano più scene insieme.
 
 Due avvertenze. Se si cambia una frase del copione dopo `tts`, vanno rilanciati `script N` e `tts N` prima di `film N`: altrimenti la scena resta senza voce e non viene filmata (il comando lo segnala con «manca la voce per …»). Nel video della lezione 0 l'etichetta in alto a sinistra è «Before you start», come nella pagina, al posto di «Lesson 0»: la ridefinisce `video/lezioni/l0.js`.
+
+### Pagina iniziale, indici e comodità di lettura (24 dicembre 2026)
+
+Rinnovo chiesto dall'utente: stessa cifra stilistica (riquadri neri, colori di Manim, Figtree e Source Serif, griglia animata), più ordine e più comodità.
+
+- **Colore della materia.** `build.py` scrive in ogni pagina `--acc`, preso da `colore` in `materia.json`: apertura della lezione, voce corrente del menu, indici, barre di avanzamento. I pulsanti restano azzurri in tutte le materie, e dentro le figure i colori sono sempre quelli delle variabili (`METODO.md`, parte 6).
+- **Pagina iniziale.** «Riprendi» porta all'ultima lezione, nel punto lasciato. Ogni corso ha un quadratino per lezione, che si riempie con i progressi. Le chiavi di quiz, esercizi e stelle le calcola `build.py` eseguendo in Node gli stessi file della pagina (`chiavi`): serve Node, altrimenti la pagina iniziale non mostra i progressi. Se una materia definisce quiz in un modo nuovo, controllare che il numero di risposte nella pagina iniziale sia lo stesso dell'indice del corso.
+- **Indirizzi.** `#lezione-4` apre la lezione, `#lezione-4/s3` la terza sezione (nell'ordine dei titoli h2), `#lezione-4/qui` il punto lasciato l'ultima volta. Ogni cambio di lezione è una pagina della cronologia (`vai(n,{s})` in `boot.js`): Indietro torna alla lezione di prima, nello stesso punto.
+- **Indici.** Pulsante a quadratini nella barra (tasto I): indice del corso con miniature e progressi, ripasso degli errori, scaricamento in Markdown. Indice laterale delle sezioni dai 1280 px in su; sotto, la percentuale in basso a sinistra è un pulsante che apre le sezioni.
+- **Ricerca** (tasto / oppure Ctrl+K): `build.py` scrive `site/cerca/<materia>.json` con titoli e testo di ogni sezione; si scaricano solo quando si apre la ricerca.
+- **Figure.** In alto a destra di ogni riquadro due strumenti: ingrandisci e, dopo il primo gesto, rimetti com'era. Il secondo rimonta la lezione su una copia pulita (`PRIMA[n]`) e ne prende la stessa figura: per questo `INIT[N]`, `LAB[N]` e `VIVO[N]` ricevono l'articolo su cui lavorare, e chi cerca elementi li cerca lì o per id. Due figure che si muovono a vicenda portano lo stesso `data-lega="nome"` e si rimettono a posto insieme (per ora solo le due domande di Allais, Microeconomia 3).
+- **Quiz.** Sotto il quiz finale il conto delle risposte e «Rifai il quiz da capo»; in fondo a ogni lezione «A che punto sei», con il pulsante che porta alla prossima cosa da fare. «Ripassa gli errori» ripropone tutte le domande del corso con una risposta sbagliata: finché non si risponde di nuovo, la risposta salvata non cambia.
+- **Altro.** Testo selezionato: «Chiedi all'AI» porta il passaggio nella domanda. Titoli di sezione: # copia il link. Blocchi di codice: pulsante per copiarli. Tasto ? per l'elenco delle scorciatoie.
+
+- **Più lingue.** Nella pagina iniziale ogni lezione conta nella lingua in cui si è risposto di più; nell'indice del corso conta la lingua della pagina. Le lezioni che esistono solo nella lingua principale restano raggiungibili da indice, ricerca e «Riprendi».
+
+In `localStorage` si aggiunge solo `dove|<materia>`: ultima lezione aperta e, per ogni lezione, sezione, punto, percentuale letta e sezioni viste. Le chiavi di quiz, esercizi e stelle non sono cambiate e non vanno cambiate, perché si perderebbero i progressi.
+
+Chi aggiunge codice alle pagine delle lezioni può registrare una funzione in `APRI` (a ogni apertura di una lezione, riceve il numero) o in `AGG` (a ogni quiz, esercizio o stella), in `shared/gioco.js`.
 
 ### Quiz e assistente
 

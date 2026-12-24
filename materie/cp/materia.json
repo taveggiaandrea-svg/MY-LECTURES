@@ -1,9 +1,10 @@
 {
   "titolo": "30509 Computer Programming",
   "breve": "CP",
-  "descrizione": "The whole course in 24 lessons: numpy and memory, greedy search, Markov chains and simulated annealing, dynamic programming and shortest paths, gradient descent and data fitting, binary search trees. With challenges, exercises, the past exams and a question bank.",
+  "descrizione": "Numpy and memory, greedy search, Markov chains, simulated annealing, dynamic programming, gradient descent, binary search trees.",
   "fonte": "L. Saglietti, slides, notes, code, exercises and past exams of 30509 Computer Programming (Bocconi)",
   "ordine": 3,
+  "colore": "orange",
   "miniatura": 2,
   "lingua": "en"
 }

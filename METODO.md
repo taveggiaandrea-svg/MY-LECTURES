@@ -67,10 +67,10 @@ Lo schema ricalca le lezioni scritte di 3b1b sulle reti neurali.
 
 ## 3. Struttura della pagina
 
-- **Un solo file HTML**, una lezione per capitolo o per blocco di slide. Ogni lezione è un `<article class="lesson" data-n="N" id="lezione-N" data-title="Titolo">`; se ne vede una alla volta (le altre hanno `hidden`). La lezione corrente va nell'hash `#lezione-N` (con `history.replaceState`), letto al caricamento.
-- **Barra superiore sticky**, scura e traslucida in entrambi i temi, con una griglia animata dietro il titolo: un canvas che disegna una griglia mentre subisce lentamente trasformazioni lineari (codice in `shared/topgrid.js`, stile in appendice A): nome del corso a sinistra, link alle lezioni («1 · Nome breve») e pulsante sole/luna a destra. Su telefono il nome sparisce e i link scorrono in orizzontale.
-- **Ogni lezione è una pila di `<section>` a tutta larghezza** con sfondo alternato; dentro, una colonna centrale `.col`. La prima sezione (`.hero`) è una fascia azzurrina con capitolo, titolo e descrizione, centrati.
-- **In fondo a ogni lezione**: sezione «Mettiti alla prova» con il quiz finale, frase di chiusura, due grandi link «Lezione precedente / successiva» con miniatura e titolo (generati dallo script).
+- **Un solo file HTML**, una lezione per capitolo o per blocco di slide. Ogni lezione è un `<article class="lesson" data-n="N" id="lezione-N" data-title="Titolo">`; se ne vede una alla volta (le altre hanno `hidden`). La lezione corrente va nell'hash `#lezione-N`, letto al caricamento; ogni cambio di lezione è una voce della cronologia, così Indietro funziona.
+- **Barra superiore sticky**, scura e traslucida in entrambi i temi, con una griglia animata dietro il titolo: un canvas che disegna una griglia mentre subisce lentamente trasformazioni lineari (codice in `shared/topgrid.js`, stile in appendice A): nome del corso a sinistra, link alle lezioni («1 · Nome breve») e pulsante sole/luna a destra. Accanto al nome un pulsante apre l'indice del corso con tutte le lezioni, un altro la ricerca. Su telefono al posto dei link c'è un solo pulsante con la lezione aperta, che apre lo stesso indice.
+- **Ogni lezione è una pila di `<section>` a tutta larghezza** con sfondo alternato; dentro, una colonna centrale `.col`. La prima sezione (`.hero`) è una fascia azzurrina con capitolo, titolo e descrizione, centrati; sotto, l'elenco delle sezioni e i progressi; sullo sfondo, sfumata, la miniatura della lezione.
+- **In fondo a ogni lezione**: sezione «Mettiti alla prova» con il quiz finale, frase di chiusura, due grandi link «Lezione precedente / successiva» con miniatura e titolo (generati dallo script), con sopra il riquadro «A che punto sei».
 - **Ogni lezione ha una miniatura**: un piccolo SVG 108x72 su fondo nero che richiama la sua figura principale.
 - **Mappa mentale nel riepilogo**: la sezione `recap` di ogni lezione si apre con una mappa mentale (funzione `mappa` di `shared/core.js`, dati in `MAPPA[N]`): al centro la domanda della lezione, intorno da quattro a sette temi con un colore ciascuno, sotto ogni tema da due a cinque voci brevi (una riga o due). Semplice ma completa: ogni concetto delle tabelle del riepilogo deve comparire in una voce. Su telefono la mappa si dispone in colonna da sola.
 - **Tabella riassuntiva** (lezione, concetto, idea, formula) alla fine di ogni blocco di lezioni e comunque nell'ultima.
@@ -85,17 +85,19 @@ Lo schema ricalca le lezioni scritte di 3b1b sulle reti neurali.
 Le proporzioni del testo sono quelle di 3b1b: testo grande, interlinea ampia, colonna stretta. Non rimpicciolire per far stare più contenuto.
 
 - **Font** (Google Fonts): titoli e interfaccia in **Figtree**, testo in **Source Serif 4**, entrambi a peso 350; `h3` a 500; grassetto a 600.
-- **Misure**: `html{font-size:105%}` (corpo 16,8 px), interlinea 2 (1,8 su telefono). `h1` 1,875rem, `h2` 1,5rem, `h3` 1,25rem, tutti centrati, in Figtree, interlinea 1,5. Colonna larga 43,75rem. Sezioni con `padding:4rem 20px`. Dentro la colonna gli elementi sono distanziati con `display:flex; flex-direction:column; gap:1.6rem` e margini a zero. Il testo negli SVG non scende sotto 13 px a larghezza piena.
+- **Misure**: `html{font-size:105%}` (corpo 16,8 px), interlinea 2 (1,8 su telefono). `h1` 2,35rem, `h2` 1,6rem, `h3` 1,25rem, tutti centrati, in Figtree, interlinea da 1,25 a 1,5. Colonna larga 43,75rem. Sezioni con `padding:4rem 20px`. Dentro la colonna gli elementi sono distanziati con `display:flex; flex-direction:column; gap:1.6rem` e margini a zero. Il testo negli SVG non scende sotto 13 px a larghezza piena.
 - **Pulsanti**: Figtree, sfondo blu del tema al 15% circa, nessun bordo, raggio 10px, padding .62rem .9rem; selezionato con sfondo blu pieno.
 - **Didascalie**: grigie, centrate, **non in corsivo**, interlinea 1,5, larghe al massimo 38rem.
 - **Tema**: scuro di partenza (sfondo `#111`, non nero puro, così i riquadri neri delle figure si staccano); chiaro con `data-theme="light"` su `<html>`, impostato da un piccolo script nel `<head>` che legge `localStorage` dentro try/catch, e dal pulsante sole/luna. Tutti i colori sono variabili CSS (appendice A).
+- **Colore della materia** (`--acc`, da `colore` in `materia.json`): apertura, indici, avanzamento, lezione successiva. Mai nei pulsanti, che restano azzurri, e mai dentro le figure, dove i colori appartengono alle variabili.
+- **Cursori**: binario sottile con la parte percorsa colorata e pomello bianco da 18 px; se in una figura ce n'è più d'uno, i binari cominciano allineati (lo fa lo script).
 - **Tavolozza delle variabili**: i colori di Manim (`#58C4DD` blu, `#FFFF00` giallo, `#DC75CD` rosa, `#83C167` verde, `#FF862F` arancione, `#5CD0B3` verde acqua, `#CAA3E8` viola, `#FC6255` rosso). Nel tema chiaro, nel testo, si usano le versioni scure definite nei token, perché giallo e azzurro su bianco non si leggono.
 
 ---
 
 ## 5. I riquadri delle figure
 
-Ogni figura sta in un **riquadro nero** (`.stage`), come un fotogramma: legenda, disegno, eventuali controlli e riga di risultato dentro; didascalia fuori, sullo sfondo della pagina. Il riquadro è nero in entrambi i temi, con bordo sottile e angoli vivi. Poiché `.stage` ridefinisce i token con i valori scuri, dentro si usano sempre bianco e colori Manim.
+Ogni figura sta in un **riquadro nero** (`.stage`), come un fotogramma: legenda, disegno, eventuali controlli e riga di risultato dentro; didascalia fuori, sullo sfondo della pagina. Il riquadro è nero in entrambi i temi, con bordo sottile e angoli arrotondati (18 px). Le scritte grigie degli assi hanno un contorno nero, così restano leggibili anche sopra le linee; una scritta che arriva al bordo del disegno non va mai tagliata. Poiché `.stage` ridefinisce i token con i valori scuri, dentro si usano sempre bianco e colori Manim.
 
 HTML di una figura:
 
@@ -314,7 +316,9 @@ Il codice e gli attrezzi sono spiegati nel README, «Figure vive e stelle».
 - angoli arrotondati;
 - piccoli rimbalzi dei pulsanti;
 - coriandoli sulle risposte giuste;
-- barra di avanzamento della lezione.
+- barra di avanzamento della lezione;
+- un colore d'accento per materia;
+- piccole comodità che si trovano da sole (riprendi, indici, ricerca, ingrandisci, ripassa gli errori): discrete, fuori dal testo, mai una spiegazione che interrompe la lettura.
 
 Il testo resta leggibile e contrastato, i riquadri delle figure restano neri, e niente diventa decorazione che non serve.
 
