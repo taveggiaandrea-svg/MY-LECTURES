@@ -1,0 +1,98 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.279
+Exercise one. When is a graph Eulerian? When you can walk along every edge exactly once,
+
+00:00:06.279 --> 00:00:12.475
+and come back to the start. It happens when it is connected and every vertex has an even degree.
+
+00:00:12.475 --> 00:00:15.508
+So let us count. Two, four, four, three, three.
+
+00:00:16.008 --> 00:00:20.953
+Two vertices have odd degree, so it is not Eulerian. Now read the sentences:
+
+00:00:20.953 --> 00:00:25.834
+each one gives a reason, and the reason must really explain the conclusion.
+
+00:00:25.834 --> 00:00:31.105
+First: because the number of odd vertices is even. But it is even in every graph,
+
+00:00:31.105 --> 00:00:36.701
+also in the Eulerian ones. False. Second: an odd number of them. There are two. False.
+
+00:00:37.201 --> 00:00:42.369
+The third and the fourth say that it is Eulerian. False, and false. Four times false:
+
+00:00:42.369 --> 00:00:44.314
+it can happen, do not be afraid.
+
+00:00:45.900 --> 00:00:51.563
+Exercise two. In the Erdős Rényi graph every edge appears with probability p,
+
+00:00:51.563 --> 00:00:57.668
+independently from the others. The first edge: p. The second: p again. Independent,
+
+00:00:57.668 --> 00:00:59.360
+so multiply: p squared.
+
+00:00:59.860 --> 00:01:05.439
+Do not add a factor one minus p for the third edge: nobody said that it must be missing.
+
+00:01:05.439 --> 00:01:08.482
+One line is enough, with the word independently.
+
+00:01:10.067 --> 00:01:16.402
+Exercise three: is a path an expander? The idea of an expander is that every group of vertices
+
+00:01:16.402 --> 00:01:20.985
+has many neighbours outside. To say no, you need just one bad group.
+
+00:01:21.485 --> 00:01:25.816
+Take the first half of the path. How many neighbours does it have outside?
+
+00:01:25.816 --> 00:01:28.158
+One. Only one, however long the path is.
+
+00:01:28.657 --> 00:01:34.345
+One, divided by n over two: two over n. It goes to zero, and one half is far away.
+
+00:01:34.345 --> 00:01:40.867
+The answer is no, and the sentence is this one: the set, how large it is, how many neighbours.
+
+00:01:42.467 --> 00:01:48.093
+Exercise four, a definition. A matching is a set of edges that do not touch each other:
+
+00:01:48.093 --> 00:01:50.228
+on the left yes, on the right no.
+
+00:01:50.728 --> 00:01:55.974
+Write what it is, a set of edges, and the condition: no two of them share a vertex.
+
+00:01:55.974 --> 00:02:01.220
+And careful not to ask too much. If you also say that every vertex must be covered,
+
+00:02:01.220 --> 00:02:03.496
+you are defining a perfect matching.
+
+00:02:05.100 --> 00:02:10.191
+Exercise five. The matching has two edges, in blue. Two vertices are free:
+
+00:02:10.191 --> 00:02:15.420
+u one, on the left, and v three, on the right. We cannot join them directly.
+
+00:02:15.920 --> 00:02:20.768
+Start from the free vertex on the left. Go to v one, outside the matching.
+
+00:02:20.768 --> 00:02:27.058
+Come back along the blue edge to u two. Out again to v two. Back along the blue edge to u three.
+
+00:02:27.058 --> 00:02:29.744
+And from there to v three, which is free.
+
+00:02:30.244 --> 00:02:34.826
+Now swap: what was in goes out, what was out goes in. Three out, two in:
+
+00:02:34.826 --> 00:02:40.172
+we gain one. A matching with three edges. That is why the path is called augmenting.
+

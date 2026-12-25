@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.696
+Second exercise. The function looks terrible. But it is already written in the file:
+
+00:00:05.696 --> 00:00:09.215
+the text says it clearly, you can treat it as a black box.
+
+00:00:09.715 --> 00:00:15.605
+Task one: two hundred points from minus ten to ten, and a plot. The function works on a whole
+
+00:00:15.605 --> 00:00:16.998
+array, no loop needed.
+
+00:00:17.498 --> 00:00:22.660
+Task two. Minimize wants a function of x only, but g has five arguments:
+
+00:00:22.660 --> 00:00:30.689
+lambda. The starting point is zero. Then two prints: x for the place, and n f e v for the number of evaluations.
+
+00:00:32.300 --> 00:00:38.273
+Here is the plot. Starting from zero you roll down to one point seven, in twenty evaluations.
+
+00:00:38.773 --> 00:00:44.593
+Look at the left side too: there is a small hill, at about minus two, and beyond it the function
+
+00:00:44.593 --> 00:00:47.866
+is almost flat. Keep it in mind for the advanced task.
+

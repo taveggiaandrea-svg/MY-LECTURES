@@ -1,0 +1,98 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.287
+Last question. Two people, two goods, and no money: each one owns some quantities.
+
+00:00:06.287 --> 00:00:11.280
+The price of good two is one. How much is A worth? He sells what he has:
+
+00:00:11.280 --> 00:00:17.383
+two units of good one, three of good two. Two p one plus three. B: five p one plus four.
+
+00:00:17.883 --> 00:00:23.256
+The best bundle is where the marginal rate of substitution equals the price ratio.
+
+00:00:23.256 --> 00:00:29.023
+For A it is x two over x one. For B it is twice that, because good one has exponent two.
+
+00:00:29.523 --> 00:00:35.198
+Put it in the budget. A spends the same amount on the two goods: half of his income each.
+
+00:00:35.198 --> 00:00:38.769
+So the demand is: half the income, divided by the price.
+
+00:00:39.269 --> 00:00:44.712
+For B the same, but two thirds go to good one, and one third to good two. This is his demand.
+
+00:00:45.212 --> 00:00:51.490
+A shortcut you can use to check: with exponents a and b, the shares of income are a over a plus
+
+00:00:51.490 --> 00:00:56.248
+b, and b over a plus b. One half and one half. Two thirds and one third.
+
+00:00:57.833 --> 00:01:03.728
+Now the equilibrium. Add the two demands for good one, and set them equal to what exists: seven.
+
+00:01:04.228 --> 00:01:10.070
+Split the fractions. Move the numbers to the right, and put together the terms with p one.
+
+00:01:10.070 --> 00:01:14.224
+The price is twenty-five over sixteen, about one point five six.
+
+00:01:14.725 --> 00:01:20.346
+Substitute in the demands. A gets one point nine six, and three point zero six.
+
+00:01:20.346 --> 00:01:24.258
+B gets five point zero four, and three point nine four.
+
+00:01:24.757 --> 00:01:30.185
+And the second good? You do not need its equation: if everyone spends all the income,
+
+00:01:30.185 --> 00:01:36.698
+the second market clears by itself. But add it up: seven, and seven. It is a free check, always do it.
+
+00:01:37.199 --> 00:01:42.453
+And remember: an equilibrium is the prices together with the allocation. Write both.
+
+00:01:44.067 --> 00:01:48.273
+Let us look at it in the Edgeworth box. A measures from the bottom left,
+
+00:01:48.273 --> 00:01:52.305
+B from the top right. The white point is what they have at the start.
+
+00:01:52.805 --> 00:01:57.942
+For A, one unit of good one is worth one point five units of good two. For B,
+
+00:01:57.942 --> 00:02:03.880
+one point six. They almost agree: so there is little to exchange, but there is something.
+
+00:02:03.880 --> 00:02:05.482
+The price is in between.
+
+00:02:05.983 --> 00:02:12.014
+Zoom in. A gives four hundredths of good one, and receives six hundredths of good two. A tiny trade.
+
+00:02:12.513 --> 00:02:19.118
+And at the equilibrium both rates are equal to the price. The two indifference curves touch there, and do not cross.
+
+00:02:20.733 --> 00:02:26.280
+Last point: is it Pareto optimal? Yes: the first welfare theorem. In the exam name it,
+
+00:02:26.280 --> 00:02:31.053
+say that the preferences are monotone, and add the reason, which is short.
+
+00:02:31.553 --> 00:02:36.868
+Suppose there is a better allocation. The person who gains did not choose that bundle,
+
+00:02:36.868 --> 00:02:43.790
+so it was too expensive. The other one is not worse off, so his new bundle costs at least as much as his income.
+
+00:02:44.290 --> 00:02:50.806
+Add up: the new allocation costs more than everything they own. But it is made of the same goods. Impossible.
+
+00:02:51.306 --> 00:02:57.113
+And if you want a second argument: the two marginal rates are equal, so there is no exchange left
+
+00:02:57.113 --> 00:02:58.489
+that both would accept.
+

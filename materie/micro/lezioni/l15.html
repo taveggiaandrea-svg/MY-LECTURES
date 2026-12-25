@@ -1,0 +1,102 @@
+<article class="lesson" data-n="15" id="lezione-15" data-title="Quando nessuno vuole cambiare mossa?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Watson, capitoli 9 e 11 · Topic 8-1 e 8-3</p>
+  <p class="examtag">Oltre il programma del primo parziale</p>
+  <h1>Quando nessuno vuole cambiare mossa?</h1>
+  <p class="desc">L'equilibrio di Nash: convinzioni corrette e migliori risposte reciproche. Come si trova in una matrice, e che cosa fare quando si trova solo tirando a sorte.</p>
+</div></section>
+
+<section><div class="col">
+  <div class="lvid" data-video='{"id":"esame-m15","dir":"video/l15/","title":"When does nobody want to change?","lang":"en","ch":[["When beliefs are correct","c00.mp4",86.37],["How to find it in a matrix","c01.mp4",38.93],["When the only way is a coin","c02.mp4",98.17],["The full recipe","c03.mp4",41.77],["To take away","c04.mp4",20.37]]}'></div>
+  <p>Nella lezione 14 due persone ragionevoli finivano in (0, 0) nella battaglia dei sessi: ognuna rispondeva al meglio a una convinzione sbagliata. A volte è proprio così che va il mondo. Il tuo primo giorno a Disneyland cerchi un amico senza telefono; tratti il prezzo di una casa; nel giugno 1944, in piena guerra mondiale, gli Alleati devono sbarcare in Francia: i tedeschi non sanno su quale spiaggia, e gli Alleati non sanno dove li aspettano. L'incertezza su che cosa farà l'altro resta fino in fondo.</p>
+  <p>Altre volte invece qualcosa l'ha già risolta: una regola sociale ripetuta mille volte, un accordo preso prima, un mediatore che suggerisce che cosa fare. Allora ognuno si aspetta quello che l'altro farà davvero. Che cosa si può giocare, in quel caso? Prova con sei giochi famosi e uno che ti sorprenderà.</p>
+  <figure>
+    <div class="w" id="zoo15"></div>
+    <figcaption>I giochi classici delle slide. Tocca una casella: se qualcuno vorrebbe spostarsi da solo, una freccia dice dove. Nei cerchi rosa e azzurri, le migliori risposte dei due.</figcaption>
+  </figure>
+  <p>Le caselle senza frecce sono punti fermi: se tutti si aspettano di essere lì, tutti restano lì.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Migliori risposte, l'una all'altra</h2>
+  <p class="stmt"><strong>Equilibrio di Nash.</strong> Un profilo di strategie \(s \in \sS\) è un <strong>equilibrio di Nash</strong> (in strategie pure) se \(s_i \in BR_i(s_{-i})\) per ogni giocatore \(i\), cioè se \(\uu_i(s_i, s_{-i}) \ge \uu_i(s_i', s_{-i})\) per ogni \(s_i' \in \sS_i\) e ogni \(i\).</p>
+  <p>Rispetto alla razionalizzabilità c'è un ingrediente in più: le convinzioni non sono solo sensate, sono <em>corrette</em>. Ognuno mette tutta la probabilità sulla mossa che l'altro fa davvero, e risponde al meglio. <strong>In un equilibrio di Nash nessuno guadagna a cambiare da solo.</strong> «Da solo» è importante: nel dilemma del prigioniero (D, D) è un equilibrio anche se, cambiando insieme, starebbero meglio.</p>
+  <p>Perché è utile? Perché si può leggere in molti modi. È un punto stabile, se la gente si aggiusta un po' alla volta. È una convenzione, come tenere la destra. È un accordo che si fa rispettare da solo: se gli altri lo seguono, conviene anche a me. Ed è un buon consiglio: se un esperto suggerisse a tutti un profilo che non è un equilibrio, per qualcuno sarebbe un cattivo consiglio.</p>
+  <p class="stmt"><strong>Equilibrio stretto.</strong> È un equilibrio in cui ogni \(s_i\) è l'<em>unica</em> miglior risposta a \(s_{-i}\): chi si sposta perde qualcosa.</p>
+  <p>Nei giochi qui sopra tutti gli equilibri sono stretti. L'articolo in cui John Nash definì l'idea, nel 1950, sta in una pagina.</p>
+  <div class="quiz inq" data-quiz="15a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Come si trova in una matrice</h2>
+  <p>La ricetta è meccanica. Per ogni colonna segna il payoff più alto del giocatore 1; per ogni riga segna il payoff più alto del giocatore 2. Le caselle segnate due volte sono gli equilibri.</p>
+  <figure>
+    <div class="w" id="alg15"></div>
+    <figcaption>L'esempio delle slide. Tocca il nome di una colonna per segnare la miglior risposta del giocatore 1, il nome di una riga per quella del giocatore 2. Nella seconda slide dell'esempio la casella (M, X) diventa (3, 5) invece di (3, 4): gli equilibri sono gli stessi, usiamo la prima versione.</figcaption>
+  </figure>
+  <p>Gli equilibri sono (K, X), (L, Z) e (M, Y). Uno non è stretto: contro Z il giocatore 1 prende 5 sia con L sia con K, quindi in (L, Z) potrebbe cambiare senza perderci. Resta un equilibrio, perché non ci guadagna.</p>
+  <p>Che rapporto c'è con la lezione 14? Se ognuno risponde al meglio a una convinzione corretta, quella convinzione è anche giustificabile: quindi <strong>ogni strategia usata in un equilibrio di Nash è razionalizzabile.</strong> Non vale il contrario: nella battaglia dei sessi tutto è razionalizzabile, ma (A, B) non è un equilibrio.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Quando l'unico modo è tirare a sorte</h2>
+  <p>Torniamo al gioco senza punti fermi: <em>pari o dispari</em> con due monete. Ognuno mostra testa (H) o croce (T). Se sono uguali vince il giocatore 1, se sono diverse vince il 2. In ogni casella uno dei due vuole cambiare. E in effetti, se l'altro prevede la tua mossa, hai perso. Allora non farti prevedere.</p>
+  <figure>
+    <div class="w" id="misto15"></div>
+    <figcaption>In orizzontale la probabilità con cui il giocatore 1 gioca la prima riga, in verticale quella con cui il 2 gioca la prima colonna. La linea rosa è la miglior risposta di 1, quella azzurra la miglior risposta di 2; dove si incrociano c'è un equilibrio.</figcaption>
+  </figure>
+  <p class="stmt"><strong>Equilibrio di Nash in strategie miste.</strong> Un profilo \(\sig = (\sig_1, \dots, \sig_n)\) è un equilibrio se ogni \(\sig_i\) è una miglior risposta a \(\sig_{-i}\): \(\uu_i(\sig_i, \sig_{-i}) \ge \uu_i(s_i', \sig_{-i})\) per ogni \(s_i' \in \sS_i\).</p>
+  <p>Quando conviene mescolare? Il payoff di una mista è la media dei payoff delle strategie che usa. Se una rendesse più dell'altra, metteresti tutto il peso su quella. Quindi si mescola solo fra strategie che sono tutte migliori risposte, e che perciò rendono <em>lo stesso</em>. Da qui la regola che sembra al contrario: <strong>le mie probabilità non servono a rendere indifferente me, servono a rendere indifferente l'altro.</strong></p>
+  <p>Nella battaglia dei sessi, per esempio, il giocatore 2 è indifferente se \(p \cdot 1 = (1 - p) \cdot 2\), cioè \(p = 2/3\); il giocatore 1 se \(2q = 1 - q\), cioè \(q = 1/3\). È un terzo equilibrio, oltre ai due puri, e rende a entrambi solo 2/3: spesso si mancano.</p>
+  <p>C'è anche un'altra lettura, senza monete. Immagina due grandi popolazioni che si incontrano a caso: \(p\) è la quota di persone che gioca A nella prima. Nessuno tira a sorte, ma chi incontri è incerto.</p>
+  <p class="stmt"><strong>Proposizione (esistenza).</strong> Ogni gioco finito, cioè con un numero finito di giocatori e di strategie, ha almeno un equilibrio di Nash, in strategie pure o miste.</p>
+  <div class="quiz inq" data-quiz="15b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>La ricetta completa, su un gioco vero</h2>
+  <p>In un gioco più grande si fa così: prima si eliminano le strategie dominate, a giri, come nella lezione 14; poi, fra quelle rimaste, si cercano le probabilità che rendono indifferente l'altro. Qui il giocatore 1 ha quattro righe, e nessuna casella è un equilibrio puro.</p>
+  <figure>
+    <div class="w" id="proc15"></div>
+    <figcaption>L'esempio delle slide. Il grafico è il payoff del giocatore 1 in funzione della probabilità \(q\) che il 2 giochi R; la striscia chiara è il massimo. Il secondo cursore divide il giocatore 1 fra A e B.</figcaption>
+  </figure>
+  <p>La retta di D sta sempre sotto: la batte una mescolanza di B e C, per esempio con il 60% su B. Restano A, B e C. Il giocatore 1 può mescolare solo dove due rette si incrociano in cima: A e B per \(q = 1/3\), B e C per \(q = 4/5\). Nel secondo caso però il giocatore 2 preferisce sempre L, quindi non mescolerebbe. Nel primo si può: il 2 è indifferente se \(4(1-a) = 6a + (1-a)\), cioè \(a = 1/3\).</p>
+  <p>L'unico equilibrio è quindi \(\sig_1 = (1/3,\ 2/3,\ 0,\ 0)\) e \(\sig_2 = (2/3,\ 1/3)\) su L e R. La slide si ferma al grafico: il conto finale è nostro.</p>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: trova tutti gli equilibri</h2>
+  <p>Cinque matrici, dalla più facile alla più grande. L'ultima è l'esercizio delle slide. Tocca tutte le caselle che sono equilibri di Nash in strategie pure, poi verifica: può essercene una, più d'una o nessuna.</p>
+  <figure>
+    <div class="w" id="lab15"></div>
+    <figcaption>Le prime quattro matrici sono inventate. Dopo la verifica i cerchi mostrano le migliori risposte di ciascuno.</figcaption>
+  </figure>
+  <div class="ex" data-ex="15a"></div>
+  <div class="ex" data-ex="15b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="15"></div>
+</div></section>
+
+<section><div class="col recap">
+  <h2>Riepilogo</h2>
+  <div class="w" data-mappa="15"></div>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Concetto</th><th>Idea</th><th>Formula o ricetta</th></tr></thead>
+    <tbody>
+      <tr><td>Equilibrio di Nash</td><td>Nessuno guadagna a cambiare da solo; convinzioni corrette</td><td>\(s_i \in BR_i(s_{-i})\) per ogni \(i\)</td></tr>
+      <tr><td>Equilibrio stretto</td><td>Chi cambia ci perde</td><td>\(s_i\) unica miglior risposta</td></tr>
+      <tr><td>In una matrice</td><td>Segna i massimi di 1 per colonna, di 2 per riga</td><td>le caselle segnate due volte</td></tr>
+      <tr><td>Equilibrio misto</td><td>Si mescola solo fra strategie che rendono uguale</td><td>le mie probabilità rendono indifferente l'altro</td></tr>
+      <tr><td>Esistenza</td><td>In ogni gioco finito ce n'è almeno uno</td><td>puro o misto</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>un equilibrio di Nash è un punto in cui ognuno sta già rispondendo al meglio a ciò che fanno gli altri, quindi nessuno ha motivo di muoversi da solo.</strong></p>
+  <p>Con questa idea si possono studiare imprese che competono, automobilisti nel traffico ed elettori. È la lezione 16.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>

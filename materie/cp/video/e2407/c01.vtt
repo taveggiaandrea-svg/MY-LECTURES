@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.291
+You see the leaves of a tree, from left to right: one, zero, one, one, zero.
+
+00:00:05.291 --> 00:00:07.204
+The rest of the tree is hidden.
+
+00:00:07.704 --> 00:00:13.615
+This is one possible tree, the one of the exam. At every junction, a parent and two children,
+
+00:00:13.615 --> 00:00:18.192
+and a number from the table. The probability of the tree is the product.
+
+00:00:18.692 --> 00:00:23.989
+We want the tree with the largest product. But you can group the leaves in fourteen ways,
+
+00:00:23.989 --> 00:00:29.762
+and choose the hidden values in sixteen: two hundred and twenty-four trees, for five leaves only.
+
+00:00:31.367 --> 00:00:35.308
+Stand on the root. Some leaves go to the left, the others to the right.
+
+00:00:35.308 --> 00:00:39.415
+If I knew the best tree for the left part, and the best one for the right,
+
+00:00:39.415 --> 00:00:41.136
+I would only have to join them.
+
+00:00:41.636 --> 00:00:46.493
+So: the best probability of a tree with this value at the root is the maximum,
+
+00:00:46.493 --> 00:00:50.915
+over the splitting point k and the values of the two children, of left,
+
+00:00:50.915 --> 00:00:52.908
+times right, times the junction.
+
+00:00:53.407 --> 00:00:59.208
+For every piece of the sequence, then, we need two numbers, not one: the best probability if the
+
+00:00:59.208 --> 00:01:04.526
+root is zero, and if the root is one. And with a single leaf there is nothing to decide.
+

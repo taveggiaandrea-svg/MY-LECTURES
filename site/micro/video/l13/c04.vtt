@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.516
+We now have two ideas of a reasonable strategy. The strategies that are a best response to at
+
+00:00:06.516 --> 00:00:12.114
+least one belief. And the strategies that are not dominated. Do they give the same list?
+
+00:00:12.614 --> 00:00:18.463
+Look at this game. Each line is the expected payoff of one row, as the belief changes.
+
+00:00:18.463 --> 00:00:26.148
+The best you can do is the upper edge. The line of D never touches it. So D is not a best response to any belief.
+
+00:00:26.648 --> 00:00:32.340
+And indeed, one third of U and two thirds of M gives ten thirds against both columns:
+
+00:00:32.340 --> 00:00:34.684
+always above three. D is dominated.
+
+00:00:35.184 --> 00:00:40.414
+This is a theorem. In a finite game with two players, the two sets are equal.
+
+00:00:40.414 --> 00:00:44.626
+A strategy is dominated exactly when no belief can justify it.
+
+00:00:46.233 --> 00:00:52.596
+So here is the practical recipe. First, the easy beliefs: against L the best is Y,
+
+00:00:52.596 --> 00:00:59.967
+against R the best is X. They are in. Then look for rows beaten by another row. Z beats W: out.
+
+00:01:00.467 --> 00:01:05.389
+Only Z is left in doubt. Could a mix of X and Y dominate it? Against L,
+
+00:01:05.389 --> 00:01:10.796
+the weight of X must be less than one quarter. Against R, more than one third.
+
+00:01:10.796 --> 00:01:17.312
+Both together are impossible. So Z is not dominated, and some belief makes it the best choice:
+
+00:01:17.312 --> 00:01:19.461
+for example, three fifths on L.
+

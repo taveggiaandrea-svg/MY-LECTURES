@@ -1,0 +1,86 @@
+WEBVTT
+
+00:00:00.150 --> 00:00:01.031
+Question A1.
+
+00:00:01.031 --> 00:00:04.189
+We want the total amount sold in each city.
+
+00:00:04.189 --> 00:00:05.510
+The key words are:
+
+00:00:05.510 --> 00:00:06.465
+in each city.
+
+00:00:06.917 --> 00:00:09.285
+Pause the video now and choose your answer.
+
+00:00:12.450 --> 00:00:15.515
+Option a has sum of amount but no group by.
+
+00:00:15.515 --> 00:00:20.219
+Without group by, sum collapses the whole table into a single row,
+
+00:00:20.219 --> 00:00:25.921
+and city cannot appear next to it, because it is neither grouped nor aggregated.
+
+00:00:25.921 --> 00:00:28.130
+Most databases return an error.
+
+00:00:28.684 --> 00:00:32.350
+Option c groups correctly by city, but uses count.
+
+00:00:32.350 --> 00:00:37.409
+Count returns the number of sales in each city, not the total amount.
+
+00:00:37.950 --> 00:00:39.708
+Option d is wrong twice:
+
+00:00:39.708 --> 00:00:42.270
+sum takes a single column, not two,
+
+00:00:42.270 --> 00:00:46.590
+and grouping by amount makes no sense for a total per city.
+
+00:00:47.150 --> 00:00:48.305
+The answer is b.
+
+00:00:48.305 --> 00:00:51.263
+Group by city creates one group per city,
+
+00:00:51.263 --> 00:00:55.303
+and sum of amount adds up the amounts inside each group.
+
+00:00:55.303 --> 00:00:56.529
+The general rule:
+
+00:00:56.529 --> 00:01:00.714
+every column in the select must either be in the group by,
+
+00:01:00.714 --> 00:01:03.022
+or inside an aggregate function.
+
+00:01:04.284 --> 00:01:05.944
+On a small sales table:
+
+00:01:05.944 --> 00:01:09.553
+two sales in Milan, two in Rome, and one in Turin.
+
+00:01:10.017 --> 00:01:13.115
+Group by city creates three groups.
+
+00:01:13.115 --> 00:01:14.974
+Sum adds the amounts:
+
+00:01:14.974 --> 00:01:18.691
+130 for Milan, 120 for Rome, 80 for Turin.
+
+00:01:18.691 --> 00:01:22.497
+That is the total amount sold in each city.
+
+00:01:23.050 --> 00:01:26.192
+Count, in option c, would return two, two and one:
+
+00:01:26.192 --> 00:01:28.832
+the number of sales, not the total amount.
+

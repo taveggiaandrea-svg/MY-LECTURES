@@ -1,0 +1,103 @@
+<article class="lesson" data-n="17" id="lezione-17" data-title="Questa minaccia è credibile?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Watson, capitoli 14 e 15 · Topic 9-1 e 9-2</p>
+  <p class="examtag">Oltre il programma del primo parziale</p>
+  <h1>Questa minaccia è credibile?</h1>
+  <p class="desc">Giochi in cui si muove uno dopo l'altro: razionalità sequenziale, induzione a ritroso, sottogiochi ed equilibrio perfetto nei sottogiochi.</p>
+</div></section>
+
+<section><div class="col">
+  <div class="lvid" data-video='{"id":"esame-m17","dir":"video/l17/","title":"Is this threat credible?","lang":"en","ch":[["A threat","c00.mp4",58.1],["Start from the end","c01.mp4",62.27],["Trees with dashed lines","c02.mp4",57.63],["Subgame perfect equilibrium","c03.mp4",39.7],["To take away","c04.mp4",20.73]]}'></div>
+  <p>Vuoi aprire un bar in una piazza dove ce n'è già uno. Il proprietario ti avvisa: «Se entri, comincio una guerra dei prezzi e ci rimettiamo tutti e due». Se resti fuori lui guadagna 4 e tu niente. Se entri e lui si adatta, 2 a testa. Se fa la guerra, perdete 1 a testa. Gli credi?</p>
+  <figure>
+    <div class="w" id="entrata17"></div>
+    <figcaption>Il gioco dell'ingresso delle slide. Tu sei il giocatore 1, il proprietario è il 2. Scegli un piano per ciascuno: la strada gialla è quello che succede davvero.</figcaption>
+  </figure>
+  <p>Gli equilibri di Nash sono due. Il primo: entri, e lui si adatta. Il secondo: resti fuori perché ti aspetti la guerra, e lui può permettersi di prometterla, dato che tanto non dovrà mai farla. Ma se entrassi davvero, farebbe la guerra? No: prenderebbe −1 invece di 2. <strong>Un equilibrio di Nash può reggersi su una mossa che nessuno farebbe mai, purché quel punto dell'albero non venga raggiunto.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Razionali anche dove non si arriva</h2>
+  <p>Il problema è che l'equilibrio di Nash guarda i piani dall'inizio, tutti insieme. In un gioco con un prima e un dopo si può chiedere di più: che ognuno, quando tocca a lui, faccia davvero la cosa migliore.</p>
+  <p class="stmt"><strong>Razionalità sequenziale.</strong> La strategia di un giocatore deve indicare un'azione ottima in <em>ogni</em> suo insieme di informazione (cioè ogni situazione che riesce a distinguere, lezione 11), anche in quelli che all'inizio non si aspetta di raggiungere.</p>
+  <p>Se questa razionalità è conoscenza comune, chi muove prima può guardare avanti e prevedere che cosa faranno gli altri dopo. Conviene allora partire dalla fine.</p>
+  <h2>Si comincia dal fondo</h2>
+  <p>L'<strong>induzione a ritroso</strong> funziona così. Prendi i nodi dopo i quali il gioco finisce: lì chi decide sceglie il payoff più alto, senza pensare ad altro. Poi torna indietro di un passo, trattando quei nodi come se fossero già risolti. E così via fino all'inizio.</p>
+  <figure>
+    <div class="w" id="indietro17"></div>
+    <figcaption>L'esempio delle slide. Tocca i rami nell'ordine giusto: i nodi gialli sono quelli che si possono già risolvere. Fra parentesi, sotto ogni nodo risolto, i payoff a cui porta.</figcaption>
+  </figure>
+  <p>Il risultato è (3, 3), ma attenzione a come si scrive l'equilibrio: è una strategia per ciascuno, completa. Il giocatore 1 gioca D all'inizio ed E più tardi, il giocatore 2 gioca A se è stato scelto U, C se è stato scelto D. Anche le mosse mai raggiunte fanno parte della risposta, perché sono loro a spiegare perché conviene D.</p>
+  <p>La procedura si usa nei giochi finiti a <em>informazione perfetta</em>, cioè senza linee tratteggiate: chi muove sa sempre dove si trova. Se non ci sono pareggi fra i payoff dà un solo risultato; se ci sono, bisogna seguire ogni scelta ottima. In ogni caso trova un equilibrio di Nash, quindi <strong>ogni gioco finito a informazione perfetta ha un equilibrio in strategie pure.</strong></p>
+  <p class="stmt"><strong>Teorema di Zermelo</strong> (un matematico tedesco, che nel 1913 pensava agli scacchi). In un gioco finito a due, a informazione perfetta, in cui se uno vince l'altro perde, vale una di queste due cose: o uno dei due ha una strategia che vince sempre, o tutti e due hanno una strategia che garantisce almeno il pareggio. Se il pareggio non è possibile, uno dei due vince sempre.</p>
+  <p>Vale anche per gli scacchi: esiste una risposta, solo che nessuno è mai riuscito a calcolarla. Nella sfida in fondo alla lezione c'è un gioco abbastanza piccolo da poterla trovare.</p>
+  <div class="quiz inq" data-quiz="17a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>E se qualcuno non vede la mossa prima?</h2>
+  <p>Con le linee tratteggiate l'induzione a ritroso si blocca: chi muove non sa in quale nodo si trova. Prima di andare avanti, vediamo quando un albero è scritto bene. Bastano cinque regole. Ogni nodo si raggiunge dal nodo iniziale. Ogni nodo ha un solo nodo subito prima, quindi due strade che si separano non si ricongiungono più. I rami che escono dallo stesso nodo hanno nomi diversi. I nodi di uno stesso insieme di informazione appartengono allo stesso giocatore. E hanno tutti le stesse azioni, altrimenti chi muove capirebbe dove si trova contando le possibilità.</p>
+  <figure>
+    <div class="w" id="regole17"></div>
+    <figcaption>Le due violazioni sugli insiemi di informazione e l'albero senza memoria sono figure delle slide; le altre sono disegnate da noi per le regole che le slide enunciano soltanto.</figcaption>
+  </figure>
+  <p>L'albero in cui il giocatore 1 gioca due volte di fila non viola nessuna regola, ma è strano: sceglie U o D, e un attimo dopo non ricorda che cosa ha scelto. Noi supponiamo sempre la <strong>memoria perfetta</strong>: ognuno ricorda le proprie mosse e ciò che ha visto. Non è la stessa cosa dell'informazione perfetta: posso non sapere che cosa hai fatto tu e ricordarmi benissimo che cosa ho fatto io.</p>
+  <p>Una strategia, ricordi dalla lezione 11, è un piano per ogni insieme di informazione. Conta molto con azioni continue. Un'impresa sceglie quanta pubblicità fare, un numero \(a\) fra 0 e 1, poi l'altra decide se uscire dal mercato. Se la seconda vede \(a\), la sua strategia è una <em>funzione</em>: una risposta per ogni \(a\). Se non la vede, le strategie sono solo due, uscire o restare.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Un gioco dentro il gioco</h2>
+  <p>L'idea per andare avanti: trovare i pezzi dell'albero che si possono studiare da soli.</p>
+  <p class="stmt"><strong>Sottogioco.</strong> Un nodo \(x\) dà inizio a un sottogioco se né \(x\) né i nodi che vengono dopo di lui sono legati da una linea tratteggiata a nodi che <em>non</em> vengono dopo di \(x\). Il sottogioco è \(x\) con tutto quello che segue. Se non è il gioco intero, si chiama <em>sottogioco proprio</em>.</p>
+  <figure>
+    <div class="w" id="sotto17"></div>
+    <figcaption>L'albero delle slide, con tre giocatori: i payoff sono nell'ordine 1, 2, 3. Tocca i nodi da cui parte un sottogioco.</figcaption>
+  </figure>
+  <p>Sono due soli: il gioco intero, che conta sempre, e quello che parte da \(y\). Dagli altri nodi si taglierebbe a metà la linea tratteggiata, cioè si separerebbero due situazioni che il giocatore 3 non sa distinguere. In un gioco a informazione perfetta, invece, ogni nodo dà inizio a un sottogioco.</p>
+  <p class="stmt"><strong>Equilibrio perfetto nei sottogiochi</strong> (in inglese <em>subgame perfect equilibrium</em>, SPE). Un profilo di strategie che è un equilibrio di Nash in ogni sottogioco del gioco di partenza.</p>
+  <p>Vediamolo all'opera. Il giocatore 1 può chiudere subito con D, (2, 6), oppure giocare U ed entrare in un piccolo gioco simultaneo.</p>
+  <figure>
+    <div class="w" id="spe17"></div>
+    <figcaption>L'esempio delle slide: l'albero, la matrice del gioco intero e quella del sottogioco che parte dopo U. Tocca una casella della matrice grande: nella piccola si accende la parte di piano che riguarda il sottogioco.</figcaption>
+  </figure>
+  <p>Gli equilibri di Nash puri sono (UA, X), (DA, Y) e (DB, Y). Ma nel sottogioco l'unico equilibrio puro è (A, X). Quindi (DA, Y) e (DB, Y) si scartano: se si arrivasse lì, qualcuno cambierebbe idea. In (DA, Y), per esempio, contro Y il giocatore 1 preferirebbe B. <strong>L'equilibrio perfetto scarta gli equilibri di Nash che si reggono su piani che nessuno porterebbe a termine.</strong></p>
+  <p>Per calcolarlo si risolve il sottogioco più piccolo, lo si sostituisce con i payoff del suo equilibrio, e si torna indietro. Se il sottogioco ha più equilibri, si prova con ciascuno. Senza linee tratteggiate è proprio l'induzione a ritroso; se l'unico sottogioco è il gioco intero, equilibrio perfetto ed equilibrio di Nash coincidono. Per questo, con le linee tratteggiate, l'equilibrio perfetto può lasciar passare una scelta sbagliata in un insieme di informazione che non apre nessun sottogioco: ci penseremo nella lezione 25.</p>
+  <div class="quiz inq" data-quiz="17b"></div>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: i fiammiferi di Zermelo</h2>
+  <p>Sul tavolo c'è un mucchio di fiammiferi. A turno se ne tolgono uno, due o tre. Chi prende l'ultimo vince. L'avversario gioca in modo perfetto, ma sei tu a decidere chi comincia. Ragiona dal fondo: con quanti fiammiferi vince chi deve muovere, e con quanti perde?</p>
+  <figure>
+    <div class="w" id="lab17"></div>
+    <figcaption>Un gioco classico aggiunto da noi per vedere il teorema di Zermelo: finito, a informazione perfetta, senza pareggi.</figcaption>
+  </figure>
+  <div class="ex" data-ex="17a"></div>
+  <div class="ex" data-ex="17b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="17"></div>
+</div></section>
+
+<section><div class="col recap">
+  <h2>Riepilogo</h2>
+  <div class="w" data-mappa="17"></div>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Concetto</th><th>Idea</th><th>Quando si usa</th></tr></thead>
+    <tbody>
+      <tr><td>Razionalità sequenziale</td><td>Scelta ottima in ogni insieme di informazione, anche non raggiunto</td><td>sempre, nei giochi in sequenza</td></tr>
+      <tr><td>Induzione a ritroso</td><td>Dal fondo all'inizio, una scelta ottima per nodo</td><td>giochi finiti a informazione perfetta</td></tr>
+      <tr><td>Teorema di Zermelo</td><td>Uno vince sempre, o tutti e due possono almeno pareggiare</td><td>due avversari, chi vince contro chi perde</td></tr>
+      <tr><td>Sottogioco</td><td>Un nodo e ciò che segue, senza tagliare linee tratteggiate</td><td>per isolare pezzi dell'albero</td></tr>
+      <tr><td>Equilibrio perfetto nei sottogiochi</td><td>Equilibrio di Nash in ogni sottogioco</td><td>per scartare le minacce non credibili</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>una minaccia è credibile solo se, arrivati al momento di metterla in atto, conviene davvero farlo; per scoprirlo si parte dalla fine e si torna indietro.</strong></p>
+  <p>Con questo strumento torniamo alle imprese. Se una sceglie prima dell'altra, è un vantaggio o uno svantaggio? Lezione 18.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>

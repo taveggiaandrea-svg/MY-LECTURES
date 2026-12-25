@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.632
+A number x is twelve with probability two thirds, or zero. Player one sees it,
+
+00:00:05.632 --> 00:00:08.599
+player two does not. The payoffs depend on it.
+
+00:00:09.099 --> 00:00:14.044
+We write one matrix, with the average payoffs. Player one has four plans.
+
+00:00:14.044 --> 00:00:18.922
+For example: B at twelve, A at zero, against D. Two thirds of six, nine,
+
+00:00:18.922 --> 00:00:22.377
+plus one third of three, six. It makes five, eight.
+
+00:00:22.877 --> 00:00:28.448
+Now use the usual tools. At zero, B is always better than A. Delete two plans.
+
+00:00:28.448 --> 00:00:34.020
+Then player two prefers D. And against D, player one prefers B also at twelve.
+
+00:00:34.521 --> 00:00:40.761
+One profile is left. The lucky type gives up the twelve, because he knows that the other will not allow it.
+

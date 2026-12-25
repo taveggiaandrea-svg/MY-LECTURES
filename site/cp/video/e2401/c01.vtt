@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.016
+Forty points. Choose five of them as centres, so that everybody is close to one of the five.
+
+00:00:06.516 --> 00:00:12.447
+For example these. Join each point to its nearest centre: the cost is the total length of the
+
+00:00:12.447 --> 00:00:18.634
+red segments. In symbols: for each point, the distance from the closest centre, and then the sum.
+
+00:00:19.135 --> 00:00:22.647
+And this is the best choice. The red segments are much shorter.
+
+00:00:24.233 --> 00:00:29.769
+The class keeps four things. The distances. The array of the centres. For each point,
+
+00:00:29.769 --> 00:00:34.848
+its closest neighbours. And j opt: for each point, which centre it belongs to.
+
+00:00:35.348 --> 00:00:41.113
+Careful with j opt, because half of the mistakes come from here. It does not contain the name
+
+00:00:41.113 --> 00:00:45.887
+of the centre, but its position in the array of the centres. Point i has two.
+
+00:00:45.887 --> 00:00:49.172
+So its centre is in position two: point number eight.
+

@@ -1,0 +1,53 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.182
+Second exercise: the centres are no longer chosen among the points, they can be anywhere.
+
+00:00:06.182 --> 00:00:11.136
+And the cost is this strange function. Let us understand it before we write it.
+
+00:00:11.636 --> 00:00:17.946
+Take one point and three centres. The exponential of minus one hundred times the squared distance:
+
+00:00:17.946 --> 00:00:21.423
+the closest one wins, the others are practically zero.
+
+00:00:21.924 --> 00:00:26.509
+So the sum is the first term, and the logarithm brings back its exponent:
+
+00:00:26.509 --> 00:00:33.103
+the smallest squared distance. It is a minimum, but without corners. And minimize needs smooth functions.
+
+00:00:34.700 --> 00:00:39.892
+Task one. First, take the coordinates apart. From zero, every two: the x.
+
+00:00:39.892 --> 00:00:41.812
+From one, every two: the y.
+
+00:00:42.312 --> 00:00:47.001
+Then the usual trick: the points become a column, the centres stay a row,
+
+00:00:47.001 --> 00:00:52.975
+and you get all the squared distances. Exponential, and sum along each row: over the centres.
+
+00:00:53.475 --> 00:00:57.897
+Logarithm, sum over the points, minus sign, divide by b. If you prefer,
+
+00:00:57.897 --> 00:01:04.311
+start with two loops, one inside the other: it is allowed, and then you have something to compare with.
+
+00:01:05.900 --> 00:01:12.142
+Task two: the points are in the unit square, so ten random numbers between zero and one are a
+
+00:01:12.142 --> 00:01:18.316
+sensible start. Then minimize. Task three: plot the centres, with the same slices as before.
+
+00:01:18.816 --> 00:01:24.502
+And the advanced part. The problem has many local minima, so one run is a lottery.
+
+00:01:24.502 --> 00:01:29.634
+Repeat, and keep the best. In my twenty runs I found ten different values.
+
+00:01:29.634 --> 00:01:32.408
+The best is zero point four seven eight.
+

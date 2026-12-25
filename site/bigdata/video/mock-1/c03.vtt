@@ -1,0 +1,50 @@
+WEBVTT
+
+00:00:00.150 --> 00:00:00.955
+Question A3.
+
+00:00:00.955 --> 00:00:05.851
+We want all the products, sorted from the most expensive to the cheapest.
+
+00:00:05.851 --> 00:00:09.003
+It's a short question, but it is full of traps.
+
+00:00:09.450 --> 00:00:11.818
+Pause the video now and choose your answer.
+
+00:00:14.983 --> 00:00:19.190
+Option a sorts by price, but the default order is ascending,
+
+00:00:19.190 --> 00:00:21.925
+so it starts from the cheapest product.
+
+00:00:21.925 --> 00:00:24.519
+Exactly the opposite of what we want.
+
+00:00:25.083 --> 00:00:26.739
+Option b uses group by.
+
+00:00:26.739 --> 00:00:31.563
+Group by creates groups for aggregation, it does not sort the rows,
+
+00:00:31.563 --> 00:00:33.723
+and desc has no meaning there.
+
+00:00:34.283 --> 00:00:36.067
+Option c writes sort by.
+
+00:00:36.067 --> 00:00:41.195
+It sounds reasonable, but it is not a SQL clause, so the query fails.
+
+00:00:41.750 --> 00:00:42.826
+The answer is d:
+
+00:00:42.826 --> 00:00:48.340
+order by price desc, which means descending, from the highest to the lowest price.
+
+00:00:48.340 --> 00:00:48.945
+Remember:
+
+00:00:48.945 --> 00:00:53.249
+ascending is the default, descending must be written explicitly.
+

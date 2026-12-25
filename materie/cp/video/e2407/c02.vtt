@@ -1,0 +1,68 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.825
+Task one. Two numbers, one for each value of the root, both zero at the start:
+
+00:00:05.825 --> 00:00:07.901
+any probability will be larger.
+
+00:00:08.401 --> 00:00:13.255
+Look how elegant the base case is: the value of the leaf is used as an index.
+
+00:00:13.255 --> 00:00:16.596
+If the leaf is one, the entry number one becomes one.
+
+00:00:17.096 --> 00:00:20.552
+Task two: two slices. Up to k, and from k on.
+
+00:00:21.052 --> 00:00:26.655
+And notice the keys: the pieces of the sequence, turned into strings. Arrays can change,
+
+00:00:26.655 --> 00:00:29.138
+so Python does not accept them as keys.
+
+00:00:30.733 --> 00:00:36.662
+Task three: the memo. Already solved? Take it. If not, call the function on the shorter sequence.
+
+00:00:36.662 --> 00:00:38.251
+And the same on the right.
+
+00:00:38.751 --> 00:00:44.385
+Here nobody writes in the memo after the call. Why? Because the function does it itself,
+
+00:00:44.385 --> 00:00:49.699
+in its last line, just before returning. But you have to pass the dictionary along,
+
+00:00:49.699 --> 00:00:52.196
+or every call starts with an empty one.
+
+00:00:53.800 --> 00:00:58.313
+Task four, the heart. Left, times right, times the junction: the formula,
+
+00:00:58.313 --> 00:01:03.259
+letter by letter. If it is better than the best one for this parent, replace it.
+
+00:01:03.759 --> 00:01:08.529
+Eight combinations for each splitting point. That is all: test one passes.
+
+00:01:10.133 --> 00:01:14.640
+Let us do three leaves by hand, with one of the two tables of the exam.
+
+00:01:14.640 --> 00:01:17.305
+Row: the parent. Column: the two children.
+
+00:01:17.805 --> 00:01:23.704
+Split after the first leaf. On the right, zero and one: only parent one can have them,
+
+00:01:23.704 --> 00:01:28.642
+with probability zero point one three five. Then one and one at the top:
+
+00:01:28.642 --> 00:01:31.728
+only parent zero. The product is six percent.
+
+00:01:32.228 --> 00:01:37.488
+Split after the second. One and zero have parent zero, with fifty-five percent.
+
+00:01:37.488 --> 00:01:44.679
+Then zero and one: parent one. Seven and a half percent: better. The most likely tree has a one at the root.
+

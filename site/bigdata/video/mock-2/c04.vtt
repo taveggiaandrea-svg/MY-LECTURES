@@ -1,0 +1,65 @@
+WEBVTT
+
+00:00:00.150 --> 00:00:02.107
+Question A4 is about Spark.
+
+00:00:02.107 --> 00:00:05.803
+What does a transformation, like filter or map, do?
+
+00:00:06.250 --> 00:00:08.618
+Pause the video now and choose your answer.
+
+00:00:11.783 --> 00:00:13.816
+Option a describes an action.
+
+00:00:13.816 --> 00:00:19.213
+Actions like count and collect compute the result and return it to the driver
+
+00:00:19.213 --> 00:00:19.774
+program.
+
+00:00:19.774 --> 00:00:22.578
+Transformations do not compute anything.
+
+00:00:23.117 --> 00:00:27.294
+Option b is wrong because RDDs are immutable.
+
+00:00:27.294 --> 00:00:31.842
+A transformation never modifies the existing RDD.
+
+00:00:32.383 --> 00:00:38.304
+Option d describes Map Reduce, which writes the intermediate results to HDFS.
+
+00:00:38.304 --> 00:00:43.455
+Spark keeps them in memory, and that is precisely why it is faster.
+
+00:00:44.017 --> 00:00:45.307
+The answer is c.
+
+00:00:45.307 --> 00:00:50.307
+A transformation creates a new RDD and adds a step to the DAG.
+
+00:00:50.307 --> 00:00:53.452
+Nothing runs until an action is called.
+
+00:00:53.452 --> 00:00:55.387
+This is lazy evaluation.
+
+00:00:56.650 --> 00:00:57.716
+In a picture:
+
+00:00:57.716 --> 00:01:01.489
+text file, filter and map only build the plan.
+
+00:01:01.489 --> 00:01:06.165
+Each one returns a new RDD, but no data is processed yet.
+
+00:01:06.617 --> 00:01:08.713
+When we call count, an action,
+
+00:01:08.713 --> 00:01:13.883
+Spark executes the whole DAG at once and returns the result to the driver.
+
+00:01:13.883 --> 00:01:17.795
+Seeing the whole plan in advance lets Spark optimize it.
+

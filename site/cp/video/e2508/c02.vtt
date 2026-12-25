@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.803
+Task one. A list of zeros, repeated with a comprehension: n plus one rows,
+
+00:00:05.803 --> 00:00:07.491
+amount plus one columns.
+
+00:00:07.991 --> 00:00:13.347
+And now the most common mistake of this exercise. This line looks shorter and cleverer.
+
+00:00:13.347 --> 00:00:19.442
+But it repeats the same row, not a copy. Write one in the first row, and it appears in all of them.
+
+00:00:21.033 --> 00:00:26.038
+Task two: the first column. Task three: copy from the row above. Task four:
+
+00:00:26.038 --> 00:00:30.108
+if the coin fits, add the value on the left, in the same row.
+
+00:00:30.608 --> 00:00:36.208
+Careful with the indices: row one is the first coin, which in the list has index zero.
+
+00:00:36.208 --> 00:00:42.263
+And that check, a greater or equal to the coin, is the one that was missing in the subset sum
+
+00:00:42.263 --> 00:00:46.821
+exam. Without it, a negative index would read from the end of the row.
+

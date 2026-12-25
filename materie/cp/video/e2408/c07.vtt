@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.089
+Task three: the derivative without formulas. A step forward, a step back,
+
+00:00:05.089 --> 00:00:08.963
+the difference, divided by the distance between the two points.
+
+00:00:09.463 --> 00:00:14.603
+It is a closure because it uses g and the four parameters without receiving them:
+
+00:00:14.603 --> 00:00:21.836
+it finds them outside. And do not forget the brackets at the bottom, or the result is ten billion times too small.
+
+00:00:23.433 --> 00:00:28.364
+Task four. An expert gives us three formulas, and two are wrong. Take a point,
+
+00:00:28.364 --> 00:00:32.916
+compute all of them. The second one agrees. And in the other points too:
+
+00:00:32.916 --> 00:00:34.875
+the first and the third do not.
+
+00:00:35.375 --> 00:00:41.800
+So the answer is dg two. You could also see it by hand: the derivative of f of b x brings out
+
+00:00:41.800 --> 00:00:46.152
+a factor b, by the chain rule. The first candidate has lost it.
+
+00:00:46.652 --> 00:00:52.600
+Use more than one point. In a single point a wrong formula can be close to the right one by chance.
+
+00:00:54.200 --> 00:00:59.003
+Last one: from where do you miss the minimum? If you start on the right of the hill,
+
+00:00:59.003 --> 00:01:04.263
+you slide into the valley. If you start on the left, you slide away, towards minus infinity.
+
+00:01:04.763 --> 00:01:10.515
+You can look for the border by trying many starting points: it is minus two point zero three.
+
+00:01:10.515 --> 00:01:17.072
+The top of the hill, as the plot suggested. The plot costs one line, and it answers half of the questions.
+

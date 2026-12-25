@@ -1,0 +1,53 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.339
+Theory. The transplant of a search tree. It takes a subtree, and hangs it in the place of another one.
+
+00:00:06.839 --> 00:00:11.690
+First, the link that goes down: the parent of the old node, on the correct side,
+
+00:00:11.690 --> 00:00:16.541
+must point to the new one. If there is no parent, the new node becomes the root.
+
+00:00:16.541 --> 00:00:21.392
+Then the link that goes up: the new node must know its new parent. If it exists.
+
+00:00:21.892 --> 00:00:25.827
+And why not simply set to None the reference to the node you want to delete?
+
+00:00:25.827 --> 00:00:29.606
+Because under that node there may be others, and you would lose them all.
+
+00:00:31.200 --> 00:00:36.969
+Second question. Top-down is what we have just written: a recursive function that starts from
+
+00:00:36.969 --> 00:00:44.040
+the whole problem. It needs an extra structure, the memo, or it repeats the same work an enormous number of times.
+
+00:00:44.540 --> 00:00:50.012
+Bottom-up turns it around: start from the smallest problems, and fill a table with loops.
+
+00:00:50.012 --> 00:00:53.271
+No recursion, but you must know in which order to go.
+
+00:00:53.772 --> 00:00:59.356
+And the cost is easier to read in the bottom-up version, because you just count the loops.
+
+00:00:59.356 --> 00:01:03.947
+For our matrices: n squared pairs, and for each one up to n places to cut.
+
+00:01:05.533 --> 00:01:11.460
+The advanced ones. When is simulated annealing no better than greedy? When it is always cold:
+
+00:01:11.460 --> 00:01:17.067
+it only accepts improvements, so it is a greedy. When it is always hot it is even worse:
+
+00:01:17.067 --> 00:01:22.165
+it accepts everything, and wanders at random. Or when it cools down too quickly.
+
+00:01:22.665 --> 00:01:27.033
+And to count the calls, a counter is enough. We have already seen the result:
+
+00:01:27.033 --> 00:01:29.982
+from almost five million, to one hundred and twenty.
+

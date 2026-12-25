@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.255
+The advanced task is a beautiful trick. Write the coin of one as a sum of powers:
+
+00:00:06.255 --> 00:00:11.281
+zero coins, one coin, two coins. The coin of two jumps by two. Multiply:
+
+00:00:11.281 --> 00:00:14.842
+the exponents add up, like the values of the coins.
+
+00:00:15.342 --> 00:00:20.421
+Look at x to the fourth. It appears three times: four ones, two ones and a two,
+
+00:00:20.421 --> 00:00:23.571
+two twos. The coefficient counts the ways. Three.
+
+00:00:24.071 --> 00:00:29.331
+In code, the polynomial one: a one in the first place. The series of a coin:
+
+00:00:29.331 --> 00:00:34.799
+a one every c places, with a slice. Numpy multiplies polynomials with convolve.
+
+00:00:34.799 --> 00:00:38.883
+And after each product we cut the powers that are too high.
+

@@ -1,0 +1,107 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.999
+Fourth question. You have wealth w, and with probability p you lose D. You can buy insurance:
+
+00:00:06.999 --> 00:00:11.402
+you pay x now, and you receive lambda x if the accident happens.
+
+00:00:11.902 --> 00:00:17.212
+The first thing to write is always the same: how much you have in each case.
+
+00:00:17.212 --> 00:00:22.871
+Without the accident: w minus x. With the accident: w, minus x, minus the damage,
+
+00:00:22.871 --> 00:00:26.434
+plus the refund. The premium is paid in both cases.
+
+00:00:26.934 --> 00:00:32.671
+Try some numbers. Without insurance: one hundred, or sixty. Pay five: ninety-five,
+
+00:00:32.671 --> 00:00:39.598
+or seventy-five. Pay ten: ninety, and ninety. Pay twelve: now you are better off with the accident.
+
+00:00:39.598 --> 00:00:44.705
+And the expected value? Always ninety. This is the key to the first part.
+
+00:00:46.300 --> 00:00:52.030
+Part a: the price is fair, lambda is one over p. Compute the expected wealth.
+
+00:00:52.030 --> 00:00:58.430
+Multiply and add: the premium goes out, and p lambda x comes back, which is exactly x.
+
+00:00:58.430 --> 00:01:02.374
+What remains is w minus p D. It does not depend on x.
+
+00:01:02.874 --> 00:01:09.913
+And with x equal to p D? The refund is D: it covers the whole damage. You have w minus p D in
+
+00:01:09.913 --> 00:01:11.956
+both cases, with certainty.
+
+00:01:12.455 --> 00:01:19.061
+So all the choices have the same average, and one of them has no risk. That is precisely the definition
+
+00:01:19.061 --> 00:01:24.256
+of risk aversion: the expected value for sure is at least as good as the lottery.
+
+00:01:24.256 --> 00:01:26.693
+We did not even need expected utility.
+
+00:01:27.193 --> 00:01:32.397
+In the picture you see it with a concave v. The orange point is the expected utility:
+
+00:01:32.397 --> 00:01:37.112
+it is always below the curve, and touches it only when the two outcomes meet.
+
+00:01:38.700 --> 00:01:45.505
+Part b. Now the insurance is expensive: p lambda is less than one. Here we use expected utility.
+
+00:01:45.505 --> 00:01:51.673
+Write it as a function of x: with probability one minus p you do not have the accident,
+
+00:01:51.673 --> 00:01:53.516
+with probability p you do.
+
+00:01:54.016 --> 00:02:00.179
+Take the derivative. In the first term x has a minus. In the second its coefficient is lambda
+
+00:02:00.179 --> 00:02:02.101
+minus one, by the chain rule.
+
+00:02:02.602 --> 00:02:07.433
+Now the trick. Do not look for the optimum: test one point, full insurance.
+
+00:02:07.433 --> 00:02:13.488
+There the two wealths are equal, so v prime is the same in both terms, and you can collect it.
+
+00:02:13.488 --> 00:02:19.285
+In the bracket, the two p cancel. You are left with p lambda minus one, which is negative.
+
+00:02:19.784 --> 00:02:24.506
+At full insurance, the slope is negative. So a little less insurance is better.
+
+00:02:26.100 --> 00:02:32.062
+One step is missing. A negative slope at one point says only that this point is not the best.
+
+00:02:32.062 --> 00:02:34.690
+Could the best be further right? No. Why?
+
+00:02:35.190 --> 00:02:40.638
+Because v is strictly concave: that is strict risk aversion. Then U is concave too,
+
+00:02:40.638 --> 00:02:46.939
+and its slope can only decrease. If it is negative here, it is negative everywhere to the right.
+
+00:02:47.440 --> 00:02:52.982
+So the optimum is before full insurance. Lambda x is less than D: partial insurance.
+
+00:02:52.982 --> 00:03:00.240
+In this example you pay two and a half, and if the accident comes you get back seven and a half, out of forty.
+
+00:03:00.740 --> 00:03:05.548
+Do not forget this step in the exam. Many people stop at the derivative,
+
+00:03:05.548 --> 00:03:12.093
+but it is concavity that closes the argument. And we also used that v is increasing, for the sign.
+

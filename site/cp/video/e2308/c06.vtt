@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.812
+Second exercise. A polynomial: a constant, a term in x, and so on up to the fourth power.
+
+00:00:07.312 --> 00:00:12.814
+Task one: a loop over the powers. The array has five coefficients, for degree four.
+
+00:00:12.814 --> 00:00:18.448
+And notice that x can be an entire array of points: numpy computes them all together.
+
+00:00:20.033 --> 00:00:24.907
+Task two: the mean squared error. The predictions, all at once. The differences,
+
+00:00:24.907 --> 00:00:27.892
+squared, summed, divided by the number of points.
+
+00:00:28.392 --> 00:00:33.422
+Task three. Start from zeros: k plus one of them, and floats, not integers.
+
+00:00:33.422 --> 00:00:38.183
+Then minimize. In this function the coefficients are the last argument,
+
+00:00:38.183 --> 00:00:43.347
+not the first. The lambda takes care of that. And the answer is in sol dot x.
+
+00:00:44.933 --> 00:00:50.722
+The fifty points. In red, dashed, the true curve. In blue, the one we found: almost the same.
+
+00:00:51.222 --> 00:00:56.582
+A curious detail: our error is even a bit smaller than that of the true polynomial.
+
+00:00:56.582 --> 00:01:02.653
+It is normal. The fit adapts to these fifty points, noise included. And the noise has variance
+
+00:01:02.653 --> 00:01:05.365
+one, so one is about the best you can get.
+

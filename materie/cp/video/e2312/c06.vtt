@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.778
+Second exercise. A weighted sum of the twenty coordinates, plus a constant,
+
+00:00:05.778 --> 00:00:11.646
+all inside a hyperbolic tangent, which squeezes the result between minus one and one.
+
+00:00:11.646 --> 00:00:14.684
+It is a neural network with a single neuron.
+
+00:00:15.184 --> 00:00:21.151
+Task one. The weighted sum is a dot product. Plus b, inside tanh. Check with the test:
+
+00:00:21.151 --> 00:00:24.343
+three plus one half, tanh of three point five.
+
+00:00:25.933 --> 00:00:30.983
+Task two: the mean squared error. The unknowns arrive in a single array,
+
+00:00:30.983 --> 00:00:35.050
+z. Everything except the last one is w. The last one is b.
+
+00:00:35.550 --> 00:00:40.832
+A comprehension: for each point, one row of the training matrix, one prediction.
+
+00:00:40.832 --> 00:00:47.368
+Then into an array. And the usual line: differences, squares, sum, divided by the number of points.
+
+00:00:48.967 --> 00:00:54.165
+Task three. Join w and b in one array. Minimize, with a lambda of z only.
+
+00:00:54.165 --> 00:00:59.079
+And split the result in the same way: all but the last, and the last.
+
+00:00:59.579 --> 00:01:05.910
+In orange, the twenty true weights. In white, the ones we have found. They differ by five hundredths
+
+00:01:05.910 --> 00:01:10.848
+at most, and b by nine hundredths. With thirty points and twenty-one unknowns,
+
+00:01:10.848 --> 00:01:12.431
+it is a very good result.
+

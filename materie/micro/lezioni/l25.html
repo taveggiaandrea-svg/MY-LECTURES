@@ -1,0 +1,95 @@
+<article class="lesson" data-n="25" id="lezione-25" data-title="Quanto pesa una prova?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Watson, capitolo 28 · Topic 10-4-0 e 10-4, prima parte</p>
+  <p class="examtag">Oltre il programma del primo parziale</p>
+  <h1>Quanto pesa una prova?</h1>
+  <p class="desc">Il teorema di Bayes, cioè come si aggiorna una convinzione davanti a un fatto nuovo, e l'equilibrio bayesiano perfetto, che chiede convinzioni sensate in ogni punto del gioco.</p>
+</div></section>
+
+<section><div class="col">
+  <div class="lvid" data-esame="m25"></div>
+  <p>Niko si sveglia un po' giù e fa degli esami. Risulta positivo a una malattia rara e grave, che colpisce una persona su mille. Il test riconosce il 99% dei malati, e sbaglia solo sull'1% dei sani. Prima di leggere avanti: secondo te, con che probabilità Niko è malato?</p>
+  <figure>
+    <div class="w" id="test25"></div>
+    <figcaption>Mille persone. In rosso i malati che il test riconosce, in giallo i sani a cui dice per errore «positivo». Niko è uno dei puntini rossi o gialli: quanti di quelli sono rossi? (Il numero di malati e di falsi positivi è arrotondato all'intero.)</figcaption>
+  </figure>
+  <p>Quasi tutti rispondono 99%. La risposta è 9%. Su mille persone una è malata, e il test la trova. Ma fra le altre 999 il test sbaglia una volta su cento, quindi dice «positivo» a dieci persone sane. Niko fa parte di un gruppo di undici positivi, di cui uno solo è malato. <strong>Una prova forte non basta, se il fatto che dovrebbe dimostrare è rarissimo.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>La regola per cambiare idea</h2>
+  <p>Chiamiamo \(H\) l'ipotesi, «Niko è malato», ed \(E\) la prova, «il test è positivo». Con \(P(E \mid H)\) si indica la probabilità della prova <em>se</em> l'ipotesi è vera: 99%. Ma a noi interessa il contrario, \(P(H \mid E)\).</p>
+  <p class="stmt"><strong>Teorema di Bayes.</strong></p>
+  <div class="eq">\[ P(H \mid E) = \frac{P(H)\,P(E \mid H)}{P(H)\,P(E \mid H) + P(\neg H)\,P(E \mid \neg H)} = \frac{0{,}001 \cdot 0{,}99}{0{,}001 \cdot 0{,}99 + 0{,}999 \cdot 0{,}01} \approx 9\%. \]</div>
+  <p>Sopra ci sono i malati positivi, sotto tutti i positivi: è lo stesso conto dei puntini. \(P(H)\), quello che credevi prima, si chiama probabilità <em>a priori</em>; \(P(H \mid E)\), quello che credi dopo, probabilità <em>a posteriori</em>.</p>
+  <div class="quiz inq" data-quiz="25a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Una minaccia che i sottogiochi non vedono</h2>
+  <p>Torniamo al pacco regalo della lezione 22, con una modifica: ora ti piace aprire i regali, chiunque li mandi. Rifiutare è sempre peggio che accettare. Che cosa ci aspettiamo?</p>
+  <figure>
+    <div class="w" id="variante25"></div>
+    <figcaption>La variante delle slide: nel ramo del nemico ora accettare ti dà 0 e rifiutare −1. Scegli un piano per ciascuno e guarda che cosa ne dicono i due criteri.</figcaption>
+  </figure>
+  <p>Succede una cosa strana. «Nessuno manda niente, e se arrivasse qualcosa rifiuterei» è un equilibrio di Nash bayesiano, e perfino perfetto nei sottogiochi, perché di sottogiochi propri qui non ce ne sono: la linea tratteggiata impedisce di tagliare. Eppure rifiutare sarebbe una scelta sbagliata comunque. L'equilibrio perfetto della lezione 17 controlla i sottogiochi; ci serve qualcosa che controlli <strong>ogni insieme di informazione</strong>, cioè ogni gruppo di nodi che chi muove non sa distinguere (lezione 11). Ma per dire che cosa è ottimo lì, bisogna sapere che cosa <em>credi</em> quando ti trovi lì.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Che cosa ti dice un regalo</h2>
+  <p>Gioco del dono originale: dal nemico accettare ti dà −1. Prima che arrivi il pacco pensi che sia un amico con probabilità \(p\). Arriva il pacco. Quanto vale adesso la probabilità \(q\) che sia un amico? Dipende da chi manda i pacchi. È un Bayes anche questo: il pacco è la prova.</p>
+  <figure>
+    <div class="w" id="credenza25"></div>
+    <figcaption>La larghezza delle due colonne è la probabilità a priori, l'altezza colorata è quanto spesso ciascuno manda il pacco. \(q\) è la parte rosa dell'area colorata.</figcaption>
+  </figure>
+  <p>Se il pacco lo manda solo il nemico, \(q = 0\) e rifiuti. Se lo manda solo l'amico, \(q = 1\) e accetti. Se lo mandano tutti e due ugualmente spesso, non hai imparato niente: \(q = p\). E se non lo manda mai nessuno? Allora il denominatore è zero: <strong>su un fatto che non dovrebbe mai succedere Bayes non dice niente, e la convinzione è libera.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>L'equilibrio bayesiano perfetto</h2>
+  <p class="stmt"><strong>Equilibrio bayesiano perfetto</strong> (in inglese <em>perfect Bayesian equilibrium</em>, PBE; la versione qui sotto si dice debole). È una coppia (in inglese <em>assessment</em>): un profilo di strategie e un sistema di convinzioni, che a ogni insieme di informazione assegna una probabilità ai suoi nodi. Si chiedono due cose. <em>Razionalità sequenziale</em>: in ogni insieme di informazione, date le convinzioni e le strategie degli altri, si sceglie un'azione ottima. <em>Aggiornamento bayesiano</em>: dove si arriva con probabilità positiva, le convinzioni seguono la regola di Bayes.</p>
+  <p>Per trovarlo si va a tentativi, in quattro passi: si parte da una strategia del giocatore 1; si calcola la convinzione del 2; si trova la sua risposta; si controlla se al giocatore 1 la strategia di partenza va ancora bene.</p>
+  <figure>
+    <div class="w" id="ricetta25"></div>
+    <figcaption>Le quattro strategie pure del giocatore 1 nel gioco del dono originale. Quando nessuno manda il pacco, Bayes non si può usare e scegli tu la convinzione \(q\).</figcaption>
+  </figure>
+  <p>Le prime due strategie sono <strong>separanti</strong>: i due tipi si comportano in modo diverso, e la mossa rivela chi sei. Qui non reggono, perché chi viene accettato fa venire voglia di imitarlo, e chi viene rifiutato smette. Le altre due sono di <strong>pooling</strong>, cioè tutti i tipi fanno la stessa cosa. Tutti mandano e tu accetti, se \(p \ge 1/2\). Oppure nessuno manda e tu rifiuteresti, purché tu creda \(q \le 1/2\), e questo per qualunque \(p\).</p>
+  <p>Guarda il caso \(p = 0{,}9\). Quasi tutti sono amici, eppure entrambi gli equilibri sono possibili: nel secondo il pacco non arriva mai, e se arrivasse penseresti male. Le convinzioni su ciò che non succede tengono in piedi ciò che succede.</p>
+  <div class="quiz inq" data-quiz="25b"></div>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: apri o rimanda indietro?</h2>
+  <p>Cinque pacchi. Per ognuno sai quanto sono frequenti gli amici e quanto spesso amici e nemici mandano regali. Accettare da un amico vale +1, da un nemico −1. Decidi senza calcolatrice, se riesci.</p>
+  <figure>
+    <div class="w" id="lab25"></div>
+    <figcaption>Pacchi inventati. Un trucco: confronta \(p\) per la frequenza degli amici con \(1 - p\) per quella dei nemici. Il denominatore non serve.</figcaption>
+  </figure>
+  <div class="ex" data-ex="25a"></div>
+  <div class="ex" data-ex="25b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="25"></div>
+</div></section>
+
+<section><div class="col recap">
+  <h2>Riepilogo</h2>
+  <div class="w" data-mappa="25"></div>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Strategia del giocatore 1</th><th>Convinzione \(q\)</th><th>Risposta</th><th>Regge?</th></tr></thead>
+    <tbody>
+      <tr><td>\(N^F G^E\), manda solo il nemico</td><td class="c">0</td><td class="c">R</td><td>No: il nemico smette</td></tr>
+      <tr><td>\(G^F N^E\), manda solo l'amico</td><td class="c">1</td><td class="c">A</td><td>No: il nemico imita</td></tr>
+      <tr><td>\(G^F G^E\), mandano tutti</td><td class="c">\(p\)</td><td class="c">A se \(p \ge 1/2\)</td><td>Sì, se \(p \ge 1/2\)</td></tr>
+      <tr><td>\(N^F N^E\), non manda nessuno</td><td class="c">libera</td><td class="c">R se \(q \le 1/2\)</td><td>Sì, con \(q \le 1/2\), per ogni \(p\)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>una prova si pesa contando tutti i casi in cui si vedrebbe, anche quelli in cui l'ipotesi è falsa, e partendo da quanto era probabile prima; e in un gioco la mossa di chi sa qualcosa è una prova.</strong></p>
+  <p>Se una mossa può rivelare chi sei, qualcuno pagherà per farla. Per esempio studiando per un esame durissimo: lezione 26.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>

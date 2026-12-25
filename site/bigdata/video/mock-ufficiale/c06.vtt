@@ -1,0 +1,68 @@
+WEBVTT
+
+00:00:00.184 --> 00:00:04.962
+Question A6. Describe the four steps of the data lake adoption.
+
+00:00:04.962 --> 00:00:09.134
+In this year's slides it is Lesson 8, Slides 12 and 13.
+
+00:00:09.764 --> 00:00:14.824
+It is a steps question. Name the four steps in order, one or two sentences each,
+
+00:00:14.824 --> 00:00:17.734
+and show the progression from one to the next.
+
+00:00:18.634 --> 00:00:23.074
+4 steps Step 1, staging area and raw data zone
+
+00:00:23.784 --> 00:00:28.749
+The lake collects data from the operational systems and works as a low cost,
+
+00:00:28.749 --> 00:00:30.644
+scalable staging environment.
+
+00:00:31.424 --> 00:00:37.324
+Step 2. Data Science Environment. The lake becomes a platform for experimentation.
+
+00:00:37.764 --> 00:00:42.538
+where data scientists run their machine learning experiments. Step 3.
+
+00:00:42.538 --> 00:00:45.374
+Offloading System for the Data Warehouse.
+
+00:00:45.944 --> 00:00:52.637
+The lake is integrated with the existing warehouse and thanks to its low storage cost keeps the cold,
+
+00:00:52.637 --> 00:00:53.764
+rarely used data.
+
+00:00:54.454 --> 00:00:57.716
+Step 4. Main component of the information system.
+
+00:00:57.716 --> 00:01:01.444
+The lake becomes a core part of the data infrastructure.
+
+00:01:01.824 --> 00:01:06.373
+involved in most of the data flows. The thread that connects them,
+
+00:01:06.373 --> 00:01:08.234
+the role of the lake grows.
+
+00:01:08.594 --> 00:01:13.326
+from a passive storage area to the core of the information system.
+
+00:01:13.326 --> 00:01:16.194
+And the complete answer about 180 words.
+
+00:01:16.724 --> 00:01:21.948
+The four steps with their names, one or two sentences each, and the progression.
+
+00:01:21.948 --> 00:01:23.124
+Pause and compare.
+
+00:01:23.754 --> 00:01:27.909
+The names of the four steps are the keywords here. Staging area,
+
+00:01:27.909 --> 00:01:31.804
+data science environment, offloading system, main component.
+

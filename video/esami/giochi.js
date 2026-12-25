@@ -1,0 +1,21 @@
+/* Pezzi per i video delle lezioni sui giochi (Microeconomia, dalla 13): matrici e alberi comandabili per nome, da usare come {svg:G.svg,vb:G.vb,w:..}.
+   V.matr({k,rows,cols,cells,cw,rh,fs,n1,n2,lw}): per ogni casella k+'h:i,j' sfondo giallo, k+'g:i,j' sfondo verde, k+'a:i,j' cerchio sul payoff del giocatore 1, k+'b:i,j' sul payoff del 2, k+'c:i,j' i due numeri (visibili);
+     k+'xr:i' e k+'xc:j' riga o colonna cancellata; k+'R:i' k+'C:j' il nome acceso. Dà anche cx(j), cy(i). Tutto ciò che segna parte nascosto.
+   V.alb({k,N,E,info,W,H}): N={id:{x,y,p,pay,pa,dx,dy}}, E=[[da,a,nome,{dx,dy}]]; k+'e:da>a' ramo acceso, k+'n:id' anello sul nodo, k+'s:da>a' ramo che si può spegnere con V.dim, k+'p:id' payoff. */
+(()=>{const V=window.V,P1='#dc75cd',P2='#58c4dd',P3='#83c167',YE='#ffff00';
+const f=v=>String(v).replace('-','−'),lar=(s,fs)=>f(s).length*fs*.56;
+V.matr=o=>{const k=o.k||'',cw=o.cw||84,rh=o.rh||48,fs=o.fs||19,x0=o.lw==null?46:o.lw,y0=o.n2?54:32,W=x0+o.cols.length*cw+4,H=y0+o.rows.length*rh+4,cx=j=>x0+j*cw+cw/2,cy=i=>y0+i*rh+rh/2;let s='',u='';
+  if(o.n2)s+=V.t(x0+o.cols.length*cw/2,15,o.n2,{s:15,f:P2});if(o.n1)s+=V.t(x0-6,y0-12,o.n1,{s:15,f:P1,a:'end'});
+  o.cols.forEach((c,j)=>{s+=V.t(cx(j),y0-10,c,{s:fs,f:P2,w:600});u+=V.g(k+'C:'+j,'<rect x="'+(x0+j*cw+6)+'" y="'+(y0-30)+'" width="'+(cw-12)+'" height="27" rx="6" fill="none" stroke="'+YE+'" stroke-width="2.4"/>')+V.g(k+'xc:'+j,V.l(cx(j),y0-26,cx(j),H-6,'#fc6255',4))});
+  o.rows.forEach((r,i)=>{s+=V.t(x0-12,cy(i)+fs*.34,r,{s:fs,f:P1,w:600,a:'end'});u+=V.g(k+'R:'+i,'<rect x="2" y="'+(cy(i)-15)+'" width="'+(x0-6)+'" height="30" rx="6" fill="none" stroke="'+YE+'" stroke-width="2.4"/>')+V.g(k+'xr:'+i,V.l(6,cy(i),W-6,cy(i),'#fc6255',4));
+    o.cols.forEach((c,j)=>{const X=x0+j*cw,Y=y0+i*rh,[a,b]=o.cells[i][j],q=i+','+j,R=(z,c,p)=>'<rect x="'+(X+1.5)+'" y="'+(Y+1.5)+'" width="'+(cw-3)+'" height="'+(rh-3)+'" fill="'+c+'" fill-opacity="'+p+'"/>',la=lar(a,fs),lb=lar(b,fs),xa=cx(j)-7-la/2,xb=cx(j)+7+lb/2,E=(x,l,c)=>'<rect x="'+(x-l/2-6).toFixed(1)+'" y="'+(cy(i)-fs*.86).toFixed(1)+'" width="'+(l+12).toFixed(1)+'" height="'+(fs*1.72).toFixed(1)+'" rx="8" fill="'+c+'" fill-opacity=".25" stroke="'+c+'" stroke-width="2.2"/>';
+      s+='<rect x="'+X+'" y="'+Y+'" width="'+cw+'" height="'+rh+'" fill="#0d1114" stroke="#4a5359" stroke-width="1.3"/>'+V.g(k+'h:'+q,R(0,YE,.24))+V.g(k+'g:'+q,R(0,P3,.38))+V.g(k+'a:'+q,E(xa,la,P1))+V.g(k+'b:'+q,E(xb,lb,P2))+V.g(k+'c:'+q,V.t(xa,cy(i)+fs*.35,f(a),{s:fs,f:P1,w:600})+V.t(cx(j),cy(i)+fs*.35,',',{s:fs,f:'#8c8c8c'})+V.t(xb,cy(i)+fs*.35,f(b),{s:fs,f:P2,w:600}),0)})});
+  return {svg:s+u+(o.extra?o.extra(cx,cy):''),vb:[W,H],cx,cy}};
+const colp=p=>/^1/.test(p)?P1:/^2/.test(p)?P2:p==='N'?'#fff':P3;
+V.alb=o=>{const k=o.k||'',fs=o.fs||17,N=o.N;let s='',u='';(o.info||[]).forEach(g=>{for(let i=0;i<g.length-1;i++){const a=N[g[i]],b=N[g[i+1]];s+=V.l(a.x,a.y,b.x,b.y,'#fff',2,' stroke-dasharray="5 6"')}});
+  o.E.forEach(([a,b,t,q])=>{q=q||{};const A=N[a],B=N[b],mx=(A.x+B.x)/2+(q.dx||0),my=(A.y+B.y)/2+(q.dy==null?(B.y<A.y?-9:20):q.dy),lb=t?'<text x="'+mx+'" y="'+my+'" font-size="'+fs+'" text-anchor="middle" style="paint-order:stroke;stroke:#000;stroke-width:5px;fill:#fff">'+t+'</text>':'';
+    s+='<g data-k="'+k+'s:'+a+'>'+b+'">'+V.l(A.x,A.y,B.x,B.y,'#9aa3a9',2.2)+lb+'</g>';u+=V.g(k+'e:'+a+'>'+b,V.l(A.x,A.y,B.x,B.y,YE,5)+(t?lb.replace('fill:#fff','fill:'+YE+';font-weight:700'):''))});
+  Object.keys(N).forEach(id=>{const n=N[id];if(n.pay){const c=[P1,P2,P3];u+='<g data-k="'+k+'p:'+id+'"><text x="'+(n.x+(n.pa==='middle'?0:n.pa==='end'?-9:9))+'" y="'+(n.y+(n.pa==='middle'?22:6))+'" font-size="'+(fs+1)+'" font-weight="600" text-anchor="'+(n.pa||'start')+'">'+n.pay.map((v,i)=>(i?'<tspan style="fill:#8c8c8c">, </tspan>':'')+'<tspan style="fill:'+c[i]+'">'+f(v)+'</tspan>').join('')+'</text></g>'}
+    else{u+=V.g(k+'n:'+id,V.cir(n.x,n.y,15,'none',' stroke="'+YE+'" stroke-width="3"'))+V.cir(n.x,n.y,7,n.p==='N'?'#000':'#fff',' stroke="'+(n.p==='N'?'#fff':'#000')+'" stroke-width="2"');if(n.p&&n.p!=='N')u+='<text x="'+(n.x+(n.dx||0))+'" y="'+(n.y+(n.dy==null?-15:n.dy))+'" font-size="'+(fs+1)+'" font-weight="700" text-anchor="middle" style="paint-order:stroke;stroke:#000;stroke-width:5px;fill:'+colp(n.p)+'">'+n.p+'</text>'}});
+  return {svg:s+u+(o.extra||''),vb:[o.W,o.H]}};
+})();

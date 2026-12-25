@@ -1,0 +1,95 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:01.448
+Question A.
+
+00:00:01.488 --> 00:00:05.001
+Comparing the two attention patterns, what do you notice?
+
+00:00:05.041 --> 00:00:09.701
+And what does this comparison reveal about the way the model represents words?
+
+00:00:09.741 --> 00:00:11.013
+Pause the video.
+
+00:00:14.617 --> 00:00:16.119
+What do we notice?
+
+00:00:16.159 --> 00:00:20.628
+In both sentences, cheap gives very little weight to function words:
+
+00:00:20.668 --> 00:00:21.993
+the, was, felt.
+
+00:00:22.033 --> 00:00:26.265
+Most of its attention goes to the words that define its meaning.
+
+00:00:26.305 --> 00:00:28.519
+But those words are different.
+
+00:00:28.559 --> 00:00:33.088
+In sentence A the strongest link is with flight, zero point four one:
+
+00:00:33.128 --> 00:00:35.935
+the thing that is cheap, a ticket price.
+
+00:00:35.975 --> 00:00:38.665
+Then surprisingly, zero point two six.
+
+00:00:38.705 --> 00:00:43.648
+In sentence B the strongest link is with unpleasantly, zero point four zero,
+
+00:00:43.688 --> 00:00:46.793
+the word that carries the negative judgement.
+
+00:00:46.833 --> 00:00:49.344
+Then interior, zero point two four.
+
+00:00:50.450 --> 00:00:52.074
+What does it reveal?
+
+00:00:52.114 --> 00:00:56.472
+The same word builds its representation from different neighbours.
+
+00:00:56.512 --> 00:01:00.572
+In A, cheap is tied to the flight and to a pleasant surprise:
+
+00:01:00.612 --> 00:01:03.365
+it means low price, and it is positive.
+
+00:01:03.405 --> 00:01:06.931
+In B it is tied to unpleasantly and to the interior:
+
+00:01:06.971 --> 00:01:09.903
+it means poor quality, and it is negative.
+
+00:01:09.943 --> 00:01:13.647
+So the model does not store one fixed meaning per word.
+
+00:01:13.687 --> 00:01:17.926
+It recomputes the representation of each word in every sentence,
+
+00:01:17.966 --> 00:01:21.075
+as a weighted combination of the other words.
+
+00:01:21.115 --> 00:01:23.215
+Context decides the meaning.
+
+00:01:24.317 --> 00:01:27.617
+Model answer. Function words get little weight.
+
+00:01:27.657 --> 00:01:31.748
+In A the strongest link is with flight, zero point four one,
+
+00:01:31.788 --> 00:01:34.663
+in B with unpleasantly, zero point four.
+
+00:01:34.703 --> 00:01:38.308
+So cheap means low price in A and poor quality in B.
+
+00:01:38.348 --> 00:01:43.714
+The model recomputes the representation of each word as a weighted combination of
+
+00:01:43.754 --> 00:01:46.143
+the other words in the sentence.
+

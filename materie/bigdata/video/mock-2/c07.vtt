@@ -1,0 +1,239 @@
+WEBVTT
+
+00:00:00.150 --> 00:00:01.849
+Section B, problem B1.
+
+00:00:01.849 --> 00:00:08.105
+A bank predicts whether a client subscribes to a term deposit after a phone call.
+
+00:00:08.105 --> 00:00:11.118
+SUBSCRIBED is one for yes, zero for no.
+
+00:00:11.118 --> 00:00:17.373
+The predictors are AGE in years, BALANCE in thousands of euros, and PREV_CONTACT,
+
+00:00:17.373 --> 00:00:22.934
+a dummy equal to one if the client was contacted in a previous campaign.
+
+00:00:23.384 --> 00:00:28.840
+Output 1 is the coefficient table of the logistic regression,
+
+00:00:28.840 --> 00:00:31.256
+estimated on 1,600 clients.
+
+00:00:31.817 --> 00:00:36.146
+Output 2 is the confusion matrix on 400 test clients,
+
+00:00:36.146 --> 00:00:38.759
+with the default cut-off of 0.5.
+
+00:00:38.759 --> 00:00:45.620
+In KNIME the rows are the actual classes, and the columns are the predicted classes.
+
+00:00:46.284 --> 00:00:47.093
+Question a:
+
+00:00:47.093 --> 00:00:52.022
+interpret the sign of the coefficients of BALANCE and PREV_CONTACT,
+
+00:00:52.022 --> 00:00:56.289
+then compute and interpret the odds ratio of PREV_CONTACT.
+
+00:00:56.750 --> 00:00:59.726
+Remember what logistic regression models:
+
+00:00:59.726 --> 00:01:03.428
+the log of the odds, the log of p over one minus p,
+
+00:01:03.428 --> 00:01:06.258
+is a linear function of the predictors.
+
+00:01:06.258 --> 00:01:09.742
+So the coefficients are changes in the log odds.
+
+00:01:10.284 --> 00:01:13.201
+Both coefficients are positive:
+
+00:01:13.201 --> 00:01:17.719
+0.2613 for BALANCE, and 1.2547 for PREV_CONTACT.
+
+00:01:17.719 --> 00:01:24.684
+Positive means that the variable increases the probability of subscribing.
+
+00:01:25.250 --> 00:01:28.990
+Log odds are hard to interpret, so we exponentiate:
+
+00:01:28.990 --> 00:01:32.802
+the odds ratio is e to the power of the coefficient.
+
+00:01:33.350 --> 00:01:37.227
+For PREV_CONTACT, e to the 1.2547 is 3.51.
+
+00:01:37.227 --> 00:01:44.887
+The odds of subscribing for a client contacted in a previous campaign are about 3.5
+
+00:01:44.887 --> 00:01:48.856
+times the odds of a client never contacted,
+
+00:01:48.856 --> 00:01:51.164
+other variables constant.
+
+00:01:51.717 --> 00:01:55.583
+For BALANCE, e to the 0.2613 is 1.30.
+
+00:01:55.583 --> 00:02:02.794
+Each additional thousand euros of balance multiplies the odds by 1.3:
+
+00:02:02.794 --> 00:02:05.093
+about plus 30 percent.
+
+00:02:05.650 --> 00:02:07.542
+Careful with the wording:
+
+00:02:07.542 --> 00:02:11.476
+the odds are multiplied by 3.5, not the probability.
+
+00:02:11.476 --> 00:02:14.653
+Odds and probability are different things.
+
+00:02:15.317 --> 00:02:16.093
+Question b:
+
+00:02:16.093 --> 00:02:20.964
+which predictors are significant at 5 percent, and what are accuracy,
+
+00:02:20.964 --> 00:02:25.834
+recall and precision on the test set, with one as the positive class?
+
+00:02:26.284 --> 00:02:33.547
+Same rule as in linear regression, with the z score instead of t.
+
+00:02:33.547 --> 00:02:38.463
+BALANCE and PREV_CONTACT have p below 0.001:
+
+00:02:38.463 --> 00:02:39.804
+significant.
+
+00:02:39.804 --> 00:02:45.168
+AGE has p equal to 0.559, with z of minus 0.585:
+
+00:02:45.168 --> 00:02:46.956
+not significant.
+
+00:02:47.517 --> 00:02:49.705
+Now the confusion matrix.
+
+00:02:49.705 --> 00:02:53.117
+Rows are actual, columns are predicted.
+
+00:02:53.117 --> 00:02:55.830
+With one as the positive class:
+
+00:02:55.830 --> 00:03:03.005
+298 true negatives, 15 false positives, 69 false negatives, and 18 true positives.
+
+00:03:03.550 --> 00:03:04.641
+Accuracy:
+
+00:03:04.641 --> 00:03:10.338
+the correct predictions, 298 plus 18, over 400.
+
+00:03:10.338 --> 00:03:12.884
+That is 316 over 400:
+
+00:03:12.884 --> 00:03:14.217
+79 percent.
+
+00:03:14.750 --> 00:03:15.473
+Recall:
+
+00:03:15.473 --> 00:03:21.774
+true positives over all the actual positives, the second row.
+
+00:03:21.774 --> 00:03:25.802
+18 over 18 plus 69, that is 18 over 87:
+
+00:03:25.802 --> 00:03:27.145
+20.7 percent.
+
+00:03:27.684 --> 00:03:28.681
+Precision:
+
+00:03:28.681 --> 00:03:35.362
+true positives over all the predicted positives, the second column.
+
+00:03:35.362 --> 00:03:39.251
+18 over 18 plus 15, that is 18 over 33:
+
+00:03:39.251 --> 00:03:40.548
+54.5 percent.
+
+00:03:41.084 --> 00:03:41.714
+In words:
+
+00:03:41.714 --> 00:03:45.215
+the model finds only about one subscriber in five,
+
+00:03:45.215 --> 00:03:50.257
+but when it predicts a subscription, it is right about half of the time.
+
+00:03:50.917 --> 00:03:52.079
+Question c.
+
+00:03:52.079 --> 00:03:56.619
+Only 87 of the 400 test clients subscribed.
+
+00:03:56.619 --> 00:04:04.644
+A naive rule that always predicts zero is right for all the non subscribers:
+
+00:04:04.644 --> 00:04:07.601
+298 plus 15, 313 out of 400.
+
+00:04:07.601 --> 00:04:09.818
+That's 78.25 percent.
+
+00:04:10.284 --> 00:04:12.517
+The model reaches 79 percent:
+
+00:04:12.517 --> 00:04:14.596
+less than one point better.
+
+00:04:14.596 --> 00:04:18.753
+Again, with imbalanced classes accuracy is misleading;
+
+00:04:18.753 --> 00:04:21.910
+recall and precision tell the real story.
+
+00:04:22.450 --> 00:04:27.274
+Now, the marketing team lowers the cut-off from 0.5 to 0.3.
+
+00:04:27.274 --> 00:04:33.978
+A client is classified as a subscriber when the predicted probability is above the
+
+00:04:33.978 --> 00:04:34.632
+cut-off.
+
+00:04:35.184 --> 00:04:38.704
+With a lower cut-off, more clients end up above it,
+
+00:04:38.704 --> 00:04:41.328
+so more clients are classified as one.
+
+00:04:41.884 --> 00:04:47.083
+More predicted positives means more true positives, so recall goes up;
+
+00:04:47.083 --> 00:04:51.094
+but also more false positives, so precision goes down.
+
+00:04:51.094 --> 00:04:54.659
+On these data, recall rises to about 51 percent,
+
+00:04:54.659 --> 00:04:57.630
+and precision falls to about 38 percent.
+
+00:04:57.630 --> 00:05:03.275
+The right cut-off depends on the cost of a call compared with the value of a
+
+00:05:03.275 --> 00:05:04.241
+subscription.
+

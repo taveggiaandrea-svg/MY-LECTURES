@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:07.039
+The advanced questions. Even at the end, when the temperature is zero, some moves are still accepted.
+
+00:00:07.039 --> 00:00:12.013
+How come? Look at this vertex. All its neighbours are pink. So it can be blue,
+
+00:00:12.013 --> 00:00:13.989
+or orange, and nothing changes.
+
+00:00:14.489 --> 00:00:20.875
+A move that costs nothing is always accepted, at any temperature. These free vertices go on changing
+
+00:00:20.875 --> 00:00:24.707
+colour for ever. In our runs they are about one move in ten.
+
+00:00:26.300 --> 00:00:32.300
+Second question. A smaller graph, a bit more irregular, and annealing always stops at one.
+
+00:00:32.300 --> 00:00:36.834
+Too fast? No. Look here: four vertices, all connected to each other.
+
+00:00:37.334 --> 00:00:43.345
+Four vertices, all neighbours, need four colours. With three, at least one edge will be wrong.
+
+00:00:43.345 --> 00:00:47.886
+I counted: more than eight graphs out of ten contain a group like this.
+
+00:00:47.886 --> 00:00:51.595
+So the algorithm is not failing. There is nothing to find.
+

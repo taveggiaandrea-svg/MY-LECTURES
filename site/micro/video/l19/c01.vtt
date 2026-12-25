@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.495
+In real negotiations you can answer with a counteroffer. But it takes time,
+
+00:00:05.495 --> 00:00:10.063
+and time has a price. One hundred euros next week, or ninety five now?
+
+00:00:10.563 --> 00:00:15.623
+The discount factor, delta, says how much one euro of tomorrow is worth today.
+
+00:00:15.623 --> 00:00:21.916
+With delta equal to zero point ninety five, you would be indifferent. Close to one means patient.
+
+00:00:21.916 --> 00:00:23.927
+Close to zero means in a hurry.
+
+00:00:25.533 --> 00:00:31.087
+Two rounds. If she refuses, one period passes, and it is her turn to make the offer.
+
+00:00:31.087 --> 00:00:35.979
+That second round is an ultimatum, and she takes everything. But tomorrow:
+
+00:00:35.979 --> 00:00:37.830
+today it is worth delta two.
+
+00:00:38.330 --> 00:00:44.431
+So at the first round she accepts any offer of at least delta two. And pirate one offers exactly
+
+00:00:44.431 --> 00:00:46.591
+delta two. They agree immediately.
+
+00:00:47.092 --> 00:00:53.056
+Patience is power. If she is not in a hurry, she can afford to wait, and for this reason she does
+
+00:00:53.056 --> 00:00:59.266
+not have to. The patience of pirate one does not count: at the second round he would get zero anyway.
+

@@ -1,0 +1,53 @@
+WEBVTT
+
+00:00:00.839 --> 00:00:05.277
+we want the number of customers that placed an order. Careful.
+
+00:00:05.697 --> 00:00:10.855
+The table is orders with one row per order and a customer can place many orders.
+
+00:00:10.855 --> 00:00:13.627
+Pause the video now and choose your answer.
+
+00:00:17.047 --> 00:00:21.255
+Option A has no SELECT keyword. It is not a valid query.
+
+00:00:21.255 --> 00:00:25.387
+Option C selects the customer ID without any aggregate.
+
+00:00:26.057 --> 00:00:31.998
+It returns one row for every order, not a single number. Option D uses COUNT(*),
+
+00:00:31.998 --> 00:00:34.597
+which counts the rows of the table.
+
+00:00:34.987 --> 00:00:40.704
+That is the orders. A customer with three orders would be counted three times.
+
+00:00:40.704 --> 00:00:41.877
+The answer is B.
+
+00:00:42.407 --> 00:00:46.184
+Count distinct customer ID counts each customer only once,
+
+00:00:46.184 --> 00:00:50.417
+however many orders they placed. That is the number of customers.
+
+00:00:51.877 --> 00:00:57.584
+On a small orders table with five orders, COUNT star returns five, the number of rows,
+
+00:00:57.584 --> 00:00:59.177
+so the number of orders.
+
+00:00:59.747 --> 00:01:05.423
+Count of customer ID also returns 5. It counts the values that are not null,
+
+00:01:05.423 --> 00:01:06.917
+duplicates included.
+
+00:01:07.517 --> 00:01:14.977
+Customer 7 appears three times. Count distinct customer ID returns three. Customer 7
+
+00:01:15.287 --> 00:01:20.333
+12 and 25. That is the number of customers who placed an order. Question A3.
+

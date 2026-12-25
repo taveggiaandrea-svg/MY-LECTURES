@@ -1,0 +1,93 @@
+<article class="lesson" data-n="26" id="lezione-26" data-title="A che cosa serve una laurea difficile?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Watson, capitolo 29 · Topic 10-4, seconda parte</p>
+  <p class="examtag">Oltre il programma del primo parziale</p>
+  <h1>A che cosa serve una laurea difficile?</h1>
+  <p class="desc">Il gioco dei segnali: come può valere qualcosa un esame che non insegna niente, perché deve costare di più a chi è meno bravo, e che cosa succede se lo si rende facile.</p>
+</div></section>
+
+<section><div class="col">
+  <div class="lvid" data-esame="m26"></div>
+  <p>Nella lezione 25 l'amico non riusciva a farsi riconoscere: appena il suo pacco veniva accettato, il nemico lo imitava. Imitare era gratis. Che cosa cambia se la mossa che ti distingue costa cara?</p>
+  <p>Un'azienda cerca qualcuno per un posto da manager. Vede se ti sei laureato, ma solo tu sai quanto sei bravo. I candidati bravi sono uno su tre. Se fa manager uno bravo, l'azienda guadagna 10; se ne fa manager uno meno bravo, 0. Con un impiegato guadagna 4, chiunque sia.</p>
+  <figure>
+    <div class="w" id="posto26"></div>
+    <figcaption>In orizzontale \(r\), quanto l'azienda crede probabile che tu sia bravo. La linea blu è il profitto atteso se ti fa manager, quella grigia se ti fa impiegato.</figcaption>
+  </figure>
+  <p>Da manager l'azienda si aspetta \(10r\), da impiegato 4. Quindi <strong>ti fa manager se crede che tu sia bravo con probabilità sopra i 2/5.</strong> Senza altre informazioni crede 1/3, e \(10/3 \lt 4\): tutti impiegati, anche i bravi. Il bravo vorrebbe tanto farsi riconoscere. Dirlo non basta, perché lo direbbero tutti.</p>
+  <div class="quiz inq" data-quiz="26a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Una prova che costa</h2>
+  <p>Entra in scena una laurea durissima. Per ipotesi non insegna niente: i profitti dell'azienda restano quelli di prima. Però costa fatica, e di più a chi è meno bravo: 4 al bravo, 7 all'altro. Il posto da manager vale 10 per chiunque, quello da impiegato 4.</p>
+  <figure>
+    <div class="w" id="albero26"></div>
+    <figcaption>Si parte dal centro. H è il tipo bravo (<em>high</em>), L il meno bravo (<em>low</em>); E vuol dire studiare, N non studiare; M è il posto da manager, C da impiegato. Il primo numero è del lavoratore, il secondo dell'azienda, che risponde da sola nel modo migliore date le sue convinzioni. In giallo, quanto crede probabile che tu sia bravo: \(p\) se non hai studiato, \(q\) se hai studiato.</figcaption>
+  </figure>
+  <p>Prova «studia solo il bravo». Chi ha la laurea è bravo di sicuro, chi non ce l'ha di sicuro no: la mossa rivela tutto. L'azienda dà M ai laureati e C agli altri. E adesso controlla che nessuno voglia cambiare.</p>
+  <div class="eq">\[ \text{bravo: } 10 - 4 = 6 \gt 4, \qquad \text{meno bravo: } 10 - 7 = 3 \lt 4. \]</div>
+  <p>Regge: è un equilibrio bayesiano perfetto <strong>separante</strong>. Il posto migliore vale 6 in più. Per il bravo la laurea costa 4, quindi conviene; per l'altro costa 7, quindi imitare non conviene. <strong>Un segnale è credibile se è troppo caro per chi vorrebbe fingere.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>E se nessuno studiasse?</h2>
+  <p>C'è un altro equilibrio, molto più triste. Nessuno si laurea, l'azienda resta a 1/3 e mette tutti a fare gli impiegati. Un bravo potrebbe dire: allora mi laureo io e mi distinguo. Ma che cosa penserebbe l'azienda, davanti a una laurea che non si aspettava? Bayes non lo dice, perché quel fatto aveva probabilità zero.</p>
+  <figure>
+    <div class="w" id="imprevisto26"></div>
+    <figcaption>Nessuno studia. Scegli la convinzione \(q\): quanto è probabile, per l'azienda, che un laureato inatteso sia bravo. Le barre confrontano che cosa prende ciascun tipo se resta dov'è e se si laurea.</figcaption>
+  </figure>
+  <p>Finché \(q \le 2/5\), anche un laureato finirebbe impiegato, e la laurea sarebbe solo fatica. Nessuno studia: è un equilibrio di <strong>pooling</strong>, tenuto in piedi da una convinzione su qualcosa che non succede mai.</p>
+  <p>E tutti laureati? Non può essere. L'azienda vedrebbe tutti uguali, resterebbe a 1/3 e darebbe comunque C. Tanto vale risparmiarsi la fatica: senza laurea si prende almeno 4, con la laurea 4 meno il costo.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Quanto deve essere difficile l'esame?</h2>
+  <p>Torniamo in Bocconi. Il rettore propone di rendere l'esame più umano: al meno bravo la laurea costerebbe 5 invece di 7. Sembra un regalo. Che cosa succede?</p>
+  <figure>
+    <div class="w" id="costi26"></div>
+    <figcaption>Ogni punto è un esame: in orizzontale quanto costa al bravo, in verticale quanto costa al meno bravo. Trascinalo. Nella zona verde la laurea distingue i due tipi; in quella rossa studierebbe solo il meno bravo.</figcaption>
+  </figure>
+  <p>Con costo 5, il meno bravo prende \(10 - 5 = 5\) laureandosi e 4 restando fuori: si laurea anche lui. Ma se si laureano tutti, la laurea non prova più niente, e il bravo torna indistinguibile. La regola è una fascia: con un vantaggio di 6 fra i due posti, la laurea separa quando costa al bravo <em>al massimo</em> 6 e al meno bravo <em>almeno</em> 6.</p>
+  <p>Nota che cosa non conta: quanto si impara. E nota il prezzo. Se l'azienda potesse leggere nel pensiero, il bravo sarebbe manager e prenderebbe 10. Qui prende 6: i 4 che mancano sono il costo di farsi credere.</p>
+  <div class="quiz inq" data-quiz="26b"></div>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: sei il nuovo rettore</h2>
+  <p>Cinque università. L'azienda promette il posto da manager ai laureati e quello da impiegato agli altri. Per ognuna decidi: la laurea distingue i bravi, la prendono tutti, o non la prende nessuno?</p>
+  <figure>
+    <div class="w" id="lab26"></div>
+    <figcaption>Numeri inventati. Basta un confronto per ciascun tipo: il vantaggio del posto migliore contro il costo della laurea.</figcaption>
+  </figure>
+  <div class="ex" data-ex="26a"></div>
+  <div class="ex" data-ex="26b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="26"></div>
+</div></section>
+
+<section><div class="col recap">
+  <h2>Riepilogo della seconda parte</h2>
+  <div class="w" data-mappa="26"></div>
+  <p>Dalla lezione 13 in poi la domanda è stata sempre la stessa: che cosa faranno? Ogni situazione ha il suo criterio.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Situazione</th><th>Criterio</th><th>In una riga</th><th>Lezione</th></tr></thead>
+    <tbody>
+      <tr><td>Si gioca una volta, insieme</td><td>Razionalizzabilità</td><td>Togli ciò che nessuna convinzione giustifica, e ripeti</td><td class="c">13, 14</td></tr>
+      <tr><td>Come sopra, con convinzioni giuste</td><td>Equilibrio di Nash</td><td>Nessuno vuole cambiare da solo</td><td class="c">15, 16</td></tr>
+      <tr><td>Si gioca a turni</td><td>Equilibrio perfetto nei sottogiochi</td><td>Nash in ogni sottogioco: niente minacce vuote</td><td class="c">17, 18, 19, 20</td></tr>
+      <tr><td>Ci si rivede</td><td>Premi e punizioni</td><td>Il futuro deve pesare abbastanza</td><td class="c">21</td></tr>
+      <tr><td>Non so chi sei</td><td>Equilibrio di Nash bayesiano</td><td>Un'azione ottima per ogni tipo</td><td class="c">22, 23, 24</td></tr>
+      <tr><td>Non so chi sei, ma ti vedo muovere</td><td>Equilibrio bayesiano perfetto</td><td>Azioni ottime date le convinzioni, convinzioni secondo Bayes</td><td class="c">25, 26</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>una mossa dice chi sei solo se, per chi non lo è, imitarla costa più di quanto rende.</strong></p>
+  <p>Con questa lezione il programma del corso è completo. Il modo migliore per ripassarlo è rifare le sfide senza guardare il testo.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>

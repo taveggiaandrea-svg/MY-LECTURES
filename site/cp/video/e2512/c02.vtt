@@ -1,0 +1,50 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.400
+Task one. N is the number of platforms, and the table is full of minus one.
+
+00:00:05.900 --> 00:00:08.986
+Task two: on the first platform you have its reward.
+
+00:00:09.486 --> 00:00:15.334
+Task three. Look at the structure: after the if there is a continue, which skips this platform.
+
+00:00:15.334 --> 00:00:20.627
+So the condition must be true when you can not jump: the energy is less than the cost.
+
+00:00:20.627 --> 00:00:25.059
+If you write it the other way round, you keep only the impossible jumps.
+
+00:00:25.560 --> 00:00:31.945
+Task four: energy, minus the jump, plus the reward. And the index, the text warned you:
+
+00:00:31.945 --> 00:00:36.789
+a jump of length one is in position zero. So j minus i, minus one.
+
+00:00:37.288 --> 00:00:42.364
+Do we also need to check that platform i is reachable? No: if it is minus one,
+
+00:00:42.364 --> 00:00:49.131
+it is less than any cost, and the same condition throws it out. That is an advantage of a good sentinel.
+
+00:00:50.733 --> 00:00:55.908
+Let us run it. Start with three. Platform one: only from zero. One point nine.
+
+00:00:56.408 --> 00:01:01.560
+Platform two. From zero, with a jump of two: zero point nine. From one,
+
+00:01:01.560 --> 00:01:05.406
+with a short jump: zero point seven. Keep the larger.
+
+00:01:05.906 --> 00:01:12.259
+Platform three. From zero, the long jump: two point eight. From one you would need two point four,
+
+00:01:12.259 --> 00:01:18.612
+and you have one point nine. From two, one point five, and you have zero point nine. Not possible.
+
+00:01:19.112 --> 00:01:23.413
+Platform four: only from three. One point eight. It is the answer.
+
+00:01:23.913 --> 00:01:29.005
+And if at every step we also write where we came from, we get this row: the predecessors.
+

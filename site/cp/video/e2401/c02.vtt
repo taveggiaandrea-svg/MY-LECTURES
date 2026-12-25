@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.522
+Task one: a line for each point. V is already computed: it is the centre.
+
+00:00:05.522 --> 00:00:09.635
+Remember the format of plot: first the two x, then the two y.
+
+00:00:10.135 --> 00:00:15.915
+Task two: k random centres, all different. Shuffle all the indices, and take the first k.
+
+00:00:15.915 --> 00:00:18.903
+With randint you could get the same one twice.
+
+00:00:19.403 --> 00:00:24.117
+And do not forget the two dots in brackets: they write inside the existing array.
+
+00:00:24.117 --> 00:00:29.763
+Without them, the name would point to a new array, and the assertion on the next line would fail.
+
+00:00:31.367 --> 00:00:36.547
+Task three. The old code looks for the nearest centre of each point, every time.
+
+00:00:36.547 --> 00:00:42.375
+But j opt already knows it. So: for each point, the distance from its own centre, and sum.
+
+00:00:42.875 --> 00:00:48.747
+No search any more. The old version stays for a while as a check: the assertion compares the two.
+

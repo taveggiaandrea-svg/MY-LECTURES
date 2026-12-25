@@ -1,0 +1,98 @@
+WEBVTT
+
+00:00:00.204 --> 00:00:01.855
+Section B, problem B1.
+
+00:00:01.855 --> 00:00:08.534
+A retailer predicts monthly sales from advertising spend with a simple linear regression.
+
+00:00:09.204 --> 00:00:14.834
+Both variables are in thousands of euros. Keep that in mind for every interpretation.
+
+00:00:15.524 --> 00:00:20.248
+Output 1 is the coefficient table of the linear regression learner.
+
+00:00:20.248 --> 00:00:23.984
+Output 2 is the numeric score on a separate test set.
+
+00:00:24.834 --> 00:00:25.615
+Question A.
+
+00:00:25.615 --> 00:00:31.860
+Write the equation and interpret the intercept and the coefficient of advertising spend.
+
+00:00:31.860 --> 00:00:33.634
+From the Coeff. column...
+
+00:00:33.954 --> 00:00:40.254
+Monthly sales equals 18 plus 2.4 times advertising spend. The Intercept
+
+00:00:40.754 --> 00:00:47.495
+When advertising spending is zero, the predicted monthly sales are 18 in thousands,
+
+00:00:47.495 --> 00:00:48.794
+so 18,000 euros.
+
+00:00:49.454 --> 00:00:53.854
+The slope, a 1000 euro increase in advertising spending.
+
+00:00:54.244 --> 00:01:01.994
+is associated with an average increase of 2.4 thousand euros, that is 2,400 euros.
+
+00:01:02.364 --> 00:01:07.333
+in predicted monthly sales. And the caveat from the official answer,
+
+00:01:07.333 --> 00:01:09.014
+this is an association.
+
+00:01:09.354 --> 00:01:12.094
+not automatically a causal effect.
+
+00:01:12.094 --> 00:01:17.574
+Question B is the effect of advertising significant at the 5% level.
+
+00:01:18.144 --> 00:01:24.604
+Yes, its P value is below 0.001, so below 0.05.
+
+00:01:25.374 --> 00:01:32.484
+Equivalently, the T value 2.4 divided by 0.3 is 8, far above 2.
+
+00:01:33.264 --> 00:01:40.964
+R squared equal to 0.79 means that the model explains about 79% of the variation.
+
+00:01:41.254 --> 00:01:47.184
+in monthly sales in the test data. Since it is measured on data not used for training.
+
+00:01:47.664 --> 00:01:51.196
+It describes how well the model generalizes.
+
+00:01:51.196 --> 00:01:56.494
+The remaining 21% depends on factors not in the model. Question C.
+
+00:01:57.024 --> 00:02:03.784
+Predict monthly sales when advertising spend is 10 and interpret the RMSE. Plug in.
+
+00:02:04.064 --> 00:02:09.604
+18 plus 2.4 times 10 equals 42. In thousands of euros...
+
+00:02:10.084 --> 00:02:17.104
+predicted monthly sales of 42,000 euros with an advertising budget of 10,000 euros.
+
+00:02:17.884 --> 00:02:24.454
+RMSE equal to 5.2 is in the units of the target, thousands of euros.
+
+00:02:25.034 --> 00:02:32.194
+The typical prediction error on the test set is about 5,200 euros. For comparison...
+
+00:02:32.474 --> 00:02:35.709
+The mean absolute error is 4.1, smaller,
+
+00:02:35.709 --> 00:02:40.804
+because RMSE squares the errors and weighs the large ones more.
+
+00:02:41.514 --> 00:02:48.494
+and 5.2 squared is 27.04, the mean squared error. The official caveat.
+
+00:02:49.074 --> 00:02:54.267
+RMSE is not a guaranteed error bound for any single prediction. Problem B2
+

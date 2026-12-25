@@ -1,0 +1,89 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.447
+Third question, the jungle. There are people and houses, and a ranking of power.
+
+00:00:05.447 --> 00:00:12.355
+If you like the house of someone weaker, you take it. An equilibrium is an allocation where nobody wants to do it.
+
+00:00:12.855 --> 00:00:18.015
+In symbols: there is no pair where the stronger strictly prefers what the weaker has.
+
+00:00:18.015 --> 00:00:22.629
+Turn the sentence around: the stronger finds his own house at least as good.
+
+00:00:22.629 --> 00:00:27.547
+Keep this line in mind. At least as good, not better. The whole question is here.
+
+00:00:29.133 --> 00:00:35.082
+The exam gives you the proof that the equilibrium is unique. Let us read it with an example.
+
+00:00:35.082 --> 00:00:39.867
+Two equilibria, a and b. The first two people have the same house in both.
+
+00:00:39.867 --> 00:00:45.040
+The third is the first one with a different house: z in a, u in b. He is i star.
+
+00:00:45.540 --> 00:00:51.196
+The stronger ones have the same houses, so the rest of the houses is the same too.
+
+00:00:51.196 --> 00:00:56.783
+Then z, his house in a, in b belongs to someone weaker: j. And u, his house in b,
+
+00:00:56.783 --> 00:01:02.163
+in a belongs to someone weaker: k. Until here, nobody spoke about preferences.
+
+00:01:02.662 --> 00:01:07.949
+Now the last two steps. In a, he could take u from the weaker k, and he does not:
+
+00:01:07.949 --> 00:01:13.170
+so he prefers z. In b, he could take z from j, and he does not: so he prefers u.
+
+00:01:13.170 --> 00:01:20.283
+Each house is strictly better than the other. A contradiction, and so the two equilibria cannot be different.
+
+00:01:21.900 --> 00:01:27.024
+Question a: what breaks if ties are allowed? These are the two conclusions of the proof.
+
+00:01:27.024 --> 00:01:31.740
+And where do they come from? From the definition of equilibrium, which only says:
+
+00:01:31.740 --> 00:01:36.339
+at least as good. With strict preferences, two different houses are never tied,
+
+00:01:36.339 --> 00:01:39.658
+so at least as good becomes better. Without, it does not.
+
+00:01:40.158 --> 00:01:45.857
+And now put the two together: each is at least as good as the other. It is not a contradiction.
+
+00:01:45.857 --> 00:01:51.676
+It simply means that he is indifferent. So the two strict preferences, and the contradiction that
+
+00:01:51.676 --> 00:01:56.355
+uses them, are the steps that fail. The first part of the proof is still fine.
+
+00:01:57.967 --> 00:02:03.101
+Question b asks for an example. Look for the smallest one: two people, two houses.
+
+00:02:03.101 --> 00:02:09.112
+One is stronger, and does not care which house he gets. Two prefers x, but it could be anything.
+
+00:02:09.612 --> 00:02:15.337
+First allocation: x to one, y to two. Would one take y? No, it is the same for him.
+
+00:02:15.337 --> 00:02:20.028
+Two would like x, but he is weaker, and cannot take it. Equilibrium.
+
+00:02:20.529 --> 00:02:25.462
+Now swap them. One has y: would he take x? Again, it is the same for him.
+
+00:02:25.462 --> 00:02:30.057
+Equilibrium. Two different equilibria, and the question is answered.
+
+00:02:30.556 --> 00:02:35.641
+A remark for the curious: in the second one two is happier, and one loses nothing.
+
+00:02:35.641 --> 00:02:41.904
+So the first equilibrium is not even Pareto efficient. With strict preferences this could not happen.
+

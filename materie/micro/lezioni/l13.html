@@ -1,0 +1,131 @@
+<article class="lesson" data-n="13" id="lezione-13" data-title="Che cosa non farebbe mai un giocatore razionale?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Watson, capitolo 6 · Topic 7-1</p>
+  <p class="examtag">Oltre il programma del primo parziale</p>
+  <h1>Che cosa non farebbe mai un giocatore razionale?</h1>
+  <p class="desc">Le strategie dominate, il dilemma del prigioniero, la miglior risposta a una convinzione, e il filo che lega dominanza e miglior risposta.</p>
+</div></section>
+
+<section><div class="col">
+  <div class="lvid" data-video='{"id":"esame-m13","dir":"video/l13/","title":"What would a rational player never do?","lang":"en","ch":[["One row beats the other","c00.mp4",63.23],["Sometimes you have to mix","c01.mp4",34.77],["The prisoners&#39; dilemma","c02.mp4",38.73],["Best response to a belief","c03.mp4",43.9],["Two roads, one set","c04.mp4",80.47],["To take away","c05.mp4",22.73]]}'></div>
+  <p>Nella lezione 12 abbiamo messo in testa a un giocatore una convinzione, cioè delle probabilità su che cosa faranno gli altri. Ma prima di chiederti che cosa credere, prova questo gioco. Sei il giocatore 1 e scegli la riga; l'altro sceglie la colonna, nello stesso momento. In ogni casella il primo numero, rosa, è il tuo payoff.</p>
+  <figure>
+    <div class="w" id="dom13"></div>
+    <figcaption>Il gioco (a) delle slide. L'avversario qui sceglie a caso fra L e R, una volta su due. La barra «con l'altra riga» conta quanto avresti preso se nelle stesse partite avessi scelto sempre l'altra riga.</figcaption>
+  </figure>
+  <p>Non serve indovinare niente. Se l'altro gioca L, U ti dà 2 e D ti dà 1; se gioca R, U ti dà 5 e D ti dà 4. Qualunque cosa faccia, con U prendi di più. <strong>D è dominata da U: nessun giocatore razionale la usa, e per saperlo non serve sapere che cosa farà l'altro.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Per dominare bisogna vincere in ogni colonna</h2>
+  <p>In una matrice più grande la domanda è la stessa, ma va fatta per ogni coppia di righe. Scegli una riga sospetta e una rivale, poi guarda le differenze colonna per colonna: basta una colonna persa e la rivale non domina.</p>
+  <figure>
+    <div class="w" id="coppie13"></div>
+    <figcaption>Il gioco (b) delle slide. Le frecce verdi dicono che la rivale dà di più, quelle rosse che dà di meno. Tocca il nome di una riga, poi quello di un'altra.</figcaption>
+  </figure>
+  <p>Attenzione alla parola <em>strettamente</em>. Guarda le colonne C e R con gli occhi del giocatore 2: contro M e contro D la colonna C gli dà di più, ma contro U le due colonne gli danno lo stesso, 4. C domina R solo <em>debolmente</em>: mai peggio, qualche volta meglio. Quando diciamo «dominata» e basta, intendiamo sempre in senso stretto.</p>
+  <div class="quiz inq" data-quiz="13a"></div>
+  <h2>A volte serve mescolare</h2>
+  <p>Nel gioco (c) nessuna riga ne batte un'altra dappertutto: U è ottima contro L ma vale 0 contro R, M il contrario, e D dà sempre 1. Verrebbe da dire che D è una scelta prudente. Prova però a tirare a sorte fra U e M.</p>
+  <figure>
+    <div class="w" id="misto13"></div>
+    <figcaption>Il gioco (c) delle slide. Il cursore è la probabilità \(p\) con cui la strategia mista gioca U; con probabilità \(1 - p\) gioca M. Le barre sono il payoff atteso contro ciascuna colonna; la linea tratteggiata è quello che dà D.</figcaption>
+  </figure>
+  <p>Con metà e metà prendi in media 2 contro L e 2 contro R, sempre più dell'1 di D. Quindi anche D è dominata, ma da una strategia mista. La definizione tiene conto di entrambi i casi.</p>
+  <p class="stmt"><strong>Dominanza.</strong> Una strategia pura \(s_i\) del giocatore \(i\) è <strong>dominata</strong> se esiste una strategia, pura o mista, \(\sig_i \in \Delta \sS_i\) tale che \(\uu_i(\sig_i, s_{-i}) \gt \uu_i(s_i, s_{-i})\) per <em>ogni</em> profilo \(s_{-i} \in \sS_{-i}\) degli altri.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Il primo guaio: due persone razionali stanno peggio</h2>
+  <p>Usiamo subito la dominanza su un gioco famoso, il dilemma del prigioniero. Ognuno può cooperare (C) o tradire (D). Se tutti e due cooperano prendono 2 a testa, se tutti e due tradiscono 1 a testa; chi tradisce uno che coopera prende 3 e lascia l'altro a 0. Tocca una casella per vedere chi vorrebbe spostarsi.</p>
+  <figure>
+    <div class="w" id="pd13"></div>
+    <figcaption>Il dilemma del prigioniero, e le stesse quattro caselle disegnate come punti: in orizzontale il payoff del giocatore 1, in verticale quello del 2. La zona verde contiene gli esiti in cui nessuno dei due sta peggio che nel punto scelto.</figcaption>
+  </figure>
+  <p>Per ognuno C è dominata da D, quindi prevediamo (D, D). Eppure (C, C) darebbe di più a tutti e due. Watson la chiama la <em>prima tensione strategica</em>: l'interesse del gruppo e quello di ciascuno tirano in direzioni opposte, e <strong>incentivi individuali forti possono portare a un esito che nessuno vuole.</strong></p>
+  <p>Per dire con precisione «peggio per tutti» riprendiamo un'idea della lezione 9, applicata ai profili di strategie.</p>
+  <p class="stmt"><strong>Efficienza di Pareto.</strong> Un profilo \(s\) <strong>domina nel senso di Pareto</strong> \(s'\) se \(\uu_i(s) \ge \uu_i(s')\) per ogni giocatore, con disuguaglianza stretta per almeno uno. Un profilo è <strong>efficiente</strong> se nessun altro lo domina così.</p>
+  <p>Nel dilemma sono efficienti (C, C), (C, D) e (D, C). L'unico inefficiente è proprio quello che ci aspettiamo. Non confondere le due dominanze: la prima confronta <em>strategie di un giocatore</em>, la seconda confronta <em>esiti per tutti</em>.</p>
+  <p>«Ma io mi vendicherei», «ma si firma un contratto», «ma domani ci rivediamo». Sono obiezioni giuste, e la risposta è sempre la stessa: allora il gioco è un altro, e vendetta, contratto o ripetizione vanno scritti nel gioco, cambiando i payoff o aggiungendo mosse. La ripetizione è l'argomento della lezione 21.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>La miglior risposta a ciò che credi</h2>
+  <p>La dominanza toglie le strategie assurde, ma di solito ne restano più d'una. Per scegliere fra quelle serve una convinzione \(\bel_{-i}\): fissate le probabilità sulle mosse degli altri, si calcola il payoff atteso di ogni strategia e si prende il più alto.</p>
+  <p class="stmt"><strong>Miglior risposta.</strong> Dato che il giocatore \(i\) crede \(\bel_{-i} \in \Delta \sS_{-i}\), la strategia \(s_i\) è una <strong>miglior risposta</strong> se \(\uu_i(s_i, \bel_{-i}) \ge \uu_i(s_i', \bel_{-i})\) per ogni \(s_i' \in \sS_i\). L'insieme delle migliori risposte si scrive \(BR_i(\bel_{-i})\).</p>
+  <figure>
+    <div class="w" id="br13"></div>
+    <figcaption>Ogni punto del triangolo è una convinzione su che cosa farà il giocatore 2: vicino a un vertice sei quasi sicuro di quella colonna. I colori dicono qual è la miglior risposta in ogni zona. I due pulsanti sono le due convinzioni delle slide.</figcaption>
+  </figure>
+  <p>Trovare la miglior risposta è solo un calcolo. La parte difficile, e davvero strategica, è <strong>formarsi una convinzione sensata: spesso vince chi capisce l'altro meglio di quanto l'altro capisca lui.</strong></p>
+  <h3>Il consiglio di Topolino</h3>
+  <p>Devi giocare la partita qui sotto e, da quello che sai dell'altro, sei certo che sceglierà A. Quindi pensi di giocare A anche tu. Il tuo amico Topolino protesta: «Così ti arrendi! Gioca B e pretendi il 3». Ha ragione?</p>
+  <figure>
+    <div class="w" id="topo13"></div>
+    <figcaption>Il gioco delle slide: (1, 3) se scegliete entrambi A, (3, 1) se scegliete entrambi B, (0, 0) altrimenti. In orizzontale la probabilità che tu dai ad A.</figcaption>
+  </figure>
+  <p>No. Le scelte sono simultanee: giocare B non manda nessun segnale all'altro e non gli fa cambiare idea. Se sei sicuro di A, con B prendi 0. Quello che puoi fare è interrogarti su quanto sei sicuro: sotto i tre quarti, B diventa la scelta giusta, ma per colpa della tua convinzione, non dell'orgoglio.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Due strade per lo stesso insieme</h2>
+  <p>Abbiamo due modi di dire «ragionevole». Il primo: \(UD_i\), le strategie <em>non dominate</em>. Il secondo: \(B_i\), le strategie che sono miglior risposta ad <em>almeno una</em> convinzione. Danno lo stesso elenco? Prova con un gioco in cui D non sembra dominata da nessuno.</p>
+  <figure>
+    <div class="w" id="rette13"></div>
+    <figcaption>Un esempio delle slide. Il grafico mostra il payoff atteso del giocatore 1 per ogni strategia, al variare della probabilità \(p\) che dà a L; la striscia chiara è il massimo che può ottenere. La linea gialla è la strategia mista che gioca U con probabilità \(q\) e M con probabilità \(1 - q\).</figcaption>
+  </figure>
+  <p>La retta di D non tocca mai la striscia chiara: per nessuna convinzione è la scelta migliore, quindi non sta in \(B_1\). E una mescolanza di U e M le sta sopra dappertutto, per esempio \((1/3,\ 2/3,\ 0)\): quindi D è dominata, e non sta neanche in \(UD_1\). Non è un caso.</p>
+  <p class="stmt"><strong>Proposizione.</strong> In un gioco finito a due giocatori (finito vuol dire con un numero finito di strategie), \(B_1 = UD_1\) e \(B_2 = UD_2\).</p>
+  <p>Una strategia, insomma, è dominata esattamente quando nessuna convinzione la giustifica. È comodo, perché a volte è più facile cercare una convinzione e a volte è più facile cercare chi domina. In pratica: prima segna le migliori risposte alle convinzioni più semplici, quelle sicure di una sola colonna; poi togli le righe battute da un'altra riga; infine, solo per le righe rimaste in dubbio, cerca una mescolanza che le batta o una convinzione che le salvi.</p>
+  <figure>
+    <div class="w" id="zeta13"></div>
+    <figcaption>L'esercizio delle slide. X è la miglior risposta a R, Y a L, W è battuta da Z. Resta il dubbio su Z: cerca una convinzione \(p\) in cui la sua retta è in cima.</figcaption>
+  </figure>
+  <details class="reveal"><summary>Lo stesso risultato cercando chi domina Z</summary><div class="in">
+    <p>Supponi che la mescolanza \(wX + (1-w)Y\) domini Z. Contro L deve valere \(2w + 6(1-w) \gt 5\), cioè \(w \lt 1/4\). Contro R deve valere \(7w + 1(1-w) \gt 3\), cioè \(w \gt 1/3\). Le due condizioni insieme sono impossibili, quindi Z non è dominata e \(B_1 = UD_1 = \{X, Y, Z\}\).</p>
+  </div></details>
+  <div class="quiz inq" data-quiz="13b"></div>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: a caccia di strategie dominate</h2>
+  <p>Cinque matrici, tu sei sempre il giocatore 1. In ognuna c'è al massimo una riga dominata: a volte da un'altra riga, a volte solo da una mescolanza, a volte non c'è. Tocca la riga da buttare, oppure dichiara che vanno tenute tutte.</p>
+  <figure>
+    <div class="w" id="lab13"></div>
+    <figcaption>Matrici inventate; si vedono solo i payoff del giocatore 1, gli unici che servono per questa domanda.</figcaption>
+  </figure>
+  <div class="ex" data-ex="13a"></div>
+  <div class="ex" data-ex="13b"></div>
+  <h3>Un numero per la prossima lezione</h3>
+  <p>L'argomento si chiude con un gioco che il professore fa in aula ogni anno, il <em>gioco del 70 per cento</em>. Tutti scrivono un numero fra 0 e 100; si calcola la media; vince 20 dollari, o un punto in più all'esame, chi è più vicino al 70% della media. Scegli il tuo: nella lezione 14 lo confrontiamo con quelli dei tuoi compagni di corso degli ultimi anni.</p>
+  <figure>
+    <div class="w" id="set13"></div>
+    <figcaption>Il numero resta salvato solo in questo browser.</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="13"></div>
+</div></section>
+
+<section><div class="col recap">
+  <h2>Riepilogo</h2>
+  <div class="w" data-mappa="13"></div>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Concetto</th><th>Idea</th><th>Formula</th></tr></thead>
+    <tbody>
+      <tr><td>Strategia dominata</td><td>Un'altra strategia, pura o mista, dà di più contro ogni mossa degli altri</td><td>\(\uu_i(\sig_i, s_{-i}) \gt \uu_i(s_i, s_{-i})\) per ogni \(s_{-i}\)</td></tr>
+      <tr><td>Dominanza debole</td><td>Mai peggio, almeno una volta meglio</td><td>\(\ge\) sempre, \(\gt\) almeno una volta</td></tr>
+      <tr><td>Efficienza di Pareto</td><td>Nessun altro profilo è almeno altrettanto buono per tutti e migliore per qualcuno</td><td>nessun \(s'\) con \(\uu_i(s') \ge \uu_i(s)\) per ogni \(i\), una stretta</td></tr>
+      <tr><td>Miglior risposta</td><td>Il payoff atteso più alto, data la convinzione</td><td>\(BR_i(\bel_{-i})\)</td></tr>
+      <tr><td>\(UD_i\) e \(B_i\)</td><td>Non dominate; migliori risposte a qualche convinzione</td><td>con due giocatori e gioco finito, \(UD_i = B_i\)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>una strategia va scartata quando nessuna convinzione la giustifica, che è lo stesso che dire che un'altra strategia, magari mista, la batte sempre.</strong></p>
+  <p>Se io non gioco strategie dominate, e tu lo sai, allora puoi scartarle anche tu dai tuoi ragionamenti. E se io so che tu lo sai? Si continua nella lezione 14.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>

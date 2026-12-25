@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.698
+But look at those who did not buy. Many of them would pay much more than one hundred.
+
+00:00:05.698 --> 00:00:10.497
+If the shop can open again tomorrow, why not sell to them too, at a lower price?
+
+00:00:10.997 --> 00:00:15.410
+The problem is that the buyers are not stupid. If they expect a discount,
+
+00:00:15.410 --> 00:00:19.943
+some of them wait. So today the seller has a competitor: himself, tomorrow.
+
+00:00:20.443 --> 00:00:25.560
+Say that everything that happens tomorrow is worth one half. The best plan is this:
+
+00:00:25.560 --> 00:00:30.245
+five hundred and five today, and the buyers above six hundred and forty buy.
+
+00:00:30.245 --> 00:00:33.389
+Tomorrow three hundred and seventy, for the others.
+
+00:00:33.889 --> 00:00:39.911
+Now count. He sells more objects, six hundred and thirty, but the profit is lower than before.
+
+00:00:39.911 --> 00:00:42.282
+One more possibility, and less money.
+
+00:00:43.867 --> 00:00:49.034
+How do we find these numbers? From the end. If the buyers with value up to x are left,
+
+00:00:49.034 --> 00:00:52.039
+the best price is half way between x and the cost.
+
+00:00:52.539 --> 00:00:58.448
+The buyer exactly at x is indifferent between today and tomorrow. This gives the price of today.
+
+00:00:58.948 --> 00:01:03.544
+Then we choose the best x. It is six hundred and forty. And we can check it:
+
+00:01:03.544 --> 00:01:07.112
+that buyer gains one hundred and thirty five in both cases.
+

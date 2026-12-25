@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.063
+Four numbers. Can you choose some of them, so that the sum is seventeen? Yes: seven and ten.
+
+00:00:06.563 --> 00:00:09.836
+Five? Three and two. Twenty-one? No, whatever you try.
+
+00:00:10.336 --> 00:00:15.499
+And to say no, you have to be sure about all the subsets. Each number is in or out:
+
+00:00:15.499 --> 00:00:20.164
+with forty numbers there are a thousand billion of them. But if s is small,
+
+00:00:20.164 --> 00:00:21.533
+there is a better way.
+
+00:00:23.133 --> 00:00:30.148
+We build a table of trues and falses. The box at row s s and column j answers this question:
+
+00:00:30.148 --> 00:00:33.731
+using only the first j numbers, can I make s s?
+
+00:00:34.231 --> 00:00:40.075
+Think about the last of those numbers. Either you do not need it, and then it was already possible
+
+00:00:40.075 --> 00:00:44.429
+without it. Or you use it, and then the others must make what is missing.
+
+00:00:44.429 --> 00:00:46.754
+Two smaller questions of the same kind.
+
+00:00:47.254 --> 00:00:51.934
+In symbols: the box on the left, or the box in a row above, at the rest,
+
+00:00:51.934 --> 00:00:57.458
+one column to the left. And the base case: zero is always possible, you take nothing.
+

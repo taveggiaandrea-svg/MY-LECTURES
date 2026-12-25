@@ -1,0 +1,53 @@
+WEBVTT
+
+00:00:00.151 --> 00:00:00.944
+Question A3.
+
+00:00:00.944 --> 00:00:04.381
+We want the customers whose phone number is missing,
+
+00:00:04.381 --> 00:00:06.892
+meaning that the column phone is null.
+
+00:00:07.351 --> 00:00:09.719
+Pause the video now and choose your answer.
+
+00:00:12.884 --> 00:00:14.992
+Option b uses equals null.
+
+00:00:14.992 --> 00:00:16.775
+We saw this in Mock 1:
+
+00:00:16.775 --> 00:00:22.612
+a comparison with null gives unknown, never true, so no row is returned.
+
+00:00:23.151 --> 00:00:25.445
+Option c puts null between quotes.
+
+00:00:25.445 --> 00:00:27.807
+Now it is a string of four letters.
+
+00:00:27.807 --> 00:00:32.665
+It would find only the customers whose phone is literally the word null.
+
+00:00:33.217 --> 00:00:35.734
+Option d uses not equal to null.
+
+00:00:35.734 --> 00:00:37.149
+Same problem as b:
+
+00:00:37.149 --> 00:00:39.980
+any comparison with null is unknown.
+
+00:00:39.980 --> 00:00:45.484
+It returns no rows at all, not even the customers who do have a phone.
+
+00:00:46.051 --> 00:00:47.166
+The answer is a:
+
+00:00:47.166 --> 00:00:48.560
+where phone is null.
+
+00:00:48.560 --> 00:00:54.136
+Is null, and is not null, are the only correct ways to test for a missing value.
+

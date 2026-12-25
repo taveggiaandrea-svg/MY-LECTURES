@@ -13,12 +13,12 @@ import numpy as np, soundfile as sf
 ROOT = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(ROOT); SITE = os.path.join(REPO, 'site'); PORT = int(os.environ.get('VIDEO_PORT', 8802))  # una porta per processo, se si filmano più scene insieme
 WORK = os.environ.get('VIDEO_WORK', os.path.join(ROOT, '.work'))  # voce, modello della voce, caratteri, scene filmate
 VOICE = 'af_heart'; LANG = 'en-us'; SPEED = 0.96; SR = 24000; FPS = 30
-PRESET = os.environ.get('PRESET', 'veryfast' if os.environ.get('SUBJ') == 'cp' else 'medium')  # x264: veryfast costa un terzo del tempo, a parità di crf il file cresce di poco
+PRESET = os.environ.get('PRESET', 'veryfast' if os.environ.get('SUBJ') in ('cp', 'esami') else 'medium')  # x264: veryfast costa un terzo del tempo, a parità di crf il file cresce di poco
 BUDGET = int(os.environ.get('BUDGET', 520))  # secondi per comando: poi ci si ferma e si riprende al comando successivo
 T0 = time.time()
-STAGE = {'micro': ('micro/vmicro.js',), 'cp': ('micro/vmicro.js', 'cp/vcp.js'), 'alg': ('micro/vmicro.js', 'alg/valg.js')}  # pezzi del palco propri della materia
+STAGE = {'micro': ('micro/vmicro.js',), 'cp': ('micro/vmicro.js', 'cp/vcp.js'), 'alg': ('micro/vmicro.js', 'alg/valg.js'), 'esami': ('esami/kit.js', 'esami/dati.js', 'esami/giochi.js')}  # pezzi del palco propri della materia
 SUBJ = os.environ.get('SUBJ', 'ml')
-COPIA = SUBJ in STAGE  # le figure stanno già nella pagina: si filma una copia in inglese, ricaricata prima di ogni scena
+COPIA = SUBJ in STAGE and SUBJ != 'esami'  # le figure stanno già nella pagina: si filma una copia in inglese, ricaricata prima di ogni scena
 if SUBJ == 'micro':
     SITE = WORK + '/site'  # copia della pagina con le figure in inglese, costruita da build_micro_video
     PAGE = '/micro-video/#lezione-%s'; SCRIPTS = ROOT + '/micro'; OUTP = 'micro-l'; SUBJECT = 'Microeconomics'
@@ -28,6 +28,9 @@ elif SUBJ == 'cp':
 elif SUBJ == 'alg':
     SITE = WORK + '/site'  # come per micro: copia costruita da build_alg_video
     PAGE = '/alg-video/#lezione-%s'; SCRIPTS = ROOT + '/alg'; OUTP = 'alg-l'; SUBJECT = 'Algorithms'
+elif SUBJ == 'esami':
+    SITE = WORK + '/site'  # esami risolti: nessuna figura della pagina, il palco sta su una pagina vuota (build_esami_video)
+    PAGE = '/esami-video/#%s'; SCRIPTS = ROOT + '/esami'; OUTP = 'esame-'; SUBJECT = 'Exams'
 else:
     PAGE = '/ml/en/#lezione-%s'; SCRIPTS = ROOT + '/lezioni'; OUTP = 'l'; SUBJECT = 'Machine Learning'
 
@@ -161,6 +164,22 @@ def build_alg_video():
     dst = SITE + '/alg-video'; os.makedirs(dst, exist_ok=True)
     for f in os.listdir(tmp + '/alg-video'): os.replace(tmp + '/alg-video/' + f, dst + '/' + f)
 
+def build_esami_video():
+    """La pagina vuota su cui si filmano gli esami risolti: stile del sito, KaTeX e gli aiuti di core.js che il palco usa."""
+    sys.path.insert(0, REPO); import build as B
+    dst = SITE + '/esami-video'; os.makedirs(dst, exist_ok=True)
+    if not os.path.isdir(SITE + '/assets'): shutil.copytree(REPO + '/site/assets', SITE + '/assets')
+    shutil.copyfile(REPO + '/shared/style.css', SITE + '/assets/style.css')
+    js = '(function(){\n' + open(REPO + '/shared/core.js', encoding='utf-8').read() + '\n' + open(ROOT + '/micro/expose.js', encoding='utf-8').read() + '\n})();\n'
+    h = B.head('Esami', '../', 'en') + '<main></main>\n<script src="../assets/katex/katex.min.js"></script>\n<script src="../assets/katex/contrib/auto-render.min.js"></script>\n<script src="app.js"></script>\n</body>\n</html>\n'
+    for name, t in (('index.html', h), ('app.js', js)):
+        open(dst + '/' + name + '.tmp', 'w', encoding='utf-8').write(t); os.replace(dst + '/' + name + '.tmp', dst + '/' + name)
+
+# dove va il video di ogni esame: materia, cartella in materie/<id>/video/, pagina che contiene il riquadro (con lo stesso id)
+ESAMI = {'micro1': ('micro', 'mock1', 'l110'), 'alg': ('alg', 'mock', 'l115'),
+         **{'cp' + d: ('cp', 'e' + d, 'l124') for d in ('2212', '2307', '2308', '2312', '2401', '2407', '2408', '2508', '2512')},
+         **{'m%d' % k: ('micro', 'l%d' % k, 'l%d' % k) for k in range(13, 27)}}  # lezioni di Microeconomia dalla 13: stesso foglio dei video d'esame
+
 def wav_path(text):
     h = hashlib.sha1(('%s|%s|%s' % (VOICE, SPEED, text)).encode()).hexdigest()[:16]
     return '%s/tts/cache/%s.wav' % (WORK, h)
@@ -171,7 +190,7 @@ def spoken(text):
     t = re.sub(r'\[([^|\]]*)\|([^\]]*)\]', r'\2', t)  # [scritto|detto]
     for a, b in [('f̂', 'f hat'), ('ŷ', 'y hat'), ('ε', 'epsilon'), ('σ', 'sigma'), ('k-NN', 'k nearest neighbours'), ('MSE', 'M S E'), (' = ', ' equals '), ('%', ' percent')]:
         t = t.replace(a, b)
-    if SUBJ == 'cp':
+    if SUBJ in ('cp', 'esami'):
         for a, b in CP_DETTO: t = re.sub(a, b, t)
     return t
 
@@ -216,7 +235,7 @@ async def goto_stage(pg, n):
     await pg.goto('http://127.0.0.1:%d' % PORT + PAGE % n)
     await pg.wait_for_timeout(900)
     await pg.add_style_tag(content=FONTS)
-    await pg.evaluate('''Promise.all(['300 20px Figtree','400 20px Figtree','600 20px Figtree','20px "Source Serif 4"','italic 20px "Source Serif 4"'].map(f=>document.fonts.load(f)))''')
+    await pg.evaluate('''Promise.all(['300 20px Figtree','400 20px Figtree','600 20px Figtree','20px "Source Serif 4"','italic 20px "Source Serif 4"','20px KaTeX_Main','bold 20px KaTeX_Main','italic 20px KaTeX_Math','20px KaTeX_AMS','20px KaTeX_Size1','20px KaTeX_Size2','20px KaTeX_Size3','20px KaTeX_Size4'].map(f=>document.fonts.load(f)))''')
     await pg.evaluate('document.fonts.ready')
     for f in ('stage.js', 'run.js', 'vfigs.js', 'common.js') + STAGE.get(SUBJ, ()):
         await pg.add_script_tag(path='%s/%s' % (ROOT, f))
@@ -224,7 +243,7 @@ async def goto_stage(pg, n):
     await pg.evaluate('V.clock.install()')
 
 async def load_script(pg, n):
-    await pg.add_script_tag(path='%s/l%s.js' % (SCRIPTS, n))
+    await pg.add_script_tag(path=('%s/%s.js' if SUBJ == 'esami' else '%s/l%s.js') % (SCRIPTS, n))
     return await pg.evaluate('V.script()')
 
 async def shot(cdp):
@@ -329,9 +348,10 @@ async def cmd_stills(n, only):
             await pg.wait_for_timeout(100); await pg.evaluate('V.fit()')
             want = {min(info['frames'] - 1, int((b0 + bd - 0.04) * FPS)): k for k, (b0, ad, bd) in enumerate(info['beats'])}
             d = '%s/stills' % out_dir(n); os.makedirs(d, exist_ok=True)
-            for f in range(max(want) + 1):
-                await pg.evaluate('V.frame(%d)' % f)
-                if f in want: open('%s/%02d_%s_b%d.jpg' % (d, i, s['id'], want[f]), 'wb').write(await shot(cdp))
+            f0 = 0
+            for f in sorted(want):
+                await pg.evaluate('a=>{for(let i=a[0];i<=a[1];i++)V.frame(i)}', [f0, f]); f0 = f + 1
+                open('%s/%02d_%s_b%d.jpg' % (d, i, s['id'], want[f]), 'wb').write(await shot(cdp))
             print('%-12s %5.1fs  s=%s w=%s h=%s' % (s['id'], info['total'], info['info']['s'], info['info']['w'], info['info']['h']), flush=True)
         await b.close()
 
@@ -440,7 +460,7 @@ def cmd_join(n):
     run('-f', 'concat', '-safe', '0', '-i', d + '/list.txt', '-c', 'copy', '-movflags', '+faststart', whole)
     open('%s/Lesson %s.vtt' % (d, n), 'w', encoding='utf-8').write('WEBVTT\n\n' + ''.join('%s --> %s\n%s\n\n' % (vtt_time(a), vtt_time(b), x) for a, b, x in cues))
     cmd_poster(n)
-    cfg = {'id': '%s-%s' % (SUBJ, n), 'dir': 'video/l%s/' % n, 'title': sc['meta']['title'], 'lang': 'en',
+    cfg = {'id': '%s-%s' % ('esame' if SUBJ == 'esami' else SUBJ, n), 'dir': 'video/%s/' % ESAMI[n][1] if SUBJ == 'esami' else 'video/l%s/' % n, 'title': sc['meta']['title'], 'lang': 'en',
            'ch': [[c['title'], 'c%02d.mp4' % k, round(c['dur'], 2)] for k, c in enumerate(chapters)]}
     json.dump(cfg, open(d + '/site.json', 'w'), ensure_ascii=False)
     print('durata %d:%02d' % (t // 60, t % 60), ' capitoli', len(chapters), ' file intero %.1f MB' % (os.path.getsize(whole) / 1e6))
@@ -459,9 +479,22 @@ def cmd_poster(n):
         else: raise SystemExit('copertina: non trovo la scena ' + want[0])
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % t, '-i', '%s/Lesson %s.mp4' % (d, n), '-frames:v', '1', '-vf', 'scale=1280:720', '-q:v', '3', d + '/site/poster.jpg'], check=True)
 
+def publish_esame(n):
+    """Esami risolti: i file in materie/<materia>/video/<cartella>/ e il riquadro nel punto della pagina che lo aspetta, cioè dove c'è
+    <div class="lvid" data-esame="ID"></div> (la prima volta) oppure il riquadro già pubblicato con lo stesso id."""
+    materia, cart, pagina = ESAMI[n]; d = out_dir(n); mat = os.path.join(REPO, 'materie', materia); dst = os.path.join(mat, 'video', cart)
+    cfg = json.load(open(d + '/site.json')); shutil.rmtree(dst, ignore_errors=True); shutil.copytree(d + '/site', dst)
+    path = os.path.join(mat, 'lezioni', pagina + '.html'); h = open(path, encoding='utf-8').read()
+    js = json.dumps(cfg, ensure_ascii=False, separators=(',', ':')).replace('&', '&amp;').replace("'", '&#39;')
+    nuovo, k = re.subn(r'<div class="lvid" (?:data-esame="%s"|data-video=\'\{"id":"esame-%s"[^\n]*?\')></div>' % (n, n), lambda m: '<div class="lvid" data-video=\'%s\'></div>' % js, h)
+    if k != 1: raise SystemExit('nella pagina %s mi aspettavo un riquadro per %s, ne trovo %d' % (path, n, k))
+    open(path, 'w', encoding='utf-8').write(nuovo)
+    print('pubblicato: materie/%s/video/%s (%.1f MB), riquadro in %s' % (materia, cart, sum(os.path.getsize(os.path.join(dst, f)) for f in os.listdir(dst)) / 1e6, pagina))
+
 def cmd_publish(n):
     """Porta nel sito il video montato: i file dei capitoli in materie/ml/video/lN/ e il riquadro in cima alla lezione,
     nelle due lingue (prima cosa dentro la prima sezione dopo il titolo). Poi restano build.py, test.py e il commit."""
+    if SUBJ == 'esami': return publish_esame(n)
     d = out_dir(n); mat = os.path.join(REPO, 'materie', SUBJ); dst = os.path.join(mat, 'video', 'l%s' % n)
     cfg = json.load(open(d + '/site.json'))
     if os.path.isdir(dst): shutil.rmtree(dst)
@@ -482,6 +515,7 @@ def cmd_publish(n):
 if __name__ == '__main__':
     cmd = sys.argv[1]; n = sys.argv[2]; rest = sys.argv[3:]
     if cmd in ('script', 'still', 'stills', 'bordi', 'film'):
+        if SUBJ == 'esami' and not os.environ.get('NOBUILD'): build_esami_video()
         if COPIA and not os.environ.get('NOBUILD'): {'micro': build_micro_video, 'cp': build_cp_video, 'alg': build_alg_video}[SUBJ]()  # NOBUILD=1: usa la copia già costruita (per esempio mentre un'altra ripresa è in corso)
         threading.Thread(target=serve, daemon=True).start()
     if cmd == 'script': asyncio.run(cmd_script(n))

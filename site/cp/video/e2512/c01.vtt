@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.793
+Five platforms. In yellow the energy you find when you land. You start with three.
+
+00:00:05.793 --> 00:00:09.910
+Each jump costs energy, and you can only jump if you have enough.
+
+00:00:10.410 --> 00:00:16.702
+The natural way is one step at a time. Three, minus one point five, plus zero point four:
+
+00:00:16.702 --> 00:00:22.217
+one point nine. Then zero point seven. And now you need one point five. Stuck.
+
+00:00:22.717 --> 00:00:28.491
+A long jump is better. From zero straight to three: it costs two, and there you find one point
+
+00:00:28.491 --> 00:00:33.651
+eight. You have two point eight. One more jump, and you arrive with one point eight.
+
+00:00:35.267 --> 00:00:40.543
+The small question: how much energy can I have, at most, when I land on platform j?
+
+00:00:41.043 --> 00:00:46.147
+It is the maximum over the platforms I could come from: my best energy there,
+
+00:00:46.147 --> 00:00:48.732
+minus the jump, plus the reward I find.
+
+00:00:49.232 --> 00:00:54.504
+But only among the platforms close enough, and with enough energy to make the jump.
+
+00:00:54.504 --> 00:01:01.491
+If there is none, minus one: a sentinel. Energy is never negative, so it cannot be confused with a real value.
+
+00:01:01.991 --> 00:01:06.955
+And one point to think about: we keep only the best energy for each platform.
+
+00:01:06.955 --> 00:01:10.050
+We can, because more energy never does any harm.
+

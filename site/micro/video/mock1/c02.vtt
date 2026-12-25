@@ -1,0 +1,68 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.836
+Second question. A statement, and you must say if it is true, false, or uncertain,
+
+00:00:05.836 --> 00:00:12.414
+that is, true only under conditions that are not mentioned. The explanation counts more than the label.
+
+00:00:12.914 --> 00:00:17.916
+The indirect utility, v, is the utility of the best bundle you can afford.
+
+00:00:17.916 --> 00:00:23.255
+What happens if good one becomes more expensive? The budget line turns inwards.
+
+00:00:23.756 --> 00:00:29.469
+Everything you can afford now, you could afford before. So the best of the small set cannot beat
+
+00:00:29.469 --> 00:00:33.457
+the best of the large one. V never goes up. The statement is false.
+
+00:00:33.956 --> 00:00:41.294
+To be convincing, add an example. With u equal to x one times x two, v is w squared over four
+
+00:00:41.294 --> 00:00:47.211
+p one p two. Price one, utility four. Price two, utility two. It goes down.
+
+00:00:48.800 --> 00:00:53.752
+A detail that shows you know the subject. Is v always strictly decreasing?
+
+00:00:53.752 --> 00:01:01.515
+No. Suppose this person cares only about good two. Then the price of good one changes nothing, and v stays the same.
+
+00:01:02.015 --> 00:01:07.408
+So the correct word is non-increasing, exactly as in the proposition of the slides.
+
+00:01:07.408 --> 00:01:11.892
+And this is what I would write: three lines, a reason and an example.
+
+00:01:13.500 --> 00:01:18.139
+Second statement. Expenditure minimization: you want at least utility u bar,
+
+00:01:18.139 --> 00:01:24.487
+and you look for the cheapest bundle that gives it. The claim is: you never get more than you asked for.
+
+00:01:24.987 --> 00:01:31.171
+It is true, and the proof is a small gem. Suppose that the cheapest bundle gives more than u bar.
+
+00:01:31.171 --> 00:01:35.888
+It is up here, beyond the curve. Then shrink it: a bit less of everything.
+
+00:01:36.388 --> 00:01:42.216
+Utility is continuous, so with a small step it falls only a little, and stays above u bar.
+
+00:01:42.216 --> 00:01:47.138
+But less of everything costs less. So the first bundle was not the cheapest.
+
+00:01:47.138 --> 00:01:50.764
+Contradiction. The cheapest one is exactly on the curve.
+
+00:01:51.264 --> 00:01:57.260
+So why not uncertain? Because the slides define this problem only when u bar is above the utility
+
+00:01:57.260 --> 00:02:02.762
+of zero. If your target were lower than what you have with nothing, you would spend zero,
+
+00:02:02.762 --> 00:02:06.595
+and have more than u bar. Write true, and state the condition.
+

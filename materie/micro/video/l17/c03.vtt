@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.805
+A profile is a subgame perfect equilibrium if it is a Nash equilibrium in every subgame.
+
+00:00:06.805 --> 00:00:13.293
+Here, player one can stop immediately with D, or play U and enter a small simultaneous game.
+
+00:00:13.793 --> 00:00:19.005
+The whole game has three pure Nash equilibria: U A with X, and D with Y, twice.
+
+00:00:19.505 --> 00:00:24.956
+But look at the small game alone. Its only pure equilibrium is A, X. So D A,
+
+00:00:24.956 --> 00:00:31.340
+Y and D B, Y are discarded. If they really arrived there, somebody would change his mind.
+
+00:00:31.840 --> 00:00:38.688
+Only one survives. This is what subgame perfection does: it removes the equilibria that need an empty threat.
+

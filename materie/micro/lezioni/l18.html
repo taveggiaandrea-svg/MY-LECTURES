@@ -1,0 +1,111 @@
+<article class="lesson" data-n="18" id="lezione-18" data-title="Conviene muovere per primi?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Watson, capitoli 15 e 16 · Topic 9-2</p>
+  <p class="examtag">Oltre il programma del primo parziale</p>
+  <h1>Conviene muovere per primi?</h1>
+  <p class="desc">Il duopolio di Stackelberg, il valore di un impegno, l'ingresso in un mercato e una fabbrica costruita troppo grande apposta.</p>
+</div></section>
+
+<section><div class="col">
+  <div class="lvid" data-video='{"id":"esame-m18","dir":"video/l18/","title":"Is it better to move first?","lang":"en","ch":[["The leader and the follower","c00.mp4",58.07],["Commitment","c01.mp4",40.07],["To enter or not","c02.mp4",31.87],["A factory that is too large","c03.mp4",49.93],["To take away","c04.mp4",18.1]]}'></div>
+  <p>Riprendiamo i mattoni della lezione 16: prezzo \(1000 - q_1 - q_2\), costo 100. Lì le due imprese sceglievano nello stesso momento e finivano a 300 a testa. Ora l'impresa 1 decide per prima, in pubblico, e non può tornare indietro. L'impresa 2 vede la quantità e poi sceglie la sua. Quanto produrresti al posto della prima?</p>
+  <figure>
+    <div class="w" id="leader18"></div>
+    <figcaption>Muovi la tua quantità: l'impresa 2 risponde da sola, nel modo migliore per lei. La curva è il tuo profitto tenendo conto della sua risposta; la linea bianca è il profitto della lezione 16, quando si sceglieva nello stesso momento.</figcaption>
+  </figure>
+  <p>Questo gioco si chiama duopolio di Stackelberg, dal nome dell'economista che lo studiò. Si risolve dal fondo, come nella lezione 17. Vista la quantità \(q_1\), l'impresa 2 sceglie la sua miglior risposta. L'impresa 1 lo sa, e la mette dentro il proprio profitto.</p>
+  <div class="eq">\[ s_2^*(q_1) = \max\left\{0,\ \tfrac{900 - q_1}{2}\right\}, \qquad \uu_1 = \left(900 - q_1 - \tfrac{900 - q_1}{2}\right) q_1 = \tfrac{(900 - q_1)\,q_1}{2}. \]</div>
+  <p>Il massimo è a \(q_1^* = 450\), e l'impresa 2 risponde con 225. Attenzione a come si scrive l'equilibrio perfetto nei sottogiochi: \(q_1^* = 450\) insieme a <em>tutta la funzione</em> \(s_2^*\), non solo al 225. La strategia dell'impresa 2 dice che cosa farebbe dopo ogni quantità possibile.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th></th><th class="n">Nello stesso momento (Cournot)</th><th class="n">Prima 1, poi 2 (Stackelberg)</th></tr></thead>
+    <tbody>
+      <tr><td>Quantità dell'impresa 1</td><td class="n">300</td><td class="n">450</td></tr>
+      <tr><td>Quantità dell'impresa 2</td><td class="n">300</td><td class="n">225</td></tr>
+      <tr><td>Quantità totale</td><td class="n">600</td><td class="n">675</td></tr>
+      <tr><td>Prezzo</td><td class="n">400</td><td class="n">325</td></tr>
+      <tr><td>Profitto dell'impresa 1</td><td class="n">90 000</td><td class="n">101 250</td></tr>
+      <tr><td>Profitto dell'impresa 2</td><td class="n">90 000</td><td class="n">50 625</td></tr>
+      <tr><td>Profitto totale</td><td class="n">180 000</td><td class="n">151 875</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Chi muove per primo guadagna, chi muove dopo perde, e i clienti comprano di più a un prezzo più basso. Curiosità: con 675 mattoni a 325 euro il mercato è identico a quello di <em>tre</em> imprese alla Cournot, 225 a testa. Un leader e un inseguitore fanno la concorrenza di tre. Le slide hanno anche una versione con numeri piccoli, prezzo \(8 - q_I - q_E\) e nessun costo: stesso conto, quantità 4 e 2, profitti 8 e 4.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Sapere di più può essere uno svantaggio</h2>
+  <p>È curioso: l'impresa 2 sa una cosa che prima non sapeva, la quantità dell'altra, eppure sta peggio. Il motivo è che l'impresa 1 sa che lei la vedrà. Producendo molto la costringe a ridursi, perché qui le quantità sono <em>sostituti strategici</em>: più fa uno, meno conviene all'altro.</p>
+  <p>Ma c'è una condizione. Dopo che l'impresa 2 ha scelto 225, l'impresa 1 sarebbe contenta del suo 450? Prova a lasciarle cambiare idea.</p>
+  <figure>
+    <div class="w" id="impegno18"></div>
+    <figcaption>A ogni passo una delle due imprese può rivedere la propria quantità, sapendo quella dell'altra. Si parte da (450, 225).</figcaption>
+  </figure>
+  <p>Se l'altra resta a 225, la miglior risposta è \((900 - 225)/2 = 337{,}5\), non 450. Potendo ritoccare le scelte si torna passo dopo passo a 300 e 300. <strong>Il vantaggio non viene dal parlare per primi, viene dal non poter tornare indietro.</strong> Un annuncio che si può sempre cambiare non vale niente: è un altro gioco.</p>
+  <p>E non è una regola generale. In sasso, carta, forbici chi muove per primo, e si fa vedere, perde sempre.</p>
+  <div class="quiz inq" data-quiz="18a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Entrare o restare fuori</h2>
+  <p>Torniamo al bar della piazza, con i numeri delle slide. Il prezzo è \(8 - q\), dove \(q\) è la quantità totale, e produrre non costa niente. Chi vuole entrare paga però un costo fisso \(c\), l'arredamento per esempio. Se resta fuori, chi c'è già è monopolista. Se entra, i due scelgono le quantità nello stesso momento, senza vedersi.</p>
+  <figure>
+    <div class="w" id="ingresso18"></div>
+    <figcaption>I payoff sono già quelli degli equilibri dei due sottogiochi: monopolio se l'altro resta fuori, Cournot se entra. Il primo numero è di chi entra (E), il secondo di chi c'è già (I).</figcaption>
+  </figure>
+  <p>Prima i sottogiochi. Da solo, chi c'è già produce 4 e guadagna \(4 \cdot 4 = 16\). In due producono \(8/3\) a testa e incassano \(64/9 \approx 7{,}11\) ciascuno, da cui chi è entrato toglie \(c\). Quindi <strong>si entra se \(c \lt 64/9\), si resta fuori se \(c \gt 64/9\); a \(c = 64/9\) è indifferente.</strong> L'equilibrio perfetto dice anche che cosa si produrrebbe nel ramo che non si percorre.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Una fabbrica troppo grande</h2>
+  <p>Ora chi c'è già può fare qualcosa <em>prima</em>. Il prezzo è \(600 - Q\), produrre non costa, ma serve una fabbrica. L'impresa I può costruirla piccola, 35 000 euro per un massimo di 150 pezzi, o grande, 60 000 euro senza limiti. L'impresa E guarda, e decide se costruirne una piccola o restare fuori. Poi si scelgono le quantità.</p>
+  <p>Partiamo dal fondo: ci sono quattro situazioni possibili. Risolvile una per una.</p>
+  <figure>
+    <div class="w" id="quattro18"></div>
+    <figcaption>In ogni situazione sposta le quantità finché nessuna delle due imprese vuole cambiare. Il limite della fabbrica piccola è 150.</figcaption>
+  </figure>
+  <p>Trovati i quattro equilibri, il gioco diventa un piccolo albero.</p>
+  <figure>
+    <div class="w" id="riduci18"></div>
+    <figcaption>Il gioco ridotto, con i payoff in migliaia di euro: prima l'impresa I (rosa), poi l'impresa E (azzurra). Tocca i rami dal fondo.</figcaption>
+  </figure>
+  <p>Se I costruisce grande, a E conviene restare fuori: entrando perderebbe 1 250 euro. Se I costruisce piccolo, E entra e guadagna 10 000. Quindi I sceglie la fabbrica grande e incassa 30 000. Ma da solo, senza nessuno che può entrare, avrebbe scelto la piccola: 32 500 è più di 30 000. <strong>La fabbrica è troppo grande per produrre, ed è della misura giusta per scoraggiare.</strong></p>
+  <p>Scritto per intero, l'equilibrio perfetto dice anche quanto si produce in ogni situazione, comprese quelle che non si vedranno: I fa la fabbrica grande e poi produce 300 se E resta fuori, 225 se entra; con la fabbrica piccola avrebbe prodotto 150 in tutti e due i casi. E resta fuori davanti alla grande, entra davanti alla piccola, e se entra produce 150.</p>
+  <p>Funziona perché è cemento, non una frase: una volta costruita, la fabbrica grande rende credibile una produzione alta. È la minaccia della lezione 17, resa vera da un impegno.</p>
+  <div class="quiz inq" data-quiz="18b"></div>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: il leader di tre mercati</h2>
+  <p>Muovi sempre per primo. In ogni mercato hai un solo tentativo: scegli la quantità e vedi che cosa fa l'altra impresa. Nel terzo mercato l'altra deve anche pagare un costo fisso per entrare: se non le conviene, resta fuori.</p>
+  <figure>
+    <div class="w" id="lab18"></div>
+    <figcaption>Mercati inventati. Si passa al successivo se il profitto è almeno il 99% del massimo possibile. Il terzo mescola le due idee della lezione: rispondere e scoraggiare.</figcaption>
+  </figure>
+  <div class="ex" data-ex="18a"></div>
+  <div class="ex" data-ex="18b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="18"></div>
+</div></section>
+
+<section><div class="col recap">
+  <h2>Riepilogo</h2>
+  <div class="w" data-mappa="18"></div>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Gioco</th><th>Che cosa si decide prima</th><th>Equilibrio perfetto</th><th>La morale</th></tr></thead>
+    <tbody>
+      <tr><td>Stackelberg</td><td>La quantità del leader</td><td>\(q_1 = 450\), \(s_2(q_1) = \max\{0, (900 - q_1)/2\}\)</td><td>Impegnarsi a produrre molto fa arretrare l'altra</td></tr>
+      <tr><td>Ingresso</td><td>Se entrare, pagando \(c\)</td><td>si entra se \(c \lt 64/9\)</td><td>Si decide guardando il sottogioco che segue</td></tr>
+      <tr><td>Fabbrica</td><td>La capacità dell'impresa I</td><td>grande; E fuori dopo grande, dentro dopo piccola</td><td>Un investimento può servire a scoraggiare</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>muovere per primi aiuta quando la mossa è visibile e irrevocabile, e quando spinge l'altro a fare ciò che conviene a te.</strong></p>
+  <p>E se invece di competere si deve dividere una torta? Chi propone e chi accetta? Lezione 19.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>

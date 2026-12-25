@@ -1,0 +1,83 @@
+WEBVTT
+
+00:00:00.150 --> 00:00:02.614
+Question A4 moves to Hadoop.
+
+00:00:02.614 --> 00:00:05.782
+In HDFS, what does the Name Node do?
+
+00:00:06.217 --> 00:00:08.585
+Pause the video now and choose your answer.
+
+00:00:11.750 --> 00:00:14.100
+Option a describes the Data Nodes.
+
+00:00:14.100 --> 00:00:18.246
+They store the blocks and serve the read and write requests.
+
+00:00:18.246 --> 00:00:21.286
+The Name Node does not hold the data itself.
+
+00:00:21.850 --> 00:00:27.007
+Option b is Hive, the tool that offers a SQL interface on top of Hadoop.
+
+00:00:27.007 --> 00:00:29.872
+It has nothing to do with the Name Node.
+
+00:00:30.417 --> 00:00:33.754
+Option d mixes up the two components of Hadoop.
+
+00:00:33.754 --> 00:00:38.299
+The reduce phase belongs to Map Reduce, the computing framework,
+
+00:00:38.299 --> 00:00:39.932
+not to the file system.
+
+00:00:40.484 --> 00:00:41.556
+The answer is c.
+
+00:00:41.556 --> 00:00:43.768
+The Name Node is the master node:
+
+00:00:43.768 --> 00:00:47.053
+it holds the metadata, that is the list of files,
+
+00:00:47.053 --> 00:00:52.281
+their blocks and where each block is stored, and it takes care of replication.
+
+00:00:53.517 --> 00:00:55.156
+Let's picture it.
+
+00:00:55.156 --> 00:01:00.554
+A file, for example sales dot CSV, is split into blocks,
+
+00:01:00.554 --> 00:01:03.736
+generally of 64 or 128 megabytes.
+
+00:01:04.184 --> 00:01:08.489
+Each block is copied on several Data Nodes, by default three.
+
+00:01:08.489 --> 00:01:09.901
+This is replication.
+
+00:01:10.450 --> 00:01:12.676
+The Name Node keeps only the map:
+
+00:01:12.676 --> 00:01:16.655
+which blocks make up each file, and where every copy lives.
+
+00:01:16.655 --> 00:01:19.959
+A client asks the Name Node where the blocks are,
+
+00:01:19.959 --> 00:01:22.994
+then reads them directly from the Data Nodes.
+
+00:01:23.550 --> 00:01:24.997
+If a Data Node fails,
+
+00:01:24.997 --> 00:01:30.577
+the Name Node notices it and creates new copies of its blocks on the other nodes.
+
+00:01:30.577 --> 00:01:34.366
+That is why Hadoop can run on cheap commodity hardware.
+

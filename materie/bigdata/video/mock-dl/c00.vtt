@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:04.917
+This video solves the two additional problems of the mock exam,
+
+00:00:04.957 --> 00:00:07.076
+the ones on deep learning.
+
+00:00:07.116 --> 00:00:11.519
+Problem B1 is about a convolutional neural network for images.
+
+00:00:11.559 --> 00:00:16.090
+Problem B2 is about the attention weights of a BERT style model.
+
+00:00:17.483 --> 00:00:21.409
+Both problems follow the same pattern as the rest of Section B:
+
+00:00:21.449 --> 00:00:23.977
+an output to read, and open questions.
+
+00:00:24.017 --> 00:00:26.602
+A good answer always does three things.
+
+00:00:26.642 --> 00:00:29.115
+It reads the output, quoting numbers.
+
+00:00:29.155 --> 00:00:31.573
+It explains the mechanism behind it.
+
+00:00:31.613 --> 00:00:34.588
+And it says what it means for the application.
+
+00:00:34.628 --> 00:00:39.224
+For each question I will show the question first, so you can pause and try,
+
+00:00:39.264 --> 00:00:41.849
+then the reasoning, then what to write.
+

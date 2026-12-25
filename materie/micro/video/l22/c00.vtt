@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.154
+How do you play without knowing who is in front of you? Today: games with incomplete information.
+
+00:00:07.767 --> 00:00:12.437
+Somebody leaves a gift at your door. It can be a friend, with something nice,
+
+00:00:12.437 --> 00:00:17.047
+or an enemy, with something nasty. He knows who he is. You only see the box.
+
+00:00:17.547 --> 00:00:22.350
+In the tree, the first move belongs to nature: it chooses friend or enemy,
+
+00:00:22.350 --> 00:00:27.672
+with a known probability. The dashed line says that you do not know where you are.
+
+00:00:28.172 --> 00:00:34.138
+If both send the gift, accepting gives you one with probability p, and minus one otherwise.
+
+00:00:34.138 --> 00:00:36.564
+You accept if p is at least one half.
+
+00:00:37.064 --> 00:00:42.844
+But this is true only if both send it. What a gift means depends on who has an interest in sending
+
+00:00:42.844 --> 00:00:44.614
+it. We will come back to this.
+
+00:00:46.200 --> 00:00:51.602
+So the trick is to add nature, a player with no interests. What a player sees,
+
+00:00:51.602 --> 00:00:56.520
+and the others do not, is his type: friend or enemy, good or bad cards,
+
+00:00:56.520 --> 00:01:01.645
+low or high cost. And a strategy is a plan with one action for every type.
+

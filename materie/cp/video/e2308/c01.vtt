@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.944
+Thirty blue points, group A. Thirty red points, group B. Each blue point needs its own red partner,
+
+00:00:06.944 --> 00:00:13.608
+and we want the total length of the segments to be small. A random pairing is a mess: fifteen point six.
+
+00:00:14.108 --> 00:00:19.165
+This is the best one: seven point six. And you cannot find it by trying them all:
+
+00:00:19.165 --> 00:00:21.850
+the possible pairings are thirty factorial.
+
+00:00:23.433 --> 00:00:28.362
+How do we write a pairing? With one array. Point zero of A goes with two,
+
+00:00:28.362 --> 00:00:34.235
+point one with zero, point two with one. Every index appears once: it is a permutation.
+
+00:00:34.735 --> 00:00:40.196
+The move: choose two points of A, and exchange their partners. Two segments disappear,
+
+00:00:40.196 --> 00:00:44.830
+two new ones appear. And no red point is ever left alone, or taken twice.
+

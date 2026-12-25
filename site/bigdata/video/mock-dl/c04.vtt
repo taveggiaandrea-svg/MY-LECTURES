@@ -1,0 +1,128 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:01.633
+Question C.
+
+00:00:01.673 --> 00:00:06.457
+A Vision Transformer, pre trained on a large generic image dataset,
+
+00:00:06.497 --> 00:00:12.118
+is fine tuned on the same training set and reaches ninety five percent accuracy.
+
+00:00:12.158 --> 00:00:15.464
+Give one reason why it beats the custom CNN,
+
+00:00:15.504 --> 00:00:19.645
+and one scenario in which a CNN might still be preferred.
+
+00:00:19.685 --> 00:00:21.189
+Pause the video.
+
+00:00:24.784 --> 00:00:27.505
+First, what a Vision Transformer is.
+
+00:00:27.545 --> 00:00:29.890
+It comes from language models.
+
+00:00:29.930 --> 00:00:35.100
+The image is cut into small patches, for example sixteen by sixteen pixels.
+
+00:00:35.140 --> 00:00:40.560
+Each patch is turned into a vector, a token, exactly like a word in a sentence,
+
+00:00:40.600 --> 00:00:42.757
+together with its position.
+
+00:00:42.797 --> 00:00:46.398
+A Transformer encoder then applies self attention:
+
+00:00:46.438 --> 00:00:51.231
+every patch looks at every other patch and decides which ones matter.
+
+00:00:51.271 --> 00:00:54.494
+A final layer gives the class probabilities.
+
+00:00:54.534 --> 00:00:56.628
+The difference with a CNN:
+
+00:00:56.668 --> 00:01:01.022
+a CNN looks at small local regions and builds up step by step.
+
+00:01:01.062 --> 00:01:05.164
+A ViT has a global view of the whole image from the start.
+
+00:01:06.250 --> 00:01:09.673
+Why does it win? The main reason is pre training.
+
+00:01:09.713 --> 00:01:15.202
+The ViT was first trained on millions of generic images, so it already knows edges,
+
+00:01:15.242 --> 00:01:18.300
+shapes, textures and many kinds of objects.
+
+00:01:18.340 --> 00:01:23.342
+Fine tuning on our dataset only has to adapt that knowledge to six classes.
+
+00:01:23.382 --> 00:01:28.081
+The custom CNN, instead, had to learn everything from a small dataset.
+
+00:01:28.121 --> 00:01:31.848
+Note the words in the question: the same training set.
+
+00:01:31.888 --> 00:01:35.311
+The difference is what the model brought with it.
+
+00:01:35.351 --> 00:01:36.769
+A second reason:
+
+00:01:36.809 --> 00:01:40.292
+self attention relates distant parts of the image,
+
+00:01:40.332 --> 00:01:45.031
+so it captures the shape of the whole object, not only local patterns.
+
+00:01:46.117 --> 00:01:48.997
+When would a CNN still be preferred?
+
+00:01:49.037 --> 00:01:54.305
+When labelled data are limited and no suitable pre trained model exists:
+
+00:01:54.345 --> 00:01:59.348
+the built in assumptions of a CNN, local filters and shared weights,
+
+00:01:59.388 --> 00:02:04.657
+let it learn from less data, while a ViT needs large scale pre training.
+
+00:02:04.697 --> 00:02:07.908
+Or when the model must be small and fast,
+
+00:02:07.948 --> 00:02:13.681
+for example running in real time on a camera at a security gate, or on a phone.
+
+00:02:13.721 --> 00:02:17.132
+Tonini's comparison table says exactly this:
+
+00:02:17.172 --> 00:02:20.449
+CNNs work well with limited or noisy data,
+
+00:02:20.489 --> 00:02:24.962
+ViTs need large scale pre training to reach their potential.
+
+00:02:26.050 --> 00:02:27.346
+Model answer.
+
+00:02:27.386 --> 00:02:32.686
+The ViT wins because it starts from knowledge learned on millions of images,
+
+00:02:32.726 --> 00:02:38.536
+so fine tuning only adapts it, while the CNN learns everything from a small dataset.
+
+00:02:38.576 --> 00:02:43.241
+Self attention also captures relationships across the whole image.
+
+00:02:43.281 --> 00:02:48.836
+A CNN is preferred when labelled data are limited and no pre trained model fits,
+
+00:02:48.876 --> 00:02:51.952
+or when the model must be small and fast.
+

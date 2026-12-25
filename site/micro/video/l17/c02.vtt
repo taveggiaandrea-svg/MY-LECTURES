@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.291
+If somebody does not see the previous move, we draw a dashed line. But some trees make no sense.
+
+00:00:06.291 --> 00:00:11.568
+The two nodes cannot belong to different players. And they cannot have different actions,
+
+00:00:11.568 --> 00:00:14.710
+or you could count them and understand where you are.
+
+00:00:15.210 --> 00:00:19.941
+This one is allowed, but strange: player one does not remember his own move.
+
+00:00:19.941 --> 00:00:24.610
+We always assume perfect recall. It is not the same as perfect information:
+
+00:00:24.610 --> 00:00:27.660
+I may not see your move, and still remember mine.
+
+00:00:29.267 --> 00:00:33.831
+The idea to go on: find the pieces of the tree that can be studied alone.
+
+00:00:33.831 --> 00:00:39.396
+A subgame is a node with everything that comes after it, without cutting any dashed line.
+
+00:00:39.896 --> 00:00:44.410
+From this node, yes: after it there are only two actions. From this one,
+
+00:00:44.410 --> 00:00:50.993
+no: the piece would cut the dashed line, and separate two situations that player three cannot tell apart.
+
+00:00:51.492 --> 00:00:56.646
+So in this tree there are two subgames: the whole game, that always counts, and the small one.
+

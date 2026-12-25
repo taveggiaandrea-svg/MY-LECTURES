@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:07.021
+Task five: integers this time, because these are positions. Task six: every time you improve d
+
+00:00:07.021 --> 00:00:11.187
+p, write down where you come from. The two lines go together.
+
+00:00:11.687 --> 00:00:15.534
+Task seven has two cases. Unreachable: an empty list.
+
+00:00:16.034 --> 00:00:23.812
+Otherwise start from the end, platform four. Its predecessor is three. The one of three is zero. And at zero we stop.
+
+00:00:24.312 --> 00:00:26.870
+Reverse, and return: zero, three, four.
+

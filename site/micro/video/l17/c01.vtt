@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.139
+How do we find it? Start from the end. This is called backward induction.
+
+00:00:05.139 --> 00:00:09.865
+Look at the last node: player one chooses between three and two. He takes E.
+
+00:00:10.365 --> 00:00:15.519
+Now go back one step. After U, player two compares four and two: A. After D,
+
+00:00:15.519 --> 00:00:20.538
+she compares C, that leads to three, and D, that gives two. She chooses C.
+
+00:00:21.038 --> 00:00:26.496
+And at the beginning, player one compares one with three. He plays D. The outcome is three, three.
+
+00:00:26.996 --> 00:00:31.749
+But the answer is not only the outcome. It is a complete plan for each player,
+
+00:00:31.749 --> 00:00:36.442
+also at the points that are not reached. They explain why D is better than U.
+
+00:00:38.033 --> 00:00:43.763
+This works in every finite game with perfect information, that is, without dashed lines.
+
+00:00:43.763 --> 00:00:45.781
+It always finds an equilibrium.
+
+00:00:46.281 --> 00:00:51.967
+There is a famous consequence, the theorem of Zermelo. If one wins when the other loses,
+
+00:00:51.967 --> 00:00:56.877
+then either one player can always win, or both can guarantee at least a tie.
+
+00:00:56.877 --> 00:01:01.270
+It is true for chess too. The answer exists. We just do not know it.
+

@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:07.251
+Task four. The rest is s s, minus the last number: v of j minus one, because column zero means
+
+00:00:07.251 --> 00:00:11.992
+no numbers at all. And the condition: can the others make the rest?
+
+00:00:12.492 --> 00:00:17.301
+Task five: if yes, this box is True, and so are all those on its right.
+
+00:00:17.301 --> 00:00:22.313
+With more numbers you can only do more. So use a slice, from j to the end.
+
+00:00:22.813 --> 00:00:27.381
+In whence, on the same slice, write j minus one: the last number we need.
+
+00:00:27.381 --> 00:00:29.384
+And break: this row is finished.
+
+00:00:31.000 --> 00:00:37.139
+Let us fill it: this is the example of the exam. Row zero, all True. Row one: nobody makes one.
+
+00:00:37.639 --> 00:00:43.339
+Row two. When we arrive at the number two, the rest is zero: True, and from there to the right.
+
+00:00:43.339 --> 00:00:45.859
+Whence says two: the index of that number.
+
+00:00:46.359 --> 00:00:49.793
+Row three: already with the first number. Row four, nothing.
+
+00:00:50.293 --> 00:00:55.580
+Row five. With three: the rest is two, and with no numbers you cannot make two.
+
+00:00:55.580 --> 00:01:01.002
+With seven: too large. With the number two, the rest is three: look at row three,
+
+00:01:01.002 --> 00:01:04.348
+one column to the left. True. So five is possible.
+
+00:01:04.848 --> 00:01:09.536
+The answer to the whole problem is in the last box: all the sum, all the numbers.
+

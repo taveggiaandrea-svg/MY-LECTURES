@@ -1,0 +1,92 @@
+WEBVTT
+
+00:00:00.150 --> 00:00:00.969
+Question A2.
+
+00:00:00.969 --> 00:00:04.241
+We want the customers who never placed an order.
+
+00:00:04.241 --> 00:00:07.173
+All four options join customers and orders,
+
+00:00:07.173 --> 00:00:10.582
+but with different joins and different conditions.
+
+00:00:11.017 --> 00:00:13.385
+Pause the video now and choose your answer.
+
+00:00:16.550 --> 00:00:18.486
+Option b uses an inner join.
+
+00:00:18.486 --> 00:00:23.465
+An inner join keeps only the customers with at least one matching order,
+
+00:00:23.465 --> 00:00:28.443
+so the customers we are looking for are removed before the where clause.
+
+00:00:28.443 --> 00:00:30.310
+The result is always empty.
+
+00:00:30.850 --> 00:00:35.619
+Option c has the right join, but it writes order ID equals null.
+
+00:00:35.619 --> 00:00:40.462
+A comparison with null is never true, because null means unknown.
+
+00:00:40.462 --> 00:00:42.474
+Again, the result is empty.
+
+00:00:42.474 --> 00:00:46.274
+To test for a missing value you must write is null.
+
+00:00:46.817 --> 00:00:51.100
+Option d uses a right outer join, which keeps all the orders,
+
+00:00:51.100 --> 00:00:53.767
+and then looks for a missing customer.
+
+00:00:53.767 --> 00:00:56.365
+This finds orders without a customer:
+
+00:00:56.365 --> 00:00:58.401
+the opposite of what we want.
+
+00:00:58.950 --> 00:01:00.077
+The answer is a.
+
+00:01:00.077 --> 00:01:02.822
+A left outer join keeps every customer.
+
+00:01:02.822 --> 00:01:08.666
+When a customer has no orders, the columns coming from orders are filled with null,
+
+00:01:08.666 --> 00:01:13.734
+so where order ID is null keeps exactly the customers who never ordered.
+
+00:01:14.984 --> 00:01:17.323
+Here is the idea on real rows.
+
+00:01:17.323 --> 00:01:21.533
+Anna has two orders, Luca has one, and Marco has none.
+
+00:01:21.984 --> 00:01:25.418
+The left outer join keeps all three customers.
+
+00:01:25.418 --> 00:01:28.032
+Anna appears twice, once per order.
+
+00:01:28.032 --> 00:01:31.989
+Marco has no matching order, so his order ID is null.
+
+00:01:32.550 --> 00:01:35.399
+Where order ID is null keeps only Marco:
+
+00:01:35.399 --> 00:01:37.606
+the customer who never ordered.
+
+00:01:38.150 --> 00:01:41.937
+With an inner join, Marco would disappear already in the join,
+
+00:01:41.937 --> 00:01:44.380
+and the where clause would find nothing.
+

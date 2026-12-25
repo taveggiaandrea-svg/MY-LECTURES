@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.901
+Here is the problem. You have a dictionary, and a string with no spaces:
+
+00:00:04.901 --> 00:00:08.604
+carrottenure. Can you split it into words, using every letter?
+
+00:00:09.104 --> 00:00:10.928
+Carrot, then tenure. Yes.
+
+00:00:11.428 --> 00:00:15.931
+But a greedy reading can go wrong. Car is a word, and rotten is a word.
+
+00:00:15.931 --> 00:00:22.209
+Then you are left with u, r, e, and you are stuck. So we cannot just take the first word that fits.
+
+00:00:23.800 --> 00:00:29.831
+Dynamic programming asks a smaller question, many times. Can the first i letters be split?
+
+00:00:29.831 --> 00:00:31.372
+Call the answer r of i.
+
+00:00:31.872 --> 00:00:38.264
+It is true if there is a cutting point j, smaller than i, such that the part before j can already
+
+00:00:38.264 --> 00:00:41.295
+be split, and the piece from j to i is a word.
+
+00:00:41.795 --> 00:00:47.131
+The left part is a smaller problem of the same kind, and we have already solved it.
+
+00:00:47.131 --> 00:00:52.789
+And it all starts from the empty string, which is fine by definition: r of zero is True.
+

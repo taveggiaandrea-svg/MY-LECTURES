@@ -1,0 +1,53 @@
+WEBVTT
+
+00:00:00.150 --> 00:00:01.011
+Let's recap.
+
+00:00:01.011 --> 00:00:01.944
+In Section A:
+
+00:00:01.944 --> 00:00:05.172
+where filters rows and having filters groups;
+
+00:00:05.172 --> 00:00:08.758
+left join plus is null finds rows without a match;
+
+00:00:08.758 --> 00:00:14.640
+order by is ascending unless you write desc; and the Name Node holds the metadata,
+
+00:00:14.640 --> 00:00:17.366
+while the Data Nodes store the blocks.
+
+00:00:17.817 --> 00:00:19.341
+The open questions:
+
+00:00:19.341 --> 00:00:24.797
+NoSQL databases are distributed, horizontally scalable, schema free,
+
+00:00:24.797 --> 00:00:28.729
+follow the BASE model, and come in four families.
+
+00:00:28.729 --> 00:00:34.666
+Spark is fast because it works in memory, with RDDs, lazy transformations,
+
+00:00:34.666 --> 00:00:36.270
+actions and the DAG.
+
+00:00:36.817 --> 00:00:37.802
+In Section B:
+
+00:00:37.802 --> 00:00:43.788
+interpret every coefficient with its unit, test significance with p below 0.05,
+
+00:00:43.788 --> 00:00:49.395
+plug the values in carefully, and read R squared and RMSE on the test set.
+
+00:00:49.395 --> 00:00:53.411
+For neural networks, count parameters layer by layer,
+
+00:00:53.411 --> 00:00:58.791
+and with imbalanced classes look at recall and precision, not accuracy.
+
+00:00:58.791 --> 00:01:01.670
+Good luck, and see you in Mock exam 2.
+

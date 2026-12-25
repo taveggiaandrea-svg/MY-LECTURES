@@ -11,7 +11,7 @@ V.B=(text,o)=>{const sp=text.replace(/\[([^|\]]*)\|([^\]]*)\]/g,'$2'),cues=[];le
 V.c=(i,dt)=>({cue:i,dt:dt||0});  /* dt: secondi dopo il cue */
 V.script=()=>({meta:V.meta,scenes:V.scenes.map(s=>({id:s.id,sec:s.sec,chapter:!!s.chapter,beats:s.beats.map(b=>b.text)}))});
 
-V.start=function(i,durs){const sc=V.cur=V.scenes[i];V.setTop('Lesson '+V.meta.n,sc.sec||V.meta.title);V.top.style.opacity=sc.noTop?0:1;
+V.start=function(i,durs){const sc=V.cur=V.scenes[i];V.setTop(V.meta.label||'Lesson '+V.meta.n,sc.sec||V.meta.title);V.top.style.opacity=sc.noTop?0:1;
   if(V._css)V._css.remove();V._css=null;
   if(sc.css){V._css=document.createElement('style');V._css.textContent=sc.css;document.head.appendChild(V._css)}
   const info=V.mount(sc);if(sc.resH)V.stage.querySelectorAll('.res').forEach(e=>e.style.setProperty('min-height',sc.resH+'em','important'));(sc.hide||[]).forEach(s=>V.stage.querySelectorAll(s).forEach(e=>e.style.display='none'));

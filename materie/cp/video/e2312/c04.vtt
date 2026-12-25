@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.680
+Task six. The last box is False: no solution, return None.
+
+00:00:05.180 --> 00:00:10.139
+Task seven: walk backwards, with two running numbers: r, what is still missing,
+
+00:00:10.139 --> 00:00:16.729
+and j, how many numbers we may still use. We start from the corner, and go on until we find the sentinel.
+
+00:00:17.229 --> 00:00:22.739
+Whence at five, four, is two: we need the number at index two. Take it away from the rest:
+
+00:00:22.739 --> 00:00:25.126
+five minus two is three. Write it down.
+
+00:00:25.626 --> 00:00:30.544
+Now we are at row three, column two. Whence says zero: the first number.
+
+00:00:30.544 --> 00:00:38.536
+The rest is zero. And there we find minus one: stop. Reverse, and we have indices zero and two. Three plus two, five.
+
+00:00:39.036 --> 00:00:45.301
+Notice that j becomes the index of the number just used. In the new column that number is no longer
+
+00:00:45.301 --> 00:00:48.212
+allowed: so you never take the same one twice.
+

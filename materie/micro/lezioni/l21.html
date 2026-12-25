@@ -1,0 +1,94 @@
+<article class="lesson" data-n="21" id="lezione-21" data-title="Perché collaborare se oggi conviene tradire?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Watson, capitoli 22 e 23 · Topic 9-4</p>
+  <p class="examtag">Oltre il programma del primo parziale</p>
+  <h1>Perché collaborare se oggi conviene tradire?</h1>
+  <p class="desc">Giochi ripetuti: come il futuro può sostenere la collaborazione di oggi, quanta pazienza serve, e che cosa succede quando si conosce l'ultimo giorno.</p>
+</div></section>
+
+<section><div class="col">
+  <div class="lvid" data-video='{"id":"esame-m21","dir":"video/l21/","title":"Why cooperate, if today it is better to defect?","lang":"en","ch":[["A prize and a punishment","c00.mp4",51.77],["When the last day is known","c01.mp4",17.93],["Without a last day","c02.mp4",59.23],["A cartel","c03.mp4",40.17],["To take away","c04.mp4",18.57]]}'></div>
+  <p>Dalla lezione 13 ci portiamo dietro un problema: nel dilemma del prigioniero due persone razionali tradiscono e stanno peggio. Eppure nella vita vediamo collaborare soci, negozi e clienti, perfino paesi rivali. Una differenza c'è: <em>domani si rivedono</em>. In un gioco ripetuto lo stesso gioco, detto <strong>gioco di stadio</strong>, si gioca più volte, e ogni volta si vede che cosa è successo prima.</p>
+  <p>Cominciamo da due giorni soli, con questo gioco di Watson. In un giorno solo (A, X) non può succedere: contro A il giocatore 2 preferisce Z, che gli dà 4 invece di 3. Gli equilibri puri sono due, (A, Z) e (B, Y). Ma il secondo giorno può servire da premio o da punizione. Scegli tu la regola.</p>
+  <figure>
+    <div class="w" id="due21"></div>
+    <figcaption>Il gioco di stadio, e la sua somma con il secondo giorno. Decidi quale dei suoi due equilibri si giocherà il secondo giorno, a seconda di che cosa ha fatto il giocatore 2 il primo: la seconda matrice somma i payoff dei due giorni.</figcaption>
+  </figure>
+  <p>La regola giusta è: se il giocatore 2 gioca X, il secondo giorno si gioca (A, Z), che per lui vale 4; altrimenti (B, Y), che vale 1. Passare da X a Z gli fa guadagnare 1 oggi e perdere 3 domani. Adesso (A, X) è un equilibrio del primo giorno, e tutto il piano rende 5 e 7. Una strategia, qui, dice che cosa fare oggi e che cosa fare domani dopo <em>ognuno</em> dei sei esiti possibili di oggi.</p>
+  <p>È una minaccia credibile? Sì, perché sia il premio sia la punizione sono equilibri di Nash del secondo giorno: arrivati lì, nessuno vuole cambiare. È la richiesta della lezione 17, un equilibrio in ogni sottogioco, cioè dopo ogni storia possibile. <strong>Funziona perché il gioco di stadio ha più di un equilibrio fra cui scegliere: con uno solo non ci sarebbe niente da promettere e niente da minacciare.</strong></p>
+  <div class="quiz inq" data-quiz="21a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Se si conosce l'ultimo giorno, tutto crolla</h2>
+  <p>Il dilemma del prigioniero ha un solo equilibrio, tradire. Ripetiamolo cento volte. L'ultimo giorno non c'è un domani, quindi si tradisce. Ma allora il penultimo giorno niente di ciò che faccio cambia l'ultimo, e si tradisce anche lì. E così via, fino al primo giorno. Con una fine nota, la collaborazione si disfa dal fondo come una maglia.</p>
+  <p>Togliamo allora la fine. Il gioco va avanti senza un ultimo turno, e il futuro vale un po' meno del presente: un fattore di sconto \(\delta\) fra 0 e 1, come nella lezione 19. Un guadagno \(x\) a ogni turno, per sempre, oggi vale</p>
+  <div class="eq">\[ x + \delta x + \delta^2 x + \cdots = \frac{x}{1 - \delta}. \]</div>
+  <p>Ecco una strategia semplice, il <strong>grilletto</strong> (in inglese <em>grim trigger</em>): coopera finché tutti hanno sempre cooperato; dopo il primo tradimento, tradisci per sempre. Se l'altro la usa, ti conviene tradire oggi?</p>
+  <figure>
+    <div class="w" id="grilletto21"></div>
+    <figcaption>Il dilemma delle slide: 3 a testa se cooperano, 1 se tradiscono, 4 a chi tradisce da solo e 0 all'altro. Ogni barra è un turno, già scontato al presente: in verde chi coopera sempre, in rosso chi tradisce al primo turno.</figcaption>
+  </figure>
+  <p>Chi coopera prende \(\frac{3}{1-\delta}\). Chi tradisce prende 4 subito, poi 1 per sempre, cioè \(4 + \frac{\delta}{1-\delta}\). Collaborare conviene quando</p>
+  <div class="eq">\[ \frac{3}{1 - \delta} \;\ge\; 4 + \frac{\delta}{1 - \delta} \quad\Longleftrightarrow\quad \delta \ge \tfrac13. \]</div>
+  <p>La punizione è credibile, perché tradire è la miglior risposta a chi tradisce, e durante la punizione cambiare non cambierebbe il seguito. Basta controllare chi cambia mossa una volta sola e poi torna al piano: se non conviene mai farlo una volta, si dimostra che non conviene nemmeno farlo più volte. Quindi con \(\delta \ge 1/3\) il grilletto è un equilibrio perfetto nei sottogiochi. <strong>Non serve essere buoni: basta tenere abbastanza al domani.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Quanti equilibri ci sono?</h2>
+  <p>Tradire sempre resta un equilibrio, a qualunque \(\delta\). E fra i due estremi ce ne sono moltissimi altri: si può cooperare tre volte e lasciar tradire uno la quarta, purché a entrambi convenga continuare. Costruisci un ciclo di quattro turni e guarda dove cade la media.</p>
+  <figure>
+    <div class="w" id="folk21"></div>
+    <figcaption>Tocca un turno per cambiare che cosa si gioca. Il punto è il payoff medio del ciclo, ripetuto all'infinito da giocatori molto pazienti. L'area verde contiene le medie in cui tutti e due prendono più di 1, il payoff della punizione.</figcaption>
+  </figure>
+  <p>I matematici lo chiamano <em>teorema del folklore</em>, perché circolava prima che qualcuno lo pubblicasse. In questo esempio dice: se i giocatori sono abbastanza pazienti, ogni media ottenibile che dà a tutti e due più di 1 si può sostenere in equilibrio, minacciando di passare a (D, D). Il payoff medio, per confrontarlo con quello di un turno, si calcola come \((1 - \delta)\sum_{t \ge 1} \delta^{t-1} \uu_t\).</p>
+  <p>È una buona e una cattiva notizia: la collaborazione è possibile, ma la teoria non dice più quale esito uscirà.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Quando collaborano le imprese, i clienti pagano</h2>
+  <p>Due imprese alla Cournot, con prezzo \(1 - q_1 - q_2\) e senza costi. In un turno solo producono 1/3 a testa e guadagnano 1/9. Se si accordassero per dividersi il monopolio, 1/4 a testa, guadagnerebbero 1/8, di più. Ma chi rispetta l'accordo può essere tradito.</p>
+  <figure>
+    <div class="w" id="cartello21"></div>
+    <figcaption>L'altra impresa rispetta l'accordo e produce 1/4. Prima trova quanto produrresti tu tradendo; poi trova quanto deve essere alto \(\delta\) perché non convenga, sapendo che dopo un tradimento si torna a Cournot per sempre.</figcaption>
+  </figure>
+  <p>La deviazione migliore è 3/8, che rende 9/64. L'accordo regge se \(\frac{1/8}{1-\delta} \ge \frac{9}{64} + \frac{\delta/9}{1-\delta}\), cioè \(\delta \ge 9/17 \approx 0{,}53\). Serve più pazienza che nel dilemma, perché la punizione è più dolce: 1/9 non è tanto peggio di 1/8.</p>
+  <p>Lo stesso meccanismo tiene in piedi gli accordi fra paesi sui dazi, dove alzarne uno conviene subito ma ne fa alzare altri contro. E spiega perché la buona reputazione di un negozio ha un prezzo: chi lo compra acquista anche i guadagni futuri che nascono dalla fiducia dei clienti.</p>
+  <div class="quiz inq" data-quiz="21b"></div>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: trenta turni contro tre sconosciuti</h2>
+  <p>Giochi al dilemma del prigioniero contro tre avversari, dieci turni ciascuno. Uno usa il grilletto; uno rende pan per focaccia, cioè comincia cooperando e poi copia la tua ultima mossa; uno tradisce sempre. Non sai chi è chi. Riesci a fare almeno 70 punti in tutto?</p>
+  <figure>
+    <div class="w" id="lab21"></div>
+    <figcaption>Un gioco nostro sui payoff delle slide. Attenzione: qui i turni sono dieci e lo sai, quindi ripensa all'ultimo giorno. Gli avversari invece non ci pensano.</figcaption>
+  </figure>
+  <div class="ex" data-ex="21a"></div>
+  <div class="ex" data-ex="21b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="21"></div>
+</div></section>
+
+<section><div class="col recap">
+  <h2>Riepilogo</h2>
+  <div class="w" data-mappa="21"></div>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Situazione</th><th>Che cosa si può sostenere</th><th>Perché</th></tr></thead>
+    <tbody>
+      <tr><td>Due turni, stadio con due equilibri puri</td><td>Anche (A, X), che non è un equilibrio di stadio</td><td>Un equilibrio fa da premio, l'altro da punizione</td></tr>
+      <tr><td>Fine nota, stadio con un equilibrio</td><td>Solo quell'equilibrio, a ogni turno</td><td>Induzione a ritroso</td></tr>
+      <tr><td>Senza fine, dilemma del prigioniero</td><td>Cooperare, se \(\delta \ge 1/3\)</td><td>Il grilletto: la perdita futura supera il guadagno di oggi</td></tr>
+      <tr><td>Senza fine, Cournot</td><td>L'accordo di monopolio, se \(\delta \ge 9/17\)</td><td>Si minaccia di tornare a Cournot</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>chi ha un domani abbastanza importante può collaborare oggi, purché la punizione per chi tradisce sia un equilibrio e quindi sia credibile.</strong></p>
+  <p>In tutto questo tutti sanno che gioco si gioca. E se non sai chi hai davanti, un amico o un nemico? Lezione 22.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>

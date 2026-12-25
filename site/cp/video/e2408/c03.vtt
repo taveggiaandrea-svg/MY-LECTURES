@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.425
+Task five: a drawing bug. In every turn of the loop all the points are painted,
+
+00:00:05.425 --> 00:00:09.272
+so at the end they all have the last colour. We need to choose.
+
+00:00:09.772 --> 00:00:15.449
+Compare the array with a colour: you get an array of True and False. Used as an index,
+
+00:00:15.449 --> 00:00:19.344
+it keeps only the True ones. The same mask for x and for y.
+
+00:00:20.933 --> 00:00:26.565
+Task six: only one vertex changes, so only its edges matter. Now it is pink,
+
+00:00:26.565 --> 00:00:32.048
+and it has two pink neighbours: two violations. If it becomes orange, one.
+
+00:00:32.048 --> 00:00:33.826
+The change is minus one.
+
+00:00:34.326 --> 00:00:40.208
+In code: for each neighbour, add one if it has the new colour, take away one if it has the old
+
+00:00:40.208 --> 00:00:46.151
+one. In a sum, True counts as one. And here no division by two: we look at each edge only once.
+

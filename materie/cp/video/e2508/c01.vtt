@@ -1,0 +1,56 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.740
+You have coins of one, two and five, as many as you want. In how many ways can you make five?
+
+00:00:06.740 --> 00:00:10.833
+Five. Two, two, one. Two and three ones. Five ones. Four ways.
+
+00:00:11.333 --> 00:00:17.565
+The order does not count: one, two, two is the same as two, one, two. This is the delicate point,
+
+00:00:17.565 --> 00:00:20.199
+and the table takes care of it by itself.
+
+00:00:21.800 --> 00:00:27.746
+Look at the last coin of the list. All the ways split into two groups. Those that do not use it:
+
+00:00:27.746 --> 00:00:32.639
+same amount, one coin less. And those that use it at least once: take one away,
+
+00:00:32.639 --> 00:00:34.869
+and count the ways to make the rest.
+
+00:00:35.369 --> 00:00:39.839
+In symbols. The row above: without the coin. The same row, further left:
+
+00:00:39.839 --> 00:00:45.799
+with the coin. The same row, because you may use it again. If each coin could be used only once,
+
+00:00:45.799 --> 00:00:48.779
+it would be the row above, as in the subset sum.
+
+00:00:49.279 --> 00:00:55.750
+The two groups have nothing in common, so we add. And the base case: zero can be made in one way, with nothing.
+
+00:00:57.367 --> 00:01:02.396
+Let us fill the table of the exam. The first column: all ones. No coins:
+
+00:01:02.396 --> 00:01:06.238
+zeros. With ones only, there is always exactly one way.
+
+00:01:06.738 --> 00:01:11.868
+Now the two. One: the two is too large, copy from above. Two: two ways.
+
+00:01:11.868 --> 00:01:17.070
+Three: above there is one. Two boxes to the left, another one. Sum: two.
+
+00:01:17.570 --> 00:01:21.689
+Four: three. Five: one from above, plus two from the left. Three.
+
+00:01:22.188 --> 00:01:27.520
+Last row: up to four, the five is too large, so just copy. And the last box:
+
+00:01:27.520 --> 00:01:32.783
+three from above, plus one, five steps to the left. Four. It is the answer.
+

@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.096
+Theory, first question. Why is minimize quicker than our gradient descent?
+
+00:00:05.096 --> 00:00:09.532
+Because our version only knows the slope, and takes a step of fixed size.
+
+00:00:10.032 --> 00:00:15.973
+Minimize, by default, uses a method called BFGS. It remembers the gradients of the past steps,
+
+00:00:15.973 --> 00:00:22.420
+and from them it estimates how the function bends. With the curvature it can choose a better direction
+
+00:00:22.420 --> 00:00:27.793
+and the right length of the step. Each step costs a bit more, but you need far fewer.
+
+00:00:29.400 --> 00:00:34.185
+Second question: the best case when you delete a node from a binary search tree.
+
+00:00:34.185 --> 00:00:39.807
+It is a leaf. A node with no children, like four here: its parent forgets it, and that is all.
+
+00:00:40.307 --> 00:00:47.180
+With one child, you hang the child in its place. With two, you also have to find the successor, and it takes longer.
+
+00:00:48.767 --> 00:00:55.095
+The advanced questions. Can we vectorize all the loops? No. To compute r of i you need the r of
+
+00:00:55.095 --> 00:00:58.359
+j that come before. That loop must stay in order.
+
+00:00:58.859 --> 00:01:04.290
+And word break with simulated annealing? You could: a configuration is a set of cuts,
+
+00:01:04.290 --> 00:01:09.274
+a move changes one of them, and the cost counts the pieces that are not words.
+
+00:01:09.274 --> 00:01:13.811
+But it is a bad idea. The cost does not guide you towards the solution,
+
+00:01:13.811 --> 00:01:18.093
+and there is no guarantee. When dynamic programming works, it wins.
+

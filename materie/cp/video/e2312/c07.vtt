@@ -1,0 +1,56 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.520
+Theory. Is a search tree always worth it? No. Successor and predecessor walk along one branch,
+
+00:00:06.520 --> 00:00:08.284
+so what counts is the depth.
+
+00:00:08.784 --> 00:00:14.625
+If the tree is balanced, the depth is about the logarithm of n: twenty steps for a million keys.
+
+00:00:14.625 --> 00:00:19.858
+In an unsorted list, you look at all of them. But if the keys arrive already in order,
+
+00:00:19.858 --> 00:00:24.848
+every new one goes to the right. The tree is a chain, and you have gained nothing.
+
+00:00:25.348 --> 00:00:30.676
+And you pay something in any case: memory for the references, no access by position,
+
+00:00:30.676 --> 00:00:35.369
+more delicate code. If the data do not change, sort them once in an array.
+
+00:00:36.967 --> 00:00:43.119
+Second question: closures. A function that remembers variables from the place where it was born.
+
+00:00:43.119 --> 00:00:48.438
+It is useful when somebody wants a function with one argument, and yours has three.
+
+00:00:48.438 --> 00:00:50.489
+Minimize is the perfect example.
+
+00:00:50.989 --> 00:00:57.146
+And you have just written one: lambda z, fit error of z and the data. The data are not arguments:
+
+00:00:57.146 --> 00:00:59.305
+the function carries them with it.
+
+00:01:00.900 --> 00:01:06.720
+The advanced question. Why no universal temperature? Because in the exponential there is beta
+
+00:01:06.720 --> 00:01:12.165
+times the change of cost. If you measure the distances in metres instead of kilometres,
+
+00:01:12.165 --> 00:01:18.236
+every change is a thousand times larger, and the same beta is a completely different temperature.
+
+00:01:18.736 --> 00:01:23.306
+So you look for a range with a few trials, watching the acceptance rate:
+
+00:01:23.306 --> 00:01:28.638
+high at the beginning, almost zero at the end. With a small beta the chain explores,
+
+00:01:28.638 --> 00:01:30.859
+with a large one it only goes down.
+

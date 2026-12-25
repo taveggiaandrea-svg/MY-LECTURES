@@ -1,0 +1,11 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.768
+One hundred vertices, three colours, and one rule: two neighbours must not have the same colour.
+
+00:00:06.768 --> 00:00:12.294
+With random colours there are fifty-four violations, in red. The cost is their number.
+
+00:00:12.794 --> 00:00:18.288
+This is a perfect solution: zero. And there is no hope of finding it by trying everything.
+

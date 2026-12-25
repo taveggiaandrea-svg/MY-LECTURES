@@ -1,0 +1,113 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:01.587
+Question B.
+
+00:00:01.627 --> 00:00:06.541
+Connect your observation to the difference between static and contextual
+
+00:00:06.581 --> 00:00:11.061
+embeddings, and explain why a model based on Word2Vec embeddings,
+
+00:00:11.101 --> 00:00:16.758
+or on simple word counts, could misclassify the sentiment of one of the two reviews.
+
+00:00:16.798 --> 00:00:18.245
+Pause the video.
+
+00:00:21.850 --> 00:00:25.511
+An embedding is a word turned into a vector of numbers,
+
+00:00:25.551 --> 00:00:29.505
+so that words with similar meanings are close to each other.
+
+00:00:29.545 --> 00:00:32.090
+Word2Vec produces static embeddings:
+
+00:00:32.130 --> 00:00:35.439
+one vector per word, identical in every sentence.
+
+00:00:35.479 --> 00:00:39.492
+A word with several meanings ends up with an average of them,
+
+00:00:39.532 --> 00:00:42.018
+which represents none of them well.
+
+00:00:42.058 --> 00:00:44.955
+In Tonini's slides the example is battery.
+
+00:00:44.995 --> 00:00:49.420
+On this map, cheap from Word2Vec sits in between the positive words,
+
+00:00:49.460 --> 00:00:52.944
+like affordable, and the negative ones, like shoddy.
+
+00:00:52.984 --> 00:00:55.529
+BERT produces contextual embeddings:
+
+00:00:55.569 --> 00:00:58.114
+a different vector in each sentence.
+
+00:00:58.154 --> 00:01:01.932
+Cheap in A lands near affordable, cheap in B near shoddy.
+
+00:01:03.017 --> 00:01:05.844
+Now, why the old models can misclassify.
+
+00:01:05.884 --> 00:01:09.727
+A bag of words model simply counts that cheap is present,
+
+00:01:09.767 --> 00:01:11.818
+ignoring order and context.
+
+00:01:11.858 --> 00:01:14.566
+Word2Vec gives cheap one fixed vector.
+
+00:01:14.606 --> 00:01:18.448
+In both cases cheap looks exactly the same in A and in B,
+
+00:01:18.488 --> 00:01:21.794
+so it pushes both reviews in the same direction.
+
+00:01:21.834 --> 00:01:27.110
+If in airline reviews cheap is mostly negative, as in cheap seats or feels cheap,
+
+00:01:27.150 --> 00:01:31.591
+review A, which is actually positive, gets pushed towards negative.
+
+00:01:31.631 --> 00:01:35.593
+If it is mostly positive, review B is pushed the wrong way,
+
+00:01:35.633 --> 00:01:38.520
+unless the word unpleasantly compensates.
+
+00:01:38.560 --> 00:01:43.418
+Either way, one fixed treatment of cheap cannot be right for both reviews.
+
+00:01:43.458 --> 00:01:48.197
+BERT avoids this, because it builds a different vector in each sentence.
+
+00:01:49.283 --> 00:01:50.440
+Model answer.
+
+00:01:50.480 --> 00:01:55.282
+With static embeddings like Word2Vec, cheap has one vector in every sentence,
+
+00:01:55.322 --> 00:01:57.275
+an average of its meanings.
+
+00:01:57.315 --> 00:02:00.693
+A bag of words only counts that the word is present.
+
+00:02:00.733 --> 00:02:03.485
+Both treat cheap the same way in A and B,
+
+00:02:03.525 --> 00:02:06.960
+so at least one review is likely to be misclassified.
+
+00:02:07.000 --> 00:02:11.859
+Contextual embeddings from a Transformer give cheap a different vector in each
+
+00:02:11.899 --> 00:02:15.675
+sentence, which is exactly what the attention weights show.
+

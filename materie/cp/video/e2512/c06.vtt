@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:07.960
+Theory. Beta is the inverse of the temperature: it is the number that multiplies the cost inside the exponential.
+
+00:00:08.460 --> 00:00:14.290
+With beta equal to zero, every configuration has the same probability. When beta grows,
+
+00:00:14.290 --> 00:00:17.507
+the probability moves towards the cheapest ones.
+
+00:00:18.007 --> 00:00:24.005
+In practice it says how large a loss you are ready to accept. And so there cannot be a schedule
+
+00:00:24.005 --> 00:00:30.002
+for everybody. In one problem a move changes the cost by a thousandth, in another by a million.
+
+00:00:30.002 --> 00:00:33.790
+The same beta would freeze one, and leave the other boiling.
+
+00:00:35.400 --> 00:00:41.351
+Last question: list against tree. What gets cheaper? Searching: each comparison throws away a
+
+00:00:41.351 --> 00:00:47.366
+whole side. Inserting and deleting while keeping the order: in a sorted list you have to shift
+
+00:00:47.366 --> 00:00:51.973
+everything after that point. And the minimum, the maximum, the next key.
+
+00:00:52.473 --> 00:00:58.598
+What gets worse? Reaching element number i: in a list it is immediate, in a tree you have to walk.
+
+00:00:58.598 --> 00:01:00.848
+More memory, and more delicate code.
+
+00:01:01.348 --> 00:01:05.672
+And close with the condition: all of this is true if the tree is balanced.
+
+00:01:05.672 --> 00:01:09.471
+Always say it: it is the sentence that shows you have understood.
+

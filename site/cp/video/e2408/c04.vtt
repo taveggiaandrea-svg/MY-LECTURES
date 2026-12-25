@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.087
+Task seven. With the values in the file, ten moves per temperature and two temperatures,
+
+00:00:06.087 --> 00:00:10.264
+there is no time to do anything: more than forty violations remain.
+
+00:00:10.764 --> 00:00:16.615
+Think of the size: one hundred vertices. One hundred moves mean about one attempt for each.
+
+00:00:16.615 --> 00:00:21.502
+With two hundred temperatures, all ten runs reach zero. This is one of them:
+
+00:00:21.502 --> 00:00:24.653
+it falls quickly, then it cleans up the last few.
+

@@ -1,0 +1,134 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.982
+Exercise sixteen. One bit out of ten arrives wrong. The simplest cure: send each bit many times,
+
+00:00:06.982 --> 00:00:13.298
+and let the majority decide. But the file has sixteen billion bits, and they must all be right.
+
+00:00:13.298 --> 00:00:18.683
+So each one can fail very, very rarely. I did the calculation: forty-nine copies.
+
+00:00:18.683 --> 00:00:22.074
+True, and the number grows like the logarithm of n.
+
+00:00:22.574 --> 00:00:27.072
+You can do much better if you protect the bits together, not one by one.
+
+00:00:27.072 --> 00:00:31.508
+These are the error correcting codes: the length is a constant times n.
+
+00:00:31.508 --> 00:00:34.320
+Four gigabytes instead of ninety-eight. True.
+
+00:00:34.820 --> 00:00:40.274
+And decoding is fast: your phone does it all the time. False. As for the last one,
+
+00:00:40.274 --> 00:00:46.061
+noise does not stop you: redundancy brings the probability as close to one as you like.
+
+00:00:46.061 --> 00:00:48.788
+False. This lecture has no slides either.
+
+00:00:50.400 --> 00:00:56.679
+Exercise seventeen. Is the array sorted? If you want to be certain, you must read almost everything:
+
+00:00:56.679 --> 00:01:01.639
+the only element out of place could be exactly one that you did not read. True.
+
+00:01:02.139 --> 00:01:07.181
+But if you only have to tell a sorted array from one that is very far from sorted,
+
+00:01:07.181 --> 00:01:13.206
+a few readings are enough. Take a random element, forget where it was, and look for it with binary
+
+00:01:13.206 --> 00:01:17.941
+search. In a sorted array you always find it. In one that is far from sorted,
+
+00:01:17.941 --> 00:01:19.355
+often you do not. True.
+
+00:01:19.855 --> 00:01:25.837
+The last two propose simpler tests, and they are both wrong. Swap the two halves of a sorted array:
+
+00:01:25.837 --> 00:01:31.457
+half of the values must change, but there is only one descent. You would almost never see it.
+
+00:01:31.457 --> 00:01:36.654
+False. Now swap each number with its neighbour: again, half of the values must change.
+
+00:01:36.654 --> 00:01:39.977
+But almost all the pairs are in the right order. False.
+
+00:01:40.477 --> 00:01:45.548
+This is how you refute an if then sentence: one example, as simple as possible.
+
+00:01:47.133 --> 00:01:51.970
+Exercise eighteen. Edges arrive one by one, and some are deleted later.
+
+00:01:51.970 --> 00:01:57.624
+You cannot simply remember one edge that joined two groups: later it may disappear.
+
+00:01:58.124 --> 00:02:03.965
+The solution is a sketch: a small random summary for each vertex. When an edge is deleted,
+
+00:02:03.965 --> 00:02:08.767
+you subtract it from the summary. And if you add the summaries of a group,
+
+00:02:08.767 --> 00:02:12.595
+the edges inside cancel, and only those that go out remain.
+
+00:02:13.095 --> 00:02:18.399
+So it does not store the edges: false. The memory is about n, times logarithms:
+
+00:02:18.399 --> 00:02:24.172
+true. At the end it joins the groups one edge at a time, and gives you the components:
+
+00:02:24.172 --> 00:02:28.199
+true. And it is randomized, so sometimes it is wrong: false.
+
+00:02:29.800 --> 00:02:35.479
+Exercise nineteen: two numbers. The tree must connect eleven cities, so it has ten edges,
+
+00:02:35.479 --> 00:02:38.670
+and the shortest ones are between neighbours. Ten.
+
+00:02:39.170 --> 00:02:44.369
+The tour has to reach the last city, and to come back. Whatever the order of the visits,
+
+00:02:44.369 --> 00:02:47.796
+every piece of the road is crossed at least twice. Twenty.
+
+00:02:48.296 --> 00:02:53.929
+A nice detail: exactly double. The rule says that a tour can always be built with at most twice
+
+00:02:53.929 --> 00:02:57.902
+the weight of the tree, and here the shortest tour really needs it.
+
+00:02:59.500 --> 00:03:06.405
+Last exercise. Two people who have never met want to share a secret, while Eve listens to everything.
+
+00:03:06.405 --> 00:03:11.328
+Each one chooses a secret number. Alice sends five to the power of hers,
+
+00:03:11.328 --> 00:03:15.088
+modulo twenty-three: seventeen. Bob does the same: ten.
+
+00:03:15.588 --> 00:03:20.828
+Then each one raises what he received to his own secret. Fourteen, and fourteen:
+
+00:03:20.828 --> 00:03:27.117
+the same number, because the order of the two powers does not matter. Eve has seen seventeen and
+
+00:03:27.117 --> 00:03:32.619
+ten, but not the secrets. With huge numbers, nobody knows how to go back fast. True.
+
+00:03:33.119 --> 00:03:38.242
+No password before: false. And nobody sends the secret: they build it together.
+
+00:03:38.242 --> 00:03:43.884
+False. But if the attacker can also change the messages, he puts himself in the middle,
+
+00:03:43.884 --> 00:03:47.256
+and makes one key with Alice and one with Bob. True.
+

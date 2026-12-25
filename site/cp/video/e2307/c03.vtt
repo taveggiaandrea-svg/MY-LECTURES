@@ -1,0 +1,53 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.490
+Here is the recursive function. Task three: the base case is one matrix,
+
+00:00:05.490 --> 00:00:10.380
+so j minus i equals one. If you leave j equal to i, you never get there:
+
+00:00:10.380 --> 00:00:15.541
+with two matrices k has one value only, and then you ask for a chain of one,
+
+00:00:15.541 --> 00:00:19.480
+whose loop is empty. The function returns the placeholder.
+
+00:00:19.980 --> 00:00:25.648
+Task four: we are looking for a minimum, so the starting value must be larger than any cost.
+
+00:00:25.648 --> 00:00:28.236
+Infinity. Anything we find will be better.
+
+00:00:28.736 --> 00:00:34.751
+Task five: the left chain goes from i to k. The right one from k to j. The same k:
+
+00:00:34.751 --> 00:00:41.352
+excluded on the left, included on the right. No matrix is lost, and none is counted twice.
+
+00:00:41.852 --> 00:00:46.896
+Task six: left, plus right, plus the final product. Exactly the formula.
+
+00:00:48.500 --> 00:00:53.385
+What does the recursion compute, on our four matrices? One matrix: zero.
+
+00:00:53.385 --> 00:00:55.217
+Two matrices: only one way.
+
+00:00:55.717 --> 00:01:01.621
+Three matrices, from A zero to A two: we have just done it. Splitting at one gives twenty-nine
+
+00:01:01.621 --> 00:01:07.022
+thousand six hundred and forty. Splitting at two, ninety-six thousand. Keep the first.
+
+00:01:07.022 --> 00:01:09.848
+The other triple costs thirty-seven thousand.
+
+00:01:10.349 --> 00:01:15.859
+And all four. The best is to split at three: the first three matrices, already solved,
+
+00:01:15.859 --> 00:01:22.458
+times the last one. Thirty-six thousand, one hundred and twenty-six: it is the number the test expects.
+
+00:01:22.957 --> 00:01:29.193
+The first split is the last multiplication. So: three, then inside the left part, one, then two.
+

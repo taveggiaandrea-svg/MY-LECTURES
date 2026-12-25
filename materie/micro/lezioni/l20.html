@@ -1,0 +1,95 @@
+<article class="lesson" data-n="20" id="lezione-20" data-title="Si può fare concorrenza a se stessi?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Topic 9-3, seconda parte · Coase, 1972</p>
+  <p class="examtag">Oltre il programma del primo parziale</p>
+  <h1>Si può fare concorrenza a se stessi?</h1>
+  <p class="desc">Un monopolista che vende un bene durevole, i clienti che aspettano i saldi, e perché poter vendere due volte può far guadagnare meno.</p>
+</div></section>
+
+<section><div class="col">
+  <div class="lvid" data-video='{"id":"esame-m20","dir":"video/l20/","title":"Can you compete with yourself?","lang":"en","ch":[["One seller, one day","c00.mp4",31.37],["The day after","c01.mp4",68.1],["A promise is not enough","c02.mp4",56.97],["To take away","c03.mp4",17.6]]}'></div>
+  <p>Nella lezione 16 la concorrenza faceva scendere i prezzi. Qui di venditore ce n'è uno solo, quindi il problema non dovrebbe esistere. Vende un oggetto che dura per sempre, e ogni cliente ne compra al massimo uno. Ci sono mille clienti, che danno all'oggetto un valore \(v\) da 0 a 1000, uno per ogni valore. Produrne uno costa 100. Se può vendere <em>una volta sola</em>, che prezzo sceglie?</p>
+  <figure>
+    <div class="w" id="mono20"></div>
+    <figcaption>Ogni barretta è un gruppo di clienti, ordinati dal valore più alto al più basso. Comprano, in verde, quelli che danno all'oggetto un valore sopra il prezzo.</figcaption>
+  </figure>
+  <p>A prezzo \(p\) comprano in \(1000 - p\), quindi il profitto è \((p - 100)(1000 - p)\). Il massimo è a \(p^M = 550\): 450 clienti e 202 500 euro. È il classico prezzo di monopolio. In concorrenza il prezzo scenderebbe al costo, 100, e comprerebbero in 900. Supponiamo che nessuno rivenda l'oggetto e che nessun cliente, da solo, conti abbastanza da spostare il prezzo. Ma adesso guarda chi non ha comprato.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Il giorno dopo la tentazione è forte</h2>
+  <p>Restano 550 clienti, e molti darebbero ben più di 100. Se domani il negozio può riaprire, perché non vendere anche a loro, a meno?</p>
+  <figure>
+    <div class="w" id="dopo20"></div>
+    <figcaption>I clienti che hanno già comprato sono spariti dal mercato. Il cursore è il prezzo del secondo giorno: cerca quello che rende di più su chi è rimasto.</figcaption>
+  </figure>
+  <p>In generale, se sono rimasti i clienti con valore fino a \(x\), il prezzo migliore del secondo giorno è a metà fra \(x\) e il costo.</p>
+  <div class="eq">\[ p_2(x) = \frac{x + 100}{2}, \qquad \text{profitto} = \frac{(x - 100)^2}{4}. \]</div>
+  <p>Sembra un guadagno in più. Ma i clienti non sono sciocchi: se sanno che domani ci sarà uno sconto, alcuni di quelli che oggi avrebbero pagato 550 aspettano. <strong>Il venditore di oggi si trova un concorrente: se stesso, domani.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Chi compra oggi e chi aspetta</h2>
+  <p>Mettiamo un prezzo al tempo, come nella lezione 19: tutto ciò che succede il secondo giorno vale la metà, \(\delta = 1/2\), per il venditore e per i clienti. Comprare oggi dà \(v - p_1\); comprare domani dà \(\frac12 (v - p_2)\). Chi ha un valore alto ha più fretta, perché per lui aspettare costa di più. Quindi c'è una soglia \(x\): sopra si compra oggi, sotto si aspetta.</p>
+  <p>Il cliente che sta proprio sulla soglia è indifferente:</p>
+  <div class="eq">\[ x - p_1 = \tfrac12\,\bigl(x - p_2(x)\bigr) \quad\Rightarrow\quad p_1 = \tfrac34\,x + 25. \]</div>
+  <figure>
+    <div class="w" id="soglia20"></div>
+    <figcaption>Muovi il prezzo del primo giorno. In verde chi compra oggi, in azzurro chi compra domani, in grigio chi non compra mai. Il secondo prezzo lo sceglie il venditore domani, quando conviene a lui: oggi non può prometterne un altro.</figcaption>
+  </figure>
+  <p>Il risultato migliore è \(p_1 = 505\), con soglia 640: 360 persone comprano oggi, 270 domani a 370 euro, e il profitto totale, scontato, è 182 250. <strong>Meno dei 202 500 di chi può vendere una volta sola.</strong></p>
+  <details class="reveal"><summary>Il conto con la soglia</summary><div class="in">
+    <p>Scegliere \(p_1\) è come scegliere la soglia \(x\). Ponendo \(y = x - 100\), il profitto è \(\Pi = \frac34\,y\,(900 - y) + \frac18\,y^2 = 675\,y - \frac58\,y^2\). La derivata è zero a \(y = 540\), cioè \(x = 640\). Allora \(p_1 = \frac34 \cdot 640 + 25 = 505\) e \(p_2 = 370\). Verifica sul cliente di soglia: oggi guadagna \(640 - 505 = 135\), domani \(\frac12 (640 - 370) = 135\).</p>
+  </div></details>
+  <div class="quiz inq" data-quiz="20a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Una possibilità in più, un guadagno in meno</h2>
+  <p>È la stessa sorpresa della strada nuova di Braess e del leader di Stackelberg: avere più scelte può far male, se gli altri lo sanno. Il venditore starebbe meglio se potesse <em>impegnarsi</em> a non riaprire. Ma dirlo non basta. Domani, quando i primi clienti se ne sono andati, uno sconto conviene davvero, e tutti lo prevedono: promettere «mai più sotto i 550» è una minaccia vuota al contrario, una promessa vuota.</p>
+  <p>Per questo certi venditori cercano impegni veri: serie numerate con lo stampo distrutto, oppure il noleggio al posto della vendita, che toglie la tentazione. Sono esempi nostri, non delle slide.</p>
+  <h2>La congettura di Coase</h2>
+  <p>E se invece di due giorni ce ne fossero infiniti, con offerte sempre più frequenti? Nel 1972 l'economista Ronald Coase sostenne che il prezzo sarebbe sceso quasi subito fino al costo, come se ci fosse una concorrenza perfetta. Con un solo venditore.</p>
+  <figure>
+    <div class="w" id="coase20"></div>
+    <figcaption>Un conto nostro sullo stesso mercato, con tempo infinito e un anno di attesa che dimezza il valore: è l'equilibrio in cui il prezzo dipende solo da chi è rimasto. Più spesso si può cambiare prezzo, più in basso si parte.</figcaption>
+  </figure>
+  <p>Attenzione all'esperimento giusto. Quello che conta è che il tempo <em>fra</em> un'offerta e l'altra si accorci, così che aspettare la prossima non costi quasi niente. Aggiungere giorni lasciando \(\delta = 1/2\) fra l'uno e l'altro è un'altra cosa. E il risultato vale sotto certe ipotesi sulla domanda e sui clienti: i nostri due giorni mostrano il problema, non dimostrano la congettura.</p>
+  <div class="quiz inq" data-quiz="20b"></div>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: compri o aspetti?</h2>
+  <p>Stavolta sei un cliente. Vedi il prezzo di oggi e sai che valore dai all'oggetto. Il prezzo di domani non è scritto: lo sceglierà il venditore, guardando chi è rimasto. Un euro di domani vale mezzo euro di oggi.</p>
+  <figure>
+    <div class="w" id="lab20"></div>
+    <figcaption>Prezzi e valori inventati, con le regole della lezione. Prevedi il prezzo di domani prima di decidere.</figcaption>
+  </figure>
+  <div class="ex" data-ex="20a"></div>
+  <div class="ex" data-ex="20b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="20"></div>
+</div></section>
+
+<section><div class="col recap">
+  <h2>Riepilogo</h2>
+  <div class="w" data-mappa="20"></div>
+  <div class="scroll">
+  <table>
+    <thead><tr><th></th><th class="n">Un giorno solo</th><th class="n">Due giorni, \(\delta = 1/2\)</th></tr></thead>
+    <tbody>
+      <tr><td>Prezzo del primo giorno</td><td class="n">550</td><td class="n">505</td></tr>
+      <tr><td>Prezzo del secondo giorno</td><td class="n">non c'è</td><td class="n">370</td></tr>
+      <tr><td>Oggetti venduti</td><td class="n">450</td><td class="n">630</td></tr>
+      <tr><td>Profitto scontato</td><td class="n">202 500</td><td class="n">182 250</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>se non puoi impegnarti sul prezzo di domani, i clienti lo prevedono, e quella libertà ti costa già oggi.</strong></p>
+  <p>Finora ripetere ha fatto danni. Ma se due persone si incontrano ogni giorno, per sempre, può nascere anche qualcosa di buono: la collaborazione. Lezione 21.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>

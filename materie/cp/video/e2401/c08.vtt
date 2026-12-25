@@ -1,0 +1,11 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.336
+To take away. Always know what an array contains: a name, or a position in another array.
+
+00:00:06.336 --> 00:00:11.493
+After a move, update only what it touches. And when there are many local minima,
+
+00:00:11.493 --> 00:00:13.813
+start many times, and keep the best.
+

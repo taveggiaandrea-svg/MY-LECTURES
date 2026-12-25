@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.096
+Now the parameters. With the values in the file, five runs give five different results,
+
+00:00:06.096 --> 00:00:09.950
+and none is good: too few steps, and it freezes too suddenly.
+
+00:00:10.450 --> 00:00:16.474
+These are the values of the solution file: a hundred temperatures, and much colder at the end.
+
+00:00:16.474 --> 00:00:21.793
+The results are equal up to a few thousandths. With more steps at each temperature,
+
+00:00:21.793 --> 00:00:24.164
+all five runs end at the same number.
+
+00:00:24.664 --> 00:00:31.826
+And it really is the minimum: I checked with an exact algorithm. Five equal results are a good sign, not a proof.
+
+00:00:33.433 --> 00:00:38.251
+Watch one run. At the beginning it is hot: many bad swaps are accepted,
+
+00:00:38.251 --> 00:00:43.882
+and the picture is a mess. Then beta grows, and long segments become too expensive.
+
+00:00:44.382 --> 00:00:48.222
+At the end only improvements pass. Seven point five nine.
+
+00:00:52.467 --> 00:00:58.555
+Greedy only accepts improvements. From ten different starts it stops in several different places.
+
+00:00:58.555 --> 00:01:03.263
+Two of them are the best one. So repeat it many times, and keep the lowest.
+
+00:01:03.763 --> 00:01:09.168
+Who wins? With a handful of pairs, greedy: it is quick, and one of the starts gets there.
+
+00:01:09.168 --> 00:01:14.696
+When n grows, the local minima multiply, and you need something that can climb out of them.
+

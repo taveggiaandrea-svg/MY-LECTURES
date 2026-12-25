@@ -1,0 +1,65 @@
+WEBVTT
+
+00:00:00.150 --> 00:00:00.730
+Welcome.
+
+00:00:00.730 --> 00:00:06.742
+In this video we solve Mock exam 1 of Big Data and Databases, question by question,
+
+00:00:06.742 --> 00:00:10.219
+the way you should do it on the day of the exam.
+
+00:00:10.683 --> 00:00:15.673
+Section A has four multiple choice questions, on SQL and on Hadoop,
+
+00:00:15.673 --> 00:00:19.843
+and two open questions, on NoSQL databases and on Spark.
+
+00:00:19.843 --> 00:00:21.854
+Section B has two problems:
+
+00:00:21.854 --> 00:00:27.067
+a linear regression in KNIME, and a neural network that detects fraud.
+
+00:00:27.717 --> 00:00:28.834
+First, a method.
+
+00:00:28.834 --> 00:00:33.165
+For the multiple choice questions, read exactly what is asked,
+
+00:00:33.165 --> 00:00:36.378
+find the clause or the component that does it,
+
+00:00:36.378 --> 00:00:39.172
+and then eliminate the traps one by one.
+
+00:00:39.172 --> 00:00:43.503
+Knowing why an option is wrong is exactly what the exam tests.
+
+00:00:43.950 --> 00:00:47.529
+For the open questions you have 100 to 200 words.
+
+00:00:47.529 --> 00:00:52.714
+Turn the question into a checklist, then define, list the key features,
+
+00:00:52.714 --> 00:00:56.366
+give examples, and use the keywords of the course.
+
+00:00:56.917 --> 00:00:58.935
+For the problems in Section B:
+
+00:00:58.935 --> 00:01:03.444
+write the formula first, plug in the numbers from the KNIME output,
+
+00:01:03.444 --> 00:01:08.693
+and always interpret the result in the context of the problem, with its units.
+
+00:01:09.250 --> 00:01:14.498
+For every multiple choice question I will give you a moment to pause the video and
+
+00:01:14.498 --> 00:01:15.714
+answer on your own.
+
+00:01:15.714 --> 00:01:17.378
+Then we solve it together.
+

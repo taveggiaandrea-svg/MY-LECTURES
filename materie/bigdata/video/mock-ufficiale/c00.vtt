@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:06.191
+Welcome. In this video, we solve the official mock exam of big data and databases,
+
+00:00:06.191 --> 00:00:09.040
+step-by-step with the official answers.
+
+00:00:09.590 --> 00:00:11.158
+We cover the whole mock.
+
+00:00:11.158 --> 00:00:17.560
+Section A with three SQL questions MapReduce column oriented databases and the data lake adoption.
+
+00:00:18.110 --> 00:00:21.359
+Section B with a linear regression and a random forest.
+
+00:00:21.359 --> 00:00:25.790
+And at the end the additional KNIME questions prepared by Professor Tonini.
+
+00:00:26.300 --> 00:00:32.931
+a convolutional network that classifies six kinds of objects and the self-attention of a BERT model.
+
+00:00:32.931 --> 00:00:33.660
+As usual...
+
+00:00:33.970 --> 00:00:36.966
+pause when I ask you to and try first. Question A1. The request has three parts.
+

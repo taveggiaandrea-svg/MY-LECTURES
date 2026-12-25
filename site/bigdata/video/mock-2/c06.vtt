@@ -1,0 +1,128 @@
+WEBVTT
+
+00:00:00.151 --> 00:00:01.081
+Question A6.
+
+00:00:01.081 --> 00:00:06.043
+Compare the data warehouse and the data lake on four dimensions:
+
+00:00:06.043 --> 00:00:10.539
+type of data, schema, storage cost, and hot and cold data.
+
+00:00:10.539 --> 00:00:12.865
+Then explain why they coexist.
+
+00:00:13.317 --> 00:00:16.873
+The best structure is a comparison, point by point,
+
+00:00:16.873 --> 00:00:20.498
+followed by one short paragraph on why they coexist,
+
+00:00:20.498 --> 00:00:22.939
+with the keyword data distillation.
+
+00:00:23.584 --> 00:00:24.461
+Type of data.
+
+00:00:24.461 --> 00:00:27.633
+The warehouse holds structured, processed data.
+
+00:00:27.633 --> 00:00:29.387
+The lake holds everything:
+
+00:00:29.387 --> 00:00:35.055
+structured, semi structured and unstructured data, both raw, in their native format,
+
+00:00:35.055 --> 00:00:36.000
+and processed.
+
+00:00:36.451 --> 00:00:36.934
+Schema.
+
+00:00:36.934 --> 00:00:39.213
+The warehouse is schema on write:
+
+00:00:39.213 --> 00:00:42.459
+tables must be defined before loading the data.
+
+00:00:42.459 --> 00:00:44.324
+The lake is schema on read:
+
+00:00:44.324 --> 00:00:46.396
+files are written as they are,
+
+00:00:46.396 --> 00:00:50.125
+and the schema is applied only when the data are read.
+
+00:00:50.684 --> 00:00:51.660
+Storage cost.
+
+00:00:51.660 --> 00:00:54.438
+The warehouse uses expensive storage.
+
+00:00:54.438 --> 00:01:00.220
+The lake, mostly built on Hadoop and Spark, is designed for low cost storage.
+
+00:01:00.784 --> 00:01:02.161
+Hot and cold data.
+
+00:01:02.161 --> 00:01:08.049
+Hot data are recent or frequently accessed; cold data are old or rarely used.
+
+00:01:08.049 --> 00:01:11.873
+The warehouse suits hot data; the lake keeps both,
+
+00:01:11.873 --> 00:01:14.779
+with more detail and a longer history.
+
+00:01:15.417 --> 00:01:16.786
+Why do they coexist?
+
+00:01:16.786 --> 00:01:19.113
+Because they play different roles.
+
+00:01:19.113 --> 00:01:24.657
+The lake receives all the data from the sources, raw and processed, hot and cold,
+
+00:01:24.657 --> 00:01:26.916
+and performs the transformations.
+
+00:01:27.351 --> 00:01:31.279
+The warehouse stays at the heart of Business Intelligence:
+
+00:01:31.279 --> 00:01:36.631
+it allows fast, interactive queries, and all the existing reports keep working.
+
+00:01:37.184 --> 00:01:41.877
+The lake also feeds the data scientists and the applications directly.
+
+00:01:42.417 --> 00:01:43.623
+And the key word:
+
+00:01:43.623 --> 00:01:44.900
+data distillation.
+
+00:01:44.900 --> 00:01:49.084
+The results of complex analyses on the lake, usually small,
+
+00:01:49.084 --> 00:01:53.127
+are loaded into the warehouse and enter the B I workflow.
+
+00:01:53.784 --> 00:01:55.716
+Here is the complete answer:
+
+00:01:55.716 --> 00:02:00.133
+the four dimensions of the comparison, then why the two coexist,
+
+00:02:00.133 --> 00:02:01.720
+with data distillation.
+
+00:02:02.184 --> 00:02:03.421
+Pause and compare.
+
+00:02:03.421 --> 00:02:08.508
+A common mistake is to say that the data lake replaces the data warehouse:
+
+00:02:08.508 --> 00:02:11.464
+in modern architectures they work together.
+

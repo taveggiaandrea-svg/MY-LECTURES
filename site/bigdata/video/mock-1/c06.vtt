@@ -1,0 +1,134 @@
+WEBVTT
+
+00:00:00.150 --> 00:00:01.059
+Question A6.
+
+00:00:01.059 --> 00:00:03.783
+Why is Spark faster than Map Reduce?
+
+00:00:03.783 --> 00:00:04.918
+What is an RDD?
+
+00:00:04.918 --> 00:00:09.686
+And what is the difference between transformations and actions?
+
+00:00:10.150 --> 00:00:13.828
+Three sub-questions, so three blocks in the answer.
+
+00:00:13.828 --> 00:00:16.856
+I add one more keyword that connects them:
+
+00:00:16.856 --> 00:00:18.948
+the DAG, and lazy evaluation.
+
+00:00:18.948 --> 00:00:22.481
+And give examples of transformations and actions.
+
+00:00:23.117 --> 00:00:29.142
+Map Reduce reads its input from HDFS and writes the result of every step back to
+
+00:00:29.142 --> 00:00:29.518
+disk.
+
+00:00:29.518 --> 00:00:35.618
+A job made of several steps pays the cost of disk reads and writes at every step.
+
+00:00:36.084 --> 00:00:38.026
+Spark is an in-memory engine:
+
+00:00:38.026 --> 00:00:40.974
+it keeps the intermediate results in memory,
+
+00:00:40.974 --> 00:00:43.721
+and writes to disk only when it needs to.
+
+00:00:44.284 --> 00:00:47.930
+The gain is biggest for iterative and multi-step jobs,
+
+00:00:47.930 --> 00:00:52.860
+like machine learning algorithms that pass over the same data many times.
+
+00:00:53.517 --> 00:00:58.679
+The main abstraction of Spark is the RDD, resilient distributed dataset.
+
+00:00:58.679 --> 00:00:59.683
+Read the name:
+
+00:00:59.683 --> 00:01:03.698
+a dataset, that is a collection of objects; distributed,
+
+00:01:03.698 --> 00:01:08.932
+split into partitions spread across the nodes; resilient, fault tolerant,
+
+00:01:08.932 --> 00:01:11.800
+because a lost partition can be rebuilt.
+
+00:01:12.250 --> 00:01:17.605
+The partitions are processed in parallel by the executors, generally one per node.
+
+00:01:18.150 --> 00:01:19.996
+And RDDs are immutable:
+
+00:01:19.996 --> 00:01:23.689
+you never change an RDD, you create a new one.
+
+00:01:23.689 --> 00:01:26.257
+This matters for the next point.
+
+00:01:26.917 --> 00:01:28.720
+Look at this small job.
+
+00:01:28.720 --> 00:01:33.501
+Text file, filter, map and reduce by key are transformations.
+
+00:01:33.501 --> 00:01:37.890
+Each one creates a new RDD, but nothing is computed yet:
+
+00:01:37.890 --> 00:01:40.555
+Spark only adds a step to the DAG,
+
+00:01:40.555 --> 00:01:44.474
+the directed acyclic graph that describes the job.
+
+00:01:44.917 --> 00:01:46.268
+Count is an action.
+
+00:01:46.268 --> 00:01:50.606
+Only now does Spark execute the whole DAG and return a value.
+
+00:01:50.606 --> 00:01:54.090
+Other actions are collect, and save as text file.
+
+00:01:54.650 --> 00:01:56.380
+This is lazy evaluation.
+
+00:01:56.380 --> 00:02:01.568
+Because Spark sees the whole plan before running it, it can optimize it,
+
+00:02:01.568 --> 00:02:04.883
+and split the DAG into stages at the shuffles,
+
+00:02:04.883 --> 00:02:07.621
+like the one created by reduce by key.
+
+00:02:08.284 --> 00:02:12.273
+And here is the complete answer, about 200 words:
+
+00:02:12.273 --> 00:02:17.565
+why Spark is faster, what an RDD is, transformations and actions,
+
+00:02:17.565 --> 00:02:20.252
+and the DAG with lazy evaluation.
+
+00:02:20.717 --> 00:02:23.007
+Pause to compare it with yours.
+
+00:02:23.007 --> 00:02:25.224
+Two classic mistakes to avoid:
+
+00:02:25.224 --> 00:02:28.623
+saying that a transformation modifies the RDD,
+
+00:02:28.623 --> 00:02:32.834
+and saying that a transformation is computed immediately.
+

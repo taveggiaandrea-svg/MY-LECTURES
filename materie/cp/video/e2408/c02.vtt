@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.010
+Task one: checks. N is a positive integer. N is a perfect square: take the root,
+
+00:00:06.010 --> 00:00:12.704
+cut the decimals, square it again, and see if you come back to n. C is an integer from two to four.
+
+00:00:13.204 --> 00:00:18.897
+Read the text carefully here: smaller than five. The official solution accepts five too,
+
+00:00:18.897 --> 00:00:26.467
+and it checks the type of n twice instead of that of c. Small slips, but this is the kind of detail a test can catch.
+
+00:00:28.067 --> 00:00:33.266
+Task two: the edges. Argsort gives the vertices from the closest to the farthest.
+
+00:00:33.266 --> 00:00:37.632
+Skip the first one, because it is i itself, and take the next three.
+
+00:00:38.132 --> 00:00:43.314
+Then j becomes a neighbour of i, and i of j. The two checks are not a formality:
+
+00:00:43.314 --> 00:00:47.978
+the closest friend of my friend may be somebody else. When we come to j,
+
+00:00:47.978 --> 00:00:49.986
+i could already be in the list.
+
+00:00:51.600 --> 00:00:56.787
+Task three. Add up the lengths of the lists. Every edge has been counted twice,
+
+00:00:56.787 --> 00:01:02.631
+once from each side: divide by two. The test is clever: if everybody has the same colour,
+
+00:01:02.631 --> 00:01:07.621
+every edge is a violation, so the cost must be equal to the number of edges.
+
+00:01:08.121 --> 00:01:13.630
+Task four: random colours. Once more, the two dots. Without them you create a new array,
+
+00:01:13.630 --> 00:01:17.323
+called colors, which disappears as soon as the method ends.
+

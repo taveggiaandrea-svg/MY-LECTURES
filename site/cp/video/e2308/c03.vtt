@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.797
+Task five is a bug to find. The plot connects point i of A with point i of B.
+
+00:00:05.797 --> 00:00:10.791
+But the partner is neighb of i. The clue is in a comment of the test file:
+
+00:00:10.791 --> 00:00:14.773
+if you shuffle and plot again, the picture does not change.
+
+00:00:15.273 --> 00:00:22.193
+Task six: the cost. One loop: row i, column neighb of i. The advanced version does it in one line:
+
+00:00:22.193 --> 00:00:29.255
+two arrays of indices, taken in pairs. Row zero with its column, row one with its column, and so on.
+

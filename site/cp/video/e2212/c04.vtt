@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.616
+The advanced task. The inner loop starts from zero. But if the longest word has six letters,
+
+00:00:06.616 --> 00:00:11.325
+why check pieces of a hundred letters? They cannot be in the dictionary.
+
+00:00:11.325 --> 00:00:13.221
+So j starts from i minus six.
+
+00:00:13.721 --> 00:00:19.732
+To compare, read the clock before and after each call, and subtract. I tried it on a thousand
+
+00:00:19.732 --> 00:00:24.774
+words glued together. Before: eleven and a half million checks, three seconds.
+
+00:00:24.774 --> 00:00:29.815
+After: twenty-four thousand checks, five thousandths of a second. Same result,
+
+00:00:29.815 --> 00:00:31.819
+about six hundred times faster.
+
+00:00:32.319 --> 00:00:37.290
+The number of checks used to grow with the square of the length. Now it grows in proportion.
+

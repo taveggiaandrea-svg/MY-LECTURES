@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.902
+What would a rational player never do? Before we ask what the others will play,
+
+00:00:04.902 --> 00:00:06.863
+there are choices we can throw away.
+
+00:00:08.467 --> 00:00:13.013
+You are player one: you choose the row. The first number, in pink, is yours.
+
+00:00:13.013 --> 00:00:18.038
+The other player chooses the column at the same time, and you do not know which one.
+
+00:00:18.538 --> 00:00:24.615
+Suppose he plays L. U gives you two, D gives you one. Suppose he plays R. Five against four.
+
+00:00:25.114 --> 00:00:32.559
+In both cases U is better. So D is dominated. And notice: you did not have to guess anything about the other player.
+
+00:00:34.167 --> 00:00:39.801
+A larger game. To dominate, a row must win in every column. Look at M and D.
+
+00:00:39.801 --> 00:00:44.621
+Four beats three, one beats zero, five beats two. D is dominated.
+
+00:00:45.121 --> 00:00:50.574
+Now take the point of view of player two: the blue numbers, and columns C and R.
+
+00:00:50.574 --> 00:00:56.368
+Against M and D, column C is better. But against U they give the same, four and four.
+
+00:00:56.368 --> 00:01:02.230
+One tie is enough: C dominates R only weakly. When we say dominated, we mean strictly.
+

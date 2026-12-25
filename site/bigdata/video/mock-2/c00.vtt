@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.150 --> 00:00:01.143
+Welcome back.
+
+00:00:01.143 --> 00:00:06.870
+In this video we solve Mock exam 2 of Big Data and Databases, step by step.
+
+00:00:07.317 --> 00:00:12.563
+Section A has three SQL questions, on group by, subqueries and null values,
+
+00:00:12.563 --> 00:00:15.640
+a question on Spark, and two open questions:
+
+00:00:15.640 --> 00:00:20.746
+graph databases, and the comparison between data warehouse and data lake.
+
+00:00:20.746 --> 00:00:26.622
+Section B has a logistic regression in KNIME and a convolutional neural network that
+
+00:00:26.622 --> 00:00:27.951
+we compute by hand.
+
+00:00:27.951 --> 00:00:32.917
+As usual, pause the video when I ask you to, and try first on your own.
+

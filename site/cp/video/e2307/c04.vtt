@@ -1,0 +1,59 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.184
+Task seven: do not solve the same chain twice. Before each call, look in the dictionary.
+
+00:00:06.184 --> 00:00:12.213
+If the answer is there, take it. If not, compute it, passing the memo along, and write it down.
+
+00:00:12.713 --> 00:00:17.297
+The line people forget is the last one. Without it the memo stays empty,
+
+00:00:17.297 --> 00:00:23.154
+the result is right, and the program is as slow as before. Then the same for the right part.
+
+00:00:24.767 --> 00:00:30.958
+Is it worth it? The third test has fifteen matrices. Without memo, almost five million calls:
+
+00:00:30.958 --> 00:00:36.417
+each extra matrix multiplies them by three. With the memo, one hundred and twenty:
+
+00:00:36.417 --> 00:00:41.211
+one for each pair of ends. This also answers the last advanced question:
+
+00:00:41.211 --> 00:00:44.074
+put a counter in the function, and compare.
+
+00:00:45.667 --> 00:00:51.798
+Why not simply write memo equals empty dictionary, in the arguments? Because Python creates default
+
+00:00:51.798 --> 00:00:57.309
+values once, when it reads the definition. All the calls would share the same dictionary.
+
+00:00:57.309 --> 00:01:02.450
+You solve one problem, then another, and the second finds the answers of the first.
+
+00:01:02.950 --> 00:01:07.182
+With None you create a fresh one each time somebody calls from outside.
+
+00:01:07.182 --> 00:01:10.103
+It is a classic question: you will meet it again.
+
+00:01:11.700 --> 00:01:17.147
+Task eight: we also want the solution, not only its cost. One matrix has no splits:
+
+00:01:17.147 --> 00:01:22.332
+an empty list. The placeholder can be None: it will be replaced at the first k.
+
+00:01:22.832 --> 00:01:27.365
+Now the memo keeps pairs: cost and splits. Two things in, two things out.
+
+00:01:27.865 --> 00:01:33.643
+And the splits of a chain are: k, then those of the left part, then those of the right part.
+
+00:01:33.643 --> 00:01:38.416
+With lists, the plus sign glues them together. For our four matrices: three,
+
+00:01:38.416 --> 00:01:40.802
+one, two. Exactly what the test wants.
+

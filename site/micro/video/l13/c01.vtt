@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.677
+Third game. U is great against L and useless against R. M is the opposite.
+
+00:00:05.677 --> 00:00:10.755
+D always gives one: it looks like the safe choice. No single row beats it.
+
+00:00:11.255 --> 00:00:16.562
+But toss a coin between U and M. Against L you get four half of the time:
+
+00:00:16.562 --> 00:00:23.904
+two on average. Against R, again two. Both are more than one. So D is dominated, by a mixed strategy.
+
+00:00:24.404 --> 00:00:30.016
+Here is the definition. A pure strategy is dominated if some strategy, pure or mixed,
+
+00:00:30.016 --> 00:00:33.780
+gives strictly more against every strategy of the others.
+

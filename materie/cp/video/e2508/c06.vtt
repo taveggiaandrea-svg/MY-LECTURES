@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.112
+Theory. You start from the root and compare: smaller, left; larger, right;
+
+00:00:05.112 --> 00:00:07.734
+until you find it or you fall off the tree.
+
+00:00:08.234 --> 00:00:14.249
+One comparison for each level: the cost is the depth. In a balanced tree of a thousand keys,
+
+00:00:14.249 --> 00:00:18.107
+about ten. In a list without order you may need a thousand.
+
+00:00:18.607 --> 00:00:24.661
+And here is the why, the point many people forget. Each comparison throws away an entire half
+
+00:00:24.661 --> 00:00:30.390
+of the tree. In the list you discard one element at a time. Say also when it goes wrong:
+
+00:00:30.390 --> 00:00:33.385
+a tree that is a chain is as slow as the list.
+
+00:00:35.000 --> 00:00:41.575
+Second question. The function is the exponential of minus the cost, divided by the temperature.
+
+00:00:41.575 --> 00:00:43.444
+High cost, low probability.
+
+00:00:43.944 --> 00:00:50.601
+When the temperature is high, the differences in cost hardly matter: everybody has a similar probability.
+
+00:00:50.601 --> 00:00:53.581
+When it is low, only the cheapest ones survive.
+
+00:00:54.081 --> 00:00:58.958
+And the idea of the algorithm is to go slowly from the first picture to the second.
+

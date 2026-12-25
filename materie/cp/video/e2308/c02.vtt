@@ -1,0 +1,47 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.370
+Task one: check the argument. It must be an integer, and positive. If not,
+
+00:00:05.370 --> 00:00:10.655
+raise an exception with a message that a person can understand. The order matters:
+
+00:00:10.655 --> 00:00:12.589
+first the type, then the sign.
+
+00:00:13.089 --> 00:00:17.986
+Task two: the coordinates. Rand gives uniform numbers from zero to one,
+
+00:00:17.986 --> 00:00:21.089
+one excluded: exactly the square of the text.
+
+00:00:22.700 --> 00:00:28.270
+Task three: all the distances, once and for all. A matrix of zeros, floating point.
+
+00:00:28.270 --> 00:00:31.625
+Then two loops: i is a point of A, j a point of B.
+
+00:00:32.125 --> 00:00:37.668
+Now in one line. Make A a column, leave B as a row: their difference is a whole table,
+
+00:00:37.668 --> 00:00:41.278
+every A against every B. Square, add, and take the root.
+
+00:00:41.779 --> 00:00:47.649
+Which one becomes the column? The one that must label the rows: A. Here the official solution
+
+00:00:47.649 --> 00:00:52.319
+has a slip: it reshapes B, and gets the transposed table. Nothing crashes,
+
+00:00:52.319 --> 00:00:58.694
+but the total length is then the one of another pairing. That is why you keep the loops, and compare.
+
+00:01:00.300 --> 00:01:06.585
+Task four. A random permutation is one function of numpy. The two dots in square brackets write
+
+00:01:06.585 --> 00:01:11.612
+inside the array that already exists. And the constructor calls this method,
+
+00:01:11.612 --> 00:01:14.060
+so every new problem starts shuffled.
+

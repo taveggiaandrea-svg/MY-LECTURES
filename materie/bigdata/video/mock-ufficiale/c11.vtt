@@ -1,0 +1,50 @@
+WEBVTT
+
+00:00:00.664 --> 00:00:01.937
+Let's recap. SQL.
+
+00:00:02.387 --> 00:00:07.266
+The full outer join returns matches and unmatched rows on both sides.
+
+00:00:07.266 --> 00:00:10.377
+Count distinct counts customers, not orders.
+
+00:00:10.757 --> 00:00:14.334
+and text values go between quotes in the where clause.
+
+00:00:14.334 --> 00:00:18.177
+MapReduce is the distributed calculation engine of Hadoop.
+
+00:00:18.857 --> 00:00:23.299
+Open questions. Column-oriented databases store data by column.
+
+00:00:23.299 --> 00:00:27.107
+Compress well with dictionary and run-length encoding.
+
+00:00:27.517 --> 00:00:29.673
+and include HBase and Cassandra.
+
+00:00:29.673 --> 00:00:35.737
+The Data Lake adoption goes from staging area to main component of the information system.
+
+00:00:36.457 --> 00:00:44.457
+Section B. Sales equal 18 plus 2.4 times advertising. A prediction of 42,000 euros.
+
+00:00:44.797 --> 00:00:49.687
+and an RMSE of 5,200 euros, a typical error.
+
+00:00:50.447 --> 00:00:59.127
+The random forest has 81.7% accuracy, 75% recall and an AUC of 0.87.
+
+00:00:59.617 --> 00:01:03.587
+and importance is not causation. And Tonini's questions.
+
+00:01:04.017 --> 00:01:05.186
+Per class recall,
+
+00:01:05.186 --> 00:01:12.887
+the most costly confusions pre-trained transformers and attention as the mechanism behind contextual embeddings.
+
+00:01:13.447 --> 00:01:14.817
+Good luck with your exam.
+

@@ -1,0 +1,59 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.661
+You are player one. Neither of your rows is dominated: A is better against X,
+
+00:00:05.661 --> 00:00:11.970
+B is better against Y. Is that all? No. Put yourself in her shoes, and look at the blue numbers.
+
+00:00:12.470 --> 00:00:17.816
+For her, Y beats X: five against three, one against zero. She will never play X.
+
+00:00:17.816 --> 00:00:20.689
+This only needs one thing: she is rational.
+
+00:00:21.189 --> 00:00:26.236
+You know it. So the column is gone, and against Y and Z your row A gives zero,
+
+00:00:26.236 --> 00:00:28.112
+always less than B. Delete A.
+
+00:00:28.613 --> 00:00:34.412
+And she knows that you know. So she expects B, and against B the best is Z: two instead of one.
+
+00:00:34.912 --> 00:00:39.835
+One outcome is left: B, Z. Funny: with A and X they would both get three.
+
+00:00:39.835 --> 00:00:43.274
+Once more, two rational players end in a bad place.
+
+00:00:44.867 --> 00:00:51.422
+This is the procedure. Delete all the strictly dominated strategies, also those dominated by a
+
+00:00:51.422 --> 00:00:56.443
+mix. You get R one. In the smaller game, delete again: R two. And so on,
+
+00:00:56.443 --> 00:01:00.349
+until nothing can be deleted. The order does not matter.
+
+00:01:00.849 --> 00:01:07.271
+What survives is called rationalizable. It is exactly what can happen when rationality is common knowledge.
+
+00:01:08.867 --> 00:01:15.180
+Often the procedure deletes nothing. In the battle of the sexes, every strategy is a best response
+
+00:01:15.180 --> 00:01:18.272
+to some belief. So everything is rationalizable.
+
+00:01:18.772 --> 00:01:25.110
+Player one expects A, and plays A. Player two expects B, and plays B. Each of them is perfectly
+
+00:01:25.110 --> 00:01:26.978
+rational, and they get zero.
+
+00:01:27.478 --> 00:01:34.056
+The theory asks for reasonable beliefs, not for correct ones. Watson calls this the second strategic
+
+00:01:34.056 --> 00:01:36.490
+tension. The next lesson will fix it.
+

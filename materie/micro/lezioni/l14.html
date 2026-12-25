@@ -1,0 +1,119 @@
+<article class="lesson" data-n="14" id="lezione-14" data-title="Fin dove arriva «io so che tu sai»?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Watson, capitoli 7 e 8 · Topic 7-2 e 7-3</p>
+  <p class="examtag">Oltre il programma del primo parziale</p>
+  <h1>Fin dove arriva «io so che tu sai»?</h1>
+  <p class="desc">Se la razionalità è conoscenza comune, le strategie dominate si eliminano a giri. Quello che resta si chiama razionalizzabile: due chioschi in spiaggia, due soci in un'impresa.</p>
+</div></section>
+
+<section><div class="col">
+  <div class="lvid" data-video='{"id":"esame-m14","dir":"video/l14/","title":"How far does \"I know that you know\" go?","lang":"en","ch":[["A number below seventy","c00.mp4",42.4],["Delete, then look again","c01.mp4",97.5],["Two booths on a beach","c02.mp4",54.17],["Two partners, infinitely many rounds","c03.mp4",82.03],["To take away","c04.mp4",20.73]]}'></div>
+  <p>Alla fine della lezione 13 hai consegnato un numero per il gioco del 70 per cento: vince chi si avvicina di più al 70% della media di tutti. Ecco che cosa è successo negli anni nelle aule del corso. Muovi il tuo numero e guarda quando avresti vinto.</p>
+  <figure>
+    <div class="w" id="set14"></div>
+    <figcaption>Medie e numeri vincenti riportati nelle slide (il 2024 non c'è). Per confrontarti ignoriamo il fatto che anche il tuo numero sposterebbe un po' la media.</figcaption>
+  </figure>
+  <p>Si può ragionare così. La media non supera 100, quindi scrivere più di 70 non aiuta mai (è dominanza debole: se tutti scrivessero 100 vincerebbe anche un 80, ma un 70 non farebbe mai peggio). Ma se nessuno scrive più di 70, la media non supera 70, e allora oltre 49 non ha senso. E se nessuno supera 49, oltre 34,3 nemmeno. Continuando si arriva a <strong>zero: è il numero che resta se tutti sono razionali, e tutti sanno che tutti lo sono, senza fine.</strong></p>
+  <p>Nelle aule vere si vince però intorno a 15 o 20: le persone fanno due o tre passi di ragionamento, non infiniti. Il gioco misura quanti passi fanno <em>gli altri</em>. In questa lezione costruiamo la teoria dei passi infiniti, e vediamo dove funziona.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Si cancella, e si ricomincia a guardare</h2>
+  <p>Sei il giocatore 1. Nel gioco qui sotto nessuna delle tue due righe è dominata: A è meglio contro X, B contro Y. Hai finito? No: mettiti nei panni dell'altro. Le sue colonne sono X, Y e Z, i suoi payoff quelli azzurri.</p>
+  <figure>
+    <div class="w" id="elim14"></div>
+    <figcaption>Il gioco delle slide. Tocca il nome di una riga o di una colonna: se è dominata in ciò che resta si cancella, altrimenti la figura ti dice contro quale mossa sarebbe la scelta migliore.</figcaption>
+  </figure>
+  <p>X è battuta da Y, quindi lei non la gioca. Tu lo sai, e contro Y e Z la tua A non serve più. Lei sa che tu lo sai, quindi si aspetta B, e contro B sceglie Z. Resta (B, Z), con payoff (1, 2). È un esito poco felice: (A, X) darebbe 3 a tutti e due. Ma nessuno ha interesse a contribuire, come nel dilemma del prigioniero.</p>
+  <p class="stmt"><strong>Eliminazione iterata delle strategie dominate.</strong> Si cancellano tutte le strategie strettamente dominate, anche da una mista, di ogni giocatore; i profili che restano sono \(R^1\). Si ripete nel gioco ridotto e si ottiene \(R^2\), poi \(R^3\), finché non c'è più niente da cancellare. Le strategie che sopravvivono sono <strong>razionalizzabili</strong> e il loro insieme si chiama \(R\).</p>
+  <p>Perché è lecito cancellare? Al primo giro basta che ognuno sia razionale. Al secondo serve che ognuno <em>sappia</em> che l'altro è razionale; al terzo, che sappia che l'altro lo sa. Con la razionalità conoscenza comune (lezione 12) si va avanti finché serve. L'ordine in cui cancelli non cambia il risultato. E siccome con due giocatori «dominata» equivale a «mai miglior risposta» (lezione 13), una strategia razionalizzabile è una strategia che puoi <strong>giustificare con una convinzione, che a sua volta si giustifica con una convinzione dell'altro, e così via.</strong></p>
+  <div class="quiz inq" data-quiz="14a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Il secondo guaio: ragionevoli tutti e due, e l'esito è zero</h2>
+  <p>Spesso la procedura non cancella quasi niente. Nella battaglia dei sessi ogni strategia è la miglior risposta a qualche convinzione, quindi sono tutte razionalizzabili. Scegli che cosa crede ciascuno dei due e guarda che cosa succede.</p>
+  <figure>
+    <div class="w" id="bos14"></div>
+    <figcaption>La battaglia dei sessi della lezione 12: (2, 1) se scelgono tutti e due A, (1, 2) se scelgono tutti e due B, (0, 0) altrimenti. Ognuno gioca la miglior risposta alla propria convinzione.</figcaption>
+  </figure>
+  <p>La razionalizzabilità chiede che le convinzioni siano sensate, <strong>non che siano giuste.</strong> Watson chiama questa la seconda tensione strategica, o <em>incertezza strategica</em>: due persone razionali possono non riuscire a coordinarsi, solo perché ognuna si aspetta la cosa sbagliata. Nella lezione 15 chiederemo che le convinzioni siano anche corrette.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Due chioschi sulla spiaggia</h2>
+  <p>Chris e Pat vendono la stessa bibita, allo stesso prezzo, sulla stessa spiaggia. La spiaggia è divisa in nove tratti uguali, con 40 clienti ciascuno. Ognuno guadagna 25 centesimi a bibita, quindi un tratto intero vale 10 dollari. I clienti vanno al chiosco più vicino; se sono alla stessa distanza si dividono a metà. I due scelgono dove mettersi nello stesso momento. Il modello è di Hotelling, un economista che nel 1929 lo usò per studiare la concorrenza.</p>
+  <figure>
+    <div class="w" id="spiaggia14"></div>
+    <figcaption>Tocca un tratto per spostare il chiosco scelto. I tratti rosa comprano da Chris, quelli azzurri da Pat, quelli metà e metà si dividono. Per esempio con Chris in 2 e Pat in 5 i guadagni sono 30 e 60 dollari.</figcaption>
+  </figure>
+  <p>Quasi sempre conviene mettersi appena accanto all'altro, dalla parte dove ci sono più clienti; solo se l'altro è al centro conviene stare al centro anche tu. Ma l'altro ragiona come te. Usiamo l'eliminazione: quali posizioni non hanno mai senso?</p>
+  <figure>
+    <div class="w" id="giri14"></div>
+    <figcaption>I due sono nella stessa situazione, quindi ogni posizione si elimina per tutti e due insieme. Le barre sono il guadagno in dollari contro ciascuna posizione ancora possibile dell'altro, per la posizione toccata e per la vicina più centrale.</figcaption>
+  </figure>
+  <p>Al primo giro cadono solo i bordi: 1 perde sempre contro 2, e 9 contro 8. La posizione 2, invece, per ora resta: è la miglior risposta a un rivale in 1. Ma se nessuno sta più in 1, anche 2 perde senso. Restano \(\{2, \dots, 8\}\), poi \(\{3, \dots, 7\}\), poi \(\{4, 5, 6\}\), poi solo 5. <strong>L'unico esito razionalizzabile è (5, 5): tutti e due al centro, uno accanto all'altro.</strong></p>
+  <p>La stessa logica spiega cose lontane dalla spiaggia: i distributori di benzina uno di fronte all'altro, i cereali per la colazione tutti dolci più o meno uguali, e i candidati che si contendono la maggioranza degli elettori e finiscono per assomigliarsi.</p>
+  <div class="quiz inq" data-quiz="14b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Due soci, e infiniti giri</h2>
+  <p>Ora le strategie sono numeri. Due soci scelgono nello stesso momento quanto impegnarsi, \(x\) e \(y\) fra 0 e 4. Il profitto dell'impresa è \(4(x + y + cxy)\), dove il termine \(cxy\), con \(0 \lt c \lt 1/4\), dice che l'impegno dell'uno rende più prezioso quello dell'altro. Si dividono il profitto a metà, ma ognuno paga da solo la propria fatica, \(x^2\) o \(y^2\).</p>
+  <div class="eq">\[ \uu_1(x, y) = 2(x + y + cxy) - x^2, \qquad \uu_2(x, y) = 2(x + y + cxy) - y^2. \]</div>
+  <p>Se il socio 1 si aspetta in media \(\bar y\) dall'altro, il suo payoff atteso è massimo dove la derivata è zero: \(2 + 2c\bar y - 2x = 0\). Conta solo la media, perché \(y\) entra nella formula senza quadrati. Quindi</p>
+  <div class="eq">\[ BR_1(\bar y) = 1 + c\,\bar y, \qquad BR_2(\bar x) = 1 + c\,\bar x. \]</div>
+  <p>Più mi aspetto dall'altro, più mi impegno: si parla di <em>complementarità strategiche</em>. Adesso si elimina. L'altro sta fra 0 e 4, quindi io starò fra \(1\) e \(1 + 4c\). Ma lui fa lo stesso conto, e il quadrato si stringe.</p>
+  <figure>
+    <div class="w" id="soci14"></div>
+    <figcaption>Le due rette sono le migliori risposte. Il quadrato contiene gli impegni sopravvissuti a ogni giro: con \(c = 1/5\) si passa da [0, 4] a [1; 1,8], a [1,2; 1,36], a [1,24; 1,272] e così via.</figcaption>
+  </figure>
+  <p>Gli estremi seguono la stessa regola, \(L_{k+1} = 1 + cL_k\) e \(U_{k+1} = 1 + cU_k\), e a ogni giro il lato si moltiplica per \(c\). Il quadrato si riduce al punto in cui le rette si incrociano: <strong>resta un solo impegno razionalizzabile, \(1/(1 - c)\), ma ci si arriva solo al limite, dopo infiniti giri.</strong></p>
+  <details class="reveal"><summary>Perché fuori dall'intervallo si è dominati</summary><div class="in">
+    <p>Il payoff atteso del socio 1 si può riscrivere come \(-(x - (1 + c\bar y))^2\) più una parte che non dipende da \(x\): conta solo quanto \(x\) è lontano da \(1 + c\bar y\). Con \(\bar y\) fra 0 e 4 quel punto sta sempre fra 1 e \(1 + 4c\). Quindi l'impegno 1 batte ogni \(x \lt 1\), e \(1 + 4c\) batte ogni \(x \gt 1 + 4c\), qualunque cosa faccia l'altro. La formula generale degli estremi, con \(z^* = 1/(1-c)\), è \(L_k = z^*(1 - c^k)\) e \(U_k = z^* + (4 - z^*)c^k\), con lato \(U_k - L_k = 4c^k\).</p>
+  </div></details>
+  <h3>Si impegnano troppo poco</h3>
+  <p>I due soci stanno facendo bene? Prova a farli impegnare di più tutti e due insieme.</p>
+  <figure>
+    <div class="w" id="eff14"></div>
+    <figcaption>Con \(c = 1/5\). La curva gialla è il payoff di ciascuno se si impegnano tutti e due \(e\); la freccia rosa dice dove andrebbe uno dei due se potesse cambiare da solo.</figcaption>
+  </figure>
+  <p>L'impegno che rende massima la somma dei payoff è \(2/(1 - 2c)\), più grande di \(1/(1 - c)\): con \(c = 1/5\) è 3,33 contro 1,25. Il motivo è semplice: di ogni euro in più che il mio impegno produce me ne va metà, ma la fatica è tutta mia. Senza un contratto che obblighi all'impegno, <strong>ognuno tiene conto solo della metà che gli torna in tasca.</strong></p>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: elimina fino all'ultima</h2>
+  <p>Tre giochi, uno più grande dell'altro. In ognuno la procedura lascia un solo esito. Cancella righe e colonne nell'ordine che vuoi, ma attenzione: puoi sbagliare una volta sola in tutto. In due dei tre giochi serve anche una strategia mista.</p>
+  <figure>
+    <div class="w" id="lab14"></div>
+    <figcaption>Giochi inventati. Tocca il nome di una riga o di una colonna per cancellarla.</figcaption>
+  </figure>
+  <div class="ex" data-ex="14a"></div>
+  <div class="ex" data-ex="14b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="14"></div>
+</div></section>
+
+<section><div class="col recap">
+  <h2>Riepilogo</h2>
+  <div class="w" data-mappa="14"></div>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Concetto</th><th>Idea</th><th>Formula o esempio</th></tr></thead>
+    <tbody>
+      <tr><td>Eliminazione iterata</td><td>Cancella le dominate, guarda il gioco ridotto, ripeti</td><td>\(R^1, R^2, R^3, \dots\) fino a \(R\)</td></tr>
+      <tr><td>Razionalizzabile</td><td>Sopravvive a tutti i giri: razionalità conoscenza comune</td><td>nel gioco delle slide solo (B, Z)</td></tr>
+      <tr><td>Incertezza strategica</td><td>Convinzioni sensate ma sbagliate</td><td>battaglia dei sessi: resta tutto</td></tr>
+      <tr><td>Gioco della posizione</td><td>Ci si ritrova al centro</td><td>\(R = \{(5, 5)\}\)</td></tr>
+      <tr><td>Gioco dei soci</td><td>Un solo impegno razionalizzabile, e troppo basso</td><td>\(\frac{1}{1-c} \lt \frac{2}{1-2c}\)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>razionalizzabile è ciò che resta quando si cancella tutto quello che nessuno giocherebbe sapendo che l'altro ragiona come lui, e a volte resta un esito solo, a volte resta tutto.</strong></p>
+  <p>Quando resta tutto ci serve un'idea più forte: che le convinzioni, oltre a essere sensate, siano corrette. È l'equilibrio di Nash, nella lezione 15.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>

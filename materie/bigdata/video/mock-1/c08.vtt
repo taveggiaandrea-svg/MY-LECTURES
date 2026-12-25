@@ -1,0 +1,311 @@
+WEBVTT
+
+00:00:00.151 --> 00:00:00.992
+Problem B2.
+
+00:00:00.992 --> 00:00:07.340
+A payment company trains a multilayer perceptron in KNIME to detect fraudulent card
+
+00:00:07.340 --> 00:00:08.334
+transactions.
+
+00:00:08.334 --> 00:00:14.529
+Each transaction has 30 numeric inputs, and the output layer has a single neuron.
+
+00:00:14.984 --> 00:00:18.516
+Frauds are only 0.5 percent of the transactions.
+
+00:00:18.516 --> 00:00:23.299
+Before training, the inputs were normalized with min max scaling,
+
+00:00:23.299 --> 00:00:26.611
+and the training set was balanced with SMOTE.
+
+00:00:27.151 --> 00:00:33.115
+The output compares a baseline that always predicts zero with four topologies,
+
+00:00:33.115 --> 00:00:37.932
+all evaluated on the same test set of 20 thousand transactions,
+
+00:00:37.932 --> 00:00:39.767
+of which 100 are frauds.
+
+00:00:39.767 --> 00:00:43.513
+Recall and precision refer to fraud equal to one.
+
+00:00:44.151 --> 00:00:44.875
+Question a:
+
+00:00:44.875 --> 00:00:50.145
+how many parameters does the network with one hidden layer of ten neurons learn?
+
+00:00:50.584 --> 00:00:52.284
+Count layer by layer.
+
+00:00:52.284 --> 00:00:55.442
+Between the input and the hidden layer,
+
+00:00:55.442 --> 00:01:00.380
+each of the 30 inputs is connected to each of the 10 neurons:
+
+00:01:00.380 --> 00:01:02.404
+30 times 10, 300 weights.
+
+00:01:02.404 --> 00:01:05.238
+Each hidden neuron also has a bias:
+
+00:01:05.238 --> 00:01:05.885
+10 more.
+
+00:01:05.885 --> 00:01:06.776
+That's 310.
+
+00:01:07.317 --> 00:01:10.108
+Between the hidden layer and the output:
+
+00:01:10.108 --> 00:01:13.318
+10 weights, plus 1 bias for the output neuron.
+
+00:01:13.318 --> 00:01:14.016
+That's 11.
+
+00:01:14.551 --> 00:01:15.383
+Total:
+
+00:01:15.383 --> 00:01:19.265
+310 plus 11, 321 parameters.
+
+00:01:19.817 --> 00:01:22.969
+The general rule, for each layer:
+
+00:01:22.969 --> 00:01:27.458
+inputs times neurons, plus one bias per neuron.
+
+00:01:27.458 --> 00:01:35.290
+With two hidden layers of ten you get 310, plus 10 times 10 plus 10, which is 110,
+
+00:01:35.290 --> 00:01:36.054
+plus 11:
+
+00:01:36.054 --> 00:01:36.436
+431.
+
+00:01:37.084 --> 00:01:40.007
+The second part asks what the network learns.
+
+00:01:40.007 --> 00:01:43.385
+Training, with backpropagation and gradient descent,
+
+00:01:43.385 --> 00:01:47.153
+learns only the weights of the connections and the biases.
+
+00:01:47.617 --> 00:01:51.355
+Everything else is a design choice made before training:
+
+00:01:51.355 --> 00:01:56.562
+the number of layers and neurons, the activation functions, the learning rate,
+
+00:01:56.562 --> 00:01:57.964
+the number of epochs.
+
+00:01:58.517 --> 00:02:02.523
+That is exactly why the output compares several topologies:
+
+00:02:02.523 --> 00:02:04.695
+the architecture is not learned,
+
+00:02:04.695 --> 00:02:09.312
+so we try a few and compare them on data the network has never seen.
+
+00:02:09.951 --> 00:02:10.897
+Question b:
+
+00:02:10.897 --> 00:02:13.652
+which topology would you choose?
+
+00:02:13.652 --> 00:02:16.750
+First, ignore accuracy for a moment.
+
+00:02:16.750 --> 00:02:22.345
+With 0.5 percent frauds every model is between 97 and 99 percent.
+
+00:02:22.345 --> 00:02:24.841
+Look at recall and precision.
+
+00:02:25.284 --> 00:02:27.283
+And leave the baseline aside:
+
+00:02:27.283 --> 00:02:28.868
+it never finds a fraud.
+
+00:02:29.417 --> 00:02:37.802
+One hidden layer of ten neurons and two layers of ten are almost identical:
+
+00:02:37.802 --> 00:02:43.839
+recall 0.84 against 0.85, precision 0.21 against 0.23.
+
+00:02:44.384 --> 00:02:47.861
+Five neurons are clearly weaker:
+
+00:02:47.861 --> 00:02:51.339
+recall 0.78, and precision 0.16.
+
+00:02:51.884 --> 00:02:55.296
+So I choose one hidden layer of ten neurons.
+
+00:02:55.296 --> 00:03:01.654
+It performs almost like the bigger network with fewer parameters, 321 against 431,
+
+00:03:01.654 --> 00:03:05.453
+so it is simpler and less exposed to overfitting.
+
+00:03:05.453 --> 00:03:09.020
+Choosing two layers of ten is also acceptable,
+
+00:03:09.020 --> 00:03:12.897
+if you justify it with its slightly higher recall.
+
+00:03:13.451 --> 00:03:15.416
+Now the largest network:
+
+00:03:15.416 --> 00:03:21.969
+0.998 accuracy on the training set, but the lowest recall on the test set, 0.70.
+
+00:03:21.969 --> 00:03:27.948
+It has memorized the training data, including the synthetic SMOTE frauds,
+
+00:03:27.948 --> 00:03:30.159
+and it does not generalize.
+
+00:03:30.159 --> 00:03:31.797
+That is overfitting.
+
+00:03:32.351 --> 00:03:36.715
+And its test accuracy is the highest of the four, 0.991,
+
+00:03:36.715 --> 00:03:39.988
+only because it predicts fraud less often:
+
+00:03:39.988 --> 00:03:43.338
+fewer false alarms, but more missed frauds.
+
+00:03:43.338 --> 00:03:47.391
+A higher accuracy does not mean a better model here.
+
+00:03:48.051 --> 00:03:49.024
+Question c:
+
+00:03:49.024 --> 00:03:55.924
+the baseline that always predicts zero has the highest accuracy of all, 0.995.
+
+00:03:55.924 --> 00:03:58.312
+Why is accuracy misleading?
+
+00:03:58.751 --> 00:04:01.507
+Build its confusion matrix.
+
+00:04:01.507 --> 00:04:07.632
+Of the 20 thousand test transactions, 19,900 are legitimate,
+
+00:04:07.632 --> 00:04:12.226
+and they are all correctly predicted as zero.
+
+00:04:12.226 --> 00:04:16.207
+So accuracy is 19,900 over 20 thousand:
+
+00:04:16.207 --> 00:04:16.820
+0.995.
+
+00:04:17.384 --> 00:04:21.480
+But the 100 frauds are also predicted as zero:
+
+00:04:21.480 --> 00:04:22.460
+all missed.
+
+00:04:22.460 --> 00:04:24.597
+Recall is zero over 100:
+
+00:04:24.597 --> 00:04:25.043
+zero.
+
+00:04:25.584 --> 00:04:31.094
+And precision cannot even be computed, because the model never predicts fraud:
+
+00:04:31.094 --> 00:04:32.578
+zero divided by zero.
+
+00:04:32.578 --> 00:04:35.333
+That is the question mark in the table.
+
+00:04:35.884 --> 00:04:40.683
+With imbalanced classes, accuracy is dominated by the majority class.
+
+00:04:40.683 --> 00:04:44.299
+For the business the key metric is recall on frauds,
+
+00:04:44.299 --> 00:04:46.733
+because a missed fraud costs money.
+
+00:04:46.733 --> 00:04:49.446
+But it must be balanced with precision,
+
+00:04:49.446 --> 00:04:53.271
+because every false alarm has to be checked by someone.
+
+00:04:53.917 --> 00:04:54.633
+Last part:
+
+00:04:54.633 --> 00:04:56.850
+why were the inputs normalized?
+
+00:04:56.850 --> 00:04:59.568
+The inputs have very different scales:
+
+00:04:59.568 --> 00:05:02.643
+an amount in euros can be in the thousands,
+
+00:05:02.643 --> 00:05:06.004
+while other variables are between zero and one.
+
+00:05:06.004 --> 00:05:10.153
+Min max scaling brings every variable into the same range,
+
+00:05:10.153 --> 00:05:13.514
+so no input dominates just because of its unit,
+
+00:05:13.514 --> 00:05:16.232
+and gradient descent converges better.
+
+00:05:16.684 --> 00:05:17.409
+Why SMOTE?
+
+00:05:17.409 --> 00:05:19.510
+With only 0.5 percent frauds,
+
+00:05:19.510 --> 00:05:24.220
+the network can reach a very low error by always predicting zero,
+
+00:05:24.220 --> 00:05:26.104
+exactly like the baseline.
+
+00:05:26.104 --> 00:05:28.930
+SMOTE creates synthetic fraud examples,
+
+00:05:28.930 --> 00:05:33.350
+interpolating between a real fraud and its nearest neighbors,
+
+00:05:33.350 --> 00:05:38.060
+so the network sees enough positive cases to learn their pattern.
+
+00:05:38.617 --> 00:05:40.462
+And an important detail:
+
+00:05:40.462 --> 00:05:43.689
+SMOTE is applied only to the training set.
+
+00:05:43.689 --> 00:05:47.839
+The test set keeps the real proportion of 0.5 percent,
+
+00:05:47.839 --> 00:05:51.759
+otherwise the evaluation would not reflect reality.
+

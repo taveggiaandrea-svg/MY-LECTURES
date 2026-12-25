@@ -1,0 +1,56 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:01.716
+Problem B two.
+
+00:00:01.756 --> 00:00:05.929
+An airline wants to classify the sentiment of customer reviews.
+
+00:00:05.969 --> 00:00:11.151
+The output shows the self attention weights that a BERT style model produces for
+
+00:00:11.191 --> 00:00:14.177
+the word cheap, in two reviews. Sentence A:
+
+00:00:14.217 --> 00:00:17.915
+the overseas flight was surprisingly cheap. Sentence B:
+
+00:00:17.955 --> 00:00:20.941
+the cabin interior felt unpleasantly cheap.
+
+00:00:20.981 --> 00:00:25.392
+Each row says how much cheap attends to every word of its sentence.
+
+00:00:26.484 --> 00:00:29.037
+First, what self attention computes.
+
+00:00:29.077 --> 00:00:31.747
+To build the representation of a word,
+
+00:00:31.787 --> 00:00:36.933
+the Transformer compares it with every word of the sentence and gives each one a
+
+00:00:36.973 --> 00:00:38.937
+score: how relevant it is.
+
+00:00:38.977 --> 00:00:42.060
+The scores become weights that add up to one,
+
+00:00:42.100 --> 00:00:47.128
+and the new representation of the word is a weighted average of all the words.
+
+00:00:47.168 --> 00:00:48.602
+Tonini's example:
+
+00:00:48.642 --> 00:00:51.843
+I arrived at the bank after crossing the river.
+
+00:00:51.883 --> 00:00:57.205
+To represent bank, the model gives a high weight to river, so bank means the shore,
+
+00:00:57.245 --> 00:01:00.859
+not the financial institution. Check it in our output:
+
+00:01:00.899 --> 00:01:03.216
+each row adds up to exactly one.
+

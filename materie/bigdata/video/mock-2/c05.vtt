@@ -1,0 +1,140 @@
+WEBVTT
+
+00:00:00.151 --> 00:00:01.021
+Question A5.
+
+00:00:01.021 --> 00:00:03.486
+Describe graph oriented databases:
+
+00:00:03.486 --> 00:00:09.068
+the data model, the main features, an implementation with its query language.
+
+00:00:09.068 --> 00:00:15.084
+Then give two business examples where they are preferable to a relational database.
+
+00:00:15.518 --> 00:00:18.826
+Again, the question gives you the checklist:
+
+00:00:18.826 --> 00:00:22.585
+data model, features, Neo4j, Cypher, two examples,
+
+00:00:22.585 --> 00:00:26.419
+and the reason why they beat a relational database.
+
+00:00:27.084 --> 00:00:31.146
+Most graph databases adopt the property graph model.
+
+00:00:31.146 --> 00:00:36.692
+Nodes are containers of properties, and properties are key value pairs.
+
+00:00:36.692 --> 00:00:41.612
+Here, a person node, Tom Hanks, born in 1956, and a movie node.
+
+00:00:42.051 --> 00:00:44.236
+Relationships connect the nodes:
+
+00:00:44.236 --> 00:00:47.719
+Tom Hanks directed the movie, and also acted in it.
+
+00:00:47.719 --> 00:00:53.046
+In some implementations, like this one, relationships can have properties too,
+
+00:00:53.046 --> 00:00:54.958
+for example the role played.
+
+00:00:55.518 --> 00:00:59.553
+Like the other NoSQL databases, there is no rigid schema:
+
+00:00:59.553 --> 00:01:04.155
+you can add new nodes and new types of relationships at any time,
+
+00:01:04.155 --> 00:01:06.632
+like the other actors of the movie.
+
+00:01:07.284 --> 00:01:10.309
+The best known implementation is Neo4j.
+
+00:01:10.309 --> 00:01:16.822
+It is open source and very fast at traversing nodes, it scales to billions of nodes,
+
+00:01:16.822 --> 00:01:23.336
+and, unlike most NoSQL databases, it guarantees the ACID properties of transactions.
+
+00:01:23.336 --> 00:01:25.662
+That is a classic exam detail.
+
+00:01:25.662 --> 00:01:31.711
+You can use it through a Java API, a command line console, or a web interface.
+
+00:01:32.151 --> 00:01:35.202
+It is queried with its own language, Cypher.
+
+00:01:35.202 --> 00:01:40.194
+This query finds the movies directed by Tom Hanks, and all their actors.
+
+00:01:40.751 --> 00:01:42.501
+Cypher describes patterns:
+
+00:01:42.501 --> 00:01:46.405
+nodes in round brackets, relationships in square brackets,
+
+00:01:46.405 --> 00:01:48.357
+and arrows for the direction.
+
+00:01:48.357 --> 00:01:51.588
+You literally draw the path you are looking for.
+
+00:01:52.251 --> 00:01:54.023
+Now two business examples.
+
+00:01:54.023 --> 00:01:56.477
+Recommendations and social networks:
+
+00:01:56.477 --> 00:02:00.635
+friends of friends, or customers who bought similar products.
+
+00:02:01.084 --> 00:02:02.491
+And fraud detection:
+
+00:02:02.491 --> 00:02:08.187
+accounts that share the same phone number, address or card form suspicious rings,
+
+00:02:08.187 --> 00:02:10.578
+which a graph finds in a few hops.
+
+00:02:11.118 --> 00:02:12.902
+Then say explicitly why:
+
+00:02:12.902 --> 00:02:16.249
+in a relational database every hop is a join,
+
+00:02:16.249 --> 00:02:19.595
+and many joins on large tables are expensive.
+
+00:02:19.595 --> 00:02:23.685
+In a graph database, following a relationship is cheap.
+
+00:02:23.685 --> 00:02:26.734
+That is the reason the question asks for.
+
+00:02:27.384 --> 00:02:30.701
+Here is a complete answer, about 200 words:
+
+00:02:30.701 --> 00:02:34.790
+the property graph model, Neo4j with ACID and Cypher,
+
+00:02:34.790 --> 00:02:38.030
+and two business examples with the reason.
+
+00:02:38.484 --> 00:02:39.840
+Pause and compare.
+
+00:02:39.840 --> 00:02:42.099
+The keywords that earn points:
+
+00:02:42.099 --> 00:02:47.370
+property graph, nodes, relationships, properties, Neo4j, ACID, Cypher,
+
+00:02:47.370 --> 00:02:48.575
+and fewer joins.
+

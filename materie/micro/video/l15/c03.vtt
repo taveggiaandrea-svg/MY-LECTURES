@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:07.226
+Last, a larger game, with no pure equilibrium. First, delete the dominated strategies.
+
+00:00:07.226 --> 00:00:11.771
+D is always below: a mix of B and C, mostly on B, beats it.
+
+00:00:12.271 --> 00:00:18.270
+Player one mixes only where two lines cross at the top. A and B, when q is one third.
+
+00:00:18.270 --> 00:00:20.669
+Or B and C, when q is four fifths.
+
+00:00:21.169 --> 00:00:25.850
+The second one does not work: against B and C, player two always prefers L,
+
+00:00:25.850 --> 00:00:32.654
+so he would not mix. In the first one, call a the weight of A. Player two is indifferent when a is one third.
+
+00:00:33.154 --> 00:00:38.387
+So the only equilibrium is: player one plays A with one third and B with two thirds,
+
+00:00:38.387 --> 00:00:40.754
+and player two plays R with one third.
+

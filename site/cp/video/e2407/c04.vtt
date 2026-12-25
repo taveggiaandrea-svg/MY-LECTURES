@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.874
+Second exercise. The first term keeps the numbers small. The second rewards or punishes each pair
+
+00:00:06.874 --> 00:00:09.590
+of neighbours, depending on the sign of J.
+
+00:00:10.090 --> 00:00:15.608
+No loops. The trick is to shift: x without the last one, times x without the first one.
+
+00:00:15.608 --> 00:00:21.823
+They have the same length, n minus one, just like J, and they are exactly the pairs of neighbours.
+
+00:00:23.433 --> 00:00:28.663
+Task two: minimize does nothing. It starts from all zeros, and it stays there.
+
+00:00:28.663 --> 00:00:34.161
+Zero iterations. Because at zero all the derivatives are zero. The ground is flat,
+
+00:00:34.161 --> 00:00:36.574
+so the method thinks it has arrived.
+
+00:00:37.074 --> 00:00:43.372
+In some directions the function goes up. In others it goes down. The exam calls it a trivial local
+
+00:00:43.372 --> 00:00:49.091
+minimum. To be precise it is a saddle: a point where you are flat, but not at the bottom.
+
+00:00:49.591 --> 00:00:53.886
+The cure is one line: start from anywhere else. A random point is enough.
+
+00:00:55.500 --> 00:01:01.511
+The advanced task is a pattern you should know by heart. A best value that starts at infinity,
+
+00:01:01.511 --> 00:01:04.580
+a loop, a new random start each time, and an if.
+
+00:01:05.080 --> 00:01:10.368
+Twenty runs, and several different valleys. The best one, minus six point six five,
+
+00:01:10.368 --> 00:01:14.637
+comes out five times. One single run would probably have missed it.
+

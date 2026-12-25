@@ -1,0 +1,88 @@
+<article class="lesson" data-n="23" id="lezione-23" data-title="Perché un'auto usata buona non si vende?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Watson, capitolo 27 · Topic 10-3-1</p>
+  <p class="examtag">Oltre il programma del primo parziale</p>
+  <h1>Perché un'auto usata buona non si vende?</h1>
+  <p class="desc">Il mercato dei bidoni: quando il venditore sa più del compratore, gli scambi buoni possono sparire.</p>
+</div></section>
+
+<section><div class="col">
+  <div class="lvid" data-esame="m23"></div>
+  <p>Jacob vuole comprare la Mustang usata di Francesco. Si vede già al volante per Milano. Poi si vede sul marciapiede, con il motore in fumo. «Come faccio a sapere che non è un bidone?» «Fidati, è un gioiello.» «Non ci rivedremo mai più: la tua parola non vale niente.» Ha ragione, è la lezione 21 al contrario. Decidono allora di guardare il prezzo di mercato, e ognuno dirà solo se ci sta o no.</p>
+  <p>Mettiamo i numeri. Un'auto buona vale 3000 euro per Jacob e 2000 per Francesco, che altrimenti se la tiene. Un bidone vale 1000 per Jacob e niente per Francesco. In tutti e due i casi l'auto vale 1000 euro in più per Jacob: lo scambio conviene sempre. Se scambiano a prezzo \(p\), con un'auto buona Jacob guadagna \(3000 - p\) e Francesco incassa \(p\); se no, 0 e 2000. Con un bidone sono \(1000 - p\) e \(p\), oppure 0 e 0. Francesco sa che auto è, Jacob sa solo che è buona con probabilità \(q\). Il prezzo è \(p\).</p>
+  <figure>
+    <div class="w" id="auto23"></div>
+    <figcaption>Venti Mustang come quella di Francesco: in verde le buone, in arancione i bidoni. Quelle spente non sono in vendita a questo prezzo. Il grafico è la mappa di tutti i casi: verde dove si scambiano tutte, arancione dove si scambiano solo i bidoni, nero dove non si scambia niente. Muovi i cursori.</figcaption>
+  </figure>
+  <p>Prova con un prezzo di 1800 euro: per un'auto buona è poco, e chi ce l'ha se la tiene. In vendita restano solo bidoni, che per Jacob valgono 1000. A quel prezzo non compra niente. <strong>Il prezzo decide quanto si paga, ma decide anche che auto trovi.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Solo bidoni</h2>
+  <p>Cerchiamo gli equilibri con ordine. Nel primo, Francesco vende solo se l'auto è un bidone, e Jacob accetta. Francesco si comporta così se \(p\) sta fra 0 e 2000: sotto 2000 tenersi un'auto buona è meglio che venderla. Jacob ha capito che arrivano solo bidoni, quindi accetta se \(1000 - p \ge 0\). In tutto: \(0 \le p \le 1000\).</p>
+  <h2>Tutte e due</h2>
+  <p>Nel secondo, Francesco vende comunque. Per farlo con un'auto buona vuole almeno 2000 euro. Jacob si aspetta un'auto buona con probabilità \(q\), quindi accetta se il valore medio copre il prezzo:</p>
+  <div class="eq">\[ q \cdot 3000 + (1 - q) \cdot 1000 \;=\; 1000 + 2000\,q \;\ge\; p \;\ge\; 2000. \]</div>
+  <p>Le due condizioni stanno insieme solo se \(1000 + 2000q \ge 2000\), cioè \(q \ge 1/2\). <strong>Se i bidoni sono più della metà, nessun prezzo riesce a far vendere le auto buone</strong>, anche se ogni scambio farebbe guadagnare 1000 euro a qualcuno. L'esito è inefficiente, e la colpa non è di nessuno: è dell'informazione.</p>
+  <p>Agli altri prezzi, e cioè fra 1000 e 2000 o sopra \(1000 + 2000q\), non si scambia niente. E «nessuno scambio» è un equilibrio a <em>qualunque</em> prezzo: se l'altro dice di no, il mio sì non cambia nulla.</p>
+  <div class="quiz inq" data-quiz="23a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Meglio che nessuno sappia?</h2>
+  <p>La slide finale chiede di confrontare tre mondi: sa solo Francesco, non sa nessuno dei due, sanno tutti e due. Prova, prima di leggere sotto.</p>
+  <figure>
+    <div class="w" id="mondi23"></div>
+    <figcaption>Le barre sono i prezzi a cui entrambi accettano. Se sanno tutti e due, le auto buone e i bidoni hanno mercati separati. La slide pone la domanda; la risposta è un conto nostro.</figcaption>
+  </figure>
+  <p>Se non sa nessuno, Francesco ragiona sulla media come Jacob: per lui l'auto vale \(2000q\), per Jacob \(1000 + 2000q\). Fra i due numeri c'è sempre spazio: a qualunque \(q\) esiste un prezzo a cui tutto si può scambiare. Fuori da quell'intervallo, invece, non si scambia niente. Se sanno tutti e due, le auto buone si vendono fra 2000 e 3000 euro e i bidoni fra 0 e 1000: di nuovo ogni auto ha un prezzo che va bene a tutti e due. <strong>A rovinare il mercato non è l'ignoranza, è l'ignoranza di uno solo.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>La spirale</h2>
+  <p>Con due qualità il mercato si ferma a metà. Con tante qualità può sparire del tutto. Immagina auto di ogni valore fra 0 e 1000 per chi le vende, tutte ugualmente probabili, e compratori disposti a pagarle una volta e mezza. A prezzo \(p\) si offrono solo quelle che valgono meno di \(p\): in media \(p/2\) per chi vende, \(0{,}75\,p\) per chi compra. Meno del prezzo.</p>
+  <figure>
+    <div class="w" id="spirale23"></div>
+    <figcaption>Un esempio aggiunto da noi, nello spirito dell'articolo di Akerlof del 1970 sul «mercato dei limoni» (in inglese un'auto bidone si chiama limone). A ogni passo il prezzo scende al valore medio, <em>per chi compra</em>, di ciò che è rimasto in vendita.</figcaption>
+  </figure>
+  <p>Le auto migliori se ne vanno per prime, il valore medio scende, il prezzo lo segue, e se ne vanno anche quelle dopo. Si chiama <em>selezione avversa</em>. Succede anche nelle assicurazioni: se il premio è calcolato sulla media, i clienti più sani lo trovano caro e rinunciano, e la media peggiora.</p>
+  <p>Come si esce? Sono esempi nostri, non delle slide: facendo in modo che la qualità si veda, con una garanzia che un bidone non potrebbe permettersi, il controllo di un meccanico indipendente, una reputazione da difendere. L'idea di una prova costosa, che conviene solo a chi è buono davvero, è la lezione 26.</p>
+  <div class="quiz inq" data-quiz="23b"></div>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: compri quest'auto?</h2>
+  <p>Cinque annunci. In ognuno conosci il prezzo e la quota di auto buone in circolazione. Il venditore sa che auto ha, e la mette in vendita solo se gli conviene. I valori sono sempre quelli della lezione.</p>
+  <figure>
+    <div class="w" id="lab23"></div>
+    <figcaption>Annunci inventati. Prima di guardare la quota di auto buone, chiediti chi venderebbe a quel prezzo.</figcaption>
+  </figure>
+  <div class="ex" data-ex="23a"></div>
+  <div class="ex" data-ex="23b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="23"></div>
+</div></section>
+
+<section><div class="col recap">
+  <h2>Riepilogo</h2>
+  <div class="w" data-mappa="23"></div>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Prezzo</th><th>Che cosa si può scambiare</th><th>Perché</th></tr></thead>
+    <tbody>
+      <tr><td>\(0 \le p \le 1000\)</td><td>Solo i bidoni</td><td>Sotto 2000 un'auto buona non si vende; un bidone vale 1000</td></tr>
+      <tr><td>\(1000 \lt p \lt 2000\)</td><td>Niente</td><td>Arrivano solo bidoni, e costano troppo</td></tr>
+      <tr><td>\(2000 \le p \le 1000 + 2000q\)</td><td>Tutte e due</td><td>Serve \(q \ge 1/2\)</td></tr>
+      <tr><td>\(p \ge 2000\) e \(p \gt 1000 + 2000q\)</td><td>Niente</td><td>Il valore medio non copre il prezzo</td></tr>
+      <tr><td>Qualunque</td><td>Niente è sempre un equilibrio</td><td>Da soli non si crea uno scambio</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>quando solo chi vende conosce la qualità, un prezzo basso allontana la qualità alta, e il mercato può perdere proprio gli scambi migliori.</strong></p>
+  <p>Qui il prezzo era fissato. E se invece lo decidono i compratori, facendo offerte senza conoscere quelle degli altri? È un'asta: lezione 24.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>

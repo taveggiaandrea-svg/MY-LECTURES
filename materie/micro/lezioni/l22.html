@@ -1,0 +1,102 @@
+<article class="lesson" data-n="22" id="lezione-22" data-title="Come si gioca senza sapere chi hai davanti?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Watson, capitoli 24 e 26 · Topic 10-1 e 10-2</p>
+  <p class="examtag">Oltre il programma del primo parziale</p>
+  <h1>Come si gioca senza sapere chi hai davanti?</h1>
+  <p class="desc">Informazione incompleta: la natura che assegna i tipi, la forma normale bayesiana e l'equilibrio di Nash bayesiano, trovato in due modi.</p>
+</div></section>
+
+<section><div class="col">
+  <div class="lvid" data-video='{"id":"esame-m22","dir":"video/l22/","title":"How do you play without knowing who is in front of you?","lang":"en","ch":[["A gift at the door","c00.mp4",62.63],["First method: one matrix","c01.mp4",41.77],["Second method: one type at a time","c02.mp4",49.83],["To take away","c03.mp4",17.53]]}'></div>
+  <p>Finora tutti conoscevano il gioco. Ma chi compra casa non sa quanto è disposto a cedere il venditore, chi gioca a poker non vede le carte degli altri, un'impresa non conosce i costi della rivale. Qualcuno sa una cosa che gli altri non sanno: si dice che c'è <em>informazione privata</em>.</p>
+  <p>Un esempio piccolo. Bussano alla porta: un pacco regalo. Chi lo manda può essere un amico o un nemico. L'amico regala qualcosa di bello, il nemico qualcosa di sgradevole; tutti e due sono contenti se accetti e offesi se rifiuti. Tu vedi solo il pacco. Lo prendi?</p>
+  <figure>
+    <div class="w" id="dono22"></div>
+    <figcaption>Il gioco del dono. Il nodo vuoto al centro è la natura, che sceglie se il giocatore 1 è amico (F) o nemico (E). Lui sa chi è, e decide se mandare il dono (G) o no (N). Tu sei il giocatore 2: la linea tratteggiata dice che non sai da chi arriva.</figcaption>
+  </figure>
+  <p>Se tutti e due mandano il pacco, la probabilità che venga da un amico è \(p\), e accettare ti dà in media \(p \cdot 1 + (1 - p)(-1) = 2p - 1\). Accetti se \(p \ge 1/2\). Ma questo solo se tutti e due mandano il pacco: <strong>che cosa vuol dire un dono dipende da chi ha interesse a mandarlo.</strong> Ci torneremo nella lezione 25.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>La natura come giocatore</h2>
+  <p>Il trucco per descrivere l'incertezza è aggiungere un giocatore che non ha interessi: la <strong>natura</strong>. Muove per prima e sceglie a caso, con probabilità note a tutti. Ogni giocatore vede solo la parte che lo riguarda, che si chiama il suo <strong>tipo</strong>: amico o nemico, carta alta o bassa, costo basso o alto.</p>
+  <p>Un gioco con mosse della natura che creano informazione diversa fra i giocatori si dice a <em>informazione incompleta</em>: qualcuno non conosce il gioco, cioè i payoff o i tipi degli altri. Non va confusa con l'informazione <em>imperfetta</em> della lezione 17, dove il gioco lo conoscono tutti ma qualcuno non ha visto una mossa. Aggiungere la natura trasforma la prima nella seconda: non sapere chi sei diventa non aver visto che cosa ha scelto la natura. Una strategia, come sempre, è un piano completo: che cosa fare per <em>ogni</em> tipo. Per il giocatore 1 del dono, \(G^F N^E\) vuol dire «mando il pacco se sono amico, non lo mando se sono nemico».</p>
+  <p>Per scrivere la matrice si fa la media sui tipi, prima che la natura scelga. Si chiama <strong>forma normale bayesiana</strong>.</p>
+  <figure>
+    <div class="w" id="matrice22"></div>
+    <figcaption>Le quattro strategie del giocatore 1 (prima che cosa fa da amico, poi da nemico) contro le due del giocatore 2, accettare (A) o rifiutare (R). I payoff sono medie, e cambiano con \(p\).</figcaption>
+  </figure>
+  <p>Due equilibri puri, quando \(p \ge 1/2\): tutti mandano e tu accetti, oppure nessuno manda perché si aspetta che tu rifiuti. Con \(p\) più basso resta solo il secondo.</p>
+  <div class="quiz inq" data-quiz="22a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Primo metodo: una matrice sola</h2>
+  <p>Un esempio di Watson in cui il tipo cambia i payoff. Un numero \(x\) vale 12 con probabilità 2/3 e 0 con probabilità 1/3. Il giocatore 1 lo vede, il 2 no. Il piano \(A^{12}B^0\), per esempio, dice: gioca A se \(x = 12\), B se \(x = 0\).</p>
+  <figure>
+    <div class="w" id="tipi22"></div>
+    <figcaption>I due giochi possibili, e la matrice delle medie. Scegli che cosa fa ogni tipo e che cosa fa il giocatore 2: la casella accesa è la media dei due esiti, con pesi 2/3 e 1/3.</figcaption>
+  </figure>
+  <p>Con la matrice in mano si usano gli strumenti di sempre. Cancella le strategie dominate, a giri, come nella lezione 14.</p>
+  <figure>
+    <div class="w" id="elim22"></div>
+    <figcaption>La forma normale bayesiana dell'esempio. A12B0 vuol dire A se x = 12, B se x = 0.</figcaption>
+  </figure>
+  <p>Con \(x = 0\) giocare A è sempre peggio, quindi cadono i due piani che lo prevedono. Contro quelli rimasti il giocatore 2 preferisce D, e contro D il giocatore 1 preferisce B anche quando \(x = 12\). Resta \((B^{12}B^0, D)\), unico razionalizzabile e unico equilibrio. Curioso: il tipo fortunato rinuncia a inseguire il 12, perché sa che l'altro non glielo concederà.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Secondo metodo: un tipo alla volta</h2>
+  <p>Quando i tipi o le azioni sono tanti, la matrice diventa enorme. C'è un'altra strada: trattare ogni tipo come se fosse un giocatore a sé.</p>
+  <p class="stmt"><strong>Equilibrio di Nash bayesiano.</strong> Ogni tipo di ogni giocatore, dato ciò che osserva, sceglie un'azione che massimizza il suo payoff atteso, date le strategie degli altri.</p>
+  <p>I due metodi danno lo stesso risultato. Se un tipo, che capita con probabilità \(\Pr(t_i)\), può migliorare di \(\Delta\), allora il piano completo migliora in media di \(\Pr(t_i) \cdot \Delta\); e se il piano può migliorare, deve poter migliorare almeno un tipo.</p>
+  <p>Proviamo con due imprese. Il prezzo è \(10 - Q\). L'impresa 1 non ha costi, quindi guadagna \((10 - q_1 - q_2)\,q_1\). L'impresa 2 guadagna lo stesso meno il suo costo, che è 0 o 4, con uguale probabilità, per ogni pezzo: lei lo sa, l'impresa 1 no. Servono tre quantità: \(q_1\), e poi \(q_2^L\) e \(q_2^H\), cioè quanto produce l'impresa 2 se ha costo basso o alto.</p>
+  <figure>
+    <div class="w" id="cournot22"></div>
+    <figcaption>Sposta le tre quantità. La tacca bianca è la miglior risposta di ciascuno: l'impresa 1 risponde alla media dei due tipi, ogni tipo dell'impresa 2 risponde a \(q_1\).</figcaption>
+  </figure>
+  <div class="eq">\[ q_1 = 5 - \tfrac14 (q_2^L + q_2^H), \qquad q_2^L = 5 - \tfrac12 q_1, \qquad q_2^H = 3 - \tfrac12 q_1. \]</div>
+  <p>Sommando le ultime due si ha \(q_2^L + q_2^H = 8 - q_1\); sostituendo nella prima, \(q_1 = 3 + \frac14 q_1\), quindi \(q_1 = 4\), \(q_2^L = 3\), \(q_2^H = 1\). <strong>L'impresa 1 produce una quantità sola, buona in media: contro il costo basso è troppa, contro il costo alto è poca.</strong> È il prezzo di non sapere.</p>
+  <div class="quiz inq" data-quiz="22b"></div>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: un equilibrio bayesiano misto</h2>
+  <p>È l'esercizio facoltativo delle slide, tratto da Watson. Il giocatore 2 ha due tipi e quattro piani. Prima cancella il piano dominato (serve una mescolanza), poi trova le probabilità che rendono indifferenti tutti e due.</p>
+  <figure>
+    <div class="w" id="lab22"></div>
+    <figcaption>AX, AY, BX, BY sono i piani del giocatore 2: la prima lettera è l'azione del primo tipo, la seconda quella del secondo. Nella seconda parte AY non compare: contro qualunque mescolanza che usi D rende meno di AX.</figcaption>
+  </figure>
+  <details class="reveal"><summary>Il conto, passo per passo</summary><div class="in">
+    <p>Il piano BY rende al giocatore 2 zero contro L e 2 contro D. Una mescolanza con 1/4 su AX e 3/4 su BX rende 1 e 5/2: sempre di più, quindi BY si cancella. AY contro L rende come AX, ma contro D rende meno, quindi appena il giocatore 1 usa D non serve. Restano AX e BX, e in strategie pure le risposte girano in tondo.</p>
+    <p>Sia \(p\) la probabilità di L e \(q\) quella di AX. Il giocatore 2 è indifferente se \(4p + (1-p) = 3(1-p)\), cioè \(p = 1/3\). Il giocatore 1 lo è se \(4(1-q) = 3q + (1-q)\), cioè \(q = 1/2\).</p>
+  </div></details>
+  <div class="ex" data-ex="22a"></div>
+  <div class="ex" data-ex="22b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="22"></div>
+</div></section>
+
+<section><div class="col recap">
+  <h2>Riepilogo</h2>
+  <div class="w" data-mappa="22"></div>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Concetto</th><th>Idea</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>Natura</td><td>Un giocatore senza interessi, che sceglie a caso con probabilità note</td><td>amico con probabilità \(p\)</td></tr>
+      <tr><td>Tipo</td><td>Ciò che un giocatore sa e gli altri no</td><td>il costo di un'impresa</td></tr>
+      <tr><td>Strategia</td><td>Un'azione per ogni tipo</td><td>\(G^F N^E\), \(A^{12}B^0\)</td></tr>
+      <tr><td>Forma normale bayesiana</td><td>La matrice con i payoff medi sui tipi</td><td>\(\frac23(6, 9) + \frac13(3, 6) = (5, 8)\)</td></tr>
+      <tr><td>Equilibrio di Nash bayesiano</td><td>Ogni tipo risponde al meglio</td><td>\((4;\ 3, 1)\) nel Cournot con costi nascosti</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>quando non sai chi hai davanti, rispondi alla media di chi potrebbe essere; e chi ha più tipi deve avere un piano per ciascuno.</strong></p>
+  <p>Fra poco vedremo che cosa può andare storto quando una delle due parti sa di più: un mercato che scompare. Lezione 23.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>

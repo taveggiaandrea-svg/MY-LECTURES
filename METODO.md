@@ -324,7 +324,7 @@ Il testo resta leggibile e contrastato, i riquadri delle figure restano neri, e 
 
 ## 12 ter. Il video della lezione (richiesta di dicembre 2026)
 
-In cima a una lezione può stare un video che la spiega per intero, nello stesso stile. Regole seguite per quelli di Machine Learning, lezioni da 0 a 18, di Microeconomia, lezioni da 1 a 12, di Computer Programming, lezioni da 1 a 23, e di Algoritmi, lezioni da 1 a 15 (gli strumenti sono in `video/`, i passi nel README):
+In cima a una lezione può stare un video che la spiega per intero, nello stesso stile. Regole seguite per quelli di Machine Learning, lezioni da 0 a 18, di Microeconomia, lezioni da 1 a 26, di Computer Programming, lezioni da 1 a 23, e di Algoritmi, lezioni da 1 a 15 (gli strumenti sono in `video/`, i passi nel README):
 
 - il copione segue le sezioni della pagina, una per capitolo, e tocca tutti gli argomenti; frasi brevi, dette a voce, una idea per battuta;
 - sullo schermo c'è una cosa alla volta: una figura della pagina, pilotata come farebbe chi la usa (cursori, play, trascinamenti), oppure una formula che si costruisce pezzo per pezzo mentre la voce dice perché serve ogni pezzo;
@@ -338,6 +338,7 @@ In cima a una lezione può stare un video che la spiega per intero, nello stesso
 - se una battuta contiene più azioni, ogni risultato resta sullo schermo almeno un secondo prima dell'azione dopo; altrimenti si divide in più battute;
 - si guarda anche l'inizio delle battute in cui lo stesso cursore si muove più volte: lì lo stato mostrato prima che la voce arrivi al punto può essere quello sbagliato;
 - le parole con due pronunce (read, close, live) e i nomi di programmazione si controllano prima di filmare, guardando i fonemi che la voce riceve;
+- **mock d'esame risolti**: la domanda resta scritta sullo schermo mentre se ne parla; prima si dice che cosa chiede e quale idea della lezione serve, poi si svolge, alla fine si controlla il risultato; per le domande a scelta si spiega anche perché le altre risposte sono sbagliate; se la soluzione non è quella ufficiale, il video e la pagina lo dicono;
 - la lingua del video è quella delle sue figure: se il video è in una lingua diversa da quella della pagina (Microeconomia e Algoritmi: pagina in italiano, video in inglese), le figure si filmano con i loro testi tradotti, mai con le scritte nell'altra lingua.
 
 ---

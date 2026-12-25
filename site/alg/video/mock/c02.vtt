@@ -1,0 +1,110 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.455
+Exercise six, ski rental. If you buy at once, the season may end tomorrow.
+
+00:00:05.455 --> 00:00:10.114
+If you always rent, you may ski for years. What is the best compromise?
+
+00:00:10.614 --> 00:00:16.166
+Rent until you have spent almost the price of the skis. Then, if the season goes on, buy.
+
+00:00:16.666 --> 00:00:21.269
+Check it. If the season is short, you do exactly what the optimum does.
+
+00:00:21.269 --> 00:00:27.298
+In the worst case it ends just after you bought: nine plus ten, against ten. Not quite twice.
+
+00:00:27.798 --> 00:00:32.672
+In the answer put the rule, and also the guarantee: two minus one over B.
+
+00:00:32.672 --> 00:00:35.410
+No deterministic algorithm can do better.
+
+00:00:37.000 --> 00:00:42.620
+Exercise seven. Now someone predicts how long the season will be. Two numbers judge you.
+
+00:00:42.620 --> 00:00:47.155
+Consistency: how good you are when the prediction is right. Robustness:
+
+00:00:47.155 --> 00:00:49.454
+how bad it can get when it is wrong.
+
+00:00:49.954 --> 00:00:56.950
+If you trust blindly, one is perfect and the other is a disaster. A parameter lambda decides how much to trust.
+
+00:00:57.450 --> 00:01:03.101
+With an example: skis at ten, lambda one half. If the prediction says long season,
+
+00:01:03.101 --> 00:01:09.509
+buy early, on day five. Right: fourteen instead of ten. Wrong, the season ends that same day:
+
+00:01:09.509 --> 00:01:11.232
+fourteen instead of five.
+
+00:01:11.732 --> 00:01:16.388
+If it says short season, buy late, on day twenty: perfect if it is right,
+
+00:01:16.388 --> 00:01:20.916
+twenty-nine instead of ten if it is wrong. In general: one plus lambda,
+
+00:01:20.916 --> 00:01:25.699
+and one plus one over lambda. Make the first smaller, and the second grows:
+
+00:01:25.699 --> 00:01:29.972
+this is the trade-off. This lecture is one of those without slides.
+
+00:01:31.567 --> 00:01:38.554
+Exercise eight. In metric TSP you have all the distances, and they respect the triangle inequality:
+
+00:01:38.554 --> 00:01:45.188
+going straight is never longer. In graphical TSP you have a graph, and you can only move along
+
+00:01:45.188 --> 00:01:47.306
+its edges, even passing twice.
+
+00:01:47.806 --> 00:01:54.145
+From the graph you build the metric closure: between each pair, the length of the shortest path.
+
+00:01:54.145 --> 00:01:59.493
+These distances respect the triangle inequality. So graphical TSP becomes metric:
+
+00:01:59.493 --> 00:02:04.512
+second sentence, true. And the first? A metric instance is a complete graph,
+
+00:02:04.512 --> 00:02:08.540
+where going through others never helps. A special case: true.
+
+00:02:09.040 --> 00:02:13.727
+Then the other two are easy: Christofides works for both. False, false.
+
+00:02:13.727 --> 00:02:20.528
+Solves here means approximates: within three halves of the optimum. And pay attention to the definition
+
+00:02:20.528 --> 00:02:24.952
+of graphical used in class: the slides of that lecture are missing.
+
+00:02:26.567 --> 00:02:32.673
+Exercise nine. You want to publish a number, for example how many people in a survey have an illness,
+
+00:02:32.673 --> 00:02:38.416
+but nobody must be able to tell whether you were in the survey. So you do not publish the exact
+
+00:02:38.416 --> 00:02:39.746
+number: you add noise.
+
+00:02:40.246 --> 00:02:46.539
+How much? It depends on the sensitivity: how much the number can change if one person changes.
+
+00:02:46.539 --> 00:02:50.490
+Divide it by epsilon, which says how much privacy you want.
+
+00:02:50.990 --> 00:02:55.934
+In the picture: with you or without you, the two distributions overlap a lot.
+
+00:02:55.934 --> 00:03:00.557
+Whoever reads the published value cannot be sure which one it came from.
+
+00:03:00.557 --> 00:03:04.281
+Write the formula, the scale, and what the sensitivity is.
+

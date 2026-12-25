@@ -1,0 +1,11 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.113
+To take away. The algorithm never changes: you write the configuration,
+
+00:00:05.113 --> 00:00:11.407
+the cost, the move, and the change of cost. The change of cost only looks at what the move touches.
+
+00:00:11.407 --> 00:00:15.221
+And keep the slow version until the fast one agrees with it.
+

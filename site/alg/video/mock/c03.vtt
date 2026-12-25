@@ -1,0 +1,134 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:07.484
+Exercise ten. A cut splits the vertices into two parts, and costs as many edges as you have to remove.
+
+00:00:07.984 --> 00:00:13.954
+But look at the shape: two groups, very connected inside, and between them only two edges. Two.
+
+00:00:14.454 --> 00:00:18.745
+And could one be enough? In each group everybody is joined to everybody:
+
+00:00:18.745 --> 00:00:25.658
+splitting a group costs at least three edges. If you split no group, you must cut in the middle. Two is the minimum.
+
+00:00:27.267 --> 00:00:33.436
+Exercise eleven. One over n squared: with a thousand vertices, one chance in a million.
+
+00:00:33.436 --> 00:00:39.109
+Useless? No: we can repeat it. One hundred n squared is a hundred million times:
+
+00:00:39.109 --> 00:00:41.024
+many, but still polynomial.
+
+00:00:41.524 --> 00:00:46.760
+But then which cut do we choose? The most common one? No: the minimum may be rare.
+
+00:00:46.760 --> 00:00:51.358
+The smallest one. We do not need to know which is right: a cut is a cut,
+
+00:00:51.358 --> 00:00:53.466
+and we can count its edges. True.
+
+00:00:53.966 --> 00:00:58.536
+And how likely is it that in all those attempts the minimum never comes out?
+
+00:00:58.536 --> 00:01:03.226
+E to the minus one hundred. Practically zero, much better than what was asked.
+
+00:01:03.226 --> 00:01:04.730
+So the last one is false.
+
+00:01:06.333 --> 00:01:12.392
+Exercise twelve. Toss a coin, and step to the right or to the left. Where are you after n steps?
+
+00:01:12.392 --> 00:01:18.450
+On average, at the start. But how far, typically? Here are fourteen walks of four hundred steps.
+
+00:01:18.950 --> 00:01:24.138
+Each step has variance one. The steps are independent, so the variances add up:
+
+00:01:24.138 --> 00:01:30.705
+n. The typical distance is the square root. The yellow curve. With four hundred steps, about twenty.
+
+00:01:31.204 --> 00:01:37.713
+A constant times n would need one side to win by a fixed percentage, say fifty-five to forty-five.
+
+00:01:37.713 --> 00:01:44.089
+With a fair coin and many tosses, this practically never happens. And logarithm and constant are
+
+00:01:44.089 --> 00:01:46.413
+too small: the walks do spread out.
+
+00:01:48.000 --> 00:01:52.851
+Exercise thirteen. To check a product you could redo it, but it is slow.
+
+00:01:52.851 --> 00:01:58.240
+The trick: do not compare the matrices, compare what they do to a random vector.
+
+00:01:58.240 --> 00:02:03.697
+First B times z, then A times the result: two products of a matrix with a vector.
+
+00:02:03.697 --> 00:02:05.853
+And C times z on the other side.
+
+00:02:06.353 --> 00:02:10.665
+If the product is right, the two sides are always equal. If it is wrong,
+
+00:02:10.665 --> 00:02:17.552
+a random vector discovers it at least half of the time. And twenty vectors leave less than one chance in a million.
+
+00:02:18.052 --> 00:02:22.147
+In the sentence put the vector, the order of the products, and the time.
+
+00:02:22.147 --> 00:02:26.527
+The brackets matter: if you compute A times B first, you have gained nothing.
+
+00:02:28.133 --> 00:02:33.974
+Exercise fourteen, on multiplication. Long numbers: at school you learn n squared,
+
+00:02:33.974 --> 00:02:40.740
+but Karatsuba saves one product out of four, at every level. False. For matrices the same idea:
+
+00:02:40.740 --> 00:02:44.087
+Strassen saves one product out of eight. False.
+
+00:02:44.587 --> 00:02:50.683
+Triangles. Take the matrix of the graph and compute its cube. On the diagonal you find how many
+
+00:02:50.683 --> 00:02:55.816
+walks of three steps come back to the start. Each triangle is counted six times:
+
+00:02:55.816 --> 00:03:01.206
+three starting points, two directions. So two fast multiplications are enough. True.
+
+00:03:01.706 --> 00:03:06.897
+And n squared? It would be the ideal, because you must at least read the matrices.
+
+00:03:06.897 --> 00:03:12.278
+But nobody has found such an algorithm, and nobody has proved that it does not exist.
+
+00:03:12.278 --> 00:03:13.924
+We do not know one: false.
+
+00:03:15.533 --> 00:03:22.116
+Exercise fifteen. The stream is enormous, and we want to know how many different elements it contains,
+
+00:03:22.116 --> 00:03:26.763
+with very little memory. Four combinations. Deterministic and exact: no,
+
+00:03:26.763 --> 00:03:32.959
+it would have to remember exactly which ones it has seen. Give up only one of the two: still no.
+
+00:03:33.459 --> 00:03:36.513
+Randomized and approximate: yes. You need both.
+
+00:03:37.013 --> 00:03:43.075
+How? Send each value to a random point between zero and one, always the same point for the same
+
+00:03:43.075 --> 00:03:48.052
+value. If the smallest one is close to zero, there were many different values.
+
+00:03:48.052 --> 00:03:53.284
+One number to remember. Repeat with several hashes, and the estimate becomes good.
+

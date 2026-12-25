@@ -1,0 +1,93 @@
+<article class="lesson" data-n="24" id="lezione-24" data-title="Quanto conviene offrire a un'asta?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Watson, capitolo 27 · Topic 10-3-2</p>
+  <p class="examtag">Oltre il programma del primo parziale</p>
+  <h1>Quanto conviene offrire a un'asta?</h1>
+  <p class="desc">Aste a buste chiuse: quando dire la verità è la mossa migliore, quando conviene offrire la metà, e perché al venditore viene lo stesso.</p>
+</div></section>
+
+<section><div class="col">
+  <div class="lvid" data-esame="m24"></div>
+  <p>Nella lezione 23 chi vende sapeva di più. Qui è il contrario: una signora ha un quadro che per lei non vale niente, e due possibili compratori. Ognuno sa quanto vale per sé, ma non quanto vale per l'altro; lei non sa né l'uno né l'altro. Un'asta serve a questo: far emergere chi lo vuole di più. Nel 2020 il Nobel per l'economia è andato a Paul Milgrom e Robert Wilson, che hanno studiato e inventato modi di fare aste. Si vendono così titoli di stato, diritti di estrazione, energia, appalti pubblici.</p>
+  <p>I due valori \(v_1\) e \(v_2\) sono numeri estratti a caso fra 0 e 900, indipendenti. Ciascuno scrive un'offerta in una busta chiusa, vince la più alta; se sono uguali si tira a sorte, metà probabilità a testa. Cambia una cosa sola: quanto paga chi vince.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Vince la più alta, paga la seconda</h2>
+  <p>Nell'asta <strong>al secondo prezzo</strong> chi vince paga l'offerta dell'altro. Con 900 e 200, vince il primo e paga 200. Per te il quadro vale 500. Un amico ti dice: «Offri 400, così paghi meno». Un altro: «Offri 600, così vinci più spesso». Chi ha ragione?</p>
+  <figure>
+    <div class="w" id="seconda24"></div>
+    <figcaption>In orizzontale l'offerta dell'altro, che non conosci. La linea bianca è quanto guadagni offrendo 500, il tuo valore; quella gialla quanto guadagni con l'offerta che scegli. In rosso le zone in cui la tua scelta fa peggio.</figcaption>
+  </figure>
+  <p>Nessuno dei due. Se offri meno di 500 non paghi meno, perché il prezzo lo decide l'altro: perdi soltanto alcune aste in cui avresti guadagnato. Se offri di più, vinci in più solo quando l'altro ha offerto più di 500, cioè quando paghi più di quanto il quadro valga per te. In tutti gli altri casi non cambia niente. <strong>Offrire il proprio valore non è mai peggio di un'altra offerta, qualunque cosa faccia l'altro.</strong></p>
+  <p>È dominanza debole, come quella della lezione 13, e vale per ogni valore. Una strategia qui è una funzione, un'offerta per ogni valore possibile: \(b_i(v_i) = v_i\) per tutti e due è un equilibrio di Nash bayesiano. Il bello è che non serve sapere niente dell'altro.</p>
+  <div class="quiz inq" data-quiz="24a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Vince la più alta, e paga quello che ha scritto</h2>
+  <p>Nell'asta <strong>al primo prezzo</strong> chi vince paga la propria offerta. Con 900 e 200, paga 900. Adesso dire la verità non rende niente: se vinci, paghi esattamente quanto vale. Devi offrire meno. Ma quanto meno? Più scendi, più guadagni quando vinci; ma vinci meno spesso.</p>
+  <p>Supponi che l'altro offra metà del suo valore. La sua offerta è allora un numero a caso fra 0 e 450, e la tua offerta \(x\) vince con probabilità \(x/450\).</p>
+  <figure>
+    <div class="w" id="prima24"></div>
+    <figcaption>Il rettangolo ha per base la probabilità di vincere e per altezza il guadagno se vinci: la sua area è il guadagno atteso, segnato anche sulla curva.</figcaption>
+  </figure>
+  <p>Il guadagno atteso è \((v_i - x)\,\frac{x}{450}\): una parabola con il massimo a metà fra 0 e \(v_i\). Quindi anche a te conviene offrire la metà, e nessuno dei due vuole cambiare. <strong>\(b_i(v_i) = v_i / 2\) per entrambi è un equilibrio di Nash bayesiano.</strong> Offrire più di 450 non serve: si vince già sempre, e si paga di più.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Quale asta rende di più a chi vende?</h2>
+  <p>Al primo prezzo si incassa l'offerta più alta, ma le offerte sono basse. Al secondo prezzo le offerte sono sincere, ma si incassa la seconda. Con valori 800 e 200, la prima rende 400 e la seconda 200. Con 800 e 700, rende di più la seconda. E in media?</p>
+  <figure>
+    <div class="w" id="ricavi24"></div>
+    <figcaption>Aste simulate con valori a caso fra 0 e 900. Le due linee sono l'incasso medio della venditrice, asta dopo asta.</figcaption>
+  </figure>
+  <p>In media è uguale. Se il valore più alto è \(h\), l'altro è un numero a caso fra 0 e \(h\), quindi in media \(h/2\): proprio quanto offrirebbe il vincitore al primo prezzo. E siccome il più alto di due numeri fra 0 e 900 vale in media 600, <strong>le due aste rendono tutte e due 300.</strong> Si chiama <em>equivalenza dei ricavi</em>.</p>
+  <div class="quiz inq" data-quiz="24b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>La maledizione del vincitore</h2>
+  <p>Per il quadro ognuno conosce il proprio valore. Ma pensa a un giacimento di petrolio: vale lo stesso per tutti, e nessuno sa quanto. Ogni compagnia ha una sua stima, qualcuna troppo alta e qualcuna troppo bassa. Chi vince? Quella con la stima più alta, cioè quella che ha sbagliato di più per eccesso.</p>
+  <figure>
+    <div class="w" id="maledetto24"></div>
+    <figcaption>Un esempio nostro: il giacimento vale 500, ogni compagnia stima 500 più o meno un errore fino a 100, e tutte offrono la propria stima meno lo stesso sconto. Paga chi offre di più.</figcaption>
+  </figure>
+  <p>Vincere è una notizia: dice che gli altri hanno stimato meno di te. Chi non ne tiene conto paga troppo. Prima di offrire bisogna chiedersi «quanto varrà, <em>sapendo che ho vinto</em>?», e abbassare l'offerta tanto più quanto più numerosi sono i concorrenti. Per il quadro il problema non c'è: vincere non cambia quanto piace a te.</p>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: dieci aste</h2>
+  <p>Cinque aste al secondo prezzo e cinque al primo, contro un avversario che gioca l'equilibrio. Ogni volta vedi solo il tuo valore. Prova a guadagnare almeno quanto guadagnerebbe chi usa le strategie della lezione sulle stesse aste, con un margine del 5%.</p>
+  <figure>
+    <div class="w" id="lab24"></div>
+    <figcaption>I valori sono estratti a caso fra 0 e 900. Il confronto è fatto alla fine, sulle stesse dieci aste.</figcaption>
+  </figure>
+  <div class="ex" data-ex="24a"></div>
+  <div class="ex" data-ex="24b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="24"></div>
+</div></section>
+
+<section><div class="col recap">
+  <h2>Riepilogo</h2>
+  <div class="w" data-mappa="24"></div>
+  <div class="scroll">
+  <table>
+    <thead><tr><th></th><th>Secondo prezzo</th><th>Primo prezzo</th></tr></thead>
+    <tbody>
+      <tr><td>Chi vince paga</td><td>l'offerta dell'altro</td><td>la propria offerta</td></tr>
+      <tr><td>Offerta di equilibrio</td><td>\(b(v) = v\)</td><td>\(b(v) = v/2\), con due compratori e valori uniformi</td></tr>
+      <tr><td>Perché</td><td>non è mai peggio, qualunque cosa faccia l'altro</td><td>è la miglior risposta se anche l'altro offre metà</td></tr>
+      <tr><td>Incasso medio</td><td class="c">300</td><td class="c">300</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>prima di decidere quanto offrire, guarda chi decide il prezzo: se lo decidono gli altri conviene essere sinceri, se lo decidi tu conviene abbassare.</strong></p>
+  <p>Nelle aste al buio si offre insieme. E se invece qualcuno muove prima, e la sua mossa rivela qualcosa di lui? Serve sapere come si aggiorna una convinzione: lezione 25.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>

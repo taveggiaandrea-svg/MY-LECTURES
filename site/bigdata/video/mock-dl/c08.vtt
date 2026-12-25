@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:02.123
+To recap. For B one:
+
+00:00:02.163 --> 00:00:06.895
+a CNN has a feature learning part, with convolution, ReLU and pooling,
+
+00:00:06.935 --> 00:00:11.483
+and a classification part, with fully connected layers and softmax.
+
+00:00:11.523 --> 00:00:15.398
+Its filters are learned weights shared across the image.
+
+00:00:15.438 --> 00:00:20.598
+An MLP has too many weights, loses the spatial structure and is not robust to
+
+00:00:20.638 --> 00:00:21.516
+shifts.
+
+00:00:21.556 --> 00:00:27.083
+The errors happen between look alike classes, and missed weapons are the costliest.
+
+00:00:27.123 --> 00:00:30.448
+The ViT wins thanks to pre training. For B two:
+
+00:00:30.488 --> 00:00:32.895
+attention weights add up to one,
+
+00:00:32.935 --> 00:00:37.299
+the same word attends to different words in different sentences,
+
+00:00:37.339 --> 00:00:41.092
+and its representation is recomputed from the context.
+
+00:00:41.132 --> 00:00:46.659
+Static embeddings give one vector per word, contextual embeddings one per sentence.
+
+00:00:46.699 --> 00:00:49.535
+And in every answer, quote the numbers.
+

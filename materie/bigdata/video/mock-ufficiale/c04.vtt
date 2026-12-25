@@ -1,0 +1,65 @@
+WEBVTT
+
+00:00:00.204 --> 00:00:05.970
+Question A4. MapReduce. Check the category first. What kind of thing is MapReduce?
+
+00:00:05.970 --> 00:00:08.994
+Pause the video now and choose your answer.
+
+00:00:12.414 --> 00:00:18.284
+Option A puts it inside a relational DBMS, but MapReduce belongs to Hadoop,
+
+00:00:18.284 --> 00:00:21.024
+which is not a relational database.
+
+00:00:21.774 --> 00:00:28.174
+Option C calls it a SQL engine. MapReduce jobs are written as map and reduce functions.
+
+00:00:28.594 --> 00:00:31.304
+SQL on top of Hadoop is provided by Hive.
+
+00:00:32.244 --> 00:00:38.280
+Option D confuses an engine with a repository. The data lake is where data are stored,
+
+00:00:38.280 --> 00:00:39.894
+not a way of computing.
+
+00:00:40.654 --> 00:00:46.907
+The answer is B. MapReduce is the distributed calculation engine of the Hadoop platform.
+
+00:00:46.907 --> 00:00:48.754
+Hadoop has two components.
+
+00:00:49.184 --> 00:00:55.284
+HDFS, the distributed file system and MapReduce, the calculation framework.
+
+00:00:56.784 --> 00:01:00.643
+To make it concrete, the classic example, counting words.
+
+00:01:00.643 --> 00:01:04.164
+The input file is split into blocks, here two lines.
+
+00:01:04.514 --> 00:01:06.367
+Big Data Big and Data Lake.
+
+00:01:06.367 --> 00:01:10.828
+The map phase runs in parallel on the nodes that hold the blocks.
+
+00:01:10.828 --> 00:01:12.544
+Each word becomes a pair.
+
+00:01:12.994 --> 00:01:18.389
+the word and the number one. The shuffle and sort phase groups the pairs by key.
+
+00:01:18.389 --> 00:01:21.964
+Big with two ones. Data with two ones. Lake with one.
+
+00:01:22.684 --> 00:01:28.213
+The reduce phase sums the values of each key. Big two, data two, lake one.
+
+00:01:28.213 --> 00:01:30.754
+And the result is written to HDFS.
+
+00:01:31.384 --> 00:01:38.100
+Reading from and writing to disk at every step makes MapReduce robust but slower than spark.
+

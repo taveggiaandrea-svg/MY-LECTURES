@@ -1,0 +1,53 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.483
+Second exercise. A cost with two terms: the first rewards v when it is aligned with J,
+
+00:00:06.483 --> 00:00:11.477
+the second punishes it when it becomes too long. J is built from a and b.
+
+00:00:11.977 --> 00:00:17.095
+Task one: the plain version. Two loops for the double sum, one line inside.
+
+00:00:17.095 --> 00:00:22.896
+Mind the minus sign. The second sum has only one index: so it goes in the outer loop.
+
+00:00:22.896 --> 00:00:25.694
+If you put it inside, you add it n times.
+
+00:00:27.300 --> 00:00:33.750
+Task two: no loops. A column times a row gives a whole table: every a i times every a j.
+
+00:00:33.750 --> 00:00:37.561
+This is the matrix J, without writing a single loop.
+
+00:00:38.061 --> 00:00:43.364
+Then multiply by v and sum everything. A one-dimensional v behaves like a row,
+
+00:00:43.364 --> 00:00:49.687
+so it goes along the columns: v j, as the formula says. In the exam you can write it all in a
+
+00:00:49.687 --> 00:00:53.427
+single line; here it is split in two to read it better.
+
+00:00:53.927 --> 00:00:59.822
+How do you check? The file already does it: the loop version and this one must give the same number,
+
+00:00:59.822 --> 00:01:01.591
+one point two eight five four.
+
+00:01:03.200 --> 00:01:08.067
+Task three. Any starting vector of the right length. Then the usual line:
+
+00:01:08.067 --> 00:01:14.933
+a lambda with v as the only unknown. Print the two results: the minimum is minus zero point seven four.
+
+00:01:15.433 --> 00:01:22.019
+The advanced question: does the starting point matter? No. Along any direction the cost is a parabola
+
+00:01:22.019 --> 00:01:27.432
+that opens upwards. One valley, one minimum. Start from plus one or from minus one:
+
+00:01:27.432 --> 00:01:34.475
+you end up in the same place. I checked, and it is also the formula you get by setting the gradient to zero.
+

@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.592
+Task four. Here are the distances of point one from six points. Argsort tells you in which order
+
+00:00:06.592 --> 00:00:09.525
+they are: first point one, then two, then four.
+
+00:00:10.025 --> 00:00:15.750
+The first is always the point itself, at distance zero. So we start from position one,
+
+00:00:15.750 --> 00:00:17.947
+and stop at D plus one, excluded.
+
+00:00:18.446 --> 00:00:21.512
+And with a comprehension everything fits in one line.
+

@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:07.648
+Task one: only positive numbers. Compare the whole array with zero, and ask if they are all True. No loop.
+
+00:00:08.148 --> 00:00:13.007
+Task two: a table of False, with s plus one rows and n plus one columns.
+
+00:00:13.007 --> 00:00:17.663
+And whence, with the same shape, made of integers, full of minus one.
+
+00:00:18.163 --> 00:00:22.820
+Task three: the whole first row is True. And whence stays at minus one there:
+
+00:00:22.820 --> 00:00:25.118
+to make zero you do not take anything.
+

@@ -1,0 +1,65 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:01.750
+Problem B one.
+
+00:00:01.790 --> 00:00:06.743
+A convolutional neural network, a CNN, classifies photos into six classes.
+
+00:00:06.783 --> 00:00:10.092
+Two are dangerous objects, handguns and knives.
+
+00:00:10.132 --> 00:00:13.259
+Four are everyday objects that look similar:
+
+00:00:13.299 --> 00:00:16.730
+wallets, smartphones, credit cards and banknotes.
+
+00:00:16.770 --> 00:00:19.409
+It supports public safety screening.
+
+00:00:19.449 --> 00:00:24.464
+The network is trained from raw images, with no manual feature engineering.
+
+00:00:24.504 --> 00:00:29.153
+The output is the KNIME Scorer on six hundred sixty nine test images.
+
+00:00:29.193 --> 00:00:31.588
+Four hundred twenty are correct:
+
+00:00:31.628 --> 00:00:34.816
+an accuracy of sixty two point eight percent.
+
+00:00:34.856 --> 00:00:39.444
+With six balanced classes, guessing at random would give one in six,
+
+00:00:39.484 --> 00:00:41.392
+about seventeen percent.
+
+00:00:41.432 --> 00:00:45.716
+So the model has learned something, but it is far from perfect.
+
+00:00:46.817 --> 00:00:48.975
+First, how to read the matrix.
+
+00:00:49.015 --> 00:00:53.083
+Each row is the real class, each column is the predicted class,
+
+00:00:53.123 --> 00:00:56.786
+so the diagonal holds the correct predictions, in green.
+
+00:00:56.826 --> 00:01:00.026
+Everything off the diagonal is an error, in red.
+
+00:01:00.066 --> 00:01:03.440
+Reading along a row gives the recall of that class:
+
+00:01:03.480 --> 00:01:08.358
+of all the real handguns, one hundred eleven, the model recognised sixty one.
+
+00:01:08.398 --> 00:01:10.614
+A recall of fifty five percent.
+
+00:01:10.654 --> 00:01:13.507
+Reading down a column gives the precision.
+

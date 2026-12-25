@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.808
+Now the bug. The table we have just seen is the right one. This is what the code really computes,
+
+00:00:06.808 --> 00:00:12.377
+on the same example. Look at rows one and four: they say True, and nobody can make one,
+
+00:00:12.377 --> 00:00:14.169
+or four, with these numbers.
+
+00:00:14.669 --> 00:00:19.371
+What happened? Take four, and the number seven. The rest is minus three.
+
+00:00:19.371 --> 00:00:25.574
+It should be impossible: seven is too large. But in numpy a negative index counts from the end.
+
+00:00:25.574 --> 00:00:29.035
+Row minus three is row three, and there we find True.
+
+00:00:29.535 --> 00:00:34.417
+No error, no warning, and in this example even the final answer is right.
+
+00:00:34.417 --> 00:00:41.373
+With other sums the program finds subsets that do not exist, or it crashes because the index is too far.
+
+00:00:41.874 --> 00:00:47.060
+The cure is one check: if the rest is negative, continue. This number is too large,
+
+00:00:47.060 --> 00:00:52.434
+try the next one. The lesson is worth more than the points: when you compute an index,
+
+00:00:52.434 --> 00:00:54.871
+ask yourself if it can become negative.
+

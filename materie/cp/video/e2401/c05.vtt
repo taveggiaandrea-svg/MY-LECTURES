@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.333
+Task six. With the values in the file, beta never grows, and then it freezes all at once.
+
+00:00:06.333 --> 00:00:08.394
+Ten runs, ten different results.
+
+00:00:08.894 --> 00:00:14.973
+Let beta grow from five to fifty, in one hundred and fifty steps. Now all ten runs end at the
+
+00:00:14.973 --> 00:00:22.489
+same number. The script says: looks good. And it works also with six neighbours instead of five, as the text asked.
+
+00:00:24.100 --> 00:00:29.485
+The advanced question. Why move a centre only to a nearby point? With D equal to one,
+
+00:00:29.485 --> 00:00:35.441
+a centre goes to its nearest neighbour, and from there usually straight back: you get nowhere.
+
+00:00:35.941 --> 00:00:40.371
+At the other extreme it jumps anywhere. Once the configuration is good,
+
+00:00:40.371 --> 00:00:46.362
+a random jump almost always makes it worse, and it is refused. With a few neighbours the changes
+
+00:00:46.362 --> 00:00:50.106
+are small, and you still get everywhere, one step at a time.
+

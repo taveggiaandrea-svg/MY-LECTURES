@@ -1,0 +1,8 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.967
+Three things to keep. Split the problem at its last step. Look in the memo before the call,
+
+00:00:05.967 --> 00:00:12.395
+and write in it after. And when they ask for a vectorized version, write the loops first: they are your test.
+

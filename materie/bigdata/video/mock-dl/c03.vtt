@@ -1,0 +1,185 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:01.541
+Question B.
+
+00:00:01.581 --> 00:00:05.170
+Comment on the most relevant off diagonal confusions.
+
+00:00:05.210 --> 00:00:10.465
+Propose one reason why some categories show poor recall, and a possible solution.
+
+00:00:10.505 --> 00:00:14.273
+And from the point of view of the screening application,
+
+00:00:14.313 --> 00:00:17.605
+are all errors equally serious? Pause the video.
+
+00:00:21.184 --> 00:00:24.982
+Start with the recall of each class, reading along the rows.
+
+00:00:25.022 --> 00:00:28.989
+Knife, eighty three percent, and banknote, seventy six percent,
+
+00:00:29.029 --> 00:00:31.190
+are recognised reasonably well.
+
+00:00:31.230 --> 00:00:35.480
+The other four classes, smartphone, credit card, handgun and wallet,
+
+00:00:35.520 --> 00:00:37.907
+are right only about half the time.
+
+00:00:37.947 --> 00:00:41.914
+And worryingly, handgun, a dangerous class, is among the worst,
+
+00:00:41.954 --> 00:00:43.608
+at fifty five percent.
+
+00:00:44.684 --> 00:00:46.759
+Now the off diagonal cells.
+
+00:00:46.799 --> 00:00:51.654
+The largest confusions are handguns predicted as knives, nineteen images,
+
+00:00:51.694 --> 00:00:54.736
+wallets predicted as smartphones, nineteen,
+
+00:00:54.776 --> 00:00:58.242
+and credit cards predicted as banknotes, eighteen.
+
+00:00:58.282 --> 00:01:02.351
+Then credit cards as smartphones and smartphones as wallets.
+
+00:01:02.391 --> 00:01:04.104
+The pattern is clear:
+
+00:01:04.144 --> 00:01:08.878
+the errors are not random, they happen between objects that look alike.
+
+00:01:09.984 --> 00:01:13.002
+Why is the recall so poor for these classes?
+
+00:01:13.042 --> 00:01:16.473
+Wallets, smartphones and credit cards are all flat,
+
+00:01:16.513 --> 00:01:19.061
+rectangular objects of similar size.
+
+00:01:19.101 --> 00:01:22.943
+And a handgun can look like a knife, or a dark smartphone,
+
+00:01:22.983 --> 00:01:25.884
+depending on the angle and the background.
+
+00:01:25.924 --> 00:01:30.413
+These fine differences are hard to learn from a limited training set.
+
+00:01:30.453 --> 00:01:31.413
+Remedies:
+
+00:01:31.453 --> 00:01:36.060
+more and more varied images of the weak classes, with different angles,
+
+00:01:36.100 --> 00:01:37.883
+lights and backgrounds.
+
+00:01:37.923 --> 00:01:40.766
+Data augmentation, which creates rotated,
+
+00:01:40.806 --> 00:01:44.118
+flipped or cropped copies of the training images.
+
+00:01:44.158 --> 00:01:47.589
+A higher image resolution, to capture fine details.
+
+00:01:47.629 --> 00:01:51.059
+Or a pre-trained model, fine-tuned on these images.
+
+00:01:51.099 --> 00:01:54.588
+One reason and one solution are enough for the exam.
+
+00:01:55.684 --> 00:01:57.952
+Are all errors equally serious?
+
+00:01:57.992 --> 00:02:00.911
+To answer, group the six classes into two:
+
+00:02:00.951 --> 00:02:05.112
+threat, meaning handgun or knife, and harmless, the other four.
+
+00:02:05.152 --> 00:02:08.249
+Of the two hundred twenty three real threats,
+
+00:02:08.289 --> 00:02:11.681
+one hundred seventy seven are flagged as a threat.
+
+00:02:11.721 --> 00:02:14.817
+Forty six are classified as harmless objects:
+
+00:02:14.857 --> 00:02:17.599
+thirty one handguns and fifteen knives.
+
+00:02:17.639 --> 00:02:22.215
+On the other side, fifty four harmless objects are flagged as threats.
+
+00:02:22.255 --> 00:02:27.541
+Notice that, seen this way, the model catches seventy nine percent of the threats,
+
+00:02:27.581 --> 00:02:31.506
+better than the fifty five percent handgun recall suggests,
+
+00:02:31.546 --> 00:02:36.299
+because many handguns are mistaken for knives, which are still dangerous.
+
+00:02:37.384 --> 00:02:40.441
+So no, the errors are not equally serious.
+
+00:02:40.481 --> 00:02:45.211
+Confusing a credit card with a banknote has no practical consequence.
+
+00:02:45.251 --> 00:02:49.485
+A handgun predicted as a knife is still flagged as dangerous.
+
+00:02:49.525 --> 00:02:53.512
+A harmless object predicted as a weapon is a false alarm,
+
+00:02:53.552 --> 00:02:55.680
+which costs a manual check.
+
+00:02:55.720 --> 00:03:00.636
+The most serious error is a real weapon classified as a harmless object:
+
+00:03:00.676 --> 00:03:04.786
+those forty six images are threats that pass the screening.
+
+00:03:04.826 --> 00:03:06.954
+An extra point you can add:
+
+00:03:06.994 --> 00:03:12.468
+flag an image when the probability of handgun plus knife exceeds a low threshold.
+
+00:03:12.508 --> 00:03:16.370
+That trades more false alarms for fewer missed weapons,
+
+00:03:16.410 --> 00:03:18.724
+the right choice for security.
+
+00:03:19.817 --> 00:03:21.687
+Here is the model answer.
+
+00:03:21.727 --> 00:03:24.928
+Quote the recalls of the best and worst classes,
+
+00:03:24.968 --> 00:03:28.458
+name the three largest confusions with their numbers,
+
+00:03:28.498 --> 00:03:33.551
+give one reason and one solution, and finish with the seriousness of the errors:
+
+00:03:33.591 --> 00:03:38.470
+the thirty one handguns and fifteen knives classified as everyday objects are
+
+00:03:38.510 --> 00:03:42.348
+missed threats, the most costly error for this application.
+

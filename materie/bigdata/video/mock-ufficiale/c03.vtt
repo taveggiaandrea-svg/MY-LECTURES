@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.839 --> 00:00:03.704
+All the customers that live in Milan.
+
+00:00:04.284 --> 00:00:07.853
+A simple filter on the rows so we expect a WHERE clause.
+
+00:00:07.853 --> 00:00:10.594
+Pause the video now and choose your answer.
+
+00:00:14.014 --> 00:00:19.267
+Option B has two errors. The operator less than greater than means not equal,
+
+00:00:19.267 --> 00:00:22.064
+so it would return everyone except Milan.
+
+00:00:22.684 --> 00:00:28.207
+and Milan without quotes is read as a column name, not as a text value.
+
+00:00:28.207 --> 00:00:30.074
+Option C uses CASE WHEN,
+
+00:00:30.414 --> 00:00:34.734
+which builds a value inside the Select list. It is not a filter,
+
+00:00:34.734 --> 00:00:37.164
+and this syntax is not valid anyway.
+
+00:00:37.974 --> 00:00:43.704
+Option D has no SELECT, and OF is not a SQL keyword. The answer is A.
+
+00:00:44.264 --> 00:00:47.563
+Select star from customers where city equals Milan,
+
+00:00:47.563 --> 00:00:51.444
+with Milan between single quotes because it is a text value.
+

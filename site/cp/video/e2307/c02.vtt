@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.000
+Task one: count. Five sizes, four matrices: n is the length of p minus one.
+
+00:00:06.000 --> 00:00:12.768
+Four matrices, three places where you can cut: so from the splits, n is their number plus one.
+
+00:00:13.268 --> 00:00:19.241
+And task two is the same fact, read in the other direction: the splits must be n minus one.
+
+00:00:19.241 --> 00:00:25.214
+If a count like this confuses you, draw three matrices on paper and count with your finger.
+

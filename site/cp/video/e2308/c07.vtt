@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.422
+Theory. Is it automatic to know if a key is in the tree? No, you have to look for it.
+
+00:00:05.922 --> 00:00:10.880
+Say we look for six. Six is less than eight: go left. More than three: go right.
+
+00:00:10.880 --> 00:00:16.210
+Found. If we had looked for seven, we would arrive at an empty place: it is not there.
+
+00:00:16.710 --> 00:00:22.501
+You use the key to decide, left and right to move. And you only visit one node for each level.
+
+00:00:24.100 --> 00:00:28.553
+Second question. At a local minimum the gradient is zero. If it were not,
+
+00:00:28.553 --> 00:00:30.505
+you could go down a little more.
+
+00:00:31.005 --> 00:00:35.658
+A first-order method uses this in two ways. It follows the slope downhill,
+
+00:00:35.658 --> 00:00:41.821
+and it stops when the slope is almost flat: when the norm of the gradient is below a small number.
+
+00:00:42.321 --> 00:00:48.062
+Add one line if you have time: the gradient is zero also at a maximum, and at a saddle.
+
+00:00:48.062 --> 00:00:51.493
+So the condition is necessary, but it is not enough.
+

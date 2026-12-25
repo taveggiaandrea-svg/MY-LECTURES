@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.611
+Computer Programming. The exam of the fourth of July, twenty twenty-three, solved step by step.
+
+00:00:08.200 --> 00:00:13.442
+Eight tasks in the first exercise look like a lot. It is dynamic programming,
+
+00:00:13.442 --> 00:00:19.568
+this time top-down: a recursive function with a memo. Then a small exercise with minimize,
+
+00:00:19.568 --> 00:00:21.270
+and two theory questions.
+
+00:00:21.770 --> 00:00:26.250
+But look closer: the same function is written three times, without memo,
+
+00:00:26.250 --> 00:00:31.974
+with memo, and with memo and solution. Find a line once, and you have solved it three times.
+

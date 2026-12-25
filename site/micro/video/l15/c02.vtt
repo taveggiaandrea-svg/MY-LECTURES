@@ -1,0 +1,56 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.785
+Matching pennies. If the coins are equal, player one wins. If they are different,
+
+00:00:05.785 --> 00:00:11.291
+player two wins. In every cell somebody wants to change. There is no pure equilibrium.
+
+00:00:11.791 --> 00:00:17.445
+So do not let the other predict you. Call p the probability of heads for player one,
+
+00:00:17.445 --> 00:00:22.493
+and q for player two. If q is less than one half, player one prefers tails,
+
+00:00:22.493 --> 00:00:28.955
+that is p equal to zero. If it is more, he prefers heads. At exactly one half, anything is fine.
+
+00:00:29.455 --> 00:00:35.362
+For player two it is the opposite. The two lines meet in the middle: both play one half and one
+
+00:00:35.362 --> 00:00:37.289
+half, and nobody can do better.
+
+00:00:38.900 --> 00:00:43.894
+Here is the rule. If one strategy paid more than the other, you would never mix.
+
+00:00:43.894 --> 00:00:47.203
+So you mix only between strategies that pay the same.
+
+00:00:47.703 --> 00:00:53.355
+And this has a surprising consequence. My probabilities are not chosen to make me indifferent.
+
+00:00:53.355 --> 00:00:55.700
+They make the other player indifferent.
+
+00:00:56.200 --> 00:01:02.364
+Try with the battle of the sexes. Player two is indifferent when p equals two times one minus
+
+00:01:02.364 --> 00:01:08.196
+p: two thirds. Player one is indifferent when q is one third. It is a third equilibrium,
+
+00:01:08.196 --> 00:01:12.968
+and not a good one: they often miss each other, and get two thirds each.
+
+00:01:14.567 --> 00:01:21.469
+In nineteen fifty John Nash proved, in one page, that every finite game has at least one equilibrium.
+
+00:01:21.469 --> 00:01:24.955
+Maybe in mixed strategies, but there is always one.
+
+00:01:25.455 --> 00:01:30.866
+And if coins seem strange to you, think of a large population. Nobody tosses anything:
+
+00:01:30.866 --> 00:01:37.158
+p is simply the share of people who play the first strategy, and you do not know whom you will meet.
+

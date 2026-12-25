@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.768
+Now the way back. Task four: stop if there is no solution. The function does not receive r,
+
+00:00:06.768 --> 00:00:13.411
+only whence. But the sentinel is enough: if the last entry is still minus one, no word ends there.
+
+00:00:15.000 --> 00:00:20.081
+Task five: read the solution backwards. We stand at the end, position twelve.
+
+00:00:20.081 --> 00:00:23.711
+Whence says six: the last word starts there. Write six.
+
+00:00:24.211 --> 00:00:30.508
+Now six is our new end. Whence at six says zero. Write zero. We are at the beginning, so we stop.
+
+00:00:31.008 --> 00:00:35.890
+Look at the entries we skipped: three and nine also held a solution, but not ours.
+
+00:00:35.890 --> 00:00:38.808
+That is why you cannot read whence from the left.
+
+00:00:39.308 --> 00:00:45.643
+One warning. The test of this task has a typo in the file: it calls add spaces of s underscore,
+
+00:00:45.643 --> 00:00:50.778
+a name that does not exist yet, so it stops with an error whatever you write.
+
+00:00:50.778 --> 00:00:53.445
+Change it to s, as in the solution file.
+
+00:00:53.945 --> 00:01:00.247
+One last detail. The positions come out in reverse order, and the function that adds the spaces
+
+00:01:00.247 --> 00:01:06.218
+wants them from left to right. So, reverse. And here is the result: carrot, space, tenure.
+

@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.415
+Now a detective story. This version has no inner loop, and it is full of bugs.
+
+00:00:05.415 --> 00:00:09.860
+Read one line at a time, and compare it with the loop you already trust.
+
+00:00:10.360 --> 00:00:15.673
+First line: the candidates. The start is the maximum with zero, not the minimum.
+
+00:00:15.673 --> 00:00:19.325
+And the end is j, because arange already leaves it out.
+
+00:00:19.825 --> 00:00:23.523
+Second line: the length is j minus i, not the opposite.
+
+00:00:24.023 --> 00:00:30.425
+Third: enough energy means greater or equal. And the cost of length l is in position l minus one.
+
+00:00:30.925 --> 00:00:35.949
+Fourth: the cost is subtracted. And the mask must be applied to the costs too,
+
+00:00:35.949 --> 00:00:41.810
+otherwise you subtract arrays of different length. In all, eight corrections in four lines.
+
+00:00:41.810 --> 00:00:45.610
+The tests are your safety net: run them after every change.
+

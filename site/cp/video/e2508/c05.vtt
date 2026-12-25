@@ -1,0 +1,92 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.590
+Second exercise. This function is a parabola with waves on it. The global minimum is at minus
+
+00:00:06.590 --> 00:00:10.197
+one, where it is zero, but there are many other valleys.
+
+00:00:10.697 --> 00:00:15.838
+Task one: use the functions of numpy, so that it works on arrays too. Task two:
+
+00:00:15.838 --> 00:00:21.694
+the forward difference, one step ahead. And the centred one, a step ahead and a step back.
+
+00:00:21.694 --> 00:00:26.705
+H is not an argument: it comes from outside. That is what closure means here.
+
+00:00:28.300 --> 00:00:33.938
+Task three. The argument is called jac, from Jacobian: here you give your own derivative.
+
+00:00:33.938 --> 00:00:36.599
+The same with the centred one. Then print.
+
+00:00:37.099 --> 00:00:42.417
+And here is the surprise. With the forward difference, it stops at four point six six,
+
+00:00:42.417 --> 00:00:47.549
+and the function is worth thirty-two. With the centred one it arrives at minus one,
+
+00:00:47.549 --> 00:00:51.444
+the true minimum. Everything else is equal. How is it possible?
+
+00:00:53.033 --> 00:00:58.859
+Task four draws the picture, and the picture explains it. The starting point is almost at the
+
+00:00:58.859 --> 00:01:03.433
+top of a hill. The forward run fell into the nearest valley on the right.
+
+00:01:03.433 --> 00:01:06.502
+The centred run jumped all the way to the bottom.
+
+00:01:08.100 --> 00:01:14.118
+Zoom in. The top of the hill is a tiny step after the start. The true slope is still positive:
+
+00:01:14.118 --> 00:01:16.103
+the function is still going up.
+
+00:01:16.603 --> 00:01:21.488
+But the forward difference looks one step ahead, beyond the top, and sees a descent.
+
+00:01:21.488 --> 00:01:27.478
+The sign is wrong, and so it goes to the right. The centred one looks on both sides, and gets it right.
+
+00:01:27.979 --> 00:01:34.090
+In general, the forward difference makes an error proportional to h, the centred one to h squared.
+
+00:01:34.090 --> 00:01:37.146
+Here h is one hundredth: a hundred times smaller.
+
+00:01:38.733 --> 00:01:44.452
+And a plain gradient descent? The slope at the start is positive, so it moves to the left.
+
+00:01:44.452 --> 00:01:50.552
+With small steps it cannot jump over anything: it slides into the first valley, and stays there.
+
+00:01:51.052 --> 00:01:56.958
+Three point zero eight, where the function is worth almost seventeen. Minimize did better only
+
+00:01:56.958 --> 00:02:01.858
+because its first step was long enough to jump over the valleys. It was lucky:
+
+00:02:01.858 --> 00:02:03.240
+it is not a guarantee.
+
+00:02:04.833 --> 00:02:09.610
+The advanced task. Minimize can call a function of yours after each step:
+
+00:02:09.610 --> 00:02:14.715
+the callback. Ours saves the point in a list. The two lists start with x zero,
+
+00:02:14.715 --> 00:02:17.070
+because minimize does not report it.
+
+00:02:17.570 --> 00:02:22.483
+But the callback receives only the point, and our function wants the list too.
+
+00:02:22.483 --> 00:02:27.080
+Lambda again: same trick as always. Then arrays, and a plot with crosses.
+
+00:02:27.580 --> 00:02:32.462
+And you see the jump: from four, straight to minus one point one, in a single step.
+

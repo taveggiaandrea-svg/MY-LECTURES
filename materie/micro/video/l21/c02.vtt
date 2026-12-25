@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.656
+Now take the last day away. The game goes on, and tomorrow is worth delta times today.
+
+00:00:06.656 --> 00:00:12.361
+Grim trigger is a simple strategy: cooperate as long as everybody has cooperated.
+
+00:00:12.361 --> 00:00:14.896
+After one defection, defect forever.
+
+00:00:15.396 --> 00:00:21.785
+If you cooperate, you get three every day. A constant payment is worth three divided by one minus
+
+00:00:21.785 --> 00:00:25.934
+delta. If you defect, you get four today, and then one forever.
+
+00:00:26.434 --> 00:00:31.531
+Cooperation wins when delta is at least one third. And the punishment is credible:
+
+00:00:31.531 --> 00:00:36.627
+if the other defects, defecting is your best response. You do not need to be good.
+
+00:00:36.627 --> 00:00:39.362
+You only need to care enough about tomorrow.
+
+00:00:40.967 --> 00:00:45.132
+How many equilibria are there? Defecting forever is one of them, always.
+
+00:00:45.632 --> 00:00:51.747
+But with patient players, every average that gives both more than one, the payoff of the punishment,
+
+00:00:51.747 --> 00:00:58.230
+can be sustained. So cooperation is possible, but the theory does not tell us which outcome will come out.
+

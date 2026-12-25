@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:07.726
+In a matrix there is a mechanical recipe. First, for each column, mark the highest payoff of player
+
+00:00:07.726 --> 00:00:12.116
+one. In column X it is eight. In Y, seven. In Z, five, twice.
+
+00:00:12.616 --> 00:00:18.045
+Then, for each row, mark the highest payoff of player two. Row J, seven.
+
+00:00:18.045 --> 00:00:20.910
+Row K, three. Row L, six. Row M, five.
+
+00:00:21.410 --> 00:00:25.983
+The cells marked twice are the equilibria: K X, L Z, and M Y.
+
+00:00:26.483 --> 00:00:32.575
+One of them is not strict. In L Z, player one gets five, but against Z he would get five also
+
+00:00:32.575 --> 00:00:37.946
+with K. He would not lose by moving. It is still an equilibrium: he does not gain.
+

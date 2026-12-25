@@ -1,0 +1,65 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.839
+Task one: initialize. At the start both arrays are full of zeros, as floats.
+
+00:00:05.839 --> 00:00:10.802
+We want r to be boolean: a zero becomes False. Then the base case, True.
+
+00:00:11.302 --> 00:00:17.783
+Whence is made of integers, and starts at minus one. It will remember where the last word begins.
+
+00:00:17.783 --> 00:00:25.667
+Minus one is the sentinel: it means, no way found. Zero would not do, because zero is a perfectly good starting point.
+
+00:00:26.167 --> 00:00:31.074
+And why n plus one entries, for n letters? Because we need one for each length,
+
+00:00:31.074 --> 00:00:35.547
+from zero to n. The answer to the whole problem will be in the last one.
+
+00:00:37.133 --> 00:00:41.257
+Task three is the heart of it. The outer loop goes through the lengths.
+
+00:00:41.257 --> 00:00:44.161
+The inner loop tries every cutting point before i.
+
+00:00:44.661 --> 00:00:51.082
+The condition is exactly our formula: r of j, and the piece from j to i is in the dictionary.
+
+00:00:51.082 --> 00:00:56.743
+The dictionary is a set, so this check is very fast, however many words there are.
+
+00:00:57.243 --> 00:01:03.214
+When it works, we also write down j. Without this line we would know that the string can be split,
+
+00:01:03.214 --> 00:01:05.834
+but not how. Then break: one way is enough.
+
+00:01:07.433 --> 00:01:12.137
+Let us run it. The base case. One letter, two letters: nothing. Three letters:
+
+00:01:12.137 --> 00:01:14.067
+car is a word, starting at zero.
+
+00:01:14.567 --> 00:01:20.444
+Four, five, nothing. Six: with j equal to zero we find carrot. So whence is zero.
+
+00:01:20.943 --> 00:01:26.517
+At nine, the first j that works is three: r of three is True, and rotten is a word.
+
+00:01:26.517 --> 00:01:31.285
+This is the wrong road we saw before. The table keeps it, no harm done.
+
+00:01:31.785 --> 00:01:36.686
+And at twelve: r of six is True, and tenure is a word. The last entry is True.
+
+00:01:36.686 --> 00:01:38.194
+The string can be split.
+
+00:01:38.694 --> 00:01:44.212
+That gives task two for free. The function must return two things: the last value of r,
+
+00:01:44.212 --> 00:01:45.734
+and the whole of whence.
+

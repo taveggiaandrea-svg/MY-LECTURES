@@ -33,7 +33,7 @@ async def uso(b):
     await w(5200); await pg.goto(U); await w(500); ck('«Riprendi» nella pagina iniziale', '2 · ' in (await ev("(document.querySelector('.rip')||{textContent:''}).textContent")))
     await pg.click('.rip'); await w(1500); ck('«Riprendi» riporta al punto', await les() == 2 and abs(await Y() - 2600) < 80, await Y())
     # tastiera, indice, ricerca
-    await k('i'); await w(300); ck('indice del corso', await ev("document.querySelectorAll('.fidx[open] .ic').length") == 12); await k('Escape')
+    await k('i'); await w(300); ck('indice del corso', await ev("document.querySelectorAll('.fidx[open] .ic').length-document.querySelectorAll('article.lesson').length") == 0); await k('Escape')
     await k('/'); await w(1200); await pg.keyboard.type('equivalente certo'); await w(400); await k('Enter'); await w(900)
     t = await ev("s=>[...document.querySelectorAll(s+' h2')][+location.hash.split('/s')[1]-1]?.getBoundingClientRect().top", APERTA); ck('la ricerca porta alla sezione', await les() == 4 and t and 40 < t < 140, t)
     for q in ('equivalente certo', 'gradient descent', 'minimum spanning tree', 'PCA'):

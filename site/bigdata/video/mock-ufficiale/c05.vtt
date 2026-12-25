@@ -1,0 +1,86 @@
+WEBVTT
+
+00:00:00.255 --> 00:00:01.164
+Question A5.
+
+00:00:01.794 --> 00:00:07.378
+Describe the main features of column-oriented databases, storage, compression,
+
+00:00:07.378 --> 00:00:09.454
+and the main implementations.
+
+00:00:10.064 --> 00:00:14.177
+The note in the mocks says that this topic moved in the program.
+
+00:00:14.177 --> 00:00:18.804
+In this year's slides it is in lesson 4. The brackets give three blocks.
+
+00:00:19.174 --> 00:00:22.721
+storage compression implementations. Storage first,
+
+00:00:22.721 --> 00:00:26.824
+take a small table of customers with their city and amount.
+
+00:00:27.564 --> 00:00:32.160
+A row store writes one record after the other. All the fields of Anna,
+
+00:00:32.160 --> 00:00:34.064
+then all the fields of Marco.
+
+00:00:34.714 --> 00:00:38.890
+Good for reading or writing whole records as in transactions.
+
+00:00:38.890 --> 00:00:42.244
+A column store writes one column after the other.
+
+00:00:42.824 --> 00:00:47.134
+all the ID, then all the names, all the cities, all the amounts.
+
+00:00:47.794 --> 00:00:53.615
+So a query like some of amount reads only the amount column instead of every record.
+
+00:00:53.615 --> 00:00:55.624
+Ideal for analytics and OLAP,
+
+00:00:56.154 --> 00:01:00.334
+which read few columns of many rows. And as the slides say,
+
+00:01:00.334 --> 00:01:04.584
+no space is wasted when a value does not exist for a column.
+
+00:01:05.414 --> 00:01:11.397
+Compression. Dictionary encoding replaces each repeated value with a short code.
+
+00:01:11.397 --> 00:01:14.164
+Milan becomes zero, Rome becomes one.
+
+00:01:14.534 --> 00:01:21.434
+and the column is stored as 0 1 0 0. Run-length encoding stores a value once.
+
+00:01:21.824 --> 00:01:26.520
+With the number of times it repeats, Milan three times then Rome once.
+
+00:01:26.520 --> 00:01:29.204
+It works best when the column is sorted.
+
+00:01:29.964 --> 00:01:32.020
+Why do columns compress so well?
+
+00:01:32.020 --> 00:01:36.324
+Because the values of a column have the same type and repeat often.
+
+00:01:36.794 --> 00:01:43.384
+while a row mixes different fields. Here is a complete answer, about 170 words.
+
+00:01:43.854 --> 00:01:49.218
+Storage, compression, and implementations, each with the keywords of the slides.
+
+00:01:49.218 --> 00:01:52.034
+Pause and compare. The points come from...
+
+00:01:52.494 --> 00:01:58.618
+by column, analytics, not only NoSQL, dictionary and run-length encoding, BigTable,
+
+00:01:58.618 --> 00:02:00.094
+HBase and Cassandra.
+

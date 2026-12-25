@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.993
+Theory. Why fix the type? Because then every element has the same size.
+
+00:00:04.993 --> 00:00:10.934
+If each takes eight bytes, element one hundred is at the start plus eight hundred. No searching.
+
+00:00:11.434 --> 00:00:15.869
+The values are next to each other, and there are no references to follow.
+
+00:00:15.869 --> 00:00:21.763
+And you check the type once for the whole array, not a million times, so the loop can run in fast
+
+00:00:21.763 --> 00:00:25.287
+compiled code. You pay with flexibility: one type for all.
+
+00:00:26.900 --> 00:00:32.654
+Second question. We want a random walk that visits each state a chosen fraction of the time.
+
+00:00:32.654 --> 00:00:36.282
+So that distribution must not change when the chain moves.
+
+00:00:36.782 --> 00:00:42.768
+Detailed balance gets it in the simplest way: between any two states, the traffic is the same
+
+00:00:42.768 --> 00:00:48.626
+in both directions. If every road is balanced, the population of every city stays the same.
+
+00:00:49.126 --> 00:00:55.019
+And the great advantage: only the ratio of two probabilities appears. You do not need the sum
+
+00:00:55.019 --> 00:00:58.440
+over all the configurations, which nobody can compute.
+

@@ -1,0 +1,62 @@
+WEBVTT
+
+00:00:03.904 --> 00:00:11.134
+All the matching rows plus the rows of the first table with no match plus the rows of the second table with no match.
+
+00:00:11.674 --> 00:00:14.667
+The four queries differ only in the type of join.
+
+00:00:14.667 --> 00:00:17.294
+Pause the video now and choose your answer.
+
+00:00:20.714 --> 00:00:25.811
+Option D, the inner join, returns only the first part. The matching rows.
+
+00:00:25.811 --> 00:00:28.814
+The unmatched rows of both tables are lost.
+
+00:00:29.614 --> 00:00:34.768
+Option A, the left outer join, adds the buyers with no sales. The second part,
+
+00:00:34.768 --> 00:00:37.014
+but not the sales without a buyer.
+
+00:00:37.844 --> 00:00:43.870
+Option B, the right outer join, is the mirror image. It adds the sales without a buyer,
+
+00:00:43.870 --> 00:00:46.294
+but loses the buyers without sales.
+
+00:00:46.964 --> 00:00:49.596
+The answer is C, the full outer join.
+
+00:00:49.596 --> 00:00:53.934
+The matching rows plus the unmatched rows of the first table.
+
+00:00:54.314 --> 00:00:59.034
+plus the unmatched rows of the second table, with null in the missing columns.
+
+00:01:00.444 --> 00:01:05.360
+Let's verify it on two small tables. Marco and Luca have no sales,
+
+00:01:05.360 --> 00:01:09.084
+and one sale of seven units belongs to buyer four.
+
+00:01:09.514 --> 00:01:14.875
+who is not in the buyer's table. The inner join gives only Anna's two sales.
+
+00:01:14.875 --> 00:01:17.274
+The left join adds Marco and Luca.
+
+00:01:17.614 --> 00:01:23.594
+with null quantities. The right join adds the sale of seven units with a null buyer name.
+
+00:01:24.474 --> 00:01:28.990
+Only the full outer join returns all five rows, the matches,
+
+00:01:28.990 --> 00:01:31.624
+Marco and Luca and the orphan sale.
+
+00:01:32.284 --> 00:01:35.167
+exactly the three parts of the request. Question A2,
+

@@ -1,0 +1,50 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.983
+You have a chain of matrices to multiply. Wherever you put the brackets,
+
+00:00:04.983 --> 00:00:07.418
+the result is the same. The work is not.
+
+00:00:07.918 --> 00:00:13.965
+This is the first test of the exam. A zero has twenty-three rows and fifty-two columns,
+
+00:00:13.965 --> 00:00:19.872
+A one has fifty-two rows and seventy-two columns, and so on. Neighbours share a size,
+
+00:00:19.872 --> 00:00:23.903
+so one vector p is enough: five numbers for four matrices.
+
+00:00:24.404 --> 00:00:32.689
+To multiply a matrix a by b, by a matrix b by c, you need a times b times c multiplications: three nested loops.
+
+00:00:34.300 --> 00:00:40.543
+Take the first three only. If we start from the left, the first product costs eighty-six thousand,
+
+00:00:40.543 --> 00:00:44.301
+the second almost ten thousand. Ninety-six thousand in all.
+
+00:00:44.801 --> 00:00:50.600
+If we start from the right, twenty-two thousand, plus seven thousand. Less than thirty thousand.
+
+00:00:50.600 --> 00:00:52.593
+Same result, a third of the work.
+
+00:00:54.200 --> 00:00:59.830
+Where is the smaller problem? Look at the last multiplication. It splits the chain in two,
+
+00:00:59.830 --> 00:01:02.770
+at some point k: a left part, and a right part.
+
+00:01:03.270 --> 00:01:09.927
+The best cost from i to j is the minimum over k of three things: the best cost of the left part,
+
+00:01:09.927 --> 00:01:16.099
+the best cost of the right part, and the final product, whose sizes are p i, p k and p j.
+
+00:01:16.598 --> 00:01:23.430
+And the base case: one matrix alone costs nothing. Careful: one matrix means that j is i plus
+
+00:01:23.430 --> 00:01:27.323
+one, because j is excluded, as in every Python slice.
+

@@ -1,0 +1,113 @@
+<article class="lesson" data-n="16" id="lezione-16" data-title="Perché una strada in più può peggiorare il traffico?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Watson, capitolo 10 · Topic 8-2</p>
+  <p class="examtag">Oltre il programma del primo parziale</p>
+  <h1>Perché una strada in più può peggiorare il traffico?</h1>
+  <p class="desc">Cinque applicazioni dell'equilibrio di Nash: due imprese che scelgono quantità, due che scelgono prezzi, pendolari, candidati, elettori.</p>
+</div></section>
+
+<section><div class="col">
+  <div class="lvid" data-video='{"id":"esame-m16","dir":"video/l16/","title":"How can a new road make traffic worse?","lang":"en","ch":[["Two firms choose quantities","c00.mp4",59.67],["Two firms choose prices","c01.mp4",37.2],["The Braess paradox","c02.mp4",55.03],["Candidates and voters","c03.mp4",66.2],["To take away","c04.mp4",19.77]]}'></div>
+  <p>Con l'equilibrio di Nash della lezione 15 si può smettere di guardare matrici inventate e cominciare a guardare il mondo. In ogni caso la ricetta è la stessa: scrivi il gioco, trova la miglior risposta di ognuno, cerca il punto in cui tutti stanno già rispondendo al meglio.</p>
+  <p>Primo caso, il duopolio di Cournot, dal nome dell'economista che lo studiò nel 1838. Due imprese producono mattoni identici e scelgono, nello stesso momento, <em>quanti</em> produrne, \(q_1\) e \(q_2\). Più mattoni ci sono sul mercato, più scende il prezzo: \(p = 1000 - q_1 - q_2\). Ogni mattone costa 100 euro.</p>
+  <figure>
+    <div class="w" id="cournot16"></div>
+    <figcaption>In orizzontale la quantità dell'impresa 1, in verticale quella dell'impresa 2. Le due rette sono le migliori risposte. Le frecce dicono dove andrebbe ciascuna, se l'altra restasse ferma.</figcaption>
+  </figure>
+  <p>L'impresa 1 guadagna \(\uu_1 = (1000 - q_1 - q_2)\,q_1 - 100\,q_1\). In funzione di \(q_1\) è una parabola con la punta in alto, quindi il massimo è dove la derivata è zero: \(1000 - 2q_1 - q_2 - 100 = 0\). La stessa cosa vale per l'altra.</p>
+  <div class="eq">\[ BR_1(q_2) = 450 - \tfrac{q_2}{2}, \qquad BR_2(q_1) = 450 - \tfrac{q_1}{2} \quad\Rightarrow\quad q_1^* = q_2^* = 300. \]</div>
+  <p>Con 600 mattoni il prezzo è 400 e ogni impresa guadagna \((400 - 100) \cdot 300 = 90\,000\) euro. Ma potrebbero stare meglio tutte e due. Prova a trovare un punto in cui guadagnano entrambe di più.</p>
+  <figure>
+    <div class="w" id="cartello16"></div>
+    <figcaption>La zona verde contiene le coppie di quantità in cui tutte e due guadagnano più di 90 000 euro. Trascina il punto.</figcaption>
+  </figure>
+  <p>Con 225 a testa la somma dei profitti è la più alta possibile: 101 250 euro ciascuna. Però da lì ognuna vorrebbe produrre di più, perché 225 non è la miglior risposta a 225. È di nuovo la tensione del dilemma del prigioniero: <strong>l'equilibrio non è efficiente, e l'esito migliore per le due non è un equilibrio.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>E se la concorrenza è sul prezzo?</h2>
+  <p>Stesse imprese, stesso costo, ma ora scelgono il <em>prezzo</em>. È il modello di Bertrand, dal nome del matematico che nel 1883 lo oppose a quello di Cournot. I clienti comprano \(1000 - p\) mattoni da chi costa meno; a parità di prezzo si dividono a metà. Cerca due prezzi da cui nessuna vuole muoversi.</p>
+  <figure>
+    <div class="w" id="bertrand16"></div>
+    <figcaption>Le barre sono i profitti in migliaia di euro. La riga sotto dice quale impresa vorrebbe cambiare prezzo, e come.</figcaption>
+  </figure>
+  <p>Se il prezzo più basso è sopra 100, all'altra impresa conviene scendere appena sotto e prendersi tutto il mercato. Se una è a 100 e l'altra più su, quella a 100 può alzare un po' senza perdere clienti. Sotto 100 si perde su ogni mattone. Resta un solo punto fermo: <strong>\(p_1 = p_2 = 100\), il costo. Due imprese bastano ad azzerare i profitti.</strong></p>
+  <p>Cambia una parola nel gioco, quantità o prezzo, e il risultato si capovolge: 90 000 euro a testa oppure zero. Per questo vale la pena scrivere bene chi sceglie che cosa.</p>
+  <details class="reveal"><summary>L'esercizio delle slide: costi diversi, nessun equilibrio</summary><div class="in">
+    <p>L'impresa 1 produce a costo \(c_1\), l'impresa 2 a costo \(c_2 \gt c_1\). Aggiungiamo un'ipotesi che nella slide non c'è, ma serve: \(c_2\) è più basso del prezzo che 1 sceglierebbe da monopolista. Prendi una coppia di prezzi qualsiasi. Se sono uguali e sopra \(c_1\), l'impresa 1 scende di pochissimo e prende tutto; se sono uguali e non sopra \(c_1\), l'impresa 2 vende in perdita e preferisce alzare. Se 1 è più bassa, il suo prezzo deve essere proprio quello di monopolio: sotto le conviene alzare un po', anche quando vende in perdita, e sopra le conviene scendere. Ma al prezzo di monopolio è l'impresa 2 a poter scendere sotto e guadagnare. Se 2 è più bassa, o vende in perdita e alza, oppure 1 può scendere appena sotto di lei e guadagnare. In ogni caso qualcuno si muove: non c'è equilibrio in strategie pure.</p>
+  </div></details>
+  <div class="quiz inq" data-quiz="16a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Il paradosso di Braess</h2>
+  <p>Lo descrisse nel 1968 il matematico Dietrich Braess. 60 pendolari vanno ogni mattina da A a D, e ognuno sceglie la strada più veloce per sé. Ci sono due percorsi, per B o per C. In ciascuno c'è un tratto corto che si intasa facilmente, con tempo 10 più il numero di auto, e un tratto lungo che quasi non risente del traffico, con tempo 60 più un decimo delle auto. All'inizio si dividono a metà e ci mettono 103 minuti. Il comune apre una strada velocissima fra B e C. Che cosa succede?</p>
+  <figure>
+    <div class="w" id="braess16"></div>
+    <figcaption>Lo spessore delle strade è il numero di auto. «Lascia guidare» fa cambiare percorso a un pendolare per volta, sempre a uno che ci guadagna, finché nessuno vuole più cambiare. I tempi sono in minuti.</figcaption>
+  </figure>
+  <p>Il primo che prova la scorciatoia ci mette 91 minuti invece di 103: conviene. Lo imitano in tanti, ma la scorciatoia passa proprio per i due tratti che si intasano. Quando tutto si ferma ci sono 20 auto su ogni percorso, e tutti ci mettono 112 minuti: chi da lì cambiasse da solo ce ne metterebbe almeno 112,1. <strong>Una strada in più, e stanno tutti peggio.</strong></p>
+  <p>Potrebbero tornare tutti ai vecchi percorsi: nessuno glielo vieta. Ma da lì ognuno, da solo, avrebbe di nuovo voglia di prendere la scorciatoia. Ognuno conta il proprio tempo e non il ritardo che causa agli altri. Con \(n\), \(m\) e \(p\) auto sui tre percorsi, il tempo totale è</p>
+  <div class="eq">\[ C = 6180 + 14\,p + 0{,}65\,p^2 + 0{,}55\,(n - m)^2, \]</div>
+  <p>e il minimo si ha con \(p = 0\): 6180 minuti in tutto, contro i 6720 dell'equilibrio. Chi potesse decidere per tutti lascerebbe la strada nuova vuota; chiuderla riporta ai 103 minuti di prima. La morale va oltre il traffico: <strong>avere più scelte non garantisce un equilibrio migliore.</strong></p>
+</div></section>
+
+<section><div class="col">
+  <h2>Perché i candidati si somigliano</h2>
+  <p>Due candidati scelgono una posizione su una linea da 0 a 1, da sinistra a destra. Gli elettori sono sparsi sulla linea, e ognuno vota il candidato più vicino. Chi prende più voti vince. È la spiaggia della lezione 14, ma con una differenza: gli elettori non sono distribuiti in modo uniforme. Dove ti metti?</p>
+  <figure>
+    <div class="w" id="mediano16"></div>
+    <figcaption>La curva dice dove stanno gli elettori (distribuzione inventata). Tu sei il candidato rosa; quello azzurro ti vede e sceglie la posizione migliore contro di te. Trova l'unica posizione in cui non può batterti.</figcaption>
+  </figure>
+  <p>Se i due sono in punti diversi e uno perde, gli conviene copiare l'altro e pareggiare; se pareggiano, conviene a entrambi avvicinarsi al centro. Quindi in equilibrio stanno nello stesso punto. Quale? Non 0,5, ma la <strong>mediana</strong>: la posizione \(x^*\) che ha metà degli elettori a sinistra e metà a destra. In qualunque altro punto, basta spostarsi un po' verso la mediana per prendere più della metà dei voti.</p>
+  <p class="stmt"><strong>Teorema dell'elettore mediano.</strong> L'unico equilibrio di Nash è \((x^*, x^*)\), dove \(\int_0^{x^*} f(t)\,dt = 0{,}5\) e \(f\) è la densità degli elettori, cioè la curva che dice quanti ce ne sono in ogni punto.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Votare il preferito è sempre la scelta migliore?</h2>
+  <p>Finora gli elettori votavano il più vicino, senza pensarci. Watson racconta un'elezione vera, la California del 2003: il governatore in carica fu revocato con un voto popolare (in inglese <em>recall</em>) e si votò per sostituirlo. Tre candidati, Bustamante, Schwarzenegger e McClintock, e tre blocchi di elettori che votano ciascuno compatto. I liberali sono un po' più numerosi degli altri, ma due blocchi insieme hanno la maggioranza.</p>
+  <figure>
+    <div class="w" id="voto16"></div>
+    <figcaption>Ogni blocco riceve 2, 1 o 0 punti se vota la prima, la seconda o la terza scelta, più 4, 2 o 0 se vince la prima, la seconda o la terza. Sotto ogni nome, l'ordine delle sue preferenze.</figcaption>
+  </figure>
+  <p>Se ognuno vota il preferito, vince Bustamante e i conservatori prendono 2. Ma se passano alla loro seconda scelta fanno vincere Schwarzenegger, e prendono 3. Il voto sincero non è un equilibrio; lo è (B, S, S). <strong>Votare la seconda scelta può essere la miglior risposta, ma solo se credi che il tuo voto sposti il risultato.</strong></p>
+  <p>Vale anche per la Francia del 2022: al primo turno passarono Macron con il 27,85% e Le Pen con il 23,15%, mentre Mélenchon si fermò al 21,95%. Un elettore di sinistra che preferiva il verde Jadot avrebbe dovuto votare Mélenchon? Dipende da quanto credeva vicina la soglia, e un voto solo non avrebbe cambiato quel risultato: a contare sono i blocchi, e come si coordinano le loro attese. Un appoggio dichiarato serve proprio a questo.</p>
+  <div class="quiz inq" data-quiz="16b"></div>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: batti il profitto di Nash</h2>
+  <p>Sei l'impresa 1 del duopolio di Cournot, per otto mesi di fila. L'impresa 2 è un po' ingenua: ogni mese produce la miglior risposta a quello che <em>tu</em> hai prodotto il mese prima (il primo mese produce 300). Giocando sempre 300 faresti 720 000 euro. Riesci a superare 750 000?</p>
+  <figure>
+    <div class="w" id="lab16"></div>
+    <figcaption>Un gioco nostro, costruito sui numeri delle slide. Nella lezione 18 si vede che cosa c'è dietro la strategia vincente.</figcaption>
+  </figure>
+  <div class="ex" data-ex="16a"></div>
+  <div class="ex" data-ex="16b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="16"></div>
+</div></section>
+
+<section><div class="col recap">
+  <h2>Riepilogo</h2>
+  <div class="w" data-mappa="16"></div>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Gioco</th><th>Chi sceglie che cosa</th><th>Equilibrio</th><th>La morale</th></tr></thead>
+    <tbody>
+      <tr><td>Cournot</td><td>Le quantità</td><td>(300, 300), 90 000 a testa</td><td>Con 225 a testa starebbero meglio</td></tr>
+      <tr><td>Bertrand</td><td>I prezzi</td><td>(100, 100), profitto zero</td><td>Due imprese bastano ad azzerare i profitti</td></tr>
+      <tr><td>Braess</td><td>Il percorso</td><td>(20, 20, 20), 112 minuti</td><td>Una strada in più peggiora tutti</td></tr>
+      <tr><td>Elettore mediano</td><td>La posizione politica</td><td>\((x^*, x^*)\), la mediana</td><td>I candidati convergono</td></tr>
+      <tr><td>Voto strategico</td><td>Per chi votare</td><td>(B, S, S)</td><td>Il preferito non è sempre la miglior risposta</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>in equilibrio ognuno fa il meglio per sé dato quello che fanno gli altri, e il risultato per tutti può essere peggiore di quello che avrebbero scelto insieme.</strong></p>
+  <p>In tutti questi giochi si sceglie nello stesso momento. E se qualcuno muove prima e l'altro lo vede? Servono gli alberi, e una domanda nuova: questa minaccia è credibile? Lezione 17.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>

@@ -1,0 +1,47 @@
+WEBVTT
+
+00:00:00.151 --> 00:00:01.042
+Let's recap.
+
+00:00:01.042 --> 00:00:02.007
+In Section A:
+
+00:00:02.007 --> 00:00:04.978
+totals per group need group by with sum;
+
+00:00:04.978 --> 00:00:08.618
+an aggregate inside a condition needs a subquery;
+
+00:00:08.618 --> 00:00:14.188
+missing values are tested with is null; and Spark transformations are lazy.
+
+00:00:14.651 --> 00:00:16.305
+In the open questions:
+
+00:00:16.305 --> 00:00:21.944
+graph databases use the property graph model, with Neo4j, ACID, and Cypher;
+
+00:00:21.944 --> 00:00:26.906
+the data warehouse is schema on write, the lake is schema on read,
+
+00:00:26.906 --> 00:00:30.139
+and they coexist through data distillation.
+
+00:00:30.684 --> 00:00:31.638
+In Section B:
+
+00:00:31.638 --> 00:00:34.499
+the odds ratio is e to the coefficient,
+
+00:00:34.499 --> 00:00:38.534
+and a lower cut-off raises recall and lowers precision.
+
+00:00:38.534 --> 00:00:39.708
+For convolution:
+
+00:00:39.708 --> 00:00:45.063
+sum the nine products, use the size formula, and remember weight sharing.
+
+00:00:45.063 --> 00:00:46.897
+Good luck with your exam.
+

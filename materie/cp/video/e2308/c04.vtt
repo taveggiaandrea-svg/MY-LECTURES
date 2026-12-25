@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.930
+Task seven. Two random points could be the same one, and the swap would do nothing.
+
+00:00:05.930 --> 00:00:12.094
+The elegant way: put the points on a circle. Start from j one, and jump forward by at least one,
+
+00:00:12.094 --> 00:00:13.635
+and at most n minus one.
+
+00:00:14.135 --> 00:00:20.114
+From two, jump five: seven. You can never land where you started, and all the others are equally
+
+00:00:20.114 --> 00:00:24.661
+likely. A while loop that draws again when the two are equal is fine too.
+
+00:00:26.267 --> 00:00:31.241
+Task eight, the one that makes the program fast. A move changes only two pairs.
+
+00:00:31.241 --> 00:00:36.216
+These two segments leave, these two arrive. All the others stay where they are.
+
+00:00:36.716 --> 00:00:42.567
+So the change of cost is plus the new ones, minus the old ones. Four numbers from the table,
+
+00:00:42.567 --> 00:00:47.909
+whatever n is. The slow version, already in the file, computes the whole cost twice:
+
+00:00:47.909 --> 00:00:50.644
+use it to check yours, then comment it out.
+

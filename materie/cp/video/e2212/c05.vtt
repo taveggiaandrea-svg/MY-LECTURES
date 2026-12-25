@@ -1,0 +1,65 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.564
+Second exercise. A body moves in space, and somebody measured where it was,
+
+00:00:05.564 --> 00:00:11.323
+forty times, with a small error. We want to know how it started and how it accelerates.
+
+00:00:11.823 --> 00:00:16.883
+The law is the one from high school: where it started, plus velocity times time,
+
+00:00:16.883 --> 00:00:18.717
+plus one half of a t squared.
+
+00:00:19.217 --> 00:00:25.119
+Task one is to write it in Python. It is one line, with no loops: t is a single number,
+
+00:00:25.119 --> 00:00:30.140
+the rest are vectors, and numpy multiplies every component by that number.
+
+00:00:31.733 --> 00:00:37.608
+Task two: the squared norm, that is, the sum of the squares. The dot product of a vector with
+
+00:00:37.608 --> 00:00:43.040
+itself does exactly that. There are other ways, all fine, as long as there is no loop.
+
+00:00:43.540 --> 00:00:48.692
+Why do we need it? To measure how far the predicted position is from the observed one.
+
+00:00:48.692 --> 00:00:52.465
+The cost of the fit is the average of these distances, squared.
+
+00:00:54.067 --> 00:01:01.683
+Task three: the fit. First, minimize wants a single array of unknowns. So we stack the three guesses: nine numbers.
+
+00:01:02.183 --> 00:01:08.046
+Then the call. Our cost has three arguments, but the data are fixed. The lambda freezes them,
+
+00:01:08.046 --> 00:01:12.396
+and leaves a function of z alone. This line comes back in every exam.
+
+00:01:12.896 --> 00:01:18.725
+From the result we take two things: fun, the minimum value, and x, the place where it was found.
+
+00:01:18.725 --> 00:01:25.041
+We cut it back into three pieces, and compare each one with the truth. Four prints, each with its label.
+
+00:01:26.633 --> 00:01:33.109
+This is one of the three coordinates. In blue the observations. In red the curve of the starting
+
+00:01:33.109 --> 00:01:39.112
+guess: the error is one thousand five hundred. In green, after sixteen steps of minimize:
+
+00:01:39.112 --> 00:01:40.596
+zero point zero three.
+
+00:01:41.096 --> 00:01:45.976
+The acceleration is right to about one hundredth. And why is the error not zero?
+
+00:01:45.976 --> 00:01:51.709
+Because the measurements are noisy, and no curve can follow the noise. In your run the numbers
+
+00:01:51.709 --> 00:01:55.978
+will be a little different: the noise is random, and there is no seed.
+

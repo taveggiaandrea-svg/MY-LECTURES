@@ -1,0 +1,71 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.214
+First definition: a preference relation. It is a relation between pairs of alternatives:
+
+00:00:06.214 --> 00:00:12.403
+this one is at least as good as that one. But not just any relation: it must have two properties.
+
+00:00:12.902 --> 00:00:18.736
+Complete: whatever two alternatives you take, you can compare them. At least one arrow for each
+
+00:00:18.736 --> 00:00:21.070
+pair. Even an alternative with itself.
+
+00:00:21.571 --> 00:00:26.488
+And transitive. If a is at least as good as b, and b at least as good as c,
+
+00:00:26.488 --> 00:00:31.209
+then a is at least as good as c. No going round in circles. That is all:
+
+00:00:31.209 --> 00:00:33.176
+two properties, one line each.
+
+00:00:34.767 --> 00:00:41.869
+Second definition. First say what a choice function is: for every set of available alternatives, it picks one of them.
+
+00:00:42.369 --> 00:00:48.595
+It is rationalizable if there is one preference relation that explains all the choices together.
+
+00:00:48.595 --> 00:00:53.199
+In every set, the choice is the best alternative. The best, not a best:
+
+00:00:53.199 --> 00:00:56.896
+the slides insist on this. The others are strictly worse.
+
+00:00:57.395 --> 00:01:02.949
+Why the insistence? Because if ties were allowed, someone indifferent between everything would
+
+00:01:02.949 --> 00:01:06.494
+explain any behaviour, and the definition would say nothing.
+
+00:01:06.995 --> 00:01:13.777
+Two examples. This person chooses a over b, b over c, a over c: one ranking explains everything.
+
+00:01:13.777 --> 00:01:21.267
+This other one chooses c over a. The choices go round in a circle, and no preference relation can do that.
+
+00:01:22.867 --> 00:01:28.873
+Third definition. Take the Bernoulli function v, the utility of money. The coefficient,
+
+00:01:28.873 --> 00:01:34.465
+at wealth z, is minus the second derivative, divided by the first. Say what v is:
+
+00:01:34.465 --> 00:01:37.020
+twice differentiable, and increasing.
+
+00:01:37.520 --> 00:01:43.710
+The second derivative measures how much the curve bends. A strong bend means that losing hurts
+
+00:01:43.710 --> 00:01:48.649
+much more than winning pleases: strong risk aversion. With a straight line,
+
+00:01:48.649 --> 00:01:52.930
+zero: risk neutral. The minus is there to have a positive number.
+
+00:01:53.430 --> 00:01:59.524
+And why divide? If you multiply v by ten, the second derivative becomes ten times larger,
+
+00:01:59.524 --> 00:02:04.797
+but the person is the same. Dividing by the first derivative cancels the ten.
+

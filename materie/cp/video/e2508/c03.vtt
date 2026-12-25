@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.799
+Now save memory. To write a row we look only at that row and at the one above.
+
+00:00:05.799 --> 00:00:10.932
+The others can go. D p is the old row, next D p the new one. Copy from above,
+
+00:00:10.932 --> 00:00:13.465
+and add from the left, in the new row.
+
+00:00:13.965 --> 00:00:19.794
+When the row is finished, it becomes the old one. One line, but it must be outside the inner loop:
+
+00:00:19.794 --> 00:00:22.173
+once for each coin, not for each amount.
+
+00:00:22.673 --> 00:00:27.814
+The computations are the same. What you save is memory. No copy is needed here,
+
+00:00:27.814 --> 00:00:30.938
+because at the next turn next D p is a new list.
+

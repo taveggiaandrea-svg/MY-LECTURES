@@ -1,0 +1,77 @@
+WEBVTT
+
+00:00:00.151 --> 00:00:00.938
+Question A2.
+
+00:00:00.938 --> 00:00:06.252
+We want the orders whose amount is greater than the average amount of all orders.
+
+00:00:06.717 --> 00:00:09.085
+Pause the video now and choose your answer.
+
+00:00:12.251 --> 00:00:17.791
+Option a compares amount with average of amount directly in the where clause.
+
+00:00:17.791 --> 00:00:23.403
+As in Mock 1, where works row by row and cannot contain an aggregate function.
+
+00:00:23.403 --> 00:00:23.835
+Error.
+
+00:00:24.384 --> 00:00:27.006
+Option b moves the condition to having.
+
+00:00:27.006 --> 00:00:30.502
+But having filters groups, and there is no group by:
+
+00:00:30.502 --> 00:00:33.594
+the whole table would become one single group,
+
+00:00:33.594 --> 00:00:36.485
+and amount is not one value for that group.
+
+00:00:36.485 --> 00:00:39.040
+It does not return the orders we want.
+
+00:00:39.584 --> 00:00:42.031
+Option c selects the average itself,
+
+00:00:42.031 --> 00:00:46.041
+and the condition amount greater than amount is never true.
+
+00:00:46.041 --> 00:00:47.264
+It makes no sense.
+
+00:00:47.817 --> 00:00:48.952
+The answer is d.
+
+00:00:48.952 --> 00:00:53.419
+The subquery in brackets, select average of amount from orders,
+
+00:00:53.419 --> 00:00:56.327
+is computed first and returns one number.
+
+00:00:56.327 --> 00:01:00.511
+Then the outer query compares every order with that number.
+
+00:01:01.751 --> 00:01:06.522
+Step by step, with four orders of 10, 20, 30 and 60.
+
+00:01:06.522 --> 00:01:10.283
+First, the subquery computes the average:
+
+00:01:10.283 --> 00:01:13.036
+120 divided by 4, which is 30.
+
+00:01:13.484 --> 00:01:15.776
+Then the outer query becomes simply:
+
+00:01:15.776 --> 00:01:17.623
+where amount greater than 30.
+
+00:01:18.184 --> 00:01:20.543
+Only the order of 60 survives.
+
+00:01:20.543 --> 00:01:26.205
+The order of 30 is equal to the average, not greater, so it is excluded.
+

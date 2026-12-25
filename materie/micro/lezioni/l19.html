@@ -1,0 +1,97 @@
+<article class="lesson" data-n="19" id="lezione-19" data-title="Chi vince una trattativa?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">Watson, capitolo 19 · Topic 9-3, prima parte</p>
+  <p class="examtag">Oltre il programma del primo parziale</p>
+  <h1>Chi vince una trattativa?</h1>
+  <p class="desc">Prendere o lasciare, offerte e controfferte, trattative senza fine: conta chi propone, e conta chi ha pazienza. Con un'ultima trattativa fra cinque pirati.</p>
+</div></section>
+
+<section><div class="col">
+  <div class="lvid" data-video='{"id":"esame-m19","dir":"video/l19/","title":"Who wins a negotiation?","lang":"en","ch":[["Take it or leave it","c00.mp4",46.73],["Patience","c01.mp4",60.27],["Without an end","c02.mp4",35.83],["Five pirates, one hundred coins","c03.mp4",53.1],["To take away","c04.mp4",15.7]]}'></div>
+  <p>Due pirati, P1 e P2, trovano un tesoro che si può dividere come si vuole: diciamo che vale 1. P1 propone una divisione, tiene \(1 - m\) e offre \(m\) a P2. Se P2 accetta si fa così; se rifiuta, l'oro finisce in mare e nessuno prende niente. Sei P1: quanto offri?</p>
+  <figure>
+    <div class="w" id="ultimatum19"></div>
+    <figcaption>Il gioco dell'ultimatum. Le due versioni di P2 sono le uniche due strategie pure sequenzialmente razionali: accettare tutto, oppure accettare tutto tranne lo zero.</figcaption>
+  </figure>
+  <p>Con l'istinto si offre qualcosa di equo. Ma ragiona dal fondo, come nella lezione 17: davanti a un'offerta \(m \gt 0\), rifiutare dà 0 e accettare dà \(m\). Quindi P2 accetta. Con \(m = 0\) è indifferente. L'equilibrio perfetto nei sottogiochi è uno solo: <strong>P1 offre zero, P2 accetta qualunque cosa, e chi propone si prende tutto.</strong></p>
+  <p>E se P2 rifiutasse lo zero, visto che per lei è lo stesso? Allora P1 non avrebbe una mossa migliore: offre 0,1, ma 0,05 sarebbe meglio, e 0,025 ancora meglio, senza fine. Dove non c'è una miglior risposta non c'è equilibrio. Per questo, in equilibrio, P2 deve accettare anche lo zero con certezza.</p>
+  <p>Notare due cose. L'esito è efficiente, perché il tesoro non va perso. Ed è molto ingiusto: poter dire «prendere o lasciare» è un potere enorme.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Quanto vale una cosa domani?</h2>
+  <p>Nelle trattative vere si può rispondere con una controfferta. Ma ci vuole tempo, e il tempo costa. Preferisci 100 euro oggi o fra una settimana? Oggi. E 95 oggi contro 100 fra una settimana? Dipende da quanto sei paziente.</p>
+  <p class="stmt">Il <strong>fattore di sconto</strong> \(\delta_i\), fra 0 e 1, dice quanto vale oggi, per il giocatore \(i\), un euro che riceverà nel prossimo periodo. Più è vicino a 1, più il giocatore è paziente. Con \(\delta_i = 0{,}95\), 100 euro fra un periodo valgono 95 euro oggi.</p>
+  <h2>Due giri di offerte</h2>
+  <p>Ora P1 offre \(m^1\); il numero in alto è il periodo, non una potenza. Se P2 rifiuta, passa un periodo e tocca a lei proporre: offre \(m^2\) a P1. Se anche P1 rifiuta, addio tesoro. Parti dal fondo: il secondo giro è un ultimatum in cui propone P2, quindi lei si prende tutto. Quanto deve offrirle P1 al primo giro perché non aspetti?</p>
+  <figure>
+    <div class="w" id="due19"></div>
+    <figcaption>I payoff del secondo periodo sono già scontati al primo. Se P2 rifiuta, nel secondo periodo prende tutto il tesoro, che oggi per lei vale \(\delta_2\).</figcaption>
+  </figure>
+  <p>P2 accetta se \(m^1 \ge \delta_2\), quindi P1 offre esattamente \(\delta_2\). Il piano completo: P1 offre \(\delta_2\) e, al secondo giro, accetta qualunque cosa; P2 accetta solo da \(\delta_2\) in su e, se tocca a lei, offre zero. I payoff sono \(1 - \delta_2\) e \(\delta_2\), e l'accordo si fa subito. <strong>La pazienza è potere: se P2 non ha fretta, può permettersi di aspettare e quindi non deve farlo.</strong> Il fattore di P1 invece non conta, perché al secondo giro non prenderebbe comunque niente.</p>
+  <div class="quiz inq" data-quiz="19a"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>E se la trattativa non finisce mai?</h2>
+  <p>Senza un ultimo giro non c'è un fondo da cui partire. Però il gioco si ripete identico ogni due periodi: quando tocca di nuovo a P1, la situazione è la stessa di prima. Cerchiamo allora un equilibrio in cui ognuno, quando propone, fa sempre la stessa offerta: P1 offre \(m_2\) a P2, e P2 offre \(m_1\) a P1. Qui il numero in basso dice <em>chi riceve</em> l'offerta.</p>
+  <p>Chi propone offre il minimo che l'altro accetta, cioè quanto l'altro avrebbe rifiutando e proponendo lui al giro dopo: \(1 - m_i\), scontato.</p>
+  <div class="eq">\[ m_2 = \delta_2 (1 - m_1), \quad m_1 = \delta_1 (1 - m_2) \quad\Rightarrow\quad m_1 = \frac{\delta_1 (1 - \delta_2)}{1 - \delta_1 \delta_2}, \quad m_2 = \frac{\delta_2 (1 - \delta_1)}{1 - \delta_1 \delta_2}. \]</div>
+  <figure>
+    <div class="w" id="infinito19"></div>
+    <figcaption>Le due rette sono le due condizioni; dove si incrociano ci sono le offerte di equilibrio. Sotto, come si divide il tesoro quando comincia P1.</figcaption>
+  </figure>
+  <p>P1, che comincia, prende \(\frac{1 - \delta_2}{1 - \delta_1 \delta_2}\), P2 il resto. Il piano completo di ciascuno è: offro \(m_j\) quando tocca a me, e accetto solo se mi offrono almeno \(m_i\). La quota di ciascuno cresce con la propria pazienza e cala con quella dell'altro. Se sono pazienti uguali, chi comincia prende \(\frac{1}{1 + \delta}\), più della metà; il vantaggio sparisce quando \(\delta\) si avvicina a 1: <strong>due persone ugualmente pazienti finiscono per dividere a metà.</strong></p>
+  <details class="reveal"><summary>Perché a chi propone conviene chiudere subito</summary><div class="in">
+    <p>Offrendo il minimo accettabile \(m_j\), chi propone tiene \(1 - m_j\). Offrire di più è un regalo inutile. Offrire di meno fa rifiutare: al giro dopo è lui a ricevere \(m_i = \delta_i(1 - m_j)\), che oggi vale \(\delta_i m_i = \delta_i^2 (1 - m_j)\), meno di \(1 - m_j\). Quindi conviene chiudere adesso. Questo verifica che le strategie sono un equilibrio perfetto; che sia l'unico si dimostra, ma serve un ragionamento a parte.</p>
+  </div></details>
+  <p>C'è una cosa che questi modelli non spiegano: in equilibrio l'accordo arriva sempre al primo giro, mentre nella realtà ci sono scioperi, liti e case invendute per mesi. Una spiegazione possibile è che non sappiamo tutto dell'altro, per esempio quanta fretta ha. È l'argomento delle ultime lezioni.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Cinque pirati e cento monete</h2>
+  <p>I pirati A, B, C, D ed E, dal più anziano al più giovane, hanno trovato 100 monete. A propone come dividerle e si vota; il voto di chi propone vale doppio in caso di parità. Se la proposta è bocciata, chi l'ha fatta finisce in mare e propone il successivo. Ogni pirata vuole, in ordine: restare vivo; avere più monete possibile; e, a parità di tutto, buttare a mare qualcuno.</p>
+  <p>Si direbbe che A, per salvarsi, debba regalare quasi tutto. Parti dal fondo.</p>
+  <figure>
+    <div class="w" id="pirati19"></div>
+    <figcaption>Si comincia dal caso in cui restano solo D ed E, e si risale fino ad A. Tocca i pirati di cui chi propone deve comprare il voto: per convincerli serve una moneta in più di quelle che avrebbero al giro dopo.</figcaption>
+  </figure>
+  <p>Con due soli pirati, D vota per sé e vince la parità: tiene tutto. Quindi, quando propone C, E si accontenta di una moneta, perché al giro dopo ne avrebbe zero. B a sua volta compra D con una moneta. E A compra C ed E, una moneta a testa: <strong>98 per A, 0 per B, 1 per C, 0 per D, 1 per E.</strong> Nessuno regala niente: si comprano i voti di chi, al giro dopo, starebbe peggio.</p>
+  <div class="quiz inq" data-quiz="19b"></div>
+</div></section>
+
+<section><div class="col"><!-- sfida -->
+  <h2>Ora tocca a te: l'offerta giusta al primo colpo</h2>
+  <p>Tre trattative, propone sempre P1 e tu sei P1. In ognuna trova la quota più bassa che P2 accetta. Hai un tentativo solo per ciascuna, quindi fai i conti prima.</p>
+  <figure>
+    <div class="w" id="lab19"></div>
+    <figcaption>Trattative inventate. Si passa alla successiva se l'offerta è accettata e non regala più di un punto percentuale.</figcaption>
+  </figure>
+  <div class="ex" data-ex="19a"></div>
+  <div class="ex" data-ex="19b"></div>
+</div></section>
+
+<section><div class="col">
+  <h2>Mettiti alla prova</h2>
+  <div class="quiz" data-quiz="19"></div>
+</div></section>
+
+<section><div class="col recap">
+  <h2>Riepilogo</h2>
+  <div class="w" data-mappa="19"></div>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Trattativa</th><th>Offerta di P1 a P2</th><th>Quota di P1</th><th>Che cosa conta</th></tr></thead>
+    <tbody>
+      <tr><td>Ultimatum</td><td class="c">0</td><td class="c">1</td><td>Chi propone</td></tr>
+      <tr><td>Due periodi</td><td class="c">\(\delta_2\)</td><td class="c">\(1 - \delta_2\)</td><td>La pazienza di chi può aspettare</td></tr>
+      <tr><td>Senza fine</td><td class="c">\(\frac{\delta_2(1 - \delta_1)}{1 - \delta_1\delta_2}\)</td><td class="c">\(\frac{1 - \delta_2}{1 - \delta_1\delta_2}\)</td><td>La pazienza di tutti e due</td></tr>
+      <tr><td>Cinque pirati</td><td class="c">1 a C, 1 a E</td><td class="c">98</td><td>Che cosa avrebbe ognuno al giro dopo</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Se di questa lezione dovesse restarti una sola cosa: <strong>in una trattativa ognuno vale quello che otterrebbe dicendo di no, quindi ha più potere chi propone e chi può permettersi di aspettare.</strong></p>
+  <p>E se la controparte sei tu stesso, domani? Un venditore che non riesce a promettere di non fare sconti: lezione 20.</p>
+  <nav class="navend" aria-label="Altre lezioni"></nav>
+</div></section>
+</article>

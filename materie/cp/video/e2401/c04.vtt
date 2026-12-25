@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.983
+Task five is about speed. A centre leaves, a new one arrives. Whose life changes?
+
+00:00:06.483 --> 00:00:11.506
+The points that belonged to the centre that leaves: they have to look for a new one, from scratch.
+
+00:00:12.006 --> 00:00:16.735
+All the others still have their centre. For them there is only one question:
+
+00:00:16.735 --> 00:00:21.090
+is the new centre closer than mine? If it is, change. If not, nothing.
+
+00:00:22.700 --> 00:00:26.695
+In code. For each point: which centre does it have now, and how far?
+
+00:00:27.195 --> 00:00:33.437
+If it is the one that is changing, search among all the new centres. Argmin gives the position,
+
+00:00:33.437 --> 00:00:35.080
+exactly what j opt wants.
+
+00:00:35.580 --> 00:00:41.493
+Otherwise, if the new one is closer, take it: its position is j. Otherwise keep the old one.
+
+00:00:41.493 --> 00:00:47.278
+And write it down. The method that computes the change of cost already had this structure:
+
+00:00:47.278 --> 00:00:49.142
+the text of the exam said so.
+
+00:00:49.642 --> 00:00:55.789
+One warning. The file already contains a check that compares your j opt with the old computation,
+
+00:00:55.789 --> 00:01:01.302
+and it can stop you even if your code is right. Two centres can land on the same point:
+
+00:01:01.302 --> 00:01:06.435
+then two positions are equally good, and the two methods may pick different ones.
+
+00:01:06.435 --> 00:01:11.125
+Compare the distances, or remove the check, as the official solution does.
+

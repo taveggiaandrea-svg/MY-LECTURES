@@ -1,0 +1,87 @@
+<article class="lesson" data-n="124" data-label="Past exams" id="lezione-124" data-title="How do you solve a real exam?" hidden>
+<section class="hero"><div class="col">
+  <p class="chap">The nine past exams, from December 2022 to December 2025</p>
+  <h1>How do you solve a real exam?</h1>
+  <p class="desc">Nine exams, nine videos: every task, the theory questions and the advanced parts, with the reasoning before the code.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>Try first, then watch</h2>
+  <p>A solution you have only watched looks easy, and it is the most common way to fool yourself. So take the text and the files of the exam, start the clock, and write what you can. <strong>Then open the video at the chapter where you got stuck</strong>, not at the beginning.</p>
+  <p>The first exercise is always an algorithm to complete, the second one is always a function for <code>minimize</code>. What changes is the disguise.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Exam</th><th>Exercise 1</th><th>Exercise 2</th><th>Lessons</th></tr></thead>
+    <tbody>
+      <tr><td>14 Dec 2022</td><td>Word break, bottom-up</td><td>Fit a trajectory</td><td class="c">14, 21</td></tr>
+      <tr><td>4 Jul 2023</td><td>Matrix chain, top-down with memo</td><td>Align a vector</td><td class="c">11, 13, 21</td></tr>
+      <tr><td>28 Aug 2023</td><td>Bipartite matching, annealing</td><td>Fit a polynomial</td><td class="c">10, 21</td></tr>
+      <tr><td>13 Dec 2023</td><td>Subset sum, bottom-up, a hidden bug</td><td>Twenty-one unknowns</td><td class="c">14, 21</td></tr>
+      <tr><td>24 Jan 2024</td><td>k-medoids, annealing</td><td>Clusters with a soft minimum</td><td class="c">10, 21</td></tr>
+      <tr><td>2 Jul 2024</td><td>The most likely tree, top-down</td><td>A <code>minimize</code> that does not move</td><td class="c">11, 13, 21</td></tr>
+      <tr><td>28 Aug 2024</td><td>Graph colouring, annealing</td><td>Check a derivative</td><td class="c">10, 18, 21</td></tr>
+      <tr><td>27 Aug 2025</td><td>Coin change, bottom-up, two rows</td><td>Finite differences</td><td class="c">14, 18, 21</td></tr>
+      <tr><td>16 Dec 2025</td><td>Jumps with limited energy, bottom-up</td><td>Match two functions</td><td class="c">14, 21</td></tr>
+    </tbody>
+  </table></div>
+  <p>The code in the videos has been run on the tests that come with each exam. The answers to the theory questions, and the whole exam of August 2025, have no official solution in the material: those are written for this site.</p>
+</div></section>
+
+<section><div class="col">
+  <h2>December 2025: jumping without running out of energy</h2>
+  <p>The table keeps the <em>largest</em> energy with which you can land on each platform, and minus one where you cannot arrive. Then a vectorized version full of small bugs, and two functions to make alike.</p>
+  <div class="lvid" data-video='{"id":"esame-cp2512","dir":"video/e2512/","title":"Exam of 16 December 2025, solved","lang":"en","ch":[["The exam at a glance","c00.mp4",20.67],["Jumps: the problem","c01.mp4",71.03],["Tasks 1 to 4: the forward pass","c02.mp4",90.0],["Tasks 5 to 7: the path","c03.mp4",27.87],["Advanced: find the bugs","c04.mp4",46.6],["Exercise 2: match two functions","c05.mp4",127.33],["Theory","c06.mp4",70.47],["To take away","c07.mp4",14.63]]}'></div>
+</div></section>
+
+<section><div class="col">
+  <h2>August 2025: counting the ways to give change</h2>
+  <p>With the last coin or without it: two groups with nothing in common, so you add. In the second exercise a step of one hundredth, in the wrong place, sends the optimizer down the wrong side of a hill.</p>
+  <div class="lvid" data-video='{"id":"esame-cp2508","dir":"video/e2508/","title":"Exam of 27 August 2025, solved","lang":"en","ch":[["The exam at a glance","c00.mp4",27.4],["Coin change: the idea","c01.mp4",93.77],["Tasks 1 to 4","c02.mp4",47.83],["Tasks 5 to 7: two rows are enough","c03.mp4",31.93],["Advanced: coins and polynomials","c04.mp4",39.87],["Exercise 2: two derivatives","c05.mp4",153.47],["Theory","c06.mp4",59.97],["To take away","c07.mp4",16.73]]}'></div>
+</div></section>
+
+<section><div class="col">
+  <h2>August 2024: three colours for a hundred vertices</h2>
+  <p>A class to complete, then annealing. And two good questions: why are moves still accepted at zero temperature, and why does a small graph never reach zero?</p>
+  <div class="lvid" data-video='{"id":"esame-cp2408","dir":"video/e2408/","title":"Exam of 28 August 2024, solved","lang":"en","ch":[["The exam at a glance","c00.mp4",18.7],["Colouring: the problem","c01.mp4",19.3],["Tasks 1 to 3: build the graph","c02.mp4",78.33],["Tasks 5 and 6","c03.mp4",47.17],["Task 7: down to zero","c04.mp4",25.67],["Advanced: two good questions","c05.mp4",52.6],["Exercise 2: a minimum","c06.mp4",48.87],["Always check your derivatives","c07.mp4",78.07],["Theory","c08.mp4",45.97],["To take away","c09.mp4",15.87]]}'></div>
+</div></section>
+
+<section><div class="col">
+  <h2>July 2024: the most likely tree</h2>
+  <p>A long, frightening text, and a short piece of code: ask where to split the leaves, and let a dictionary remember the rest. In the second exercise the text calls the starting point a local minimum, but it is a saddle: the video shows why this matters.</p>
+  <div class="lvid" data-video='{"id":"esame-cp2407","dir":"video/e2407/","title":"Exam of 2 July 2024, solved","lang":"en","ch":[["The exam at a glance","c00.mp4",29.53],["The most likely tree","c01.mp4",65.53],["Tasks 1 to 4","c02.mp4",105.67],["Tasks 5 and 6: remember the choices","c03.mp4",65.1],["Exercise 2: a minimize that does not move","c04.mp4",75.63],["Theory","c05.mp4",59.43],["To take away","c06.mp4",17.1]]}'></div>
+</div></section>
+
+<section><div class="col">
+  <h2>January 2024: clustering, twice</h2>
+  <p>First the centres are chosen among the points, with annealing; then they are free to move, with <code>minimize</code>. Watch the names: <code>jopt</code> contains positions, not points. A check in the file can also stop you when your code is right.</p>
+  <div class="lvid" data-video='{"id":"esame-cp2401","dir":"video/e2401/","title":"Exam of 24 January 2024, solved","lang":"en","ch":[["The exam at a glance","c00.mp4",22.67],["Clustering: the problem","c01.mp4",50.17],["Tasks 1 to 3","c02.mp4",49.73],["Task 4: the neighbours","c03.mp4",22.5],["Task 5: only what changes","c04.mp4",72.13],["Task 6: ten runs, one answer","c05.mp4",51.1],["Exercise 2: centres that can move","c06.mp4",93.4],["Theory","c07.mp4",86.7],["To take away","c08.mp4",14.8]]}'></div>
+</div></section>
+
+<section><div class="col">
+  <h2>December 2023: a subset with the right sum</h2>
+  <p>"With the last number, or without it?" One question fills the whole table. And the text contains a bug on purpose: a negative index that numpy accepts in silence.</p>
+  <div class="lvid" data-video='{"id":"esame-cp2312","dir":"video/e2312/","title":"Exam of 13 December 2023, solved","lang":"en","ch":[["The exam at a glance","c00.mp4",22.3],["Subset sum: the idea","c01.mp4",58.47],["Tasks 1 to 3: before the loops","c02.mp4",26.13],["Tasks 4 and 5: the forward pass","c03.mp4",70.53],["Tasks 6 and 7: the answer, and the subset","c04.mp4",49.2],["Advanced: the hidden bug","c05.mp4",55.87],["Exercise 2: twenty-one unknowns","c06.mp4",73.43],["Theory","c07.mp4",91.87],["To take away","c08.mp4",16.57]]}'></div>
+</div></section>
+
+<section><div class="col">
+  <h2>August 2023: thirty pairs</h2>
+  <p>A swap changes two segments and leaves the other twenty-eight alone: the change of cost is all in that sentence. The line with broadcasting in the solution file gives the transposed table of distances, and the video explains how to notice it.</p>
+  <div class="lvid" data-video='{"id":"esame-cp2308","dir":"video/e2308/","title":"Exam of 28 August 2023, solved","lang":"en","ch":[["The exam at a glance","c00.mp4",23.03],["The problem","c01.mp4",45.83],["Tasks 1 to 4: build the problem","c02.mp4",75.07],["Tasks 5 and 6: look at it, measure it","c03.mp4",30.27],["Tasks 7 and 8: the move, and its cost","c04.mp4",51.63],["Task 9: turn the knobs","c05.mp4",75.7],["Exercise 2: fit a polynomial","c06.mp4",66.37],["Theory","c07.mp4",52.5],["To take away","c08.mp4",16.23]]}'></div>
+</div></section>
+
+<section><div class="col">
+  <h2>July 2023: where to put the brackets</h2>
+  <p>The result of a product of matrices does not depend on the brackets, the work does: twenty-nine thousand operations, or ninety-six thousand. The same function written three times, each time with one more thing to remember.</p>
+  <div class="lvid" data-video='{"id":"esame-cp2307","dir":"video/e2307/","title":"Exam of 4 July 2023, solved","lang":"en","ch":[["The exam at a glance","c00.mp4",32.97],["Why the order matters","c01.mp4",88.33],["Tasks 1 and 2: how many matrices?","c02.mp4",26.2],["Tasks 3 to 6: the recursion","c03.mp4",90.2],["Tasks 7 and 8: the memo","c04.mp4",101.8],["Exercise 2: align a vector","c05.mp4",95.47],["Theory","c06.mp4",90.97],["To take away","c07.mp4",13.4]]}'></div>
+</div></section>
+
+<section><div class="col">
+  <h2>December 2022: carrottenure</h2>
+  <p>Can a string be split into words? Ask it about every beginning of the string, and write next to each answer where the last word starts. In the files of this exam there are two typos: a test that stops whatever you write, and a function called with the wrong name.</p>
+  <div class="lvid" data-video='{"id":"esame-cp2212","dir":"video/e2212/","title":"Exam of 14 December 2022, solved","lang":"en","ch":[["The exam at a glance","c00.mp4",32.43],["Word break: the idea","c01.mp4",53.8],["The forward pass: tasks 1, 2, 3","c02.mp4",106.73],["The way back: tasks 4 and 5","c03.mp4",67.23],["Advanced: much faster","c04.mp4",38.3],["Exercise 2: fit a trajectory","c05.mp4",116.97],["Theory","c06.mp4",79.1],["To take away","c07.mp4",16.43]]}'></div>
+</div></section>
+
+<section><div class="col">
+  <p>If only one thing from these nine exams stays with you: <strong>before writing, say in one sentence what a cell of the table, or a configuration, means</strong>. The code of the tasks is already inside that sentence.</p>
+  <nav class="navend" aria-label="Other lessons"></nav>
+</div></section>
+</article>

@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.671
+Theory. A view is an array that does not own its data. It is another way of looking at the same
+
+00:00:06.671 --> 00:00:09.419
+memory. For example x, from one, every two.
+
+00:00:09.919 --> 00:00:14.866
+Why is it useful? Because nothing is copied. You recognize it from its base.
+
+00:00:14.866 --> 00:00:19.944
+And be careful: if I write ninety-nine in the first place of y, x changes too.
+
+00:00:21.533 --> 00:00:26.709
+Second question. The property: for every node, everything on its left is smaller,
+
+00:00:26.709 --> 00:00:31.437
+everything on its right is larger. All of the subtree, not just the child.
+
+00:00:31.937 --> 00:00:36.595
+To insert seven: seven is less than eight, left. More than three, right.
+
+00:00:36.595 --> 00:00:41.900
+More than six, right: and there is nobody. So seven goes there, as a child of six.
+
+00:00:42.400 --> 00:00:44.982
+And remember the special case: an empty tree.
+

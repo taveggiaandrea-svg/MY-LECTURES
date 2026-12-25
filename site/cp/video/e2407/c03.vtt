@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.538
+Now we also want the tree, not just its probability. The memo stores a pair:
+
+00:00:05.538 --> 00:00:11.776
+so when you read it, take the first element. And the recursive call must be to the new function:
+
+00:00:11.776 --> 00:00:13.920
+a classic copy and paste mistake.
+
+00:00:14.420 --> 00:00:19.246
+Task six: when you find something better, write down how you got it. Where to split,
+
+00:00:19.246 --> 00:00:22.406
+and the two children. It is the whence of this problem.
+
+00:00:24.000 --> 00:00:28.488
+First advanced task: rebuild the tree. The left side is already written.
+
+00:00:28.488 --> 00:00:33.102
+Copy it, and change every left into right. Create the node and connect it,
+
+00:00:33.102 --> 00:00:37.403
+take the other part of the leaves, and call the function again on it.
+
+00:00:39.000 --> 00:00:44.307
+Second advanced task: no inner loops. Left as a column, times right as a row:
+
+00:00:44.307 --> 00:00:50.027
+all the pairs. Times the page of the table for this parent. Four numbers in one go.
+
+00:00:50.527 --> 00:00:56.573
+Then the largest. Argmax on a matrix gives a single position, counted along the rows;
+
+00:00:56.573 --> 00:01:02.263
+unravel index turns it into row and column, that is, left child and right child.
+
+00:01:02.263 --> 00:01:04.112
+And the rest is as before.
+
