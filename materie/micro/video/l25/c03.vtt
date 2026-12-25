@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.797
+Take the original game, where a present from an enemy is bad. Let p be the probability of a friend
+
+00:00:06.797 --> 00:00:12.867
+before the present, and q the probability after. It is Bayes again: the present is the evidence.
+
+00:00:13.367 --> 00:00:18.599
+If only the enemy gives, q is zero, and you refuse. If only the friend gives,
+
+00:00:18.599 --> 00:00:23.696
+q is one, and you accept. If both give, you learn nothing: q is equal to p.
+
+00:00:24.196 --> 00:00:30.118
+And if nobody gives? Then the denominator is zero. Bayes says nothing, and the belief is free.
+

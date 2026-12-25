@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.443
+Now a game. Player one is a friend or an enemy, and he may give a present.
+
+00:00:05.443 --> 00:00:11.659
+Player two sees the present, but not who it is from. In this version, player two enjoys opening
+
+00:00:11.659 --> 00:00:15.193
+any present: accepting is always better than refusing.
+
+00:00:15.693 --> 00:00:21.618
+But there is a strange equilibrium: nobody gives anything, because player two would refuse.
+
+00:00:21.618 --> 00:00:27.998
+It is a Nash equilibrium. And it is also subgame perfect, because here there is no proper subgame.
+
+00:00:28.497 --> 00:00:33.951
+But refusing is wrong in both nodes. So we need an idea that checks every information set.
+
+00:00:33.951 --> 00:00:38.071
+And for that, we must say what player two believes when he is there.
+

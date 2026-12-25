@@ -25,7 +25,7 @@ V.doc('map',[{cols:[[{svg:Pm.svg,vb:Pm.vb,w:440}],[{p:'If q &lt; 1/2, only lemon
   B('^And one more thing: no trade is always an equilibrium. If the other says no, my yes changes nothing.',sh('d',c(0)))
 ]);
 V.section('Who knows?');
-V.doc('who',[{tab:{k:'t',cell:52,cw:430,fs:19,side:['only the seller','nobody','both'],data:[['peaches can disappear'],['there is a good price: 2000 q ≤ p ≤ 1000 + 2000 q'],['two markets, a good price in each']],hid:1}},{p:'The problem is not ignorance. It is that only <em>one side</em> does not know.',cls:'mid',k:'n'},{p:'Adverse selection: the best leave first, the average gets worse',cls:'mid',k:'m'}],[
+V.doc('who',[{tab:{k:'t',cell:52,cw:430,fs:19,side:['only the seller','nobody','both'],data:[['peaches can disappear'],['a good price: 2000q ≤ p ≤ 1000 + 2000q'],['two markets, a good price in each']],hid:1}},{p:'The problem is not ignorance. It is that only <em>one side</em> does not know.',cls:'mid',k:'n'},{p:'Adverse selection: the best leave first, the average gets worse',cls:'mid',k:'m'}],[
   B('^If only the seller knows, peaches can disappear. ^And if nobody knows? Then both think about the average, and there is always a price that is good for both. ^If both know, there are two markets, and each one has its own good prices.',all(sh('t:0,0',c(0)),mk('t:0,0','r',c(0,.3)),sh('t:1,0',c(1)),mk('t:1,0','g',c(1,.3)),sh('t:2,0',c(2)),mk('t:2,0','g',c(2,.3)))),
   B('^So the problem is not ignorance. The problem is that only one side does not know.',sh('n',c(0))),
   B('^It is called adverse selection: the best leave first, the average gets worse, the price goes down, and more of them leave. It happens in insurance too. The way out is to make quality visible: a warranty, a check, a reputation.',sh('m',c(0)))

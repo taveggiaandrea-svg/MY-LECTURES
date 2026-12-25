@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.212
+This is Bayes' theorem. H is the hypothesis: Niko is ill. E is the evidence:
+
+00:00:06.212 --> 00:00:11.528
+the test is positive. Above, the ill people with a positive test. Below,
+
+00:00:11.528 --> 00:00:14.186
+all the people with a positive test.
+
+00:00:14.686 --> 00:00:20.058
+With our numbers we find again nine per cent. What you believed before is called the prior.
+
+00:00:20.058 --> 00:00:22.833
+What you believe after is called the posterior.
+
+00:00:23.333 --> 00:00:29.635
+And here is a rule to remember: evidence is strong only if it is rare when the hypothesis is false.
+

@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.245
+First price. Now the winner pays what he wrote. If you bid your value, you never gain anything.
+
+00:00:06.245 --> 00:00:09.870
+You must bid less. But if you bid too little, you rarely win.
+
+00:00:10.370 --> 00:00:16.672
+Suppose the other bids half of his value. Then his bid is a random number from zero to four hundred
+
+00:00:16.672 --> 00:00:23.038
+and fifty, and your expected payoff is this: what you gain if you win, times the probability to win.
+
+00:00:23.538 --> 00:00:29.086
+It is a parabola. The best bid is one half of your value. So if both bid one half,
+
+00:00:29.086 --> 00:00:33.010
+nobody wants to change: it is a Bayesian Nash equilibrium.
+
