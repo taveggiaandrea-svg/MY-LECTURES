@@ -7437,11 +7437,12 @@ var chiediAI;
      Se un modello non manda la prima parola entro WAIT ms si passa al successivo; quelli che rispondono «non esiste» vengono ricordati e saltati. */
   const MODELS=[['gemini-3.5-flash-lite',{thinkingLevel:'low'}],['gemini-3.1-flash-lite',{thinkingLevel:'low'}],['gemini-3.5-flash',{thinkingLevel:'low'}]],WAIT=8000;
   let hist=[],histN=null,ctrl=null;
-  /* archivio: ogni domanda, con la lezione da cui nasce e la risposta, va a /api/domande sul server del sito
-     (dietro la stessa password); serve a capire che domande sorgono e a migliorare le lezioni future */
+  /* archivio: ogni domanda, con la lezione da cui nasce e la risposta, resta in questo browser
+     (chiave «domande-ai», al massimo le ultime 300); serve a capire che domande sorgono e a migliorare le lezioni future */
   function save(q,n,ans,model,err){try{const l=byN(n);
-    fetch('/api/domande',{method:'POST',keepalive:ans.length<60000,headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({materia:location.pathname.split('/').filter(Boolean)[0]||'',corso:document.title,lezione:n,titolo:l?l.dataset.title:'',domanda:q,risposta:ans,modello:model,errore:err})}).catch(()=>{})}catch(e){}}
+    const L=JSON.parse(localStorage.getItem('domande-ai')||'[]');
+    L.push({id:Date.now(),quando:new Date().toISOString(),materia:location.pathname.split('/').filter(Boolean)[0]||'',corso:document.title,lezione:n,titolo:l?l.dataset.title:'',domanda:q,risposta:ans,modello:model,errore:err});
+    localStorage.setItem('domande-ai',JSON.stringify(L.slice(-300)))}catch(e){}}
   go.onclick=async()=>{const q=ta.value.trim(),k=q&&key();if(!k)return;
     const cur=(lessons.find(l=>!l.hidden)||lessons[0]).dataset.n|0;
     if(histN!==cur){hist=[];histN=cur}

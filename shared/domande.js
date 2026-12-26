@@ -1,9 +1,10 @@
-/* Pagina «Domande all'AI»: legge l'archivio /api/domande (sul server del sito, dietro la password),
+/* Pagina «Domande all'AI»: legge le domande salvate in questo browser (chiave «domande-ai»),
    mostra quante domande nascono da ogni lezione e l'elenco completo, con filtro, esportazione e cancellazione. */
 (function(){
   const $=s=>document.querySelector(s),esc=t=>String(t??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   const box=$('#dom'),stat=$('#domstat'),sel=$('#dommat'),cerca=$('#domq');
   let tutte=[];
+  const leggi=()=>{try{const L=JSON.parse(localStorage.getItem('domande-ai')||'[]');return Array.isArray(L)?L:[]}catch(e){return []}};
   const quando=t=>{try{return new Date(t).toLocaleString('it-IT',{dateStyle:'medium',timeStyle:'short'})}catch(e){return t}};
   function disegna(){
     const m=sel.value,q=cerca.value.trim().toLowerCase();
@@ -23,11 +24,15 @@
   box.addEventListener('click',async e=>{const b=e.target.closest('.dqx');if(!b)return;
     /* due clic per cancellare, senza finestre di conferma */
     if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Conferma eliminazione';setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent='Elimina'}},4000);return}
-    const id=b.closest('.dq').dataset.id;b.disabled=true;
-    try{const r=await fetch('/api/domande/'+id,{method:'DELETE'});if(!r.ok)throw 0;tutte=tutte.filter(d=>String(d.id)!==id);disegna()}catch(_){b.disabled=false;b.textContent='Non riuscito, riprova'}});
+    const id=b.closest('.dq').dataset.id;tutte=leggi().filter(d=>String(d.id)!==id);
+    try{localStorage.setItem('domande-ai',JSON.stringify(tutte))}catch(_){}
+    filtri();disegna()});
   sel.onchange=disegna;cerca.oninput=disegna;
-  fetch('/api/domande',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{
-    tutte=j;const mats=[...new Set(j.map(d=>d.materia+'|'+d.corso))];
+  function filtri(){const j=tutte,prima=sel.value,mats=[...new Set(j.map(d=>d.materia+'|'+d.corso))];
     sel.innerHTML='<option value="">Tutte le materie ('+j.length+')</option>'+mats.map(x=>{const [m,c]=x.split('|');return '<option value="'+esc(m)+'">'+esc(c)+' ('+j.filter(d=>d.materia===m).length+')</option>'}).join('');
-    disegna()}).catch(e=>{box.innerHTML='<p>Archivio non raggiungibile ('+esc(e.message)+'). Funziona solo sul sito pubblicato.</p>'});
+    sel.value=prima;if(sel.selectedIndex<0)sel.value=''}
+  $('#domcsv').onclick=()=>{const C=['id','quando','materia','corso','lezione','titolo','domanda','risposta','modello','errore'],q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+    const u=URL.createObjectURL(new Blob(['\ufeff'+C.join(',')+'\r\n'+tutte.map(r=>C.map(c=>q(r[c])).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+    const a=document.createElement('a');a.href=u;a.download='domande-ai.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+  tutte=leggi();filtri();disegna();
 })();

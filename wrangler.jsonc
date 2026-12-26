@@ -1,6 +1,6 @@
 {
   // Pubblicazione su Cloudflare Workers: serve la cartella site/ come sito statico,
-  // ma ogni richiesta passa prima da worker/index.js, che chiede la password.
+  // ma ogni richiesta passa prima da worker/index.js, che aggiunge noindex e serve i video a pezzi.
   "name": "my-lectures",
   "main": "worker/index.js",
   "compatibility_date": "2025-09-01",
@@ -9,7 +9,7 @@
     "binding": "ASSETS",
     "run_worker_first": true
   },
-  // Archivio delle domande all'assistente: Durable Object con SQLite, creato al primo deploy.
+  // Vecchio archivio delle domande all'assistente (Durable Object con SQLite): conserva quelle già salvate, leggibili solo con la password.
   "durable_objects": { "bindings": [{ "name": "DOMANDE", "class_name": "Domande" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Domande"] }]
 }

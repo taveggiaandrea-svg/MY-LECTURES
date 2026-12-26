@@ -386,25 +386,25 @@ def build_home(subjects):
             '<section class="corsi"><div class="largo">\n<h2>I corsi</h2>\n<div class="subjects">\n' + cards + '</div>\n' + archivio +
             '<p class="domlink"><a href="domande/">Le domande fatte a «Chiedi all\'AI»</a></p>\n</div></section>\n</main>\n'
             '<footer><div class="col"><p>Rielaborazioni a scopo di studio personale. Le fonti di ogni materia sono indicate in fondo alle sue lezioni; '
-            'alcune licenze non permettono di distribuire opere derivate, quindi questo sito non va reso pubblico.</p></div></footer>\n'
+            'alcune licenze non permettono di distribuire opere derivate: uso personale, da non condividere.</p></div></footer>\n'
             '<script>(function(){const CORSI=' + json.dumps(dati, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\n' +
             js_cerca() + rd('shared', 'home.js') + rd('shared', 'topgrid.js') + '})();</script>\n</body>\n</html>\n')
     write(os.path.join(SITE, 'index.html'), page)
 
 def build_questions():
-    """Pagina privata con l'archivio delle domande all'assistente (i dati vengono da /api/domande, nel Worker)."""
+    """Pagina con le domande fatte all'assistente, salvate nel browser; quelle più vecchie stanno in /api/domande, nel Worker, con password."""
     page = (head("Domande all'AI", '../') +
             '<header class="top solo">\n  <a class="name" href="../">Le mie lezioni</a>\n  <div class="right">\n'
             '  <button class="tog" id="cercab" type="button" aria-label="Cerca">' + ICO['cerca'] + '</button>\n'
             '  <button class="tog" id="tog" type="button"></button>\n  </div>\n</header>\n<main>\n'
             '<section class="hero"><div class="col">\n  <p class="chap">Archivio di «Chiedi all\'AI»</p>\n'
             '  <h1>Che cosa ho chiesto all\'AI?</h1>\n  <p class="desc">Ogni domanda fatta all\'assistente, con la lezione da cui è nata e la risposta: '
-            'serve a capire quali dubbi sorgono e a scrivere le prossime lezioni in modo che la risposta ci sia già.</p>\n</div></section>\n'
+            'serve a capire quali dubbi sorgono e a scrivere le prossime lezioni in modo che la risposta ci sia già. Restano solo in questo browser.</p>\n</div></section>\n'
             '<section><div class="col">\n<h2>Dove nascono le domande</h2>\n<div id="domstat"></div>\n</div></section>\n'
             '<section><div class="col">\n<h2>Tutte le domande</h2>\n<div class="domctl"><select id="dommat" aria-label="Materia"></select>'
             '<input id="domq" type="search" placeholder="Cerca nel testo" aria-label="Cerca">'
-            '<a class="btn" href="../api/domande?formato=csv" download>Esporta CSV</a><a class="btn" href="../api/domande" target="_blank" rel="noopener">JSON</a></div>\n'
-            '<div id="dom"><p>Caricamento…</p></div>\n</div></section>\n</main>\n'
+            '<button type="button" class="btn" id="domcsv">Esporta CSV</button></div>\n'
+            '<div id="dom"><p>Caricamento…</p></div>\n<p class="domlink"><a href="../api/domande?formato=csv">Scarica le domande fatte prima del 26 dicembre 2026 (serve la password)</a></p>\n</div></section>\n</main>\n'
             '<script>(function(){const CORSI=null;\n' + js_cerca() + rd('shared', 'home.js') + rd('shared', 'domande.js') + rd('shared', 'topgrid.js') + '})();</script>\n</body>\n</html>\n')
     write(os.path.join(SITE, 'domande', 'index.html'), page)
 
